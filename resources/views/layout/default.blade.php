@@ -1,5 +1,4 @@
 @include('layout.header')
 @include('layout.menu')
-@include('layout.breadcrumb')
 @yield('content')
 @include('layout.footer')
