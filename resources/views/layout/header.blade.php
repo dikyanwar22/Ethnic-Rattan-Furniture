@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CSRF Token - PENTING! -->
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  
   <title>AdminLTE 3 | Dashboard</title>
 
   <!-- Google Font: Source Sans Pro -->
@@ -25,6 +29,8 @@
   <link rel="stylesheet" href="{{ asset('assets/AdminLTE-v3.2.0/plugins/daterangepicker/daterangepicker.css') }}">
   <!-- summernote -->
   <link rel="stylesheet" href="{{ asset('assets/AdminLTE-v3.2.0/plugins/summernote/summernote-bs4.min.css') }}">
+
+  <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/jquery/jquery.min.js') }}"></script>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
