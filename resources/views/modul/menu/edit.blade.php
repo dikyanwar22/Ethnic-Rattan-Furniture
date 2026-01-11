@@ -151,11 +151,11 @@
                             <i class="fas fa-bars me-1"></i>Menu
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('sub_menu') }}">
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="">
                             <i class="fas fa-list me-1"></i>Sub Menu
                         </a>
-                    </li>
+                    </li> -->
                 </ul>
             </div>
         </div>
@@ -171,9 +171,10 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        <form action="{{ route('menu_update', $e->id) }}" method="POST">
+                        <form action="{{ route('menu_update') }}" method="POST">
                             @csrf
                             @method('PUT')
+                            <input type="hidden" id="menu_id" value="{{ $e->id }}">
 
                             <!-- Nama Menu -->
                             <div class="mb-4">
@@ -236,7 +237,7 @@
                                     <option value="dropdown" {{ $e->tipe == 'dropdown' ? 'selected' : '' }}>
                                         Dropdown (Memiliki Sub Menu)
                                     </option>
-                                    <option value="link" {{ $e->tipe == 'link' ? 'selected' : '' }}>
+                                    <option value="link" {{ $e->tipe == 'menu' ? 'selected' : '' }}>
                                         Link (Tanpa Sub Menu)
                                     </option>
                                 </select>

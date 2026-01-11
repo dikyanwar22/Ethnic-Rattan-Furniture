@@ -161,11 +161,11 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <!-- <li class="nav-item">
+                    <li class="nav-item">
                         <a class="nav-link" href="{{ route('menu') }}">
                             <i class="fas fa-bars me-1"></i>Menu
                         </a>
-                    </li> -->
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link active" href="">
                             <i class="fas fa-list me-1"></i>Sub Menu

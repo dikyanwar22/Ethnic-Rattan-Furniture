@@ -98,9 +98,10 @@ public function menu_edit($params_id) {
   ])->onlyInput('email');
 }
 
-public function menu_update($id, Request $request) : RedirectResponse {
+public function menu_update(Request $request) : RedirectResponse {
   $level_id = $request->hak_akses;
   $hak_akses = implode(',', $level_id);
+  $id = $request->menu_id;
 
   $menu = $request->menu;
   $data = [
@@ -114,12 +115,10 @@ public function menu_update($id, Request $request) : RedirectResponse {
       'updated_username' => Auth::user()->email,
       'updated_at' => date('Y-m-d H:i:s')
   ];
-  $db = DB::table('menu')->where('id',$id)->update($data);
-  if($db) {
-      return redirect()->route('menu')->with(['success' => 'Data Berhasil Diupdate!']);
-  } else {
-      return redirect()->route('menu')->with(['danger' => 'Data Gagal Diupdate!']);
-  }
+  DB::table('menu')->where('id', $id)->update($data);
+  return redirect()->route('menu')
+    ->with('success', 'Data Berhasil Diupdate!');
+
 }
 
 public function submenu($params_id) {
@@ -175,7 +174,7 @@ public function submenu_edit($params_id) {
   if(Auth::check()) {
       $decode_id = urldecode($params_id);
       $id = base64_decode($decode_id);
-      $menu_id = DB::table('sub_menu')->where('id', $id)->first();
+      $menu_id = DB::table('sub_menu')->select('menu_id')->where('id', $id)->first();
 
       $data['title'] = 'Edit Sub Menu';
       $data['menu'] = $this->model->menu_modul($menu_id->menu_id);
