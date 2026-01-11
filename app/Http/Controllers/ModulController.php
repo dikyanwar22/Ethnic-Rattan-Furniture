@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Hash;
 
 class ModulController extends Controller
 {
+
   public function __construct() {
       $this->model = new Modul();
   }
@@ -19,29 +20,26 @@ public function menu() {
   if(Auth::check()) {
       $data['title'] = 'Data Menu';
       $data['menu'] = $this->model->db_menu();
-
   //nested looping
-      foreach($data['menu'] as $key => $value) {
-          $string = "$value->level_id";
-          $level = explode(",", $string);
+  foreach($data['menu'] as $key => $value) {
+      $string = "$value->level_id";
+      $level = explode(",", $string);
 
-          $array = array();
-          for($i = 0; $i < count($level); $i++) {
-              $db = DB::table('level')
-              ->select('nama')
-              ->where('deleted', '0')
-              ->where('id', $level[$i])
-              ->orderBy('nama', 'ASC')
-              ->first();
-              $array[] = $db->nama;
-          }
-          $data['akses'][$value->id] = $array;
+      $array = array();
+      for($i = 0; $i < count($level); $i++) {
+          $db = DB::table('level')
+          ->select('nama')
+          ->where('deleted', '0')
+          ->where('id', $level[$i])
+          ->orderBy('nama', 'ASC')
+          ->first();
+          $array[] = $db->nama;
       }
+      $data['akses'][$value->id] = $array;
+  }
   //nested looping
-
       return view('modul.menu.menu',$data);
   }
-
   return redirect()->route('login')->withErrors([
       'email' => 'Please login to access this system',
   ])->onlyInput('email');
@@ -98,12 +96,12 @@ public function menu_edit($params_id) {
   ])->onlyInput('email');
 }
 
-public function menu_update(Request $request) : RedirectResponse {
+public function menu_update(Request $request) {
   $level_id = $request->hak_akses;
   $hak_akses = implode(',', $level_id);
   $id = $request->menu_id;
-
   $menu = $request->menu;
+
   $data = [
       'nama' => $menu,
       'uri' => $request->uri,
@@ -118,7 +116,6 @@ public function menu_update(Request $request) : RedirectResponse {
   DB::table('menu')->where('id', $id)->update($data);
   return redirect()->route('menu')
     ->with('success', 'Data Berhasil Diupdate!');
-
 }
 
 public function submenu($params_id) {

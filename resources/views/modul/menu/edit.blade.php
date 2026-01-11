@@ -132,6 +132,13 @@
             padding: 1rem;
             border-radius: 8px;
         }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -151,11 +158,6 @@
                             <i class="fas fa-bars me-1"></i>Menu
                         </a>
                     </li>
-                    <!-- <li class="nav-item">
-                        <a class="nav-link" href="">
-                            <i class="fas fa-list me-1"></i>Sub Menu
-                        </a>
-                    </li> -->
                 </ul>
             </div>
         </div>
@@ -171,10 +173,10 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        <form action="{{ route('menu_update') }}" method="POST">
+                        <form action="{{ url('menu_update') }}" method="POST" id="menuForm">
                             @csrf
                             @method('PUT')
-                            <input type="hidden" id="menu_id" value="{{ $e->id }}">
+                            <input type="hidden" id="menu_id" name="menu_id" value="{{ $e->id }}">
 
                             <!-- Nama Menu -->
                             <div class="mb-4">
@@ -237,7 +239,7 @@
                                     <option value="dropdown" {{ $e->tipe == 'dropdown' ? 'selected' : '' }}>
                                         Dropdown (Memiliki Sub Menu)
                                     </option>
-                                    <option value="link" {{ $e->tipe == 'menu' ? 'selected' : '' }}>
+                                    <option value="menu" {{ $e->tipe == 'menu' ? 'selected' : '' }}>
                                         Link (Tanpa Sub Menu)
                                     </option>
                                 </select>
@@ -257,7 +259,7 @@
                                     @endphp
                                     @foreach($level as $l)
                                     <div class="form-check">
-                                        <input class="form-check-input"
+                                        <input class="form-check-input hak-akses-checkbox"
                                                type="checkbox"
                                                name="hak_akses[]"
                                                value="{{ $l->id }}"
@@ -268,6 +270,9 @@
                                         </label>
                                     </div>
                                     @endforeach
+                                </div>
+                                <div class="error-message" id="hakAksesError">
+                                    <i class="fas fa-exclamation-circle me-1"></i>Silakan pilih minimal 1 hak akses level!
                                 </div>
                                 <div class="form-text mt-2">
                                     <i class="fas fa-info-circle me-1"></i>Pilih level yang memiliki akses ke menu ini (minimal 1)
@@ -337,31 +342,44 @@
         });
 
         // Form validation
-        (function() {
-            'use strict';
+        document.getElementById('menuForm').addEventListener('submit', function(event) {
+            let isValid = true;
+            const errorMessage = document.getElementById('hakAksesError');
 
-            var forms = document.querySelectorAll('form');
+            // Validasi checkbox hak akses
+            const checkboxes = document.querySelectorAll('input[name="hak_akses[]"]:checked');
 
-            Array.prototype.slice.call(forms).forEach(function(form) {
-                form.addEventListener('submit', function(event) {
-                    var checkboxes = document.querySelectorAll('input[name="hak_akses[]"]:checked');
+            if (checkboxes.length === 0) {
+                event.preventDefault();
+                errorMessage.style.display = 'block';
+                isValid = false;
 
-                    if (checkboxes.length === 0) {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        alert('Silakan pilih minimal 1 hak akses level!');
-                        return false;
-                    }
+                // Scroll ke error
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                errorMessage.style.display = 'none';
+            }
 
-                    if (!form.checkValidity()) {
-                        event.preventDefault();
-                        event.stopPropagation();
-                    }
+            // Validasi HTML5
+            if (!this.checkValidity()) {
+                event.preventDefault();
+                isValid = false;
+            }
 
-                    form.classList.add('was-validated');
-                }, false);
+            return isValid;
+        });
+
+        // Hide error saat checkbox diklik
+        document.querySelectorAll('.hak-akses-checkbox').forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('input[name="hak_akses[]"]:checked');
+                const errorMessage = document.getElementById('hakAksesError');
+
+                if (checkboxes.length > 0) {
+                    errorMessage.style.display = 'none';
+                }
             });
-        })();
+        });
     </script>
 </body>
 </html>

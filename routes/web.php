@@ -20,7 +20,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-
 //modul & Menu & Sub Menu
 Route::controller(ModulController::class)->group(function() {
     //Menu
@@ -28,7 +27,7 @@ Route::controller(ModulController::class)->group(function() {
     Route::get('/add-menu', 'menu_add')->name('menu_add')->middleware('authenticate');
     Route::post('/add-menu-action', 'menu_add_action')->name('menu_add_action')->middleware('authenticate');
     Route::get('/menu_edit/{id}', 'menu_edit')->name('menu_edit')->middleware('authenticate');
-    Route::put('/menu_update', 'menu_update')->name('menu_update')->middleware('authenticate');
+    Route::put('menu_update', 'menu_update')->name('menu_update')->middleware('authenticate');
 
     //Sub Menu
     Route::get('/sub_menu/{menu_id}', 'submenu')->name('sub_menu')->middleware('authenticate');
