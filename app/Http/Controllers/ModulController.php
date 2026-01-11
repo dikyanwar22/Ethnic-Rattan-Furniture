@@ -177,7 +177,7 @@ public function submenu_edit($params_id) {
       $id = base64_decode($decode_id);
 
       $data['title'] = 'Edit Sub Menu';
-      $data['menu'] = $this->model->menu_modul();
+      $data['menu'] = $this->model->menu_modul($id);
       $data['level'] = $this->model->level();
       $data['e'] = $this->model->db_submenu_row($id);
       return view('modul.sub_menu.edit', $data);
@@ -235,9 +235,15 @@ public function submenu_update($id, Request $request) : RedirectResponse {
   );
   $db = DB::table('sub_menu')->where('id',$id)->update($data);
   if($db) {
-      return redirect()->route('sub_menu')->with(['success' => 'Data Berhasil Diupdate!']);
+    return redirect()->route(
+      'sub_menu',
+      urlencode(base64_encode($request->menu_id))
+    )->with('success', 'Data Berhasil Diupdate!');
   } else {
-      return redirect()->route('sub_menu')->with(['danger' => 'Data Gagal Diupdate!']);
+    return redirect()->route(
+        'sub_menu',
+        urlencode(base64_encode($request->menu_id))
+    )->with('danger', 'Data Gagal Diupdate!');
   }
 }
 

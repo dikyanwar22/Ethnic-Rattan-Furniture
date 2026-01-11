@@ -32,11 +32,10 @@ Route::controller(ModulController::class)->group(function() {
 
     //Sub Menu
     Route::get('/sub_menu/{menu_id}', 'submenu')->name('sub_menu')->middleware('authenticate');
-    // Route::get('/sub_menu', 'submenu')->name('sub_menu')->middleware('authenticate');
     Route::get('/submenu_add/{menu_id}', 'submenu_add')->name('submenu_add')->middleware('authenticate');
     Route::post('/submenu_add_action', 'submenu_add_action')->name('submenu_add_action')->middleware('authenticate');
     Route::get('/submenu-edit/{id}', 'submenu_edit')->name('submenu_edit')->middleware('authenticate');
-    Route::put('submenu-update/{id}', 'submenu_update')->name('submenu_update')->middleware('authenticate');
+    Route::put('submenu_update/{id}', 'submenu_update')->name('submenu_update')->middleware('authenticate');
 
     //untuk menampilkan modul
     Route::get('/tampil_modul', 'tampil_modul')->name('tampil_modul')->middleware('authenticate');
