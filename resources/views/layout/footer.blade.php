@@ -44,8 +44,6 @@
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
 <!-- AdminLTE App -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/adminlte.js') }}"></script>
-<!-- AdminLTE for demo purposes -->
-<script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/demo.js') }}"></script>
 
 @php
 $request = app('request');
