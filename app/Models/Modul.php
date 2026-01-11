@@ -15,7 +15,6 @@ class Modul extends Model
   public function db_menu() {
       $db = DB::table('menu AS a')
           ->select('a.id', 'a.nama AS menu', 'a.icon', 'a.tipe', 'a.deleted', 'a.level_id', 'a.uri AS file')
-          // ->groupBy('a.id')
           ->orderBy('a.nama', 'ASC')
           ->get();
     return $db;
@@ -25,7 +24,6 @@ class Modul extends Model
       $db = DB::table('sub_menu As a')
               ->join('menu AS b', 'a.menu_id', '=', 'b.id')
               ->select('a.id', 'a.icon', 'a.deleted', 'a.level_id', 'a.uri AS function', 'a.nama AS sub_menu', 'b.uri AS class', 'b.nama AS menu')
-              // ->groupBy('a.id')
               ->orderBy('a.nama', 'ASC')
               ->get();
       return $db;
@@ -53,7 +51,6 @@ class Modul extends Model
       $db = DB::table('menu AS b')
             ->select('b.id', 'b.nama AS menu')
             ->where('b.tipe','dropdown')
-            // ->groupBy('b.id')
             ->orderBy('b.nama')
             ->get();
       return $db;
