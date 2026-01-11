@@ -146,11 +146,11 @@
                             <i class="fas fa-bars me-1"></i>Menu
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('sub_menu') }}">
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="">
                             <i class="fas fa-list me-1"></i>Sub Menu
                         </a>
-                    </li>
+                    </li> -->
                 </ul>
             </div>
         </div>
@@ -225,7 +225,7 @@
                                 <select class="form-select" id="tipe" name="tipe" required>
                                     <option value="">-- Pilih Tipe Menu --</option>
                                     <option value="dropdown">Dropdown (Memiliki Sub Menu)</option>
-                                    <option value="link">Link (Tanpa Sub Menu)</option>
+                                    <option value="menu">Link (Tanpa Sub Menu)</option>
                                 </select>
                                 <div class="form-text">
                                     <i class="fas fa-info-circle me-1"></i>Pilih "Dropdown" jika menu ini memiliki sub menu
