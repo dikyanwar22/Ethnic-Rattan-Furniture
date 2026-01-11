@@ -17,24 +17,20 @@
 </div>
 <!-- ./wrapper -->
 
-<!-- URUTAN SCRIPT YANG BENAR -->
-
-<!-- 1. jQuery HARUS PERTAMA -->
+<!-- jQuery -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/jquery/jquery.min.js') }}"></script>
 
-<!-- 2. jQuery UI -->
+<!-- AdminLTE App - PENTING untuk Treeview! -->
+<script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/adminlte.min.js') }}"></script>
+
+<!-- jQuery UI 1.11.4 -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/jquery-ui/jquery-ui.min.js') }}"></script>
+<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
 <script>
   $.widget.bridge('uibutton', $.ui.button)
 </script>
-
-<!-- 3. Bootstrap 4 -->
+<!-- Bootstrap 4 -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-
-<!-- 4. AdminLTE App - HANYA SEKALI! -->
-<script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/adminlte.min.js') }}"></script>
-
-<!-- 5. Plugin lainnya (OPTIONAL) -->
 <!-- ChartJS -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/chart.js/Chart.min.js') }}"></script>
 <!-- Sparkline -->
@@ -53,8 +49,11 @@
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/summernote/summernote-bs4.min.js') }}"></script>
 <!-- overlayScrollbars -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
+<!-- AdminLTE App -->
+<script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/adminlte.js') }}"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/demo.js') }}"></script>
 
-<!-- 6. Custom Script untuk Menu -->
 @php
 $request = app('request');
 $seg1 = $request->segment(1) ?? '';
@@ -65,12 +64,23 @@ $seg3 = $request->segment(3) ?? '';
 <script type="text/javascript">
 console.log('Menu script loaded');
 
+// Debug CSRF Token
+var csrfToken = document.querySelector('meta[name="csrf-token"]');
+if (csrfToken) {
+  console.log('CSRF Token found:', csrfToken.getAttribute('content'));
+} else {
+  console.error('CSRF Token NOT FOUND! Add <meta name="csrf-token"> to your layout!');
+}
+
 // Setup AJAX CSRF Token
 $.ajaxSetup({
   headers: {
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
   }
 });
+
+// Verify AJAX setup
+console.log('AJAX CSRF setup:', $.ajaxSetup().headers);
 
 // Jalankan semua fungsi setelah DOM ready
 $(document).ready(function() {
@@ -140,8 +150,10 @@ function loadMenu() {
       $('#all_menu').html(v_html);
       console.log('Menu loaded successfully');
       
-      // PERBAIKAN: Initialize treeview dengan cara yang benar
-      initializeTreeview();
+      // Initialize treeview setelah menu dimuat
+      setTimeout(function() {
+        $('[data-widget="treeview"]').Treeview('init');
+      }, 100);
     },
     error: function(xhr, status, error) {
       console.error('Menu load error:', error);
@@ -158,21 +170,6 @@ function loadMenu() {
       );
     }
   });
-}
-
-// FUNGSI BARU: Initialize Treeview
-function initializeTreeview() {
-  console.log('Initializing treeview...');
-  
-  // Destroy existing treeview first
-  if ($('[data-widget="treeview"]').data('lte.treeview')) {
-    $('[data-widget="treeview"]').Treeview('destroy');
-  }
-  
-  // Reinitialize
-  $('[data-widget="treeview"]').Treeview('init');
-  
-  console.log('Treeview initialized');
 }
 
 // Fungsi untuk memuat submenu
@@ -324,8 +321,11 @@ function setupChatbox() {
     $('.chat_body').slideToggle('slow');
     $('.searchBox').slideToggle('slow');
   });
+
+  $('.msg_head').click(function(){
+    $('.msg_wrap').slideToggle('slow');
+  });
 }
 </script>
-
 </body>
 </html>

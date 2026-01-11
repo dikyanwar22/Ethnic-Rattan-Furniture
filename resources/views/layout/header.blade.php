@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="{{ asset('assets/AdminLTE-v3.2.0/plugins/daterangepicker/daterangepicker.css') }}">
   <!-- summernote -->
   <link rel="stylesheet" href="{{ asset('assets/AdminLTE-v3.2.0/plugins/summernote/summernote-bs4.min.css') }}">
+
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
