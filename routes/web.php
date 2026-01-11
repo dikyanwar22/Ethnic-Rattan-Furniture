@@ -96,7 +96,7 @@ Route::post('/register_action', [App\Http\Controllers\Auth\RegisterController::c
 //ex login akun
 Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'index']);
 Route::post('/login_action', [App\Http\Controllers\Auth\LoginController::class, 'authenticate']);
-Route::get('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout']);
+Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout']);
 
 //ex PDF
 Route::get('/pdf', [App\Http\Controllers\PdfController::class, 'generatePDF']);

@@ -44,6 +44,8 @@
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
 <!-- AdminLTE App -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/adminlte.js') }}"></script>
+<!-- Swal Alert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 @php
 $request = app('request');
@@ -372,6 +374,27 @@ function setupChatbox() {
   $('.msg_head').click(function(){
     $('.msg_wrap').slideToggle('slow');
   });
+}
+</script>
+
+<script type="text/javascript">
+function confirmLogout(event) {
+    event.preventDefault();
+
+    Swal.fire({
+        title: 'Logout?',
+        text: 'Apakah Anda yakin ingin keluar?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Ya, Logout',
+        cancelButtonText: 'Batal'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.getElementById('logout-form').submit();
+        }
+    });
 }
 </script>
 </body>

@@ -5,9 +5,13 @@
     <img src="{{ asset('assets/AdminLTE-v3.2.0/dist/img/AdminLTELogo.png') }}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
     <span class="brand-text font-weight-light">AdminLTE 3</span>
   </a> -->
-<a href="{{ url('/logout') }}" class="brand-link d-flex justify-content-center align-items-center">
-    Logout &ensp;<i class="fas fa-sign-out-alt fa-lg"></i>
-</a>
+  <a href="#" class="brand-link d-flex justify-content-center align-items-center"
+     onclick="confirmLogout(event)">
+      Logout &ensp;<i class="fas fa-sign-out-alt fa-lg"></i>
+  </a>
+  <form id="logout-form" action="{{ url('/logout') }}" method="POST" class="d-none">
+      @csrf
+  </form>
 
   <!-- Sidebar -->
   <div class="sidebar">
