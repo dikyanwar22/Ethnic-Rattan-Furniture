@@ -37,10 +37,6 @@ Route::controller(ModulController::class)->group(function() {
     Route::get('/submenu-edit/{id}', 'submenu_edit')->name('submenu_edit')->middleware('authenticate');
     Route::put('submenu-update/{id}', 'submenu_update')->name('submenu_update')->middleware('authenticate');
 
-    //untuk menampilkan modul
-    Route::get('/tampil_modul', 'tampil_modul')->name('tampil_modul')->middleware('authenticate');
-    Route::post('/all_menu', 'all_menu')->name('all_menu')->middleware('authenticate');
-    Route::post('/modul_sub_menu', 'modul_sub_menu')->name('modul_sub_menu')->middleware('authenticate');
 });
 //modul & Menu & Sub Menu
 
