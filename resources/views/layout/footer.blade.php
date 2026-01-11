@@ -1,6 +1,6 @@
-</div>
-  <!-- /.content-wrapper -->
-  
+<!-- Content Wrapper. Contains page content -->
+  <!-- Note: Pastikan ada penutup div content-wrapper di content page Anda -->
+
   <footer class="main-footer">
     <strong>Copyright &copy; 2014-{{ date('Y') }} <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
     All rights reserved.
@@ -19,10 +19,6 @@
 
 <!-- jQuery -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/jquery/jquery.min.js') }}"></script>
-
-<!-- AdminLTE App - PENTING untuk Treeview! -->
-<script src="{{ asset('assets/AdminLTE-v3.2.0/dist/js/adminlte.min.js') }}"></script>
-
 <!-- jQuery UI 1.11.4 -->
 <script src="{{ asset('assets/AdminLTE-v3.2.0/plugins/jquery-ui/jquery-ui.min.js') }}"></script>
 <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
@@ -94,14 +90,14 @@ $(document).ready(function() {
 // Fungsi untuk memuat menu
 function loadMenu() {
   console.log('loadMenu() called');
-  
+
   var uri_name = '{{ $seg1 }}';
   console.log('URI Name:', uri_name);
-  
+
   if (!uri_name) {
     uri_name = 'home';
   }
-  
+
   $.ajax({
     url: '{{ route("all_menu") }}',
     method: 'POST',
@@ -115,13 +111,13 @@ function loadMenu() {
     },
     success: function(response) {
       console.log('Menu response:', response);
-      
+
       var total_menu_tunggal = response['menu_tunggal'] ? Object.keys(response['menu_tunggal']).length : 0;
       var total_menu = response['sub_menu'] ? Object.keys(response['sub_menu']).length : 0;
-      
+
       console.log('Total menu tunggal:', total_menu_tunggal);
       console.log('Total menu dropdown:', total_menu);
-      
+
       var v_html = '';
 
       // Menu Tunggal (tanpa dropdown)
@@ -142,24 +138,55 @@ function loadMenu() {
       for (var i = 0; i < total_menu; i++) {
         v_html += loadSubMenu(response['sub_menu'][i]);
       }
-      
+
       if (v_html === '') {
         v_html = '<li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon fas fa-info-circle"></i><p>No menu available</p></a></li>';
       }
-      
+
       $('#all_menu').html(v_html);
       console.log('Menu loaded successfully');
-      
-      // Initialize treeview setelah menu dimuat
+
+      // PERBAIKAN #1: Initialize treeview dengan benar setelah menu dimuat
       setTimeout(function() {
-        $('[data-widget="treeview"]').Treeview('init');
+        // Reinitialize treeview functionality
+        $('[data-widget="treeview"]').each(function() {
+          $(this).Treeview('init');
+        });
+
+        // Tambahkan event handler untuk toggle menu dropdown
+        $('.nav-sidebar .nav-link').on('click', function(e) {
+          var $this = $(this);
+          var $parent = $this.parent();
+
+          // Cek apakah ini menu dropdown (memiliki submenu)
+          if ($parent.hasClass('nav-item') && $parent.find('.nav-treeview').length > 0) {
+            e.preventDefault();
+
+            // Toggle class menu-open dan menu-is-opening
+            if ($parent.hasClass('menu-open')) {
+              $parent.removeClass('menu-open menu-is-opening');
+              $parent.find('.nav-treeview').slideUp(300);
+            } else {
+              // Tutup menu lain jika accordion mode
+              if ($('[data-accordion="false"]').length === 0) {
+                $('.nav-sidebar .nav-item.menu-open').not($parent).removeClass('menu-open menu-is-opening');
+                $('.nav-sidebar .nav-treeview').not($parent.find('.nav-treeview')).slideUp(300);
+              }
+
+              $parent.addClass('menu-open menu-is-opening');
+              $parent.find('.nav-treeview').first().slideDown(300, function() {
+                $parent.removeClass('menu-is-opening');
+              });
+            }
+          }
+        });
       }, 100);
     },
     error: function(xhr, status, error) {
       console.error('Menu load error:', error);
       console.error('Status:', status);
       console.error('Response:', xhr.responseText);
-      
+
       $('#all_menu').html(
         '<li class="nav-item">' +
         '<a href="#" class="nav-link text-danger">' +
@@ -180,7 +207,7 @@ function loadSubMenu(menuItem) {
   var menuOpenClass = isActive ? 'menu-open' : '';
   var activeClass = isActive ? 'active' : '';
 
-  submenuHTML += '<li class="nav-item ' + menuOpenClass + '">';
+  submenuHTML += '<li class="nav-item has-treeview ' + menuOpenClass + '">';
   submenuHTML += '<a href="#" class="nav-link ' + activeClass + '">';
   submenuHTML += '<i class="nav-icon ' + menuItem.icon + '"></i>';
   submenuHTML += '<p>';
@@ -188,7 +215,7 @@ function loadSubMenu(menuItem) {
   submenuHTML += '<i class="right fas fa-angle-left"></i>';
   submenuHTML += '</p>';
   submenuHTML += '</a>';
-  submenuHTML += '<ul class="nav nav-treeview">';
+  submenuHTML += '<ul class="nav nav-treeview" style="' + (isActive ? 'display: block;' : 'display: none;') + '">';
 
   $.ajax({
     url: '{{ route("modul_sub_menu") }}',
@@ -219,7 +246,7 @@ function loadSubMenu(menuItem) {
 function generateSubMenuHTML(subMenuItem, menuItem) {
   var link_sub = '{{ $seg3 }}';
   var active_link_sub = link_sub == subMenuItem.uri_sub ? 'active' : '';
-  
+
   var count_notif = subMenuItem.total || 0;
   var total_notif = count_notif > 0 ? '<span class="badge badge-info right">' + count_notif + '</span>' : '';
 
@@ -239,7 +266,7 @@ function generateSubMenuHTML(subMenuItem, menuItem) {
 // Fungsi Helpdesk
 function total_helpdesk() {
   console.log('total_helpdesk() called');
-  
+
   $.ajax({
     url: "{{ route('total_helpdesk') }}",
     method: 'GET',
@@ -261,7 +288,7 @@ function total_helpdesk() {
 
 function show_helpdesk() {
   console.log('show_helpdesk() called');
-  
+
   $.ajax({
     url: "{{ route('helpdesk_in') }}",
     method: 'GET',
@@ -299,9 +326,9 @@ function myFunction1() {
   input = document.getElementById('myInput1');
   filter = input.value.toUpperCase();
   ul = document.getElementById("style-5");
-  
+
   if (!ul) return;
-  
+
   li = ul.getElementsByTagName('li');
   for (i = 0; i < li.length; i++) {
     a = li[i].getElementsByTagName("a")[0];
@@ -316,7 +343,7 @@ function myFunction1() {
 // Setup Chatbox
 function setupChatbox() {
   console.log('setupChatbox() called');
-  
+
   $('.chat_head').click(function(){
     $('.chat_body').slideToggle('slow');
     $('.searchBox').slideToggle('slow');

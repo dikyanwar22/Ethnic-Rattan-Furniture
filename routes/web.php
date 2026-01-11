@@ -69,7 +69,7 @@ Route::controller(Api_doc::class)->group(function() {
 //Membuat dokumentasi API
 
 Route::middleware('authenticate')->group(function () {
-    Route::get('/Dashboard', [App\Http\Controllers\WelcomeController::class, 'index']);
+    Route::get('/dashboard', [App\Http\Controllers\WelcomeController::class, 'index']);
 });
 
 
