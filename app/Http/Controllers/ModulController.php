@@ -175,9 +175,10 @@ public function submenu_edit($params_id) {
   if(Auth::check()) {
       $decode_id = urldecode($params_id);
       $id = base64_decode($decode_id);
+      $menu_id = DB::table('sub_menu')->where('id', $id)->first();
 
       $data['title'] = 'Edit Sub Menu';
-      $data['menu'] = $this->model->menu_modul($id);
+      $data['menu'] = $this->model->menu_modul($menu_id->menu_id);
       $data['level'] = $this->model->level();
       $data['e'] = $this->model->db_submenu_row($id);
       return view('modul.sub_menu.edit', $data);
