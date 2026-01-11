@@ -1,6 +1,3 @@
-<!-- Content Wrapper. Contains page content -->
-  <!-- Note: Pastikan ada penutup div content-wrapper di content page Anda -->
-
   <footer class="main-footer">
     <strong>Copyright &copy; 2014-{{ date('Y') }} <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
     All rights reserved.
