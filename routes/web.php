@@ -1,0 +1,106 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ModulController;
+use App\Http\Controllers\API\Documentation AS Api_doc;
+use App\Http\Controllers\helpdesk\Helpdesk;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+
+//modul & Menu & Sub Menu
+Route::controller(ModulController::class)->group(function() {
+    //Menu
+    Route::get('/menu', 'menu')->name('menu')->middleware('authenticate');
+    Route::get('/add-menu', 'menu_add')->name('menu_add')->middleware('authenticate');
+    Route::post('add-menu-action', 'menu_add_action')->name('menu_add_action')->middleware('authenticate');
+    Route::get('/menu-edit/{id}', 'menu_edit')->name('menu_edit')->middleware('authenticate');
+    Route::put('menu-update/{id}', 'menu_update')->name('menu_update')->middleware('authenticate');
+
+    //Sub Menu
+    Route::get('/sub_menu', 'submenu')->name('sub_menu')->middleware('authenticate');
+    Route::get('/add-submenu', 'submenu_add')->name('submenu_add')->middleware('authenticate');
+    Route::post('add-submenu-action', 'submenu_add_action')->name('submenu_add_action')->middleware('authenticate');
+    Route::get('/submenu-edit/{id}', 'submenu_edit')->name('submenu_edit')->middleware('authenticate');
+    Route::put('submenu-update/{id}', 'submenu_update')->name('submenu_update')->middleware('authenticate');
+
+    //untuk menampilkan modul
+    Route::get('/tampil_modul', 'tampil_modul')->name('tampil_modul')->middleware('authenticate');
+    Route::post('/all_menu', 'all_menu')->name('all_menu')->middleware('authenticate');
+    Route::post('/modul_sub_menu', 'modul_sub_menu')->name('modul_sub_menu')->middleware('authenticate');
+});
+//modul & Menu & Sub Menu
+
+//modul helpdesk
+Route::controller(Helpdesk::class)->group(function() {
+  Route::get('/total_helpdesk', 'total_helpdesk')->name('total_helpdesk')->middleware('authenticate');
+  Route::get('/helpdesk_in', 'helpdesk_in')->name('helpdesk_in')->middleware('authenticate');
+});
+//modul helpdesk
+
+//Membuat dokumentasi API
+Route::controller(Api_doc::class)->group(function() {
+  Route::get('/api/Documentation', 'index')->middleware('authenticate');
+  Route::post('/api/Documentation/api_add', 'api_add')->middleware('authenticate');
+  Route::get('/api/Documentation/editModal/{item}', 'editModal')->middleware('authenticate');
+  Route::put('/api/Documentation/api_edit', 'api_edit')->middleware('authenticate');
+  Route::get('/api/Documentation/deleted_api/{item}', 'deleted_api')->middleware('authenticate');
+  Route::get('/api/Documentation/list_api/{item}', 'list_api')->middleware('authenticate');
+  Route::get('/api/Documentation/add_list_api/{item}', 'add_list_api')->middleware('authenticate');
+  Route::post('/api/Documentation/action_add_list_api', 'action_add_list_api')->middleware('authenticate');
+  Route::get('api/Documentation/edit_list_api/{item1}/{item2}', 'edit_list_api')->middleware('authenticate');
+  Route::get('/api/Documentation/deleted_list_api/{item}', 'deleted_list_api')->middleware('authenticate');
+  Route::get('/api/Documentation/result/{item}', 'result')->middleware('authenticate');
+  Route::put('api/Documentation/action_edit_list_api/{item}', 'action_edit_list_api')->middleware('authenticate');
+});
+//Membuat dokumentasi API
+
+Route::middleware('authenticate')->group(function () {
+    Route::get('/Dashboard', [App\Http\Controllers\WelcomeController::class, 'index']);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//ex daftar akun
+Route::get('/register', [App\Http\Controllers\Auth\RegisterController::class, 'index']);
+Route::post('/register_action', [App\Http\Controllers\Auth\RegisterController::class, 'register']);
+
+//ex login akun
+Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'index']);
+Route::post('/login_action', [App\Http\Controllers\Auth\LoginController::class, 'authenticate']);
+Route::get('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout']);
+
+//ex PDF
+Route::get('/pdf', [App\Http\Controllers\PdfController::class, 'generatePDF']);
+
+//ex Excel
+Route::get('/excel', [App\Http\Controllers\ExcelController::class, 'export']);
