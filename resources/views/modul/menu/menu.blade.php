@@ -158,11 +158,11 @@
                             <i class="fas fa-bars me-1"></i>Menu
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('sub_menu') }}">
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="">
                             <i class="fas fa-list me-1"></i>Sub Menu
                         </a>
-                    </li>
+                    </li> -->
                 </ul>
             </div>
         </div>
@@ -258,6 +258,13 @@
                                        title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
+                                    @if($m->tipe == 'dropdown')
+                                    <a href="{{ url('sub_menu/' . urlencode(base64_encode($m->id))) }}"
+                                       class="btn btn-success btn-sm"
+                                       title="Detail">
+                                        <i class="fa fa-search"></i>
+                                    </a>
+                                    @endif
                                 </td>
                             </tr>
                             @endforeach

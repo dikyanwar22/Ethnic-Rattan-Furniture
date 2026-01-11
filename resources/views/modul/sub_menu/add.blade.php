@@ -141,13 +141,13 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link" href="{{ route('menu') }}">
                             <i class="fas fa-bars me-1"></i>Menu
                         </a>
-                    </li>
+                    </li> -->
                     <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('sub_menu') }}">
+                        <a class="nav-link active" href="">
                             <i class="fas fa-list me-1"></i>Sub Menu
                         </a>
                     </li>
@@ -166,7 +166,7 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        <form action="{{ route('submenu_add_action') }}" method="POST" id="submenuForm">
+                        <form action="{{ url('submenu_add_action') }}" method="POST" id="submenuForm">
                             @csrf
 
                             <!-- Parent Menu -->
@@ -259,7 +259,7 @@
 
                             <!-- Buttons -->
                             <div class="d-flex gap-2 justify-content-end mt-4">
-                                <a href="{{ route('sub_menu') }}" class="btn btn-secondary">
+                                <a href="#" onclick="window.history.back()" class="btn btn-secondary">
                                     <i class="fas fa-times me-1"></i>Batal
                                 </a>
                                 <button type="submit" class="btn btn-primary">

@@ -122,10 +122,13 @@ public function menu_update($id, Request $request) : RedirectResponse {
   }
 }
 
-public function submenu() {
+public function submenu($params_id) {
   if(Auth::check()) {
+      $decode_id = urldecode($params_id);
+      $id = base64_decode($decode_id);
+
       $data['title'] = 'Sub Menu';
-      $data['sub'] = $this->model->db_submenu();
+      $data['sub'] = $this->model->db_submenu($id);
 
       foreach($data['sub'] as $key => $v) {
         $string = "$v->level_id";
@@ -142,6 +145,7 @@ public function submenu() {
       }
       $data['akses'][$v->id] = $array;
   }
+      $data['val_id'] = $params_id;
       return view('modul.sub_menu.sub_menu',$data);
   }
 
@@ -150,10 +154,13 @@ public function submenu() {
   ])->onlyInput('email');
 }
 
-public function submenu_add() {
+public function submenu_add($params_id) {
   if(Auth::check()) {
+      $decode_id = urldecode($params_id);
+      $id = base64_decode($decode_id);
+
       $data['title'] = 'Tambah Sub Menu';
-      $data['menu'] = $this->model->menu_modul();
+      $data['menu'] = $this->model->menu_modul($id);
       $data['level'] = $this->model->level();
       return view('modul.sub_menu.add', $data);
   }
@@ -198,9 +205,15 @@ public function submenu_add_action(Request $request) : RedirectResponse {
   );
   $db = DB::table('sub_menu')->insert($data);
   if($db) {
-      return redirect()->route('sub_menu')->with(['success' => 'Data Berhasil Disimpan!']);
+    return redirect()->route(
+      'sub_menu',
+      urlencode(base64_encode($request->menu_id))
+    )->with('success', 'Data Berhasil Disimpan!');
   } else {
-      return redirect()->route('sub_menu')->with(['danger' => 'Data Gagal Disimpan!']);
+    return redirect()->route(
+        'sub_menu',
+        urlencode(base64_encode($request->menu_id))
+    )->with('danger', 'Data Gagal Disimpan!');
   }
 }
 

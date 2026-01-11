@@ -20,10 +20,11 @@ class Modul extends Model
     return $db;
   }
 
-  public function db_submenu() {
+  public function db_submenu($id) {
       $db = DB::table('sub_menu As a')
               ->join('menu AS b', 'a.menu_id', '=', 'b.id')
               ->select('a.id', 'a.icon', 'a.deleted', 'a.level_id', 'a.uri AS function', 'a.nama AS sub_menu', 'b.uri AS class', 'b.nama AS menu')
+              ->where('b.id', $id)
               ->orderBy('a.nama', 'ASC')
               ->get();
       return $db;
@@ -47,10 +48,11 @@ class Modul extends Model
       return $db;
   }
 
-  public function menu_modul() {
+  public function menu_modul($id) {
       $db = DB::table('menu AS b')
             ->select('b.id', 'b.nama AS menu')
             ->where('b.tipe','dropdown')
+            ->where('b.id', $id)
             ->orderBy('b.nama')
             ->get();
       return $db;

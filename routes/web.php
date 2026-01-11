@@ -31,9 +31,10 @@ Route::controller(ModulController::class)->group(function() {
     Route::put('menu-update/{id}', 'menu_update')->name('menu_update')->middleware('authenticate');
 
     //Sub Menu
-    Route::get('/sub_menu', 'submenu')->name('sub_menu')->middleware('authenticate');
-    Route::get('/add-submenu', 'submenu_add')->name('submenu_add')->middleware('authenticate');
-    Route::post('add-submenu-action', 'submenu_add_action')->name('submenu_add_action')->middleware('authenticate');
+    Route::get('/sub_menu/{menu_id}', 'submenu')->name('sub_menu')->middleware('authenticate');
+    // Route::get('/sub_menu', 'submenu')->name('sub_menu')->middleware('authenticate');
+    Route::get('/submenu_add/{menu_id}', 'submenu_add')->name('submenu_add')->middleware('authenticate');
+    Route::post('/submenu_add_action', 'submenu_add_action')->name('submenu_add_action')->middleware('authenticate');
     Route::get('/submenu-edit/{id}', 'submenu_edit')->name('submenu_edit')->middleware('authenticate');
     Route::put('submenu-update/{id}', 'submenu_update')->name('submenu_update')->middleware('authenticate');
 

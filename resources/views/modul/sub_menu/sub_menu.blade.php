@@ -161,13 +161,13 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link" href="{{ route('menu') }}">
                             <i class="fas fa-bars me-1"></i>Menu
                         </a>
-                    </li>
+                    </li> -->
                     <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('sub_menu') }}">
+                        <a class="nav-link active" href="">
                             <i class="fas fa-list me-1"></i>Sub Menu
                         </a>
                     </li>
@@ -198,7 +198,7 @@
                 <h5 class="mb-0">
                     <i class="fas fa-list me-2"></i>{{ $title ?? 'Data Sub Menu' }}
                 </h5>
-                <a href="{{ route('submenu_add') }}" class="btn btn-light btn-sm">
+                <a href="{{ url('submenu_add/'.$val_id) }}" class="btn btn-light btn-sm">
                     <i class="fas fa-plus me-1"></i>Tambah Sub Menu
                 </a>
             </div>
