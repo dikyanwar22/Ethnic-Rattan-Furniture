@@ -8,45 +8,31 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 
-class LoginController extends Controller
-{
+class LoginController extends Controller {
 
   public function index() {
-    $data['title'] = 'Daftar Akun';
+    if (Auth::check()) {
+       return redirect('/dashboard');
+    }
+    $data['title'] = 'Login';
     return view('login', $data);
   }
 
-  public function authenticate(Request $request)
-  {
-    //Validasi inputan
+  public function authenticate(Request $request) {
     $credentials = $request->validate([
-      'email' => 'required',
-      'password' => 'required'
+        'email'    => 'required|email',
+        'password' => 'required',
     ]);
 
-    //jika lolos validasi
     if (Auth::attempt($credentials)) {
-      //buatkan session
-      $request->session()->regenerate();
-
-      // Menggunakan user yang telah diotentikasi
-      $user = Auth::user();
-      // Customisasi session
-      $request->session()->put('id', $user->id);
-      $request->session()->put('email', $user->email);
-
-      //di arahkan ke dashboard
-      return redirect()->intended('Dashboard');
+        $request->session()->regenerate();
+        session(['user' => Auth::user()->toArray()]);
+        return redirect()->intended('/dashboard');
     }
+    return back()->withInput()->with('failed', 'Login Failed!');
+ }
 
-    //jika tidak lolos validasi maka tampil pesan login failed
-    return back()->withInput()->with('failed','Login Failed!');
-
-  }
-
-
-  public function logout(Request $request)
-  {
+  public function logout(Request $request) {
     Auth::logout();
     $request->session()->invalidate();
     $request->session()->regenerateToken();
