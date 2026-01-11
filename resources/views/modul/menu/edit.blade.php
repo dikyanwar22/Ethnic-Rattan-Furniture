@@ -1,118 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>@yield('title', $title)</title>
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <!-- Select2 CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $title ?? 'Ubah Menu' }}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --danger-color: #e74a3b;
+        }
+
+        body {
+            background-color: #f8f9fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            padding: 1.25rem 1.5rem;
+            border-bottom: none;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #d1d3e2;
+            padding: 0.625rem 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.625rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(78, 115, 223, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #60616f 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.625rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .checkbox-group {
+            background-color: #f8f9fc;
+            border-radius: 8px;
+            padding: 1.25rem;
+            border: 1px solid #e3e6f0;
+        }
+
+        .form-check {
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-input {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.125rem;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .form-check-label {
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .required {
+            color: var(--danger-color);
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+            color: #858796;
+        }
+
+        .status-section {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+    </style>
 </head>
-<body style="background: lightgray">
-
-    <div class="container mt-5 mb-5">
-
-    <nav aria-label="breadcrumb">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item"><a href="#">Form</a></li>
-            <li class="breadcrumb-item active" aria-current="page">@yield('title', $title)</li>
-        </ol>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-layer-group me-2"></i>Module Management
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ route('menu') }}">
+                            <i class="fas fa-bars me-1"></i>Menu
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('sub_menu') }}">
+                            <i class="fas fa-list me-1"></i>Sub Menu
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card border-0 shadow-sm rounded">
-
-                <div class="card-body">
-                    <form action="{{ route('menu_update', $e->id) }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                    @method('PUT')
-                    <div class="form-group">
-                      <label><b>Tipe</b></label>
-                      <select name="tipe" class="form-control" required>
-                        <?php $tipe = ['menu','dropdown']; ?>
-                        <?php for($i=0; $i < count($tipe); $i++) : ?>
-                        <option value="<?= $tipe[$i]; ?>" <?= ($e->tipe == $tipe[$i]) ? 'SELECTED' : ''; ?>><?= $tipe[$i]; ?></option>
-                        <?php endfor; ?>
-                      </select>
+    <div class="container-fluid px-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-edit me-2"></i>{{ $title ?? 'Ubah Menu' }}
+                        </h5>
                     </div>
-                    <div class="form-group">
-                      <label><b>Nama Menu</b></label>
-                      <input type="text" name="menu" id="menu" value="<?= $e->nama; ?>" required class="form-control">
-                    </div>
-                    <div class="form-group">
-                      <label><b>URI</b></label>
-                      <input type="text" id="uri" name="uri" value="<?= $e->uri; ?>" required class="form-control">
-                    </div>
-                    <div class="form-group">
-                      <label><b>Icon Menu</b></label>
-                      <input type="text" name="icon" value="<?= $e->icon; ?>" class="form-control">
-                    </div>
-                    <div class="form-group">
-                        <label><b>Status</b></label>
-                        <select name="deleted" class="form-control">
-                          <?php
-                          $status = [0, 1];
-                          for($x = 0; $x < count($status); $x++) : ?>
-                            <option value="<?= $status[$x]; ?>" <?= ($status[$x] == $e->deleted) ? 'selected' : ''; ?>>
-                              <?= ($status[$x] == '0') ? 'Tampil' : 'Tutup'; ?>
-                            </option>
-                          <?php endfor; ?>
-                        </select>
-                      </div>
+                    <div class="card-body">
+                        <form action="{{ route('menu_update', $e->id) }}" method="POST">
+                            @csrf
+                            @method('PUT')
 
-                      <div class="form-group">
-                            <label class="font-weight-bold">Hak Akses</label>
-                         <?php
-                          $array1 = $level;
-
-                          $string = "$e->level_id";
-                          $array2 = explode(',',$string);
-
-                          for ($i = 0; $i < count($array1); $i++) :
-                            $isChecked = in_array($array1[$i]->id, $array2) ? 'checked' : '';
-                            ?>
-                            <div class="form-check">
-                            <input name="hak_akses[]" type="checkbox" value="<?= $array1[$i]->id ?>" <?= $isChecked; ?> class="form-check-input">
-                            <label class="label"><?= $array1[$i]->nama; ?></label>
+                            <!-- Nama Menu -->
+                            <div class="mb-4">
+                                <label for="menu" class="form-label">
+                                    Nama Menu <span class="required">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="menu"
+                                       name="menu"
+                                       value="{{ $e->nama }}"
+                                       placeholder="Masukkan nama menu"
+                                       required>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>Nama menu yang akan ditampilkan
+                                </div>
                             </div>
-                          <?php endfor; ?>
-                        </div>
 
-                        <div class="text-center">
-                            <button type="reset" class="btn btn-md btn-warning">RESET</button>
-                            &ensp;
-                            <button type="submit" class="btn btn-md btn-primary">SIMPAN</button>
-                        </div>
+                            <!-- URI -->
+                            <div class="mb-4">
+                                <label for="uri" class="form-label">
+                                    URI <span class="required">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="uri"
+                                       name="uri"
+                                       value="{{ $e->uri }}"
+                                       placeholder="Contoh: /dashboard"
+                                       required>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>URL path untuk menu ini
+                                </div>
+                            </div>
 
-                    </form>
+                            <!-- Icon -->
+                            <div class="mb-4">
+                                <label for="icon" class="form-label">
+                                    Icon <span class="required">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="icon"
+                                       name="icon"
+                                       value="{{ $e->icon }}"
+                                       placeholder="Contoh: fas fa-home"
+                                       required>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>Gunakan Font Awesome class (cek di <a href="https://fontawesome.com/icons" target="_blank">fontawesome.com</a>)
+                                </div>
+                            </div>
+
+                            <!-- Tipe Menu -->
+                            <div class="mb-4">
+                                <label for="tipe" class="form-label">
+                                    Tipe Menu <span class="required">*</span>
+                                </label>
+                                <select class="form-select" id="tipe" name="tipe" required>
+                                    <option value="">-- Pilih Tipe Menu --</option>
+                                    <option value="dropdown" {{ $e->tipe == 'dropdown' ? 'selected' : '' }}>
+                                        Dropdown (Memiliki Sub Menu)
+                                    </option>
+                                    <option value="link" {{ $e->tipe == 'link' ? 'selected' : '' }}>
+                                        Link (Tanpa Sub Menu)
+                                    </option>
+                                </select>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>Pilih "Dropdown" jika menu ini memiliki sub menu
+                                </div>
+                            </div>
+
+                            <!-- Hak Akses (Level) -->
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    Hak Akses Level <span class="required">*</span>
+                                </label>
+                                <div class="checkbox-group">
+                                    @php
+                                        $selectedLevels = explode(',', $e->level_id);
+                                    @endphp
+                                    @foreach($level as $l)
+                                    <div class="form-check">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               name="hak_akses[]"
+                                               value="{{ $l->id }}"
+                                               id="level{{ $l->id }}"
+                                               {{ in_array($l->id, $selectedLevels) ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="level{{ $l->id }}">
+                                            {{ $l->nama }}
+                                        </label>
+                                    </div>
+                                    @endforeach
+                                </div>
+                                <div class="form-text mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>Pilih level yang memiliki akses ke menu ini (minimal 1)
+                                </div>
+                            </div>
+
+                            <!-- Status Delete (Show/Hide) -->
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    Status Menu <span class="required">*</span>
+                                </label>
+                                <div class="status-section">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               role="switch"
+                                               id="statusSwitch"
+                                               {{ $e->deleted == '0' ? 'checked' : '' }}>
+                                        <label class="form-check-label fw-bold" for="statusSwitch" id="statusLabel">
+                                            <i class="fas fa-eye me-1"></i>
+                                            <span id="statusText">{{ $e->deleted == '0' ? 'Menu Ditampilkan (Active)' : 'Menu Disembunyikan (Hidden)' }}</span>
+                                        </label>
+                                    </div>
+                                    <input type="hidden" name="deleted" id="deletedInput" value="{{ $e->deleted }}">
+                                    <small class="text-muted d-block mt-2">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Toggle untuk menampilkan/menyembunyikan menu di sistem
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex gap-2 justify-content-end mt-4">
+                                <a href="{{ route('menu') }}" class="btn btn-secondary">
+                                    <i class="fas fa-times me-1"></i>Batal
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i>Update Data
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<!-- Bootstrap JS -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<!-- Select2 JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-<script>
-$(document).ready(function () {
-  $('.select2').select2();
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-  $('#menu').on('keyup', function() {
-      var menu = $(this).val();
-      let kalimat = menu.replace(/ /g, "_");
-      let url = kalimat.toLowerCase();
-      $('#uri').val(url);
-    });
+    <script>
+        // Status Switch Handler
+        document.getElementById('statusSwitch').addEventListener('change', function() {
+            const deletedInput = document.getElementById('deletedInput');
+            const statusText = document.getElementById('statusText');
+            const icon = this.parentElement.querySelector('i');
 
-});
-</script>
+            if (this.checked) {
+                deletedInput.value = '0';
+                statusText.textContent = 'Menu Ditampilkan (Active)';
+                icon.className = 'fas fa-eye me-1';
+            } else {
+                deletedInput.value = '1';
+                statusText.textContent = 'Menu Disembunyikan (Hidden)';
+                icon.className = 'fas fa-eye-slash me-1';
+            }
+        });
+
+        // Form validation
+        (function() {
+            'use strict';
+
+            var forms = document.querySelectorAll('form');
+
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    var checkboxes = document.querySelectorAll('input[name="hak_akses[]"]:checked');
+
+                    if (checkboxes.length === 0) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        alert('Silakan pilih minimal 1 hak akses level!');
+                        return false;
+                    }
+
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
 </body>
 </html>

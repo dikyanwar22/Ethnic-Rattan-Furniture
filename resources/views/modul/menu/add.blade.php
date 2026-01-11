@@ -1,100 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>@yield('title', $title)</title>
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <!-- Select2 CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $title ?? 'Tambah Menu' }}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --danger-color: #e74a3b;
+        }
+
+        body {
+            background-color: #f8f9fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            padding: 1.25rem 1.5rem;
+            border-bottom: none;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #d1d3e2;
+            padding: 0.625rem 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.625rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(78, 115, 223, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #60616f 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.625rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .checkbox-group {
+            background-color: #f8f9fc;
+            border-radius: 8px;
+            padding: 1.25rem;
+            border: 1px solid #e3e6f0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .form-check {
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-input {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.125rem;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .form-check-label {
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .required {
+            color: var(--danger-color);
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+            color: #858796;
+        }
+    </style>
 </head>
-<body style="background: lightgray">
-
-  <div class="container mt-5 mb-5">
-
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="#">Home</a></li>
-        <li class="breadcrumb-item"><a href="#">Form</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@yield('title', $title)</li>
-      </ol>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-layer-group me-2"></i>Module Management
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ route('menu') }}">
+                            <i class="fas fa-bars me-1"></i>Menu
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('sub_menu') }}">
+                            <i class="fas fa-list me-1"></i>Sub Menu
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
-    <div class="row">
-      <div class="col-md-12">
-        <div class="card border-0 shadow-sm rounded">
+    <div class="container-fluid px-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-plus-circle me-2"></i>{{ $title ?? 'Tambah Menu' }}
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ route('menu_add_action') }}" method="POST" id="menuForm">
+                            @csrf
 
-          <div class="card-body">
-            <form action="{{ route('menu_add_action') }}" method="POST" enctype="multipart/form-data">
-              @csrf
-              <div class="form-group">
-                <label><b>Tipe</b></label>
-                <select name="tipe" class="form-control" required>
-                  <option value="">-Pilih-</option>
-                  <option value="menu">Menu</option>
-                  <option value="dropdown">Dropdown</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label><b>Nama Menu</b></label>
-                <input type="text" name="menu" id="menu" placeholder="Nama Menu" required class="form-control">
-              </div>
-              <div class="form-group">
-                <label><b>URI</b></label>
-                <input type="text" name="uri" id="uri" required class="form-control">
-              </div>
-              <div class="form-group">
-                <label><b>Icon Menu</b></label>
-                <input type="text" name="icon" placeholder="Icon Menu" class="form-control">
-              </div>
+                            <!-- Nama Menu -->
+                            <div class="mb-4">
+                                <label for="menu" class="form-label">
+                                    Nama Menu <span class="required">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="menu"
+                                       name="menu"
+                                       placeholder="Masukkan nama menu"
+                                       required>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>Nama menu yang akan ditampilkan
+                                </div>
+                            </div>
 
-              <div class="form-group">
-                <label class="font-weight-bold">Hak Akses</label>
-                <?php
-                $data = $level;
-                for($i=0; $i < count($data); $i++) :
-                  ?>
-                  <div class="form-check">
-                    <input type="checkbox" name="hak_akses[]" value="<?= $data[$i]->id; ?>" class="form-check-input" >
-                    <label class="form-check-label"><?= $data[$i]->nama; ?></label>
-                  </div>
-                <?php endfor; ?>
-              </div>
+                            <!-- URI -->
+                            <div class="mb-4">
+                                <label for="uri" class="form-label">
+                                    URI <span class="required">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="uri"
+                                       name="uri"
+                                       placeholder="Contoh: /dashboard"
+                                       required>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>URL path untuk menu ini
+                                </div>
+                            </div>
 
-              <div class="text-center">
-                <button type="reset" class="btn btn-md btn-warning">RESET</button>
-                &ensp;
-                <button type="submit" class="btn btn-md btn-primary">SIMPAN</button>
-              </div>
+                            <!-- Icon -->
+                            <div class="mb-4">
+                                <label for="icon" class="form-label">
+                                    Icon <span class="required">*</span>
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="icon"
+                                       name="icon"
+                                       placeholder="Contoh: fas fa-home"
+                                       required>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>Gunakan Font Awesome class (cek di <a href="https://fontawesome.com/icons" target="_blank">fontawesome.com</a>)
+                                </div>
+                            </div>
 
-            </form>
-          </div>
+                            <!-- Tipe Menu -->
+                            <div class="mb-4">
+                                <label for="tipe" class="form-label">
+                                    Tipe Menu <span class="required">*</span>
+                                </label>
+                                <select class="form-select" id="tipe" name="tipe" required>
+                                    <option value="">-- Pilih Tipe Menu --</option>
+                                    <option value="dropdown">Dropdown (Memiliki Sub Menu)</option>
+                                    <option value="link">Link (Tanpa Sub Menu)</option>
+                                </select>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>Pilih "Dropdown" jika menu ini memiliki sub menu
+                                </div>
+                            </div>
+
+                            <!-- Hak Akses (Level) -->
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    Hak Akses Level <span class="required">*</span>
+                                </label>
+                                <div class="checkbox-group">
+                                    @foreach($level as $l)
+                                    <div class="form-check">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               name="hak_akses[]"
+                                               value="{{ $l->id }}"
+                                               id="level{{ $l->id }}">
+                                        <label class="form-check-label" for="level{{ $l->id }}">
+                                            {{ $l->nama }}
+                                        </label>
+                                    </div>
+                                    @endforeach
+                                </div>
+                                <div class="form-text mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>Pilih level yang memiliki akses ke menu ini (minimal 1)
+                                </div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex gap-2 justify-content-end mt-4">
+                                <a href="{{ route('menu') }}" class="btn btn-secondary">
+                                    <i class="fas fa-times me-1"></i>Batal
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i>Simpan Data
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
 
-  <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-  <!-- Bootstrap JS -->
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <!-- Select2 JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script>
-  $(document).ready(function () {
-    $('.select2').select2();
+    <script>
+        // Form validation
+        document.getElementById('menuForm').addEventListener('submit', function(event) {
+            var checkboxes = document.querySelectorAll('input[name="hak_akses[]"]:checked');
 
-    $('#menu').on('keyup', function() {
-      var menu = $(this).val();
-      let kalimat = menu.replace(/ /g, "_");
-      let url = kalimat.toLowerCase();
-      $('#uri').val(url);
-    });
-
-  });
-</script>
+            if (checkboxes.length === 0) {
+                event.preventDefault();
+                event.stopPropagation();
+                alert('Silakan pilih minimal 1 hak akses level!');
+                return false;
+            }
+        });
+    </script>
 </body>
 </html>

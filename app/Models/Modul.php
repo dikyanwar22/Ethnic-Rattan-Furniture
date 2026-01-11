@@ -14,7 +14,7 @@ class Modul extends Model
 
   public function db_menu() {
       $db = DB::table('menu AS a')
-          ->select('a.id', 'a.nama AS menu', 'a.icon', 'a.deleted', 'a.level_id', 'a.uri AS file')
+          ->select('a.id', 'a.nama AS menu', 'a.icon', 'a.tipe', 'a.deleted', 'a.level_id', 'a.uri AS file')
           // ->groupBy('a.id')
           ->orderBy('a.nama', 'ASC')
           ->get();
