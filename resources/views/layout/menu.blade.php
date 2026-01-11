@@ -1,10 +1,13 @@
 <!-- Main Sidebar Container -->
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
   <!-- Brand Logo -->
-  <a href="{{ url('/') }}" class="brand-link">
+  <!-- <a href="{{ url('/') }}" class="brand-link">
     <img src="{{ asset('assets/AdminLTE-v3.2.0/dist/img/AdminLTELogo.png') }}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
     <span class="brand-text font-weight-light">AdminLTE 3</span>
-  </a>
+  </a> -->
+<a href="{{ url('/logout') }}" class="brand-link d-flex justify-content-center align-items-center">
+    Logout &ensp;<i class="fas fa-sign-out-alt fa-lg"></i>
+</a>
 
   <!-- Sidebar -->
   <div class="sidebar">
