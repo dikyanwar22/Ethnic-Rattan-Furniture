@@ -146,41 +146,66 @@ function loadMenu() {
       $('#all_menu').html(v_html);
       console.log('Menu loaded successfully');
 
-      // PERBAIKAN #1: Initialize treeview dengan benar setelah menu dimuat
+      // PERBAIKAN #1: Disable AdminLTE Treeview dan gunakan custom toggle
       setTimeout(function() {
-        // Reinitialize treeview functionality
-        $('[data-widget="treeview"]').each(function() {
-          $(this).Treeview('init');
-        });
+        console.log('Initializing custom menu toggle');
 
-        // Tambahkan event handler untuk toggle menu dropdown
-        $('.nav-sidebar .nav-link').on('click', function(e) {
-          var $this = $(this);
-          var $parent = $this.parent();
+        // PENTING: Destroy AdminLTE Treeview untuk menghindari konflik
+        if ($.fn.Treeview) {
+          $('[data-widget="treeview"]').off('click.lte.treeview');
+        }
 
-          // Cek apakah ini menu dropdown (memiliki submenu)
-          if ($parent.hasClass('nav-item') && $parent.find('.nav-treeview').length > 0) {
-            e.preventDefault();
+        // Hapus semua event handler lama di sidebar
+        $('.nav-sidebar').off('click');
 
-            // Toggle class menu-open dan menu-is-opening
-            if ($parent.hasClass('menu-open')) {
-              $parent.removeClass('menu-open menu-is-opening');
-              $parent.find('.nav-treeview').slideUp(300);
+        // Custom toggle untuk dropdown menu - gunakan mousedown untuk mencegah konflik
+        $('.nav-sidebar').on('click', '.has-treeview > .nav-link', function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation(); // Lebih kuat dari stopPropagation
+
+          var $link = $(this);
+          var $parent = $link.closest('.has-treeview');
+          var $treeview = $parent.children('.nav-treeview');
+          var isOpen = $parent.hasClass('menu-open');
+
+          console.log('Toggle clicked - Currently:', isOpen ? 'OPEN' : 'CLOSED');
+
+          // Toggle menu dengan flag untuk mencegah re-trigger
+          if (!$parent.data('toggling')) {
+            $parent.data('toggling', true);
+
+            if (isOpen) {
+              // Tutup menu
+              $parent.removeClass('menu-open');
+              $treeview.slideUp(300, function() {
+                $parent.data('toggling', false);
+              });
             } else {
-              // Tutup menu lain jika accordion mode
-              if ($('[data-accordion="false"]').length === 0) {
-                $('.nav-sidebar .nav-item.menu-open').not($parent).removeClass('menu-open menu-is-opening');
-                $('.nav-sidebar .nav-treeview').not($parent.find('.nav-treeview')).slideUp(300);
-              }
+              // Tutup semua menu lain terlebih dahulu
+              $('.has-treeview.menu-open').not($parent).each(function() {
+                $(this).removeClass('menu-open');
+                $(this).children('.nav-treeview').slideUp(300);
+              });
 
-              $parent.addClass('menu-open menu-is-opening');
-              $parent.find('.nav-treeview').first().slideDown(300, function() {
-                $parent.removeClass('menu-is-opening');
+              // Buka menu ini
+              $parent.addClass('menu-open');
+              $treeview.slideDown(300, function() {
+                $parent.data('toggling', false);
               });
             }
           }
+
+          return false;
         });
-      }, 100);
+
+        // Pastikan submenu link bisa diklik normal (tidak toggle parent)
+        $('.nav-sidebar').on('click', '.nav-treeview .nav-link', function(e) {
+          e.stopPropagation();
+          // Biarkan link submenu berfungsi normal (navigasi)
+        });
+
+        console.log('Custom menu toggle ready');
+      }, 300);
     },
     error: function(xhr, status, error) {
       console.error('Menu load error:', error);
