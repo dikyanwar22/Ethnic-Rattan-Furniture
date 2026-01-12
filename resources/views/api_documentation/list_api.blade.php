@@ -1,190 +1,299 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>@yield('title', $title)</title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-  <!-- Bootstrap 3.3.5 -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/bootstrap/css/bootstrap.min.css')}}">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-  <!-- DataTables -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.css')}}">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/dist/css/AdminLTE.min.css')}}">
-  <!-- AdminLTE Skins. Choose a skin from the css/skins folder instead of downloading all of them to reduce the load. -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/dist/css/skins/_all-skins.min.css')}}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', $title)</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- DataTables Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.08);
+        }
+
+        .content-wrapper {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 0.5rem;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 0;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+            border-radius: 0.5rem;
+        }
+
+        .card-header {
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            padding: 1.25rem;
+        }
+
+        .table-responsive {
+            border-radius: 0.5rem;
+        }
+
+        .table thead th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .badge-method {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 0.375rem;
+            min-width: 70px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #e9ecef;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        .alert {
+            border-radius: 0.5rem;
+            border: none;
+        }
+
+        /* Method badge colors */
+        .bg-method-get {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .bg-method-post {
+            background-color: #198754;
+            color: white;
+        }
+
+        .bg-method-put {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .bg-method-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .breadcrumb a {
+            text-decoration: none !important;
+        }
+    </style>
 </head>
 
-<body class="hold-transition skin-blue layout-top-nav">
-  <div class="wrapper">
-
-    <header class="main-header">
-      <nav class="navbar navbar-static-top">
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-          <div class="navbar-header">
-            <a href="<?= url('api/Documentation'); ?>" class="navbar-brand"><b>HOME</b></a>
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
-              <i class="fa fa-bars"></i>
+            <a class="navbar-brand fw-bold" href="<?= url('api/Documentation'); ?>">
+                <i class="bi bi-house-door me-2"></i>HOME
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
             </button>
-          </div>
         </div>
-      </nav>
-    </header>
+    </nav>
 
-    <!-- Full Width Column -->
+    <!-- Content Wrapper -->
     <div class="content-wrapper">
-      <div class="container">
-        <!-- Content Header (Page header) -->
-        <section class="content-header">
-          <h1><?= $name_api->nama; ?></h1>
-          <ol class="breadcrumb">
-            <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-            <li><a href="#">Menu</a></li>
-            <li class="active"><?= $title; ?></li>
-          </ol>
-        </section>
-
-        <!-- Main content -->
-        <section class="content">
-
-          <!-- Notifikasi -->
-          @if(session('msg'))
-          {!! session('msg') !!}
-          @endif
-          <!-- Notifikasi -->
-
-          <div class="box">
-            <div class="box-header">
-              <!-- <h3 class="box-title">Data Table With Full Features</h3> -->
-              <?php
-              $variable = isset($name_api->id) ? $name_api->id : '';
-              $par_id = base64_encode($variable);
-              $id_API = rawurlencode($par_id);
-              ?>
-              <a href="<?= url('api/Documentation/add_list_api/'.$id_API); ?>" class="btn btn-success btn-sm"><i class="fa fa-plus"></i> Tambah Data</a>
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><?= $name_api->nama; ?></h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Menu</a></li>
+                        <li class="breadcrumb-item active"><?= $title; ?></li>
+                    </ol>
+                </nav>
             </div>
-            <!-- /.box-header -->
-            <div class="box-body">
 
-              <div id="example1_wrapper" class="dataTables_wrapper form-inline dt-bootstrap">
+            <!-- Notifikasi -->
+            @if(session('msg'))
+                {!! session('msg') !!}
+            @endif
 
-                <div class="row">
-                  <div class="col-sm-12">
-
-                    <table id="example1" class="table table-bordered table-striped dataTable" role="grid" aria-describedby="example1_info">
-                      <thead>
-                        <tr>
-                          <th>Method</th>
-                          <th>ID</th>
-                          <th>Judul</th>
-                          <th>URL</th>
-                          <th>Aksi</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <?php foreach($list_api->get() as $key => $row) :
-                          $params_id = base64_encode($row->id);
-                          $id = rawurlencode($params_id);
-
-                          if(isset($row->method)) {
-                            $color = '';
-                            switch ($row->method) {
-                              case 'GET':
-                              $color = 'primary';
-                              break;
-
-                              case 'DELETE':
-                              $color = 'danger';
-                              break;
-
-                              case 'PUT':
-                              $color = 'warning';
-                              break;
-
-                              default:
-                              $color = 'success';
-                              break;
-                            }
-                          }
-                        ?>
-                        <tr>
-                          <td>
-                            <a href="#" class="btn btn-<?= $color; ?> btn-sm"><?= $row->method; ?></a>
-                          </td>
-                          <td><?= $row->id; ?></td>
-                          <td><?= $row->nama; ?></td>
-                          <td><?= $row->url; ?></td>
-                          <td>
-                            <a href="<?= url('api/Documentation/edit_list_api/'.$id.'/'.$id_API); ?>" class="btn btn-primary btn-sm"><i class="fa fa-pencil"></i></a>
-                            <a href="<?= url('api/Documentation/deleted_list_api/'.$row->id); ?>" onclick="return confirm('Yakin Hapus?')" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></a>
-                            <a href="<?= url('api/Documentation/result/'.$id); ?>" class="btn btn-warning btn-sm"><i class="fa fa-search"></i></a>
-                          </td>
-                        </tr>
-                      <?php endforeach; ?>
-                      </tbody>
-                    </table>
-
-                  </div>
+            <!-- Main Card -->
+            <div class="card">
+                <div class="card-header">
+                    <?php
+                    $variable = isset($name_api->id) ? $name_api->id : '';
+                    $par_id = base64_encode($variable);
+                    $id_API = rawurlencode($par_id);
+                    ?>
+                    <a href="<?= url('api/Documentation/add_list_api/'.$id_API); ?>" class="btn btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Tambah Data
+                    </a>
                 </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="example1" class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th width="10%">Method</th>
+                                    <th width="8%">ID</th>
+                                    <th width="30%">Judul</th>
+                                    <th width="32%">URL</th>
+                                    <th width="20%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($list_api->get() as $key => $row) :
+                                    $params_id = base64_encode($row->id);
+                                    $id = rawurlencode($params_id);
 
-              </div>
+                                    // Determine badge color based on method
+                                    $badgeClass = 'bg-secondary';
+                                    if(isset($row->method)) {
+                                        switch ($row->method) {
+                                            case 'GET':
+                                                $badgeClass = 'bg-method-get';
+                                                break;
+                                            case 'POST':
+                                                $badgeClass = 'bg-method-post';
+                                                break;
+                                            case 'PUT':
+                                                $badgeClass = 'bg-method-put';
+                                                break;
+                                            case 'DELETE':
+                                                $badgeClass = 'bg-method-delete';
+                                                break;
+                                        }
+                                    }
+                                ?>
+                                <tr>
+                                    <td>
+                                        <span class="badge-method <?= $badgeClass; ?>">
+                                            <?= $row->method; ?>
+                                        </span>
+                                    </td>
+                                    <td><?= $row->id; ?></td>
+                                    <td><?= $row->nama; ?></td>
+                                    <td>
+                                        <code class="text-muted"><?= $row->url; ?></code>
+                                    </td>
+                                    <td>
+                                        <a href="<?= url('api/Documentation/edit_list_api/'.$id.'/'.$id_API); ?>"
+                                           class="btn btn-primary btn-sm btn-action"
+                                           data-bs-toggle="tooltip"
+                                           title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="<?= url('api/Documentation/deleted_list_api/'.$row->id); ?>"
+                                           onclick="return confirm('Yakin ingin menghapus data ini?')"
+                                           class="btn btn-danger btn-sm btn-action"
+                                           data-bs-toggle="tooltip"
+                                           title="Hapus">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                        <a href="<?= url('api/Documentation/result/'.$id); ?>"
+                                           class="btn btn-warning btn-sm btn-action"
+                                           data-bs-toggle="tooltip"
+                                           title="Lihat Detail">
+                                            <i class="bi bi-search"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <!-- /.box-body -->
-          </div>
-        </section>
-        <!-- /.content -->
-
-      </div><!-- /.container -->
-    </div><!-- /.content-wrapper -->
-    <footer class="main-footer">
-      <div class="container">
-        <div class="pull-right hidden-xs">
-          <b>Version</b> 2.3.0
         </div>
-        <strong>Copyright &copy; 2014-2015 <a href="http://almsaeedstudio.com">Almsaeed Studio</a>.</strong> All rights reserved.
-      </div><!-- /.container -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Copyright &copy; 2014-2015 <a href="http://almsaeedstudio.com">Almsaeed Studio</a>.</strong> All rights reserved.
+                </div>
+                <div class="col-md-6 text-end">
+                    <b>Version</b> 2.3.0
+                </div>
+            </div>
+        </div>
     </footer>
-  </div><!-- ./wrapper -->
 
-  <!-- DataTables -->
-  <script src="{{asset('assets/AdminLTE/plugins/datatables/jquery.dataTables.min.js')}}"></script>
-  <script src="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.min.js')}}"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
 
-  <!-- jQuery 2.1.4 -->
-  <script src="{{asset('assets/AdminLTE/plugins/jQuery/jQuery-2.1.4.min.js')}}"></script>
-  <!-- Bootstrap 3.3.5 -->
-  <script src="{{asset('assets/AdminLTE/bootstrap/js/bootstrap.min.js')}}"></script>
-  <!-- DataTables -->
-  <script src="{{asset('assets/AdminLTE/plugins/datatables/jquery.dataTables.min.js')}}"></script>
-  <script src="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.min.js')}}"></script>
-  <!-- SlimScroll -->
-  <script src="{{asset('assets/AdminLTE/plugins/slimScroll/jquery.slimscroll.min.js')}}"></script>
-  <!-- FastClick -->
-  <script src="{{asset('assets/AdminLTE/plugins/fastclick/fastclick.min.js')}}"></script>
-  <!-- AdminLTE App -->
-  <script src="{{asset('assets/AdminLTE/dist/js/app.min.js')}}"></script>
-  <!-- AdminLTE for demo purposes -->
-  <script src="{{asset('assets/AdminLTE/dist/js/demo.js')}}"></script>
-  <!-- page script -->
+    <script>
+        $(document).ready(function() {
+            // Initialize DataTable
+            $('#example1').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/id.json'
+                },
+                responsive: true,
+                pageLength: 10,
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Semua"]],
+                order: [[1, 'asc']] // Sort by ID column
+            });
 
-  <script>
-    $(function () {
-      $("#example1").DataTable();
-      $('#example2').DataTable({
-        "paging": true,
-        "lengthChange": false,
-        "searching": false,
-        "ordering": true,
-        "info": true,
-        "autoWidth": false
-      });
-    });
-  </script>
-
+            // Initialize tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
 </body>
 </html>

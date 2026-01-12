@@ -1,255 +1,313 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>@yield('title', $title)</title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-  <!-- Bootstrap 3.3.5 -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/bootstrap/css/bootstrap.min.css')}}">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-  <!-- DataTables -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.css')}}">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/dist/css/AdminLTE.min.css')}}">
-  <!-- AdminLTE Skins. Choose a skin from the css/skins folder instead of downloading all of them to reduce the load. -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/dist/css/skins/_all-skins.min.css')}}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', $title)</title>
 
-  <meta name="csrf-token" content="{{ csrf_token() }}">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- DataTables Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.08);
+        }
+
+        .content-wrapper {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 0.5rem;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 0;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+            border-radius: 0.5rem;
+        }
+
+        .card-header {
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            padding: 1.25rem;
+        }
+
+        .table-responsive {
+            border-radius: 0.5rem;
+        }
+
+        .table thead th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .modal-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .modal-title {
+            font-weight: 600;
+            color: #212529;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #e9ecef;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        .alert {
+            border-radius: 0.5rem;
+            border: none;
+        }
+
+        .breadcrumb a {
+            text-decoration: none !important;
+        }
+    </style>
 </head>
 
-<body class="hold-transition skin-blue layout-top-nav">
-  <div class="wrapper">
-
-    <header class="main-header">
-      <nav class="navbar navbar-static-top">
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-          <div class="navbar-header">
-            <a href="{{ url('api/Documentation') }}" class="navbar-brand"><b>HOME</b></a>
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
-              <i class="fa fa-bars"></i>
+            <a class="navbar-brand fw-bold" href="{{ url('api/Documentation') }}">
+                <i class="bi bi-house-door me-2"></i>HOME
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
             </button>
-          </div>
         </div>
-      </nav>
-    </header>
+    </nav>
 
-    <!-- Full Width Column -->
+    <!-- Content Wrapper -->
     <div class="content-wrapper">
-      <div class="container">
-        <!-- Content Header (Page header) -->
-        <section class="content-header">
-          <h1><?= $title; ?></h1>
-          <ol class="breadcrumb">
-            <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-            <li><a href="#">Menu</a></li>
-            <li class="active"><?= $title; ?></li>
-          </ol>
-        </section>
-
-        <!-- Main content -->
-        <section class="content">
-
-          <!-- Notifikasi -->
-          @if(session('msg'))
-          {!! session('msg') !!}
-          @endif
-          <!-- Notifikasi -->
-
-          <div class="box">
-            <div class="box-header">
-              <!-- <h3 class="box-title">Data Table With Full Features</h3> -->
-              <a href="#" data-toggle="modal" data-target="#modal-insert" class="btn btn-success btn-sm"><i class="fa fa-plus"></i> Tambah Data</a>
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><?= $title; ?></h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Menu</a></li>
+                        <li class="breadcrumb-item active"><?= $title; ?></li>
+                    </ol>
+                </nav>
             </div>
-            <!-- /.box-header -->
-            <div class="box-body">
 
-              <div id="example1_wrapper" class="dataTables_wrapper form-inline dt-bootstrap">
+            <!-- Notifikasi -->
+            @if(session('msg'))
+                {!! session('msg') !!}
+            @endif
 
-                <div class="row">
-
-                  <div class="col-sm-12">
-                    <table id="example1" class="table table-bordered table-striped dataTable" role="grid" aria-describedby="example1_info">
-                      <thead>
-                        <tr>
-                          <th width="80%">Nama API</th>
-                          <th width="20%">Aksi</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <?php foreach($api_data as $key => $row) :
-                          $params_id = base64_encode($row->id);
-                          $id = rawurlencode($params_id);
-                        ?>
-                        <tr>
-                          <td><?= $row->nama ?></td>
-                          <td>
-                            <a href="#" onclick="editModal('<?= $row->id; ?>')" class="btn btn-primary btn-sm"><i class="fa fa-pencil"></i></a>
-                            <a href="{{ url('api/Documentation/deleted_api/'.$row->id) }}" onclick="return confirm('Yakin Hapus?')" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></a>
-                            <a href="{{ url('api/Documentation/list_api/'.$id) }}" class="btn btn-warning btn-sm"><i class="fa fa-search"></i></a>
-                          </td>
-                        </tr>
-                      <?php endforeach; ?>
-                      </tbody>
-                    </table>
-
-                  </div>
+            <!-- Main Card -->
+            <div class="card">
+                <div class="card-header">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modal-insert">
+                        <i class="bi bi-plus-circle me-1"></i>Tambah Data
+                    </button>
                 </div>
-
-              </div>
-            </div>
-            <!-- /.box-body -->
-          </div>
-
-        </section>
-        <!-- Main content -->
-
-        <!-- Insert Data -->
-        <div class="modal" id="modal-insert">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form action="{{ url('api/Documentation/api_add') }}" method="POST" class="form-horizontal form-validation">
-                      @csrf
-                      @method('POST')
-                        <div class="modal-header">
-                            <h4 class="modal-title">Tambah Data</h4>
-                        </div>
-                        <div class="modal-body">
-                            <div class="widget-content">
-                                <div class="form-group row">
-                                    <div class="col-lg-12">
-                                        <label class="form-label">Nama API</label>
-                                        <input name="nama" class="form-control" placeholder="Nama" type="text" required />
-                                    </div>
-                                </div>
-                                <div class="form-group row" style="margin-left:20px">
-                                    <div class="col-lg-12">
-                                        <label class="checkbox">
-                                            <input type="checkbox" value="1" name="agreement" required>
-                                            Saya bersedia bertanggung jawab atas data yang telah inputkan.
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="modal-footer justify-content-between">
-                          <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-                          <button type="submit" name="submit" class="btn btn-primary submit" value="Submit">Simpan <i class="fa fa-check"></i></button>
-                        </div>
-                    </form>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="example1" class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th width="80%">Nama API</th>
+                                    <th width="20%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($api_data as $key => $row) :
+                                    $params_id = base64_encode($row->id);
+                                    $id = rawurlencode($params_id);
+                                ?>
+                                <tr>
+                                    <td><?= $row->nama ?></td>
+                                    <td>
+                                        <button onclick="editModal('<?= $row->id; ?>')" class="btn btn-primary btn-sm btn-action">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <a href="{{ url('api/Documentation/deleted_api/'.$row->id) }}"
+                                           onclick="return confirm('Yakin ingin menghapus data ini?')"
+                                           class="btn btn-danger btn-sm btn-action">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                        <a href="{{ url('api/Documentation/list_api/'.$id) }}"
+                                           class="btn btn-warning btn-sm btn-action">
+                                            <i class="bi bi-search"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-        <!-- Insert Data -->
+    </div>
 
-        <!-- Modal Edit -->
-      <div class="modal" id="ViewEditModal">
-          <div class="modal-dialog">
-              <div class="modal-content">
-                  <form action="{{ url('api/Documentation/api_edit') }}" method="POST" class="form-horizontal form-validation">
+    <!-- Modal Insert -->
+    <div class="modal fade" id="modal-insert" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="{{ url('api/Documentation/api_add') }}" method="POST">
+                    @csrf
+                    @method('POST')
+                    <div class="modal-header">
+                        <h5 class="modal-title">Tambah Data</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nama API</label>
+                            <input name="nama" class="form-control" placeholder="Masukkan nama API" type="text" required>
+                        </div>
+                        <div class="form-check ms-2">
+                            <input class="form-check-input" type="checkbox" value="1" name="agreement" id="agreement-add" required>
+                            <label class="form-check-label" for="agreement-add">
+                                Saya bersedia bertanggung jawab atas data yang telah diinputkan.
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit -->
+    <div class="modal fade" id="ViewEditModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="{{ url('api/Documentation/api_edit') }}" method="POST">
                     @csrf
                     @method('PUT')
-                      <div class="modal-header">
-                          <h4 class="modal-title">Ubah Data</h4>
-                      </div>
-                      <div class="modal-body">
-                          <div class="widget-content" id="formEdit">
-                            <!-- inputan -->
-                            <div class="form-group row" hidden>
-                                <div class="col-lg-12">
-                                    <label class="form-label">ID API</label>
-                                    <input name="id" id="id-edit" class="form-control" placeholder="Nama" type="text" required />
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-lg-12">
-                                    <label class="form-label">Nama API</label>
-                                    <input name="nama" id="nama-edit" class="form-control" placeholder="Nama" type="text" required />
-                                </div>
-                            </div>
-                            <div class="form-group row" style="margin-left:20px">
-                                <div class="col-lg-12">
-                                    <label class="checkbox">
-                                        <input type="checkbox" value="1" name="agreement" required>
-                                        Saya bersedia bertanggung jawab atas data yang telah inputkan.
-                                    </label>
-                                </div>
-                            </div>
-                            <!-- inputan -->
-                          </div>
-                      </div>
-                      <div class="modal-footer justify-content-between">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-                        <button type="submit" name="submit" class="btn btn-primary submit" value="Submit">Submit <i class="fa fa-check"></i></button>
-                      </div>
-                  </form>
-              </div>
-          </div>
-      </div>
-      <!-- Modal Edit -->
-
-
-      </div><!-- /.container -->
-    </div><!-- /.content-wrapper -->
-
-    <footer class="main-footer">
-      <div class="container">
-        <div class="pull-right hidden-xs">
-          <b>Version</b> 2.3.0
+                    <div class="modal-header">
+                        <h5 class="modal-title">Ubah Data</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input name="id" id="id-edit" type="hidden" required>
+                        <div class="mb-3">
+                            <label class="form-label">Nama API</label>
+                            <input name="nama" id="nama-edit" class="form-control" placeholder="Masukkan nama API" type="text" required>
+                        </div>
+                        <div class="form-check ms-2">
+                            <input class="form-check-input" type="checkbox" value="1" name="agreement" id="agreement-edit" required>
+                            <label class="form-check-label" for="agreement-edit">
+                                Saya bersedia bertanggung jawab atas data yang telah diinputkan.
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
-        <strong>Copyright &copy; 2014-2015 <a href="http://almsaeedstudio.com">Almsaeed Studio</a>.</strong> All rights reserved.
-      </div><!-- /.container -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Copyright &copy; 2014-2015 <a href="http://almsaeedstudio.com">Almsaeed Studio</a>.</strong> All rights reserved.
+                </div>
+                <div class="col-md-6 text-end">
+                    <b>Version</b> 2.3.0
+                </div>
+            </div>
+        </div>
     </footer>
-  </div><!-- ./wrapper -->
 
-  <!-- jQuery 2.1.4 -->
-  <script src="{{asset('assets/AdminLTE/plugins/jQuery/jQuery-2.1.4.min.js')}}"></script>
-  <!-- Bootstrap 3.3.5 -->
-  <script src="{{asset('assets/AdminLTE/bootstrap/js/bootstrap.min.js')}}"></script>
-  <!-- DataTables -->
-  <script src="{{asset('assets/AdminLTE/plugins/datatables/jquery.dataTables.min.js')}}"></script>
-  <script src="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.min.js')}}"></script>
-  <!-- SlimScroll -->
-  <script src="{{asset('assets/AdminLTE/plugins/slimScroll/jquery.slimscroll.min.js')}}"></script>
-  <!-- FastClick -->
-  <script src="{{asset('assets/AdminLTE/plugins/fastclick/fastclick.min.js')}}"></script>
-  <!-- AdminLTE App -->
-  <script src="{{asset('assets/AdminLTE/dist/js/app.min.js')}}"></script>
-  <!-- AdminLTE for demo purposes -->
-  <script src="{{asset('assets/AdminLTE/dist/js/demo.js')}}"></script>
-  <!-- page script -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
 
-  <script>
-  function editModal(id) {
-    $.ajax({
-      url: `/api/Documentation/editModal/${id}`,
-      type: "GET",
-      dataType: 'json',
-      cache: false,
-      success:function(response) {
-        $('#id-edit').val(response.id);
-        $('#nama-edit').val(response.nama);
-        $('#ViewEditModal').modal('show');
-      }
-    });
-  }
+    <script>
+        function editModal(id) {
+            $.ajax({
+                url: `/api/Documentation/editModal/${id}`,
+                type: "GET",
+                dataType: 'json',
+                cache: false,
+                success: function(response) {
+                    $('#id-edit').val(response.id);
+                    $('#nama-edit').val(response.nama);
+                    var modal = new bootstrap.Modal(document.getElementById('ViewEditModal'));
+                    modal.show();
+                }
+            });
+        }
 
-    $(function () {
-      $("#example1").DataTable();
-      $('#example2').DataTable({
-        "paging": true,
-        "lengthChange": false,
-        "searching": false,
-        "ordering": true,
-        "info": true,
-        "autoWidth": false
-      });
-    });
-  </script>
-
+        $(document).ready(function() {
+            $('#example1').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/id.json'
+                },
+                responsive: true,
+                pageLength: 10,
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Semua"]]
+            });
+        });
+    </script>
 </body>
 </html>

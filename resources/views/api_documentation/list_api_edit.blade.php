@@ -1,255 +1,389 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>@yield('title', $title)</title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-  <!-- Bootstrap 3.3.5 -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/bootstrap/css/bootstrap.min.css')}}">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-  <!-- DataTables -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.css')}}">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/dist/css/AdminLTE.min.css')}}">
-  <!-- AdminLTE Skins. Choose a skin from the css/skins folder instead of downloading all of them to reduce the load. -->
-  <link rel="stylesheet" href="{{asset('assets/AdminLTE/dist/css/skins/_all-skins.min.css')}}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', $title)</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.08);
+        }
+
+        .content-wrapper {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 0.5rem;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 0;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+            border-radius: 0.5rem;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            color: white;
+            border-bottom: none;
+            padding: 1.25rem;
+            border-radius: 0.5rem 0.5rem 0 0 !important;
+        }
+
+        .card-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 0.625rem 0.875rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            font-weight: 500;
+            border-radius: 0.375rem;
+        }
+
+        .btn i {
+            margin-right: 0.25rem;
+        }
+
+        .card-footer {
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            padding: 1.25rem;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #e9ecef;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        .alert {
+            border-radius: 0.5rem;
+            border: none;
+        }
+
+        .form-check {
+            padding-left: 1.5rem;
+        }
+
+        .form-check-input {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.125rem;
+        }
+
+        .form-check-label {
+            margin-left: 0.5rem;
+            color: #495057;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .badge-method {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .breadcrumb a {
+            text-decoration: none !important;
+        }
+    </style>
 </head>
 
-<body class="hold-transition skin-blue layout-top-nav">
-  <div class="wrapper">
-
-    <header class="main-header">
-      <nav class="navbar navbar-static-top">
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-          <div class="navbar-header">
-            <a href="<?= url('api/Documentation'); ?>" class="navbar-brand"><b>HOME</b></a>
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
-              <i class="fa fa-bars"></i>
+            <a class="navbar-brand fw-bold" href="<?= url('api/Documentation'); ?>">
+                <i class="bi bi-house-door me-2"></i>HOME
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
             </button>
-          </div>
         </div>
-      </nav>
-    </header>
+    </nav>
 
-    <!-- Full Width Column -->
+    <!-- Content Wrapper -->
     <div class="content-wrapper">
-      <div class="container">
-        <!-- Content Header (Page header) -->
-        <section class="content-header">
-          <h1><?= $v->nama; ?></h1>
-          <ol class="breadcrumb">
-            <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-            <li><a href="#">Menu</a></li>
-            <li class="active"><?= $title; ?></li>
-          </ol>
-        </section>
-
-        <!-- Main content -->
-        <section class="content">
-
-          <?php
-          $par_id = base64_encode($v->id);
-          $id_API = rawurlencode($par_id);
-          ?>
-
-          <div class="row">
-            <!-- left column -->
-            <div class="col-md-12">
-
-              <!-- Notifikasi -->
-              @if(session('msg'))
-              {!! session('msg') !!}
-              @endif
-              <!-- Notifikasi -->
-
-              <!-- general form elements -->
-              <div class="box box-primary">
-                <div class="box-header with-border">
-                  <h3 class="box-title">Form <?= $title; ?></h3>
-                </div><!-- /.box-header -->
-                <!-- form start -->
-                <form action="<?= url('api/Documentation/action_edit_list_api/'.$edit->id); ?>" method="POST" role="form">
-                  @csrf
-                  @method('PUT')
-                  <div class="box-body">
-
-                    <div class="col-md-12">
-                    <div class="form-group" hidden>
-                      <label>ID API</label>
-                      <input type="text" name="api_id" value="<?= $v->id; ?>" class="form-control">
-                    </div>
-                  </div>
-
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label>Nama API</label>
-                        <input value="<?= $edit->nama; ?>" type="text" name="nama" class="form-control" placeholder="Ex : API upload bukti transaksi" required>
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label>Kegunaan API</label>
-                        <input value="<?= $edit->ket_nama; ?>" type="text" name="ket_nama" class="form-control" placeholder="Ex : API ini digunakan untuk" required>
-                      </div>
-                    </div>
-
-                    <div class="col-md-2">
-                      <div class="form-group">
-                        <label>Method API</label>
-                        <select name="method" id="method" class="form-control" required>
-                          <option value="">- Pilih -</option>
-                          <?php
-                          $method = ['GET', 'POST', 'PUT', 'DELETE'];
-                          foreach($method as $row) : ?>
-                          <option value="<?= $row; ?>" <?= ($edit->method == $row) ? 'SELECTED' : ''; ?>><?= $row; ?></option>
-                        <?php endforeach; ?>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="col-md-10">
-                    <div class="form-group">
-                      <label>URL API</label>
-                      <input value="<?= $edit->url; ?>" type="text" name="url" class="form-control" placeholder="URL" required>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6" id="struktural_form">
-                    <div class="form-group">
-                      <label>Struktural</label>
-                      <select name="struktural" id="struktural" class="form-control">
-                        <option value="">- Pilih -</option>
-                        <?php
-                        $struktural = ['Params', 'Body'];
-                        foreach($struktural as $row) : ?>
-                        <option value="<?= $row; ?>" <?= ($edit->struktural == $row) ? 'SELECTED' : ''; ?>><?= $row; ?></option>
-                      <?php endforeach; ?>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="col-md-6" id="permintaan">
-                  <div class="form-group">
-                    <label>Permintaan</label>
-                    <select name="permintaan" class="form-control">
-                      <option value="">- Pilih -</option>
-                      <?php
-                      $permintaan = ['form-data', 'x-www-form-urlencoded', 'raw'];
-                      foreach($permintaan as $row) : ?>
-                      <option value="<?= $row; ?>" <?= ($edit->permintaan == $row) ? 'SELECTED' : ''; ?>><?= $row; ?></option>
-                    <?php endforeach; ?>
-                  </select>
-                </div>
-              </div>
-
-              <div class="col-md-12" id="inputan_body">
-                <div class="form-group">
-                  <label for="inputBody">Inputan Body</label>
-                  <textarea value="" name="inputan" class="form-control" rows="3" placeholder="Inputan Body">
-                    <?= $edit->inputan; ?>
-                  </textarea>
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="inputBody">Hasil API</label>
-                  <textarea value="" name="hasil" class="form-control" rows="3" placeholder="Hasil API" required>
-                    <?= $edit->hasil; ?>
-                  </textarea>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="checkbox">
-                  <label>
-                    <input type="checkbox" required> Saya bersedia bertanggung jawab atas data yang telah inputkan.
-                  </label>
-                </div>
-              </div>
-
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><?= $v->nama; ?></h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Menu</a></li>
+                        <li class="breadcrumb-item active"><?= $title; ?></li>
+                    </ol>
+                </nav>
             </div>
-            <!-- /.box-body -->
-            <div class="box-footer text-center">
-              <a href="<?= url('api/Documentation/list_api/'.$id_API); ?>" class="btn btn-danger"><i class="fa fa-arrow-left"></i> Kembali</a>
-              &ensp;
-              <button type="submit" class="btn btn-primary"><i class="fa fa-pencil"></i> Update</button>
-            </div>
-          </form>
-        </div><!-- /.box -->
 
-      </div><!--/.col (right) -->
+            <?php
+            $par_id = base64_encode($v->id);
+            $id_API = rawurlencode($par_id);
+            ?>
+
+            <!-- Notifikasi -->
+            @if(session('msg'))
+                {!! session('msg') !!}
+            @endif
+
+            <!-- Form Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Form <?= $title; ?>
+                    </h5>
+                </div>
+                <form action="<?= url('api/Documentation/action_edit_list_api/'.$edit->id); ?>" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- ID API (Hidden) -->
+                            <input type="hidden" name="api_id" value="<?= $v->id; ?>">
+
+                            <!-- Nama API -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nama API <span class="text-danger">*</span></label>
+                                <input type="text" name="nama" class="form-control"
+                                       value="<?= $edit->nama; ?>"
+                                       placeholder="Ex: API upload bukti transaksi" required>
+                            </div>
+
+                            <!-- Kegunaan API -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Kegunaan API <span class="text-danger">*</span></label>
+                                <input type="text" name="ket_nama" class="form-control"
+                                       value="<?= $edit->ket_nama; ?>"
+                                       placeholder="Ex: API ini digunakan untuk" required>
+                            </div>
+
+                            <!-- Method API -->
+                            <div class="col-md-2 mb-3">
+                                <label class="form-label">Method API <span class="text-danger">*</span></label>
+                                <select name="method" id="method" class="form-select" required>
+                                    <option value="">- Pilih -</option>
+                                    <?php
+                                    $method = ['GET', 'POST', 'PUT', 'DELETE'];
+                                    foreach($method as $row) : ?>
+                                    <option value="<?= $row; ?>" <?= ($edit->method == $row) ? 'SELECTED' : ''; ?>>
+                                        <?= $row; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <!-- URL API -->
+                            <div class="col-md-10 mb-3">
+                                <label class="form-label">URL API <span class="text-danger">*</span></label>
+                                <input type="text" name="url" class="form-control"
+                                       value="<?= $edit->url; ?>"
+                                       placeholder="https://api.example.com/endpoint" required>
+                            </div>
+
+                            <!-- Struktural -->
+                            <div class="col-md-6 mb-3" id="struktural_form">
+                                <label class="form-label">Struktural</label>
+                                <select name="struktural" id="struktural" class="form-select">
+                                    <option value="">- Pilih -</option>
+                                    <?php
+                                    $struktural = ['Params', 'Body'];
+                                    foreach($struktural as $row) : ?>
+                                    <option value="<?= $row; ?>" <?= ($edit->struktural == $row) ? 'SELECTED' : ''; ?>>
+                                        <?= $row; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <!-- Permintaan -->
+                            <div class="col-md-6 mb-3" id="permintaan">
+                                <label class="form-label">Permintaan</label>
+                                <select name="permintaan" class="form-select">
+                                    <option value="">- Pilih -</option>
+                                    <?php
+                                    $permintaan = ['form-data', 'x-www-form-urlencoded', 'raw'];
+                                    foreach($permintaan as $row) : ?>
+                                    <option value="<?= $row; ?>" <?= ($edit->permintaan == $row) ? 'SELECTED' : ''; ?>>
+                                        <?= $row; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <!-- Inputan Body -->
+                            <div class="col-md-12 mb-3" id="inputan_body">
+                                <label class="form-label">Inputan Body</label>
+                                <textarea name="inputan" class="form-control" rows="4"
+                                          placeholder="Masukkan struktur body request dalam format JSON atau sesuai kebutuhan"><?= trim($edit->inputan); ?></textarea>
+                                <small class="text-muted">Contoh: {"name": "John", "email": "john@example.com"}</small>
+                            </div>
+
+                            <!-- Hasil API -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Hasil API <span class="text-danger">*</span></label>
+                                <textarea name="hasil" class="form-control" rows="4"
+                                          placeholder="Masukkan contoh response dari API" required><?= trim($edit->hasil); ?></textarea>
+                                <small class="text-muted">Contoh response dalam format JSON atau sesuai kebutuhan</small>
+                            </div>
+
+                            <!-- Agreement Checkbox -->
+                            <div class="col-md-12 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreement" required>
+                                    <label class="form-check-label" for="agreement">
+                                        Saya bersedia bertanggung jawab atas data yang telah diinputkan.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <a href="<?= url('api/Documentation/list_api/'.$id_API); ?>" class="btn btn-danger">
+                            <i class="bi bi-arrow-left"></i>Kembali
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-pencil"></i>Update
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 
-  </section>
-  <!-- Main content -->
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Copyright &copy; 2014-2015 <a href="http://almsaeedstudio.com">Almsaeed Studio</a>.</strong> All rights reserved.
+                </div>
+                <div class="col-md-6 text-end">
+                    <b>Version</b> 2.3.0
+                </div>
+            </div>
+        </div>
+    </footer>
 
-</div><!-- /.container -->
-</div><!-- /.content-wrapper -->
-<footer class="main-footer">
-  <div class="container">
-    <div class="pull-right hidden-xs">
-      <b>Version</b> 2.3.0
-    </div>
-    <strong>Copyright &copy; 2014-2015 <a href="http://almsaeedstudio.com">Almsaeed Studio</a>.</strong> All rights reserved.
-  </div><!-- /.container -->
-</footer>
-</div><!-- ./wrapper -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- DataTables -->
-<script src="{{asset('assets/AdminLTE/plugins/datatables/jquery.dataTables.min.js')}}"></script>
-<script src="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.min.js')}}"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Initial values from edit data
+            var initialMethod = '<?= $edit->method; ?>';
+            var initialStruktural = '<?= $edit->struktural; ?>';
 
-<!-- jQuery 2.1.4 -->
-<script src="{{asset('assets/AdminLTE/plugins/jQuery/jQuery-2.1.4.min.js')}}"></script>
-<!-- Bootstrap 3.3.5 -->
-<script src="{{asset('assets/AdminLTE/bootstrap/js/bootstrap.min.js')}}"></script>
-<!-- DataTables -->
-<script src="{{asset('assets/AdminLTE/plugins/datatables/jquery.dataTables.min.js')}}"></script>
-<script src="{{asset('assets/AdminLTE/plugins/datatables/dataTables.bootstrap.min.js')}}"></script>
-<!-- SlimScroll -->
-<script src="{{asset('assets/AdminLTE/plugins/slimScroll/jquery.slimscroll.min.js')}}"></script>
-<!-- FastClick -->
-<script src="{{asset('assets/AdminLTE/plugins/fastclick/fastclick.min.js')}}"></script>
-<!-- AdminLTE App -->
-<script src="{{asset('assets/AdminLTE/dist/js/app.min.js')}}"></script>
-<!-- AdminLTE for demo purposes -->
-<script src="{{asset('assets/AdminLTE/dist/js/demo.js')}}"></script>
-<!-- page script -->
+            // Set initial visibility
+            updateVisibility(initialMethod, initialStruktural);
 
-<script type="text/javascript">
-  $(document).ready(function() {
-    // Initial visibility based on values
-    var jMethod = '<?= $edit->method; ?>';
-    var jStruktural = '<?= $edit->struktural; ?>';
+            // Handle method dropdown change
+            $('#method').change(function() {
+                var method = $(this).val();
+                var struktural = $('#struktural').val();
+                updateVisibility(method, struktural);
 
-    updateVisibility(jMethod, jStruktural);
+                // Clear dependent fields if method is GET or DELETE
+                if(method == 'GET' || method == 'DELETE') {
+                    $('#struktural').val('');
+                    $('select[name="permintaan"]').val('');
+                    $('textarea[name="inputan"]').val('');
+                }
+            });
 
-    // Handle changes in the 'method' dropdown
-    $('#method').change(function() {
-      var method = $(this).val();
-      updateVisibility(method, jStruktural);
-    });
+            // Handle struktural dropdown change
+            $('#struktural').change(function() {
+                var method = $('#method').val();
+                var struktural = $(this).val();
+                updateVisibility(method, struktural);
 
-    // Handle changes in the 'struktural' dropdown
-    $('#struktural').change(function() {
-      var struktural = $(this).val();
-      updateVisibility(jMethod, struktural);
-    });
+                // Clear dependent fields if struktural is not Body
+                if(struktural != 'Body') {
+                    $('select[name="permintaan"]').val('');
+                    $('textarea[name="inputan"]').val('');
+                }
+            });
 
-    // Function to update visibility based on method and struktural values
-    function updateVisibility(method, struktural) {
-      $('#struktural_form').toggle(method === 'POST' || method === 'PUT');
-      $('#permintaan').toggle(struktural === 'Body' && (method === 'POST' || method === 'PUT'));
-      $('#inputan_body').toggle(struktural === 'Body' && (method === 'POST' || method === 'PUT'));
-    }
-  });
-</script>
+            // Function to update field visibility based on method and struktural
+            function updateVisibility(method, struktural) {
+                // Show struktural only for POST and PUT methods
+                if(method === 'POST' || method === 'PUT') {
+                    $('#struktural_form').show();
 
+                    // Show permintaan and inputan_body only if struktural is Body
+                    if(struktural === 'Body') {
+                        $('#permintaan').show();
+                        $('#inputan_body').show();
+                    } else {
+                        $('#permintaan').hide();
+                        $('#inputan_body').hide();
+                    }
+                } else {
+                    // Hide all for GET and DELETE
+                    $('#struktural_form').hide();
+                    $('#permintaan').hide();
+                    $('#inputan_body').hide();
+                }
+            }
+        });
+    </script>
 </body>
 </html>
