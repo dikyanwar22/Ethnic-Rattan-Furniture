@@ -244,6 +244,7 @@ $(document).ready(function () {
             html += '        <small class="text-muted"><i class="far fa-calendar"></i> ' + formatDate(t.end_at) + '</small>';
             html += '      </div>';
             html += '      <div class="mt-2 text-right">';
+            html += '        <a href="{{ url("Menu/task/all_task_detail") }}/' + t.id + '" class="btn btn-xs btn-outline-info btn-sm"><i class="fas fa-eye"></i> Detail</a>&ensp;';
             html += '        <a href="{{ url("Menu/task/edit_task") }}/' + t.id + '" class="btn btn-xs btn-outline-info btn-sm"><i class="fas fa-edit"></i> Edit</a>';
             html += '      </div>';
             html += '    </div>';
