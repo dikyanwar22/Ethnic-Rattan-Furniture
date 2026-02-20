@@ -16,7 +16,6 @@
                     <span id="h_task_name">-</span>
                     <span id="h_badge" class="badge badge-secondary ml-2">-</span>
                 </h3>
-                <p class="mb-2" id="h_description">-</p>
                 <div class="row">
                     <div class="col-md-4">
                         <small>Atasan Task</small><br>
