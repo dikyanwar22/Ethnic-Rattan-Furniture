@@ -397,5 +397,6 @@ function confirmLogout(event) {
     });
 }
 </script>
+@stack('scripts')
 </body>
 </html>

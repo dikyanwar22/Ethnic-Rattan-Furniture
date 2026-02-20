@@ -25,6 +25,36 @@ class TaskController extends Controller {
         return view('proyek/my_task', $data);
     }
 
+    public function save_task(Request $request) {
+        try {
+            $request->validate([
+                'task_name'   => 'required',
+                'leader'      => 'required|array',
+                'assign_to'   => 'required|array',
+                'task_status' => 'required',
+                'start_at'    => 'required',
+                'end_at'      => 'required',
+            ]);
+
+            DB::table('task')->insert([
+                'task_name'   => $request->task_name,
+                'leader'      => implode(',', $request->leader),
+                'assign_to'   => implode(',', $request->assign_to),
+                'task_status' => $request->task_status,
+                'start_at'    => $request->start_at,
+                'end_at'      => $request->end_at,
+                'description' => $request->description,
+                'created_at'  => now(),
+                'created_by'  => Auth::id(),
+            ]);
+
+            return response()->json(['status' => 'success', 'message' => 'Task berhasil disimpan']);
+
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
     public function create_task() {
         $data['title'] = 'Create Task';
         return view('proyek/my_task_add', $data);
