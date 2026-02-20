@@ -78,6 +78,11 @@ Route::middleware('authenticate')->group(function () {
       Route::get('/my_task', [App\Http\Controllers\Admin\TaskController::class, 'my_task']);
       Route::get('/all_task', [App\Http\Controllers\Admin\TaskController::class, 'all_task']);
       Route::get('/all_task_get', [App\Http\Controllers\Admin\TaskController::class, 'all_task_get']);
+      Route::get('/all_task_detail/{id}', [App\Http\Controllers\Admin\TaskController::class, 'all_task_detail']);
+      Route::get('/task_detail_get/{id}', [App\Http\Controllers\Admin\TaskController::class, 'task_detail_get']);
+
+      Route::post('/save_timeline',        [App\Http\Controllers\Admin\TaskController::class, 'save_timeline']);
+      Route::post('/upload_file',          [App\Http\Controllers\Admin\TaskController::class, 'upload_file']);
 
     });
 

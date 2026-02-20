@@ -162,4 +162,142 @@ class TaskController extends Controller {
         }
     }
 
+public function all_task_detail($id) {
+    $data['title'] = 'Task Detail';
+    $data['task_id'] = $id;
+    return view('proyek/all_task_detail', $data);
+}
+
+public function task_detail_get($id) {
+    try {
+        $task = DB::table('task')->where('id', $id)->first();
+        if (!$task) return response()->json(['status' => 'error', 'message' => 'Task tidak ditemukan'], 404);
+
+        $users = DB::table('users')
+            ->leftJoin('level', 'users.level_id', '=', 'level.id')
+            ->select('users.id', 'users.name', 'users.avatar', 'level.nama as level_name')
+            ->get()->keyBy('id');
+
+        $timelines = DB::table('task_timeline')
+            ->where('task_id', $id)
+            ->orderBy('timeline_date', 'asc')
+            ->get();
+
+        $total_timeline = $timelines->count();
+        $selesai        = $timelines->where('timeline_status', 3)->count();
+        $in_progress    = $timelines->where('timeline_status', 2)->count();
+        $terlambat      = $timelines->filter(function ($t) {
+            return $t->timeline_date && strtotime($t->timeline_date) < strtotime(now()) && $t->timeline_status != 3;
+        })->count();
+
+        $progress = $total_timeline > 0 ? round(($selesai / $total_timeline) * 100) : 0;
+
+        $leader_ids   = explode(',', $task->leader);
+        $assign_ids   = explode(',', $task->assign_to);
+
+        $leader_names = collect($leader_ids)->map(function ($id) use ($users) {
+            return isset($users[$id]) ? $users[$id]->name : 'Unknown';
+        })->implode(', ');
+
+        $team = collect($assign_ids)->map(function ($id) use ($users, $timelines) {
+            if (!isset($users[$id])) return null;
+            $u              = $users[$id];
+            $user_timelines = $timelines->where('created_by', (int)$id);
+            $total_user     = $user_timelines->count();
+            $last_timeline  = $user_timelines->sortByDesc('created_at')->first();
+            $last_status    = $last_timeline ? $last_timeline->timeline_status : null;
+
+            return [
+                'id'          => $u->id,
+                'name'        => $u->name,
+                'level'       => $u->level_name ?? '-',
+                'avatar'      => $u->avatar,
+                'total'       => $total_user,
+                'last_status' => $last_status,
+            ];
+        })->filter()->values();
+
+        $icon_map = [
+            'pdf'  => 'far fa-file-pdf text-danger',
+            'png'  => 'far fa-file-image text-info',
+            'jpg'  => 'far fa-file-image text-info',
+            'jpeg' => 'far fa-file-image text-info',
+            'docx' => 'far fa-file-word text-primary',
+            'doc'  => 'far fa-file-word text-primary',
+            'xlsx' => 'far fa-file-excel text-success',
+            'xls'  => 'far fa-file-excel text-success',
+        ];
+
+        $timeline_data = $timelines->map(function ($t) use ($users, $icon_map) {
+            $ext  = strtolower(pathinfo($t->file, PATHINFO_EXTENSION));
+            $icon = $icon_map[$ext] ?? 'far fa-file text-secondary';
+
+            return [
+                'id'              => $t->id,
+                'timeline'        => $t->timeline,
+                'timeline_status' => $t->timeline_status,
+                'timeline_date'   => $t->timeline_date,
+                'file'            => $t->file,
+                'file_icon'       => $icon,
+                'file_ext'        => $ext,
+                'created_by_name' => isset($users[$t->created_by]) ? $users[$t->created_by]->name : 'Unknown',
+                'created_at'      => $t->created_at,
+            ];
+        })->values();
+
+        return response()->json([
+            'status'    => 'success',
+            'task'      => $task,
+            'leader'    => $leader_names,
+            'team'      => $team,
+            'timelines' => $timeline_data,
+            'files'     => $timeline_data->filter(function ($t) { return !empty($t['file']); })->values(),
+            'statistik' => [
+                'total'       => $total_timeline,
+                'selesai'     => $selesai,
+                'in_progress' => $in_progress,
+                'terlambat'   => $terlambat,
+                'progress'    => $progress,
+            ],
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+    }
+}
+
+public function save_timeline(Request $request) {
+    try {
+        $request->validate([
+            'task_id'         => 'required',
+            'timeline'        => 'required',
+            'timeline_status' => 'required',
+            'timeline_date'   => 'required',
+            'file'            => 'nullable|file|max:10240', // nullable
+        ]);
+
+        $filename = null;
+        if ($request->hasFile('file')) {
+            $file     = $request->file('file');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/task'), $filename);
+        }
+
+        DB::table('task_timeline')->insert([
+            'task_id'         => $request->task_id,
+            'timeline'        => $request->timeline,
+            'timeline_status' => $request->timeline_status,
+            'timeline_date'   => $request->timeline_date,
+            'file'            => $filename,
+            'created_at'      => now(),
+            'created_by'      => Auth::id(),
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Timeline berhasil disimpan']);
+
+    } catch (\Exception $e) {
+        return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+    }
+}
+
 }
