@@ -16,9 +16,10 @@ use App\Http\Controllers\helpdesk\Helpdesk;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+Route::get('/', [App\Http\Controllers\Admin\TaskController::class, 'dashboard'])->middleware('authenticate');
 
 //modul & Menu & Sub Menu
 Route::controller(ModulController::class)->group(function() {
@@ -75,6 +76,7 @@ Route::middleware('authenticate')->group(function () {
 
     Route::prefix('Menu/task')->group(function () {
       Route::get('/create_task', [App\Http\Controllers\Admin\TaskController::class, 'create_task']);
+      Route::get('/get_task', [App\Http\Controllers\Admin\TaskController::class, 'get_task']);
       Route::post('/save_task', [App\Http\Controllers\Admin\TaskController::class, 'save_task']);
       Route::get('/edit_task/{id}', [App\Http\Controllers\Admin\TaskController::class, 'edit_task']);
       Route::post('/update_task', [App\Http\Controllers\Admin\TaskController::class, 'update_task']);
