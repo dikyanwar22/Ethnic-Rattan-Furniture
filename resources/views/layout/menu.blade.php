@@ -15,13 +15,18 @@
 
   <!-- Sidebar -->
   <div class="sidebar">
-    <!-- Sidebar user panel (optional) -->
-    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-      <div class="image">
-        <img src="{{ asset('assets/admin/dist/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="User Image">
-      </div>
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <a href="{{ url('Profile') }}">
+          <div class="image">
+            <img id="avatarPreview"
+                     src="{{ $user->avatar ? asset('uploads/avatars/' . $user->avatar) : asset('adminlte/dist/img/user1-128x128.jpg') }}"
+                     class="img-circle elevation-2"
+                     alt="User Avatar"
+                     style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%;">
+        </div>
+      </a>
       <div class="info">
-        <a href="#" class="d-block">Alexander Pierce</a>
+        <a href="{{ url('Profile') }}" class="d-block">{{ auth()->user()->name }}</a>
       </div>
     </div>
 
