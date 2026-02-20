@@ -20,6 +20,74 @@ class TaskController extends Controller {
         return view('proyek/dashboard', $data);
     }
 
+    public function dashboard_get() {
+    try {
+        $user_id = Auth::id();
+        $tasks   = DB::table('task')->get();
+        $users   = DB::table('users')->select('id', 'name')->get()->keyBy('id');
+
+        // Statistik
+        $total       = $tasks->count();
+        $selesai     = $tasks->where('task_status', 3)->count();
+        $in_progress = $tasks->where('task_status', 2)->count();
+        $terlambat   = $tasks->filter(function ($t) {
+            return $t->end_at && strtotime($t->end_at) < strtotime(now()) && $t->task_status != 3;
+        })->count();
+
+        // Aktivitas terbaru dari task_timeline - 2 bulan terakhir
+        $dua_bulan_lalu = now()->subMonths(2)->startOfMonth();
+
+        $aktivitas = DB::table('task_timeline')
+            ->join('task', 'task_timeline.task_id', '=', 'task.id')
+            ->select(
+                'task_timeline.id',
+                'task_timeline.timeline',
+                'task_timeline.timeline_status',
+                'task_timeline.created_at',
+                'task_timeline.created_by',
+                'task.task_name',
+                'task.id as task_id'
+            )
+            ->where('task_timeline.created_at', '>=', $dua_bulan_lalu) // filter 2 bulan
+            ->orderBy('task_timeline.created_at', 'desc')
+            ->get()
+            ->map(function ($a) use ($users) {
+                $status_map = [1 => 'menambahkan aktivitas', 2 => 'memperbarui progress', 3 => 'menyelesaikan'];
+                return [
+                    'user_name'  => isset($users[$a->created_by]) ? $users[$a->created_by]->name : 'Unknown',
+                    'aksi'       => $status_map[$a->timeline_status] ?? 'mengupdate',
+                    'task_name'  => $a->task_name,
+                    'task_id'    => $a->task_id,
+                    'timeline'   => $a->timeline,
+                    'created_at' => $a->created_at,
+                    'waktu'      => $this->timeAgo($a->created_at),
+                ];
+            });
+
+        return response()->json([
+            'status' => 'success',
+            'statistik' => [
+                'total'       => $total,
+                'selesai'     => $selesai,
+                'in_progress' => $in_progress,
+                'terlambat'   => $terlambat,
+            ],
+            'aktivitas' => $aktivitas,
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+    }
+}
+
+private function timeAgo($datetime) {
+    $diff = time() - strtotime($datetime);
+    if ($diff < 60)     return $diff . ' detik yang lalu';
+    if ($diff < 3600)   return round($diff / 60) . ' menit yang lalu';
+    if ($diff < 86400)  return round($diff / 3600) . ' jam yang lalu';
+    return round($diff / 86400) . ' hari yang lalu';
+}
+
     public function my_task() {
         $data['title'] = 'My Task';
         return view('proyek/my_task', $data);

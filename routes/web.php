@@ -68,7 +68,10 @@ Route::controller(Api_doc::class)->group(function() {
 //Membuat dokumentasi API
 
 Route::middleware('authenticate')->group(function () {
-    Route::get('/dashboard', [App\Http\Controllers\Admin\TaskController::class, 'dashboard']);
+    Route::prefix('dashboard')->group(function () {
+      Route::get('/', [App\Http\Controllers\Admin\TaskController::class, 'dashboard']);
+      Route::get('/get',  [App\Http\Controllers\Admin\TaskController::class, 'dashboard_get']);
+    });
 
     Route::prefix('Menu/task')->group(function () {
       Route::get('/create_task', [App\Http\Controllers\Admin\TaskController::class, 'create_task']);
