@@ -272,7 +272,7 @@ function generateSubMenuHTML(subMenuItem, menuItem) {
   var count_notif = subMenuItem.total || 0;
   var total_notif = count_notif > 0 ? '<span class="badge badge-info right">' + count_notif + '</span>' : '';
 
-  var url = 'Navigation' + '/' + subMenuItem.class + '/' + subMenuItem.function;
+  var url = 'Menu' + '/' + subMenuItem.class + '/' + subMenuItem.function;
 
   var submenuHTML = '';
   submenuHTML += '<li class="nav-item">';

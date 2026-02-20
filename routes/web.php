@@ -70,11 +70,13 @@ Route::controller(Api_doc::class)->group(function() {
 Route::middleware('authenticate')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\Admin\TaskController::class, 'dashboard']);
 
-    Route::prefix('Navigation/task')->group(function () {
+    Route::prefix('Menu/task')->group(function () {
       Route::get('/create_task', [App\Http\Controllers\Admin\TaskController::class, 'create_task']);
+      Route::post('/save_task', [App\Http\Controllers\Admin\TaskController::class, 'save_task']);
+      Route::get('/edit_task/{id}', [App\Http\Controllers\Admin\TaskController::class, 'edit_task']);
+      Route::post('/update_task', [App\Http\Controllers\Admin\TaskController::class, 'update_task']);
       Route::get('/my_task', [App\Http\Controllers\Admin\TaskController::class, 'my_task']);
       Route::get('/all_task', [App\Http\Controllers\Admin\TaskController::class, 'all_task']);
-      Route::post('/save_task', [App\Http\Controllers\Admin\TaskController::class, 'save_task']);
     });
 
 });

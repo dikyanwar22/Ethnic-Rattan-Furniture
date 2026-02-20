@@ -138,7 +138,7 @@ $(document).ready(function () {
         if (!start_at || !end_at)                 { Swal.fire('Peringatan', 'Tanggal dan deadline wajib diisi!', 'warning'); return; }
 
         $.ajax({
-            url: '{{ url("Navigation/task/save_task") }}',
+            url: '{{ url("Menu/task/save_task") }}',
             method: 'POST',
             data: {
                 _token:      '{{ csrf_token() }}',
@@ -153,7 +153,7 @@ $(document).ready(function () {
             success: function (res) {
                 if (res.status === 'success') {
                     Swal.fire('Berhasil!', 'Task berhasil disimpan!', 'success').then(() => {
-                        window.location.href = '{{ url("Navigation/task/my_task") }}';
+                        window.location.href = '{{ url("Menu/task/my_task") }}';
                     });
                 } else {
                     Swal.fire('Gagal', res.message, 'error');

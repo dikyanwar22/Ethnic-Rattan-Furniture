@@ -13,7 +13,7 @@
         <div class="col-12 d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Semua Tugas</h5>
 
-            <a href="{{ url('Navigation/task/create_task') }}" class="btn btn-primary btn-sm">
+            <a href="{{ url('Menu/task/create_task') }}" class="btn btn-primary btn-sm">
                 <i class="fas fa-plus"></i> Tambah Tugas
             </a>
         </div>
@@ -101,7 +101,7 @@ $(document).ready(function () {
     }
 
     $.ajax({
-        url: '{{ url("Navigation/task/get_task") }}',
+        url: '{{ url("Menu/task/get_task") }}',
         method: 'GET',
         success: function (res) {
             if (res.status !== 'success') return;

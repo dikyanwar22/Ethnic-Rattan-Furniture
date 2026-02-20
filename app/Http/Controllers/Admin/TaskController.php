@@ -35,7 +35,7 @@ class TaskController extends Controller {
           'tasks'  => $tasks,
           'users'  => $users,
         ]);
-        
+
       } catch (\Exception $e) {
         return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
       }
@@ -71,6 +71,44 @@ class TaskController extends Controller {
             ]);
 
             return response()->json(['status' => 'success', 'message' => 'Task berhasil disimpan']);
+
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function edit_task($id) {
+        $data['title'] = 'Edit Task';
+        $data['users'] = DB::table('users')->select('id', 'name')->get();
+        $data['task']  = DB::table('task')->where('id', $id)->first();
+        return view('proyek/my_task_edit', $data);
+    }
+
+    public function update_task(Request $request) {
+        try {
+            $request->validate([
+                'task_id'     => 'required',
+                'task_name'   => 'required',
+                'leader'      => 'required|array',
+                'assign_to'   => 'required|array',
+                'task_status' => 'required',
+                'start_at'    => 'required',
+                'end_at'      => 'required',
+            ]);
+
+            DB::table('task')->where('id', $request->task_id)->update([
+                'task_name'   => $request->task_name,
+                'leader'      => implode(',', $request->leader),
+                'assign_to'   => implode(',', $request->assign_to),
+                'task_status' => $request->task_status,
+                'start_at'    => $request->start_at,
+                'end_at'      => $request->end_at,
+                'description' => $request->description,
+                'updated_at'  => now(),
+                'updated_by'  => Auth::id(),
+            ]);
+
+            return response()->json(['status' => 'success', 'message' => 'Task berhasil diupdate']);
 
         } catch (\Exception $e) {
             return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
