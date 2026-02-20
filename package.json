@@ -16,6 +16,9 @@
         "postcss": "^8.1.14"
     },
     "dependencies": {
+        "@fullcalendar/core": "^6.1.20",
+        "@fullcalendar/daygrid": "^6.1.20",
+        "@fullcalendar/interaction": "^6.1.20",
         "datatables.net": "^2.3.7",
         "datatables.net-bs4": "^2.3.7",
         "select2": "^4.1.0-rc.0"

@@ -95,6 +95,12 @@ Route::middleware('authenticate')->group(function () {
       Route::get('/export_pdf', [App\Http\Controllers\Admin\ReportController::class, 'export_pdf']);
     });
 
+    Route::prefix('Menu/calendar')->group(function () {
+      Route::get('/my_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'index']);
+      Route::get('/create_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'create_schedule']);
+      Route::post('/save_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'save_schedule']);
+    });
+
 });
 
 
