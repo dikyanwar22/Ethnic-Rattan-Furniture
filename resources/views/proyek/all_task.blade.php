@@ -172,7 +172,6 @@ $(document).ready(function () {
         return new Date(dt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
-    // Load semua data
     $.ajax({
         url: '{{ url("Menu/task/all_task_get") }}',
         method: 'GET',
@@ -209,7 +208,6 @@ $(document).ready(function () {
         }
     });
 
-    // Render Tugas Aktif
     function renderAktif() {
         var start     = (cur_page - 1) * per_page;
         var page_data = filtered.slice(start, start + per_page);
