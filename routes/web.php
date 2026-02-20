@@ -101,6 +101,12 @@ Route::middleware('authenticate')->group(function () {
       Route::post('/save_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'save_schedule']);
     });
 
+    Route::prefix('Profile')->group(function () {
+      Route::get('/', [App\Http\Controllers\ProfileController::class, 'index']);
+      Route::post('/update', [App\Http\Controllers\ProfileController::class, 'update']);
+      Route::post('/update-password', [App\Http\Controllers\ProfileController::class, 'updatePassword']);
+    });
+
 });
 
 
