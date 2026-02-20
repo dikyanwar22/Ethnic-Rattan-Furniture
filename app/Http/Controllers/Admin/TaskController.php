@@ -25,6 +25,12 @@ class TaskController extends Controller {
         return view('proyek/my_task', $data);
     }
 
+    public function create_task() {
+        $data['title'] = 'Create Task';
+        $data['users'] = DB::table('users')->select('id', 'name')->get();
+        return view('proyek/my_task_add', $data);
+    }
+
     public function save_task(Request $request) {
         try {
             $request->validate([
@@ -53,11 +59,6 @@ class TaskController extends Controller {
         } catch (\Exception $e) {
             return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
         }
-    }
-
-    public function create_task() {
-        $data['title'] = 'Create Task';
-        return view('proyek/my_task_add', $data);
     }
 
     public function all_task() {

@@ -40,11 +40,9 @@
                             <div class="form-group">
                                 <label>Atasan Task <span class="text-danger">*</span></label>
                                 <select id="leader" multiple data-placeholder="Cari dan pilih atasan..." style="width:100%">
-                                    <option value="1">User 1</option>
-                                    <option value="2">User 2</option>
-                                    <option value="3">User 3</option>
-                                    <option value="4">User 4</option>
-                                    <option value="5">User 5</option>
+                                  @foreach($users as $user)
+                                      <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                  @endforeach
                                 </select>
                             </div>
                         </div>
@@ -52,11 +50,9 @@
                             <div class="form-group">
                                 <label>Anggota Task <span class="text-danger">*</span></label>
                                 <select id="assign_to" multiple data-placeholder="Cari dan pilih anggota..." style="width:100%">
-                                    <option value="1">User 1</option>
-                                    <option value="2">User 2</option>
-                                    <option value="3">User 3</option>
-                                    <option value="4">User 4</option>
-                                    <option value="5">User 5</option>
+                                  @foreach($users as $user)
+                                      <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                  @endforeach
                                 </select>
                             </div>
                         </div>
@@ -157,7 +153,7 @@ $(document).ready(function () {
             success: function (res) {
                 if (res.status === 'success') {
                     Swal.fire('Berhasil!', 'Task berhasil disimpan!', 'success').then(() => {
-                        window.location.href = '{{ url("dashboard") }}';
+                        window.location.href = '{{ url("Navigation/task/my_task") }}';
                     });
                 } else {
                     Swal.fire('Gagal', res.message, 'error');
