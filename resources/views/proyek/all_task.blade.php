@@ -76,10 +76,10 @@
 <div class="card mb-4">
     <div class="card-body">
         <div class="row align-items-center">
-            <div class="col-md-4">
+            <div class="col-md-8">
                 <input type="text" id="filter_search" class="form-control" placeholder="Cari Tugas...">
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <select id="filter_status" class="form-control">
                     <option value="">Semua Status</option>
                     <option value="1">To Do</option>
@@ -87,18 +87,18 @@
                     <option value="3">Selesai</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 mt-3">
                 <select id="filter_assign" class="form-control">
                     <option value="">Semua Anggota</option>
                 </select>
             </div>
-            <div class="col-md-3 mt-2">
+            <div class="col-md-3 mt-3">
                 <input type="date" id="filter_date_from" class="form-control" placeholder="Dari Tanggal">
             </div>
-            <div class="col-md-3 mt-2">
+            <div class="col-md-3 mt-3">
                 <input type="date" id="filter_date_to" class="form-control" placeholder="Sampai Tanggal">
             </div>
-            <div class="col-md-2 text-right">
+            <div class="col-md-3 text-right mt-3">
                 <button id="btn_cari" class="btn btn-primary btn-block">
                     <i class="fa fa-search"></i> Cari
                 </button>
