@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\Controller;
 
 class TaskController extends Controller {
+
     public function __construct() {
         // $this->model = new Modul();
     }
