@@ -25,6 +25,22 @@ class TaskController extends Controller {
         return view('proyek/my_task', $data);
     }
 
+    public function get_task(Request $request) {
+      try {
+        $tasks = DB::table('task')->orderBy('created_at', 'desc')->get();
+        $users = DB::table('users')->select('id', 'name')->get();
+
+        return response()->json([
+          'status' => 'success',
+          'tasks'  => $tasks,
+          'users'  => $users,
+        ]);
+        
+      } catch (\Exception $e) {
+        return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+      }
+    }
+
     public function create_task() {
         $data['title'] = 'Create Task';
         $data['users'] = DB::table('users')->select('id', 'name')->get();

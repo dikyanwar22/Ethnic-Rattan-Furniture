@@ -13,7 +13,7 @@
         <div class="col-12 d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Semua Tugas</h5>
 
-            <a href="#" class="btn btn-primary btn-sm">
+            <a href="{{ url('Navigation/task/create_task') }}" class="btn btn-primary btn-sm">
                 <i class="fas fa-plus"></i> Tambah Tugas
             </a>
         </div>
@@ -60,7 +60,7 @@
     {{-- TASK LIST --}}
     <div class="card">
         <div class="card-body p-0">
-            <table class="table table-hover table-sm mb-0">
+            <table id="task_table" class="table table-hover table-sm mb-0">
                 <thead>
                     <tr>
                         <th width="40">#</th>
@@ -72,92 +72,82 @@
                         <th width="80" class="text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>
-                            <strong>Design Homepage UI</strong><br>
-                            <small class="text-muted">Project: Website Redesign</small>
-                        </td>
-                        <td>Sarah</td>
-                        <td>12 Jan 2026</td>
-                        <td>
-                            <div class="progress progress-xs">
-                                <div class="progress-bar bg-warning" style="width: 60%"></div>
-                            </div>
-                        </td>
-                        <td>
-                            <span class="badge badge-warning">On Progress</span>
-                        </td>
-                        <td class="text-center">
-                            <a href="#" class="text-primary mr-2">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                            <a href="#" class="text-info mr-2">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <a href="#" class="text-danger">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td>
-                            <strong>API Authentication</strong><br>
-                            <small class="text-muted">Project: Mobile App</small>
-                        </td>
-                        <td>Mike</td>
-                        <td>10 Jan 2026</td>
-                        <td>
-                            <div class="progress progress-xs">
-                                <div class="progress-bar bg-success" style="width: 100%"></div>
-                            </div>
-                        </td>
-                        <td>
-                            <span class="badge badge-success">Done</span>
-                        </td>
-                        <td class="text-center">
-                            <a href="#" class="text-primary mr-2">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                            <a href="#" class="text-info mr-2">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <a href="#" class="text-danger">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
-
-                </tbody>
+                <tbody></tbody>
             </table>
         </div>
 
-        {{-- PAGINATION --}}
-        <div class="card-footer bg-white border-0">
-            <ul class="pagination pagination-sm m-0 float-right">
-                <li class="page-item disabled">
-                    <a class="page-link" href="#">«</a>
-                </li>
-                <li class="page-item active">
-                    <a class="page-link" href="#">1</a>
-                </li>
-                <li class="page-item">
-                    <a class="page-link" href="#">2</a>
-                </li>
-                <li class="page-item">
-                    <a class="page-link" href="#">3</a>
-                </li>
-                <li class="page-item">
-                    <a class="page-link" href="#">»</a>
-                </li>
-            </ul>
-        </div>
     </div>
 
 </div>
 </section>
 </div>
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+$(document).ready(function () {
+
+    var users_map    = {};
+    var status_map   = { 1: 'To Do', 2: 'In Progress', 3: 'Done' };
+    var badge_map    = { 1: 'secondary', 2: 'warning', 3: 'success' };
+    var progress_map = { 1: 0, 2: 50, 3: 100 };
+
+    function getNames(ids_string) {
+        if (!ids_string) return '-';
+        return ids_string.split(',').map(function (id) {
+            return users_map[id.trim()] || 'Unknown';
+        }).join(', ');
+    }
+
+    $.ajax({
+        url: '{{ url("Navigation/task/get_task") }}',
+        method: 'GET',
+        success: function (res) {
+            if (res.status !== 'success') return;
+
+            // Build users_map
+            $.each(res.users, function (i, u) {
+                users_map[u.id] = u.name;
+            });
+
+            // Build rows
+            var rows = [];
+            $.each(res.tasks, function (i, t) {
+                var status_label   = status_map[t.task_status]   || '-';
+                var badge_color    = badge_map[t.task_status]    || 'secondary';
+                var progress       = progress_map[t.task_status] || 0;
+                var progress_color = progress == 100 ? 'success' : (progress > 0 ? 'warning' : 'secondary');
+                var end_at         = t.end_at ? new Date(t.end_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+
+                rows.push([
+                    i + 1,
+                    '<strong>' + t.task_name + '</strong><br><small class="text-muted">' + (t.description || '-') + '</small>',
+                    '<small>' + getNames(t.leader) + '</small>',
+                    '<small>' + getNames(t.assign_to) + '</small>',
+                    '<small>' + end_at + '</small>',
+                    '<div class="progress progress-xs"><div class="progress-bar bg-' + progress_color + '" style="width:' + progress + '%"></div></div><small>' + progress + '%</small>',
+                    '<span class="badge badge-' + badge_color + '">' + status_label + '</span>',
+                    '<a href="#" class="text-info"><i class="fas fa-edit"></i></a>'
+                ]);
+            });
+
+            // Init DataTables
+            $('#task_table').DataTable({
+                data: rows,
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json'
+                },
+                columnDefs: [
+                    { orderable: false, targets: [5, 6, 7] }
+                ],
+                order: [[0, 'asc']],
+                pageLength: 10,
+            });
+        }
+    });
+
+});
+</script>
+
 @endsection
