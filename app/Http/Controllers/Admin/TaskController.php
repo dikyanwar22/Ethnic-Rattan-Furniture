@@ -189,10 +189,16 @@ private function timeAgo($datetime) {
     }
 
     public function all_task_get(Request $request) {
-        try {
-            $user_id = Auth::id();
+    try {
+        $user_id = Auth::id();
 
-            $tasks = DB::table('task')->get();
+            $date_from = $request->get('date_from', now()->subMonth()->startOfMonth()->format('Y-m-d'));
+            $date_to   = $request->get('date_to',   now()->endOfMonth()->format('Y-m-d'));
+
+            $tasks = DB::table('task')
+                ->whereBetween('created_at', [$date_from . ' 00:00:00', $date_to . ' 23:59:59'])
+                ->get();
+
             $users = DB::table('users')->select('id', 'name')->get()->keyBy('id');
 
             // Statistik

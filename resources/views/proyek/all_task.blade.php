@@ -92,6 +92,12 @@
                     <option value="">Semua Anggota</option>
                 </select>
             </div>
+            <div class="col-md-3 mt-2">
+                <input type="date" id="filter_date_from" class="form-control" placeholder="Dari Tanggal">
+            </div>
+            <div class="col-md-3 mt-2">
+                <input type="date" id="filter_date_to" class="form-control" placeholder="Sampai Tanggal">
+            </div>
             <div class="col-md-2 text-right">
                 <button id="btn_cari" class="btn btn-primary btn-block">
                     <i class="fa fa-search"></i> Cari
@@ -172,9 +178,22 @@ $(document).ready(function () {
         return new Date(dt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
+    var today     = new Date();
+    var tglTo     = today.toISOString().split('T')[0];
+
+    var lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+    var tglFrom   = lastMonth.toISOString().split('T')[0];
+
+    $('#filter_date_from').val(tglFrom);
+    $('#filter_date_to').val(tglTo);
+
     $.ajax({
         url: '{{ url("Menu/task/all_task_get") }}',
         method: 'GET',
+        data: {
+          date_from: $('#filter_date_from').val(),
+          date_to:   $('#filter_date_to').val()
+        },
         success: function (res) {
             if (res.status !== 'success') return;
 
@@ -317,21 +336,56 @@ $(document).ready(function () {
 
     // Event filter
     $('#btn_cari').on('click', function () {
-        var search = $('#filter_search').val().toLowerCase();
-        var status = $('#filter_status').val();
-        var assign = $('#filter_assign').val();
+      var search  = $('#filter_search').val().toLowerCase();
+      var status  = $('#filter_status').val();
+      var assign  = $('#filter_assign').val();
+      var newFrom = $('#filter_date_from').val();
+      var newTo   = $('#filter_date_to').val();
 
-        filtered = all_aktif.filter(function (t) {
-            var match_search = !search || t.task_name.toLowerCase().includes(search);
-            var match_status = !status || t.task_status == status;
-            var match_assign = !assign || t.assign_to.split(',').map(function(x){ return x.trim(); }).includes(assign);
-            return match_search && match_status && match_assign;
-        });
+      // Selalu reload dari server jika date berubah
+      if (newFrom !== tglFrom || newTo !== tglTo) {
+          tglFrom = newFrom;
+          tglTo   = newTo;
 
-        cur_page = 1;
-        renderAktif();
-        renderPagination();
-    });
+          $.ajax({
+              url: '{{ url("Menu/task/all_task_get") }}',
+              method: 'GET',
+              data: { date_from: tglFrom, date_to: tglTo },
+              success: function (res) {
+                  if (res.status !== 'success') return;
+
+                  all_aktif = res.tugas_aktif;
+
+                  $('#stat_total').text(res.statistik.total);
+                  $('#stat_selesai').text(res.statistik.selesai);
+                  $('#stat_progress').text(res.statistik.in_progress);
+                  $('#stat_terlambat').text(res.statistik.terlambat);
+
+                  renderTugasSaya(res.tugas_saya);
+                  applyFilter(search, status, assign);
+              },
+              error: function () {
+                  $('#tugas_aktif_list').html('<div class="col-12 text-center text-danger">Gagal memuat data</div>');
+              }
+          });
+          return;
+      }
+
+      applyFilter(search, status, assign);
+  });
+
+  function applyFilter(search, status, assign) {
+      filtered = all_aktif.filter(function (t) {
+          var match_search = !search || t.task_name.toLowerCase().includes(search);
+          var match_status = !status || t.task_status == status;
+          var match_assign = !assign || t.assign_to.split(',').map(function(x){ return x.trim(); }).includes(assign);
+          return match_search && match_status && match_assign;
+      });
+
+      cur_page = 1;
+      renderAktif();
+      renderPagination();
+  }
 
 });
 </script>
