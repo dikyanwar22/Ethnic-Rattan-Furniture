@@ -103,6 +103,15 @@ Route::middleware('authenticate')->group(function () {
       Route::post('/save_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'save_schedule']);
     });
 
+    Route::prefix('Menu/team')->group(function () {
+      Route::get('/employee',          [App\Http\Controllers\Admin\UserController::class, 'index']);
+      Route::get('/employee/data',     [App\Http\Controllers\Admin\UserController::class, 'getData']);
+      Route::get('/store',             [App\Http\Controllers\Admin\UserController::class, 'create']);
+      Route::post('/store',            [App\Http\Controllers\Admin\UserController::class, 'store']);
+      Route::get('/edit/{id}',         [App\Http\Controllers\Admin\UserController::class, 'edit']);
+      Route::post('/update/{id}',        [App\Http\Controllers\Admin\UserController::class, 'update']);
+    });
+
     Route::prefix('Profile')->group(function () {
       Route::get('/', [App\Http\Controllers\ProfileController::class, 'index']);
       Route::post('/update', [App\Http\Controllers\ProfileController::class, 'update']);
