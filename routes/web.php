@@ -104,12 +104,20 @@ Route::middleware('authenticate')->group(function () {
     });
 
     Route::prefix('Menu/team')->group(function () {
-      Route::get('/employee',          [App\Http\Controllers\Admin\UserController::class, 'index']);
-      Route::get('/employee/data',     [App\Http\Controllers\Admin\UserController::class, 'getData']);
-      Route::get('/store',             [App\Http\Controllers\Admin\UserController::class, 'create']);
-      Route::post('/store',            [App\Http\Controllers\Admin\UserController::class, 'store']);
-      Route::get('/edit/{id}',         [App\Http\Controllers\Admin\UserController::class, 'edit']);
-      Route::post('/update/{id}',        [App\Http\Controllers\Admin\UserController::class, 'update']);
+      Route::get('/employee', [App\Http\Controllers\Admin\UserController::class, 'index']);
+      Route::get('/employee/data', [App\Http\Controllers\Admin\UserController::class, 'getData']);
+      Route::get('/store', [App\Http\Controllers\Admin\UserController::class, 'create']);
+      Route::post('/store', [App\Http\Controllers\Admin\UserController::class, 'store']);
+      Route::get('/edit/{id}', [App\Http\Controllers\Admin\UserController::class, 'edit']);
+      Route::post('/update/{id}', [App\Http\Controllers\Admin\UserController::class, 'update']);
+    });
+
+    Route::prefix('Menu/team')->group(function () {
+      Route::get('/role',          [App\Http\Controllers\Admin\LevelController::class, 'index']);
+      Route::get('/role/data',     [App\Http\Controllers\Admin\LevelController::class, 'getData']);
+      Route::post('/role/store',   [App\Http\Controllers\Admin\LevelController::class, 'store']);
+      Route::post('/role/update/{id}', [App\Http\Controllers\Admin\LevelController::class, 'update']);
+      Route::post('/role/delete/{id}', [App\Http\Controllers\Admin\LevelController::class, 'destroy']);
     });
 
     Route::prefix('Profile')->group(function () {
