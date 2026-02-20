@@ -128,14 +128,6 @@ Route::middleware('authenticate')->group(function () {
 
 });
 
-
-
-
-
-
-
-
-
 //ex daftar akun
 Route::get('/register', [App\Http\Controllers\Auth\RegisterController::class, 'index']);
 Route::post('/register_action', [App\Http\Controllers\Auth\RegisterController::class, 'register']);
