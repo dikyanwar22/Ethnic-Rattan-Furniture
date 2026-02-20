@@ -193,7 +193,7 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label>Upload File <small class="text-muted">(opsional)</small></label>
-                            <input type="file" id="tl_file" class="form-control-file">
+                            <input type="file" id="tl_file" class="form-control">
                             <small class="text-muted">Format: pdf, jpg, png, docx, xlsx. Maks 10MB</small>
                         </div>
                     </div>
