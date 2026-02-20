@@ -80,10 +80,16 @@ Route::middleware('authenticate')->group(function () {
       Route::get('/all_task_get', [App\Http\Controllers\Admin\TaskController::class, 'all_task_get']);
       Route::get('/all_task_detail/{id}', [App\Http\Controllers\Admin\TaskController::class, 'all_task_detail']);
       Route::get('/task_detail_get/{id}', [App\Http\Controllers\Admin\TaskController::class, 'task_detail_get']);
+      Route::post('/save_timeline', [App\Http\Controllers\Admin\TaskController::class, 'save_timeline']);
+      Route::post('/upload_file', [App\Http\Controllers\Admin\TaskController::class, 'upload_file']);
+    });
 
-      Route::post('/save_timeline',        [App\Http\Controllers\Admin\TaskController::class, 'save_timeline']);
-      Route::post('/upload_file',          [App\Http\Controllers\Admin\TaskController::class, 'upload_file']);
-
+    Route::prefix('report')->group(function () {
+      Route::get('/', [App\Http\Controllers\Admin\ReportController::class, 'index']);
+      Route::get('/get_data', [App\Http\Controllers\Admin\ReportController::class, 'get_data']);
+      Route::get('/get_filter', [App\Http\Controllers\Admin\ReportController::class, 'get_filter']);
+      Route::get('/export_excel', [App\Http\Controllers\Admin\ReportController::class, 'export_excel']);
+      Route::get('/export_pdf', [App\Http\Controllers\Admin\ReportController::class, 'export_pdf']);
     });
 
 });
