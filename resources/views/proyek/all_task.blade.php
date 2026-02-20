@@ -174,7 +174,7 @@ $(document).ready(function () {
 
     // Load semua data
     $.ajax({
-        url: '{{ url("Menu/task/get_dashboard_data") }}',
+        url: '{{ url("Menu/task/all_task_get") }}',
         method: 'GET',
         success: function (res) {
             if (res.status !== 'success') return;

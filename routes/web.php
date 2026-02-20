@@ -77,9 +77,7 @@ Route::middleware('authenticate')->group(function () {
       Route::post('/update_task', [App\Http\Controllers\Admin\TaskController::class, 'update_task']);
       Route::get('/my_task', [App\Http\Controllers\Admin\TaskController::class, 'my_task']);
       Route::get('/all_task', [App\Http\Controllers\Admin\TaskController::class, 'all_task']);
-
-
-      Route::get('/get_dashboard_data', [App\Http\Controllers\Admin\TaskController::class, 'get_dashboard_data']);
+      Route::get('/all_task_get', [App\Http\Controllers\Admin\TaskController::class, 'all_task_get']);
 
     });
 

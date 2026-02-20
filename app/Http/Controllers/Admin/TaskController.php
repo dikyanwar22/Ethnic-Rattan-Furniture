@@ -120,7 +120,7 @@ class TaskController extends Controller {
         return view('proyek/all_task', $data);
     }
 
-    public function get_dashboard_data(Request $request) {
+    public function all_task_get(Request $request) {
         try {
             $user_id = Auth::id();
 
