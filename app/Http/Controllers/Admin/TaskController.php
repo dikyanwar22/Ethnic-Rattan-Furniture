@@ -104,10 +104,12 @@ private function timeAgo($datetime) {
             })
             ->orderBy('created_at', 'desc')
             ->get();
+        $users = DB::table('users')->select('id', 'name')->get();
 
         return response()->json([
             'status' => 'success',
-            'tasks'  => $tasks
+            'tasks'  => $tasks,
+            'users'  => $users,
         ]);
 
     } catch (\Exception $e) {
