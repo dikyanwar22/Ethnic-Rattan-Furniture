@@ -82,37 +82,48 @@
     </div>
 
     {{-- FILTER --}}
-    <div class="card mb-3" style="border-radius:8px;">
-        <div class="card-body py-2">
-            <div class="row align-items-center">
-                <div class="col-md-5 mb-2 mb-md-0">
-                    <div class="input-group input-group-sm">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text bg-white border-right-0">
-                                <i class="fas fa-search text-muted"></i>
-                            </span>
-                        </div>
-                        <input type="text" id="filter_search"
-                               class="form-control form-control-sm border-left-0"
-                               placeholder="Cari task...">
+<div class="card mb-3" style="border-radius:8px;">
+    <div class="card-body py-2">
+        <div class="row align-items-center">
+            <div class="col-md-4 mb-2 mb-md-0">
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text bg-white border-right-0">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
                     </div>
-                </div>
-                <div class="col-md-4 mb-2 mb-md-0">
-                    <select id="filter_status" class="form-control form-control-sm">
-                        <option value="">Semua Status</option>
-                        <option value="1">To Do</option>
-                        <option value="2">In Progress</option>
-                        <option value="3">Done</option>
-                    </select>
-                </div>
-                <div class="col-md-3">
-                    <button id="btn_reset_filter" class="btn btn-secondary btn-sm btn-block">
-                        <i class="fas fa-undo"></i> Reset
-                    </button>
+                    <input type="text" id="filter_search"
+                           class="form-control form-control-sm border-left-0"
+                           placeholder="Cari task...">
                 </div>
             </div>
+            <div class="col-md-2 mb-2 mb-md-0">
+                <select id="filter_status" class="form-control form-control-sm">
+                    <option value="">Semua Status</option>
+                    <option value="1">To Do</option>
+                    <option value="2">In Progress</option>
+                    <option value="3">Done</option>
+                </select>
+            </div>
+            <div class="col-md-2 mb-2 mb-md-0">
+                <input type="date" id="filter_date_from" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2 mb-2 mb-md-0">
+                <input type="date" id="filter_date_to" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2">
+    <div class="input-group input-group-sm">
+        <button id="btn_cari" class="btn btn-primary btn-sm flex-fill">
+            <i class="fas fa-search mr-1"></i> Cari
+        </button>
+        <button id="btn_reset_filter" class="btn btn-secondary btn-sm ml-1" title="Reset" style="width:36px;">
+            <i class="fas fa-undo"></i>
+        </button>
+    </div>
+</div>
         </div>
     </div>
+</div>
 
     {{-- TASK LIST --}}
     <div class="card shadow-sm">
@@ -153,6 +164,15 @@ $(document).ready(function () {
     var status_map   = { 1: 'To Do', 2: 'In Progress', 3: 'Done' };
     var badge_map    = { 1: 'secondary', 2: 'warning', 3: 'success' };
     var progress_map = { 1: 0, 2: 50, 3: 100 };
+
+    // Set default date: bulan kemarin s/d akhir bulan ini
+    var today     = new Date();
+    var tglTo     = today.toISOString().split('T')[0];
+    var lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+    var tglFrom   = lastMonth.toISOString().split('T')[0];
+
+    $('#filter_date_from').val(tglFrom);
+    $('#filter_date_to').val(tglTo);
 
     function getNames(ids_string) {
         if (!ids_string) return '-';
@@ -206,15 +226,12 @@ $(document).ready(function () {
             language: {
                 info:      'Menampilkan _START_ - _END_ dari _TOTAL_ tugas',
                 infoEmpty: 'Tidak ada data',
-                paginate: {
-                    previous: '&laquo;',
-                    next:     '&raquo;'
-                }
+                paginate: { previous: '&laquo;', next: '&raquo;' }
             },
         });
     }
 
-    function applyFilter() {
+    function applyFilterLocal() {
         var search = $('#filter_search').val().toLowerCase();
         var status = $('#filter_status').val();
 
@@ -227,33 +244,63 @@ $(document).ready(function () {
         initTable(buildRows(filtered));
     }
 
-    // Load data
-    $.ajax({
-        url: '{{ url("Menu/task/get_task") }}',
-        method: 'GET',
-        success: function (res) {
-            if (res.status !== 'success') return;
+    // Load data dari server
+    function loadData(date_from, date_to) {
+        $.ajax({
+            url: '{{ url("Menu/task/get_task") }}',
+            method: 'GET',
+            data: { date_from: date_from, date_to: date_to },
+            success: function (res) {
+                if (res.status !== 'success') return;
 
-            $.each(res.users, function (i, u) {
-                users_map[u.id] = u.name;
-            });
+                users_map = {};
+                $.each(res.users, function (i, u) {
+                    users_map[u.id] = u.name;
+                });
 
-            all_tasks = res.tasks;
-            initTable(buildRows(all_tasks));
-        },
-        error: function (xhr) {
-            console.error('Error:', xhr.responseText);
-        }
+                all_tasks = res.tasks;
+
+                // Reset filter lokal saat reload dari server
+                $('#filter_search').val('');
+                $('#filter_status').val('');
+
+                initTable(buildRows(all_tasks));
+            },
+            error: function (xhr) {
+                console.error('Error:', xhr.responseText);
+            }
+        });
+    }
+
+    // Load awal dengan default date
+    loadData(tglFrom, tglTo);
+
+    // Filter lokal (search & status) — realtime
+    $('#filter_search').on('keyup', function () { applyFilterLocal(); });
+    $('#filter_status').on('change', function () { applyFilterLocal(); });
+
+    // Tombol Cari — reload dari server dengan date baru
+    $('#btn_cari').on('click', function () {
+        var newFrom = $('#filter_date_from').val();
+        var newTo   = $('#filter_date_to').val();
+        tglFrom = newFrom;
+        tglTo   = newTo;
+        loadData(tglFrom, tglTo);
     });
 
-    // Filter events
-    $('#filter_search').on('keyup', function () { applyFilter(); });
-    $('#filter_status').on('change', function () { applyFilter(); });
-
+    // Tombol Reset — kembalikan ke default
     $('#btn_reset_filter').on('click', function () {
+        var today     = new Date();
+        tglTo         = today.toISOString().split('T')[0];
+        var lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+        tglFrom       = lastMonth.toISOString().split('T')[0];
+
+        $('#filter_date_from').val(tglFrom);
+        $('#filter_date_to').val(tglTo);
         $('#filter_search').val('');
         $('#filter_status').val('');
-        initTable(buildRows(all_tasks));
+
+        loadData(tglFrom, tglTo);
     });
 
 });
