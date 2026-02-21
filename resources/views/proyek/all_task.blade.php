@@ -1,5 +1,19 @@
 @extends('layout.default')
-
+<link rel="stylesheet" href="{{ asset('css/select2.min.css') }}">
+<style type="text/css">
+    .select2-results__option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .select2-selection--single {
+        height: 38px !important;
+        padding: 6px 12px !important;
+    }
+    .select2-selection__rendered {
+        line-height: 26px !important;
+    }
+</style>
 @section('content')
 <div class="content-wrapper">
 @include('layout.breadcrumb')
@@ -88,14 +102,14 @@
                 </select>
             </div>
             <div class="col-md-3">
-                <select id="filter_leader" class="form-control">
-                    <option value="">Semua Atasan</option>
-                </select>
+              <select id="filter_leader" data-placeholder="Semua Atasan" style="width:100%">
+                  <option value="">Semua Atasan</option>
+              </select>
             </div>
             <div class="col-md-3 mt-3">
-                <select id="filter_assign" class="form-control">
-                    <option value="">Semua Anggota</option>
-                </select>
+              <select id="filter_assign" data-placeholder="Semua Anggota" style="width:100%">
+                  <option value="">Semua Anggota</option>
+              </select>
             </div>
             <div class="col-md-3 mt-3">
                 <input type="date" id="filter_date_from" class="form-control" placeholder="Dari Tanggal">
@@ -157,6 +171,7 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/select2.min.js') }}"></script>
 <script>
 $(document).ready(function () {
 
@@ -213,11 +228,18 @@ $(document).ready(function () {
             $('#stat_progress').text(res.statistik.in_progress);
             $('#stat_terlambat').text(res.statistik.terlambat);
 
-            // Populate filter anggota
+            // UBAH BAGIAN INI: Populate filter anggota dan atasan dengan Select2
             $.each(res.users, function (id, u) {
                 $('#filter_assign').append('<option value="' + id + '">' + u.name + '</option>');
                 $('#filter_leader').append('<option value="' + id + '">' + u.name + '</option>');
             });
+
+            // Initialize Select2 SETELAH populate data
+            $('#filter_assign, #filter_leader').select2({
+                allowClear: true,
+                width: '100%'
+            });
+            // END UBAH
 
             // Tugas Aktif
             all_aktif = res.tugas_aktif;
@@ -278,7 +300,6 @@ $(document).ready(function () {
         $('#tugas_aktif_list').html(html);
     }
 
-    // Render Tugas Saya
     function renderTugasSaya(tasks) {
         if (tasks.length === 0) {
             $('#tugas_saya_list').html('<p class="text-center text-muted">Tidak ada tugas hari ini</p>');
@@ -310,7 +331,6 @@ $(document).ready(function () {
         $('#tugas_saya_list').html(html);
     }
 
-    // Render Pagination
     function renderPagination() {
         var total_page = Math.ceil(filtered.length / per_page);
         var html = '';
@@ -329,7 +349,6 @@ $(document).ready(function () {
         $('#pagination_aktif').html(html);
     }
 
-    // Event pagination
     $(document).on('click', '#pagination_aktif .page-link', function (e) {
         e.preventDefault();
         var page       = parseInt($(this).data('page'));
@@ -340,59 +359,57 @@ $(document).ready(function () {
         renderPagination();
     });
 
-    // Event filter - TAMBAHKAN PARAMETER leader
-  $('#btn_cari').on('click', function () {
-    var search  = $('#filter_search').val().toLowerCase();
-    var status  = $('#filter_status').val();
-    var assign  = $('#filter_assign').val();
-    var leader  = $('#filter_leader').val(); // TAMBAHAN INI
-    var newFrom = $('#filter_date_from').val();
-    var newTo   = $('#filter_date_to').val();
+    $('#btn_cari').on('click', function () {
+      var search  = $('#filter_search').val().toLowerCase();
+      var status  = $('#filter_status').val();
+      var assign  = $('#filter_assign').val();
+      var leader  = $('#filter_leader').val();
+      var newFrom = $('#filter_date_from').val();
+      var newTo   = $('#filter_date_to').val();
 
-    // Selalu reload dari server jika date berubah
-    if (newFrom !== tglFrom || newTo !== tglTo) {
-        tglFrom = newFrom;
-        tglTo   = newTo;
+      if (newFrom !== tglFrom || newTo !== tglTo) {
+          tglFrom = newFrom;
+          tglTo   = newTo;
 
-        $.ajax({
-            url: '{{ url("Menu/task/all_task_get") }}',
-            method: 'GET',
-            data: { date_from: tglFrom, date_to: tglTo },
-            success: function (res) {
-                if (res.status !== 'success') return;
+          $.ajax({
+              url: '{{ url("Menu/task/all_task_get") }}',
+              method: 'GET',
+              data: { date_from: tglFrom, date_to: tglTo },
+              success: function (res) {
+                  if (res.status !== 'success') return;
 
-                all_aktif = res.tugas_aktif;
+                  all_aktif = res.tugas_aktif;
 
-                $('#stat_total').text(res.statistik.total);
-                $('#stat_selesai').text(res.statistik.selesai);
-                $('#stat_progress').text(res.statistik.in_progress);
-                $('#stat_terlambat').text(res.statistik.terlambat);
+                  $('#stat_total').text(res.statistik.total);
+                  $('#stat_selesai').text(res.statistik.selesai);
+                  $('#stat_progress').text(res.statistik.in_progress);
+                  $('#stat_terlambat').text(res.statistik.terlambat);
 
-                renderTugasSaya(res.tugas_saya);
-                applyFilter(search, status, assign, leader); // TAMBAHAN PARAMETER leader
-            },
-            error: function () {
-                $('#tugas_aktif_list').html('<div class="col-12 text-center text-danger">Gagal memuat data</div>');
-            }
-        });
-        return;
-    }
+                  renderTugasSaya(res.tugas_saya);
+                  applyFilter(search, status, assign, leader);
+              },
+              error: function () {
+                  $('#tugas_aktif_list').html('<div class="col-12 text-center text-danger">Gagal memuat data</div>');
+              }
+          });
+          return;
+      }
 
-    applyFilter(search, status, assign, leader); // TAMBAHAN PARAMETER leader
+      applyFilter(search, status, assign, leader);
   });
 
-  function applyFilter(search, status, assign, leader) { // TAMBAHAN PARAMETER leader
-    filtered = all_aktif.filter(function (t) {
-        var match_search = !search || t.task_name.toLowerCase().includes(search);
-        var match_status = !status || t.task_status == status;
-        var match_assign = !assign || t.assign_to.split(',').map(function(x){ return x.trim(); }).includes(assign);
-        var match_leader = !leader || t.leader.split(',').map(function(x){ return x.trim(); }).includes(leader); // TAMBAHAN INI
-        return match_search && match_status && match_assign && match_leader; // TAMBAHAN && match_leader
-    });
+  function applyFilter(search, status, assign, leader) {
+      filtered = all_aktif.filter(function (t) {
+          var match_search = !search || t.task_name.toLowerCase().includes(search);
+          var match_status = !status || t.task_status == status;
+          var match_assign = !assign || t.assign_to.split(',').map(function(x){ return x.trim(); }).includes(assign);
+          var match_leader = !leader || t.leader.split(',').map(function(x){ return x.trim(); }).includes(leader);
+          return match_search && match_status && match_assign && match_leader;
+      });
 
-    cur_page = 1;
-    renderAktif();
-    renderPagination();
+      cur_page = 1;
+      renderAktif();
+      renderPagination();
   }
 
 });
