@@ -85,7 +85,7 @@
     <div class="card mb-3" style="border-radius:8px;">
         <div class="card-body py-2">
             <div class="row align-items-center">
-                <div class="col-md-4 mb-2 mb-md-0">
+                <div class="col-md-5 mb-2 mb-md-0">
                     <div class="input-group input-group-sm">
                         <div class="input-group-prepend">
                             <span class="input-group-text bg-white border-right-0">
@@ -97,7 +97,7 @@
                                placeholder="Cari task...">
                     </div>
                 </div>
-                <div class="col-md-3 mb-2 mb-md-0">
+                <div class="col-md-4 mb-2 mb-md-0">
                     <select id="filter_status" class="form-control form-control-sm">
                         <option value="">Semua Status</option>
                         <option value="1">To Do</option>
@@ -105,12 +105,7 @@
                         <option value="3">Done</option>
                     </select>
                 </div>
-                <div class="col-md-3 mb-2 mb-md-0">
-                    <select id="filter_assign" class="form-control form-control-sm">
-                        <option value="">Semua Anggota</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
+                <div class="col-md-3">
                     <button id="btn_reset_filter" class="btn btn-secondary btn-sm btn-block">
                         <i class="fas fa-undo"></i> Reset
                     </button>
@@ -222,13 +217,11 @@ $(document).ready(function () {
     function applyFilter() {
         var search = $('#filter_search').val().toLowerCase();
         var status = $('#filter_status').val();
-        var assign = $('#filter_assign').val();
 
         var filtered = all_tasks.filter(function (t) {
             var match_search = !search || t.task_name.toLowerCase().includes(search) || (t.description && t.description.toLowerCase().includes(search));
             var match_status = !status || t.task_status == status;
-            var match_assign = !assign || t.assign_to.split(',').map(function(x){ return x.trim(); }).includes(assign);
-            return match_search && match_status && match_assign;
+            return match_search && match_status;
         });
 
         initTable(buildRows(filtered));
@@ -243,7 +236,6 @@ $(document).ready(function () {
 
             $.each(res.users, function (i, u) {
                 users_map[u.id] = u.name;
-                $('#filter_assign').append('<option value="' + u.id + '">' + u.name + '</option>');
             });
 
             all_tasks = res.tasks;
@@ -257,12 +249,10 @@ $(document).ready(function () {
     // Filter events
     $('#filter_search').on('keyup', function () { applyFilter(); });
     $('#filter_status').on('change', function () { applyFilter(); });
-    $('#filter_assign').on('change', function () { applyFilter(); });
 
     $('#btn_reset_filter').on('click', function () {
         $('#filter_search').val('');
         $('#filter_status').val('');
-        $('#filter_assign').val('');
         initTable(buildRows(all_tasks));
     });
 

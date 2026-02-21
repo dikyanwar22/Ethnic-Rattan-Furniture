@@ -94,20 +94,26 @@ private function timeAgo($datetime) {
     }
 
     public function get_task(Request $request) {
-      try {
-        $tasks = DB::table('task')->orderBy('created_at', 'desc')->get();
-        $users = DB::table('users')->select('id', 'name')->get();
+    try {
+        $user_id = Auth::id();
+
+        $tasks = DB::table('task')
+            ->where(function ($q) use ($user_id) {
+                $q->whereRaw('FIND_IN_SET(?, leader)', [$user_id])
+                  ->orWhereRaw('FIND_IN_SET(?, assign_to)', [$user_id]);
+            })
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return response()->json([
-          'status' => 'success',
-          'tasks'  => $tasks,
-          'users'  => $users,
+            'status' => 'success',
+            'tasks'  => $tasks
         ]);
 
-      } catch (\Exception $e) {
+    } catch (\Exception $e) {
         return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
-      }
     }
+}
 
     public function create_task() {
         $data['title'] = 'Create Task';
