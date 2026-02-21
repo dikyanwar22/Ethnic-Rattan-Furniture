@@ -1,5 +1,76 @@
 @extends('layout.default')
 
+<style type="text/css">
+    /* Scroll untuk tab Ringkasan */
+    #overview {
+        max-height: 550px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Scroll untuk tab Timeline */
+    #timeline {
+        max-height: 600px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Scroll untuk tab Tim */
+    #team {
+        max-height: 600px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Scroll untuk tab File */
+    #files {
+        max-height: 600px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar - Webkit browsers (Chrome, Safari, Edge) */
+    #overview::-webkit-scrollbar,
+    #timeline::-webkit-scrollbar,
+    #team::-webkit-scrollbar,
+    #files::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    #overview::-webkit-scrollbar-track,
+    #timeline::-webkit-scrollbar-track,
+    #team::-webkit-scrollbar-track,
+    #files::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    #overview::-webkit-scrollbar-thumb,
+    #timeline::-webkit-scrollbar-thumb,
+    #team::-webkit-scrollbar-thumb,
+    #files::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+
+    #overview::-webkit-scrollbar-thumb:hover,
+    #timeline::-webkit-scrollbar-thumb:hover,
+    #team::-webkit-scrollbar-thumb:hover,
+    #files::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+    /* Firefox */
+    #overview,
+    #timeline,
+    #team,
+    #files {
+        scrollbar-width: thin;
+        scrollbar-color: #888 #f1f1f1;
+        scroll-behavior: smooth;
+    }
+</style>
+
 @section('content')
 <div class="content-wrapper">
 @include('layout.breadcrumb')
