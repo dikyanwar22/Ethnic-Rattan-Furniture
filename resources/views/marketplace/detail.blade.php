@@ -192,7 +192,7 @@
 <body style="padding-bottom: 70px;">
     <!-- Top Navbar -->
     <div class="top-navbar">
-        <a href="#" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <a href="#" onclick="window.history.back()" class="back-btn"><i class="fas fa-arrow-left"></i></a>
         <span class="title">Detail Produk</span>
         <div class="icon-container">
             <div style="position: relative; color: white;">

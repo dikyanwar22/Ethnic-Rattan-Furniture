@@ -78,54 +78,31 @@ Route::prefix('endpoint')->group(function () {
 Route::middleware('authenticate')->group(function () {
 
     Route::prefix('dashboard')->group(function () {
-      Route::get('/', [App\Http\Controllers\Admin\TaskController::class, 'dashboard']);
-      Route::get('/get',  [App\Http\Controllers\Admin\TaskController::class, 'dashboard_get']);
+      Route::get('/', [App\Http\Controllers\Admin\ProductController::class, 'dashboard']);
+      Route::get('/get',  [App\Http\Controllers\Admin\ProductController::class, 'dashboard_get']);
     });
-
-    Route::prefix('Menu/task')->group(function () {
-      Route::get('/create_task', [App\Http\Controllers\Admin\TaskController::class, 'create_task']);
-      Route::get('/get_task', [App\Http\Controllers\Admin\TaskController::class, 'get_task']);
-      Route::post('/save_task', [App\Http\Controllers\Admin\TaskController::class, 'save_task']);
-      Route::get('/edit_task/{id}', [App\Http\Controllers\Admin\TaskController::class, 'edit_task']);
-      Route::post('/update_task', [App\Http\Controllers\Admin\TaskController::class, 'update_task']);
-      Route::get('/my_task', [App\Http\Controllers\Admin\TaskController::class, 'my_task']);
-      Route::get('/all_task', [App\Http\Controllers\Admin\TaskController::class, 'all_task']);
-      Route::get('/all_task_get', [App\Http\Controllers\Admin\TaskController::class, 'all_task_get']);
-      Route::get('/all_task_detail/{id}', [App\Http\Controllers\Admin\TaskController::class, 'all_task_detail']);
-      Route::get('/task_detail_get/{id}', [App\Http\Controllers\Admin\TaskController::class, 'task_detail_get']);
-      Route::post('/save_timeline', [App\Http\Controllers\Admin\TaskController::class, 'save_timeline']);
-      Route::post('/upload_file', [App\Http\Controllers\Admin\TaskController::class, 'upload_file']);
-    });
-
-    Route::prefix('report')->group(function () {
-      Route::get('/', [App\Http\Controllers\Admin\ReportController::class, 'index']);
-      Route::get('/get_data', [App\Http\Controllers\Admin\ReportController::class, 'get_data']);
-      Route::get('/get_filter', [App\Http\Controllers\Admin\ReportController::class, 'get_filter']);
-      Route::get('/export_excel', [App\Http\Controllers\Admin\ReportController::class, 'export_excel']);
-      Route::get('/export_pdf', [App\Http\Controllers\Admin\ReportController::class, 'export_pdf']);
-    });
-
-    Route::prefix('Menu/calendar')->group(function () {
-      Route::get('/my_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'index']);
-      Route::get('/create_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'create_schedule']);
-      Route::post('/save_schedule', [App\Http\Controllers\Admin\CalendarController::class, 'save_schedule']);
-    });
-
-    Route::prefix('Menu/team')->group(function () {
-      Route::get('/employee', [App\Http\Controllers\Admin\UserController::class, 'index']);
-      Route::get('/employee/data', [App\Http\Controllers\Admin\UserController::class, 'getData']);
-      Route::get('/store', [App\Http\Controllers\Admin\UserController::class, 'create']);
-      Route::post('/store', [App\Http\Controllers\Admin\UserController::class, 'store']);
-      Route::get('/edit/{id}', [App\Http\Controllers\Admin\UserController::class, 'edit']);
-      Route::post('/update/{id}', [App\Http\Controllers\Admin\UserController::class, 'update']);
-    });
-
-    Route::prefix('Menu/team')->group(function () {
-      Route::get('/role',          [App\Http\Controllers\Admin\LevelController::class, 'index']);
-      Route::get('/role/data',     [App\Http\Controllers\Admin\LevelController::class, 'getData']);
-      Route::post('/role/store',   [App\Http\Controllers\Admin\LevelController::class, 'store']);
-      Route::post('/role/update/{id}', [App\Http\Controllers\Admin\LevelController::class, 'update']);
-      Route::post('/role/delete/{id}', [App\Http\Controllers\Admin\LevelController::class, 'destroy']);
+    
+    Route::prefix('Menu/product')->group(function () {
+    
+        // ===== CATEGORY (modal) =====
+        Route::get('category',                [App\Http\Controllers\Admin\ProductController::class, 'category']);
+        Route::get('category/data',           [App\Http\Controllers\Admin\ProductController::class, 'categoryData']);
+        Route::post('category/store',         [App\Http\Controllers\Admin\ProductController::class, 'categoryStore']);
+        Route::post('category/update/{id}',   [App\Http\Controllers\Admin\ProductController::class, 'categoryUpdate']);
+        Route::delete('category/delete/{id}', [App\Http\Controllers\Admin\ProductController::class, 'categoryDestroy']);
+    
+        // ===== PRODUCT (halaman terpisah) =====
+        Route::get('items',              [App\Http\Controllers\Admin\ProductController::class, 'items'])->name('product.items');
+        Route::get('items/data',         [App\Http\Controllers\Admin\ProductController::class, 'productData']);
+        Route::get('items/create',       [App\Http\Controllers\Admin\ProductController::class, 'create'])->name('product.create');
+        Route::post('items/store',       [App\Http\Controllers\Admin\ProductController::class, 'store'])->name('product.store');
+        Route::get('items/{id}/edit',    [App\Http\Controllers\Admin\ProductController::class, 'edit'])->name('product.edit');
+        Route::post('items/{id}/update', [App\Http\Controllers\Admin\ProductController::class, 'update'])->name('product.update');
+        Route::delete('items/{id}',      [App\Http\Controllers\Admin\ProductController::class, 'destroy'])->name('product.destroy');
+    
+        // ===== PRODUCT IMAGES =====
+        Route::post('image/set-primary/{id}',  [App\Http\Controllers\Admin\ProductController::class, 'imageSetPrimary'])->name('product.image.primary');
+        Route::delete('image/delete/{id}',     [App\Http\Controllers\Admin\ProductController::class, 'imageDelete'])->name('product.image.delete');
     });
 
     Route::prefix('Profile')->group(function () {
