@@ -67,6 +67,21 @@
                                     @enderror
                                 </div>
 
+                                <div class="form-group">
+                                    <label>Campaign <small class="text-muted">(opsional)</small></label>
+                                    <select name="campaign_id" class="form-control">
+                                        <option value="">-- Tidak ikut campaign --</option>
+                                        @foreach($campaigns as $campaign)
+                                            <option value="{{ $campaign->id }}"
+                                                {{ old('campaign_id', $active_campaign) == $campaign->id ? 'selected' : '' }}>
+                                                {{ $campaign->name }}
+                                                ({{ ucfirst(str_replace('_', ' ', $campaign->type)) }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <small class="text-muted">Produk akan muncul di section campaign yang dipilih.</small>
+                                </div>
+
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -209,12 +224,6 @@
 @endsection
 
 @push('scripts')
-<!-- CSS - di dalam <head> -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
-
-<!-- JS - sebelum </body>, setelah jQuery -->
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
 <script>
 $(document).ready(function () {
 

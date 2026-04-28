@@ -15,7 +15,7 @@ class ProductController extends Controller
     public function category()
     {
         $data['title'] = 'Kategori Produk';
-        return view('admin.product.category', $data);
+        return view('admin.category', $data);
     }
 
     public function categoryData()
@@ -138,6 +138,7 @@ class ProductController extends Controller
     {
         $data['title']      = 'Tambah Produk';
         $data['categories'] = DB::table('categories')->orderBy('name')->get();
+        $data['campaigns']  = DB::table('product_campaigns')->orderBy('name')->get();
         return view('admin.product.create', $data);
     }
 
@@ -183,6 +184,14 @@ class ProductController extends Controller
             }
         }
 
+        // Simpan campaign jika dipilih
+        if ($request->campaign_id) {
+            DB::table('product_campaign_items')->insert([
+                'product_id'  => $productId,
+                'campaign_id' => $request->campaign_id,
+            ]);
+        }
+
         return redirect()->route('product.items')->with('success', 'Produk berhasil ditambahkan!');
     }
 
@@ -199,10 +208,14 @@ class ProductController extends Controller
             ->where('is_primary', 1)
             ->first();
 
-        $data['title']      = 'Edit Produk';
-        $data['product']    = $product;
-        $data['image']      = $image;
-        $data['categories'] = DB::table('categories')->orderBy('name')->get();
+        $campaignItem = DB::table('product_campaign_items')->where('product_id', $id)->first();
+
+        $data['title']           = 'Edit Produk';
+        $data['product']         = $product;
+        $data['image']           = $image;
+        $data['categories']      = DB::table('categories')->orderBy('name')->get();
+        $data['campaigns']       = DB::table('product_campaigns')->orderBy('name')->get();
+        $data['active_campaign'] = $campaignItem ? $campaignItem->campaign_id : null;
 
         return view('admin.product.edit', $data);
     }
@@ -249,6 +262,15 @@ class ProductController extends Controller
                     'created_at' => now(),
                 ]);
             }
+        }
+
+        // Update campaign
+        DB::table('product_campaign_items')->where('product_id', $id)->delete();
+        if ($request->campaign_id) {
+            DB::table('product_campaign_items')->insert([
+                'product_id'  => $id,
+                'campaign_id' => $request->campaign_id,
+            ]);
         }
 
         return redirect()->route('product.edit', $id)->with('success', 'Produk berhasil diupdate!');
