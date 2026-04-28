@@ -342,6 +342,7 @@ $(document).ready(function(){
 
                 popularHtml += `
                 <div class="col-6">
+                    <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
                     <div class="card product-card">
                         <img src="${item.cover ?? 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg'}" class="card-img-top">
                         <div class="card-body">
@@ -351,6 +352,7 @@ $(document).ready(function(){
                             <div class="product-rating">★★★★★ <span>(0)</span></div>
                         </div>
                     </div>
+                    </a>
                 </div>
                 `;
             });
@@ -367,6 +369,7 @@ $(document).ready(function(){
 
                 flashHtml += `
                 <div class="col-6">
+                    <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
                     <div class="card product-card">
                         <img src="${item.cover ?? 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg'}" class="card-img-top">
                         <div class="card-body">
@@ -376,6 +379,7 @@ $(document).ready(function(){
                             <div class="product-rating">★★★★★ <span>(0)</span></div>
                         </div>
                     </div>
+                    </a>
                 </div>
                 `;
             });
