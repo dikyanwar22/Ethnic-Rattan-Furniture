@@ -105,6 +105,14 @@ Route::middleware('authenticate')->group(function () {
         Route::delete('image/delete/{id}',     [App\Http\Controllers\Admin\ProductController::class, 'imageDelete'])->name('product.image.delete');
     });
 
+    Route::prefix('Menu/setting')->group(function () {
+      Route::get('carousel', [App\Http\Controllers\Admin\SettingController::class, 'carousel']);
+      Route::get('carousel/data', [App\Http\Controllers\Admin\SettingController::class, 'carouselData']);
+      Route::post('carousel/store', [App\Http\Controllers\Admin\SettingController::class, 'carouselStore']);
+      Route::post('carousel/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'carouselUpdate']);
+      Route::delete('carousel/delete/{id}', [App\Http\Controllers\Admin\SettingController::class, 'carouselDestroy']);
+    });
+
     Route::prefix('Profile')->group(function () {
       Route::get('/', [App\Http\Controllers\ProfileController::class, 'index']);
       Route::post('/update', [App\Http\Controllers\ProfileController::class, 'update']);
