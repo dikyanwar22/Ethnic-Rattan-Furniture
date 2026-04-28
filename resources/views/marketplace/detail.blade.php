@@ -234,14 +234,29 @@
         <!-- Product Info -->
         <div class="product-info">
             <h1 class="product-title">Product Name</h1>
-            <p class="product-price">$99.99</p>
-            <p class="product-description">This is a detailed description of the product. It includes key features, specifications, and any other relevant information that helps the user understand the product better.</p>
+            
+            <!-- Harga dengan coret -->
+            <div class="mb-1">
+                <span class="product-price-discount" style="font-size:1.25rem; color:#007bff; font-weight:bold;"></span>
+                <span class="product-price-original" style="font-size:0.95rem; color:#aaa; text-decoration:line-through; margin-left:8px;"></span>
+            </div>
 
+            <!-- Rating bintang -->
+            <div class="mb-2">
+                <span style="color:#ffc107; font-size:1.1rem;">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </span>
+                <span style="font-size:0.85rem; color:#888; margin-left:4px;">4.5 / 5</span>
+            </div>
+           
             <!-- Additional Details (Optional) -->
             <ul class="list-group list-group-flush mt-3">
-                <li class="list-group-item"><strong>Brand:</strong> Example Brand</li>
-                <li class="list-group-item"><strong>Category:</strong> Example Category</li>
-                <li class="list-group-item"><strong>Availability:</strong> In Stock</li>
+                <li class="list-group-item"><strong>Qty:</strong></li>
+                <li class="list-group-item"><strong>Category:</strong></li>            
             </ul>
 
             <!-- Collapsible Description -->
@@ -254,8 +269,7 @@
                 </div>
                 <div class="collapse" id="descCollapse">
                     <div style="padding:12px; border:1px solid #dee2e6; border-top:none; border-radius:0 0 8px 8px; background:#fff;">
-                        <p>This is a detailed description of the product. It includes key features, specifications, and any other relevant information that helps the user understand the product better.</p>
-                        <p>Paragraf kedua dari deskripsi produk. Anda bisa menambahkan informasi tambahan seperti material, cara perawatan, ukuran, atau keunggulan produk dibandingkan produk lainnya di pasaran.</p>
+                        <p class="product-description"></p>
                     </div>
                 </div>
             </div>
@@ -397,12 +411,17 @@ $(document).ready(function(){
             let images = res.images || [];
 
             $('.product-title').text(product.name);
-            $('.product-price').text('Rp ' + formatRupiah(product.price_discount));
+            $('.product-price-discount').text('Rp ' + formatRupiah(product.price_discount || product.price));
+            if(product.price_discount && product.price_discount < product.price){
+                $('.product-price-original').text('Rp ' + formatRupiah(product.price));
+            } else {
+                $('.product-price-original').text('');
+            }
             $('.product-description').text(product.description);
 
-            let availability = product.is_preorder ? 'Pre Order' : 'In Stock';
+            let Qty = product.is_preorder ? 'Pre Order' : product.stock;
             $('li:contains("Category")').html('<strong>Category:</strong> ' + (product.category_name || '-'));
-            $('li:contains("Availability")').html('<strong>Availability:</strong> ' + availability);
+            $('li:contains("Qty")').html('<strong>Qty:</strong> ' + Qty);
 
             let primary = images.find(img => img.is_primary == 1);
             if(primary){
