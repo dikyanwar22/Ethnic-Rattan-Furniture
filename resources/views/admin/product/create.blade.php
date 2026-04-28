@@ -129,7 +129,7 @@
 
                                 <div class="form-group">
                                     <label>Deskripsi</label>
-                                    <textarea name="description" class="form-control" rows="4"
+                                    <textarea id="description" name="description" class="form-control" rows="4"
                                         placeholder="Deskripsi produk...">{{ old('description') }}</textarea>
                                 </div>
 
@@ -179,7 +179,16 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.7/tinymce.min.js"></script>
 <script>
+tinymce.init({
+    selector: '#description',
+    height: 300,
+    menubar: false,
+    plugins: 'lists link image code',
+    toolbar: 'undo redo | bold italic | alignleft aligncenter alignright | bullist numlist | link image | code'
+});
+
 $(document).ready(function () {
     $('#product_images').on('change', function () {
         var files = this.files;
