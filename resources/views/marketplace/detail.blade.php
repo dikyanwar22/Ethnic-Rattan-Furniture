@@ -373,8 +373,10 @@
         </ul>
     </nav>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
+var baseUrl = '{{ asset("") }}';
+
 $(document).ready(function(){
 
     function formatRupiah(angka){
@@ -395,35 +397,30 @@ $(document).ready(function(){
             let images = res.images || [];
 
             $('.product-title').text(product.name);
-
             $('.product-price').text('Rp ' + formatRupiah(product.price_discount));
-
             $('.product-description').text(product.description);
 
             let availability = product.is_preorder ? 'Pre Order' : 'In Stock';
-
             $('li:contains("Category")').html('<strong>Category:</strong> ' + (product.category_name || '-'));
             $('li:contains("Availability")').html('<strong>Availability:</strong> ' + availability);
 
             let primary = images.find(img => img.is_primary == 1);
-
             if(primary){
-                $('.product-image')
-                    .attr('src', primary.image_url)
-                    .attr('data-bs-image', primary.image_url);
+                let src = baseUrl + primary.image_url;
+                $('.product-image').attr('src', src).attr('data-bs-image', src);
             }
 
             let thumbHtml = '';
             images.forEach(function(img){
+                let src = baseUrl + img.image_url;
                 thumbHtml += `
-                    <img src="${img.image_url}" 
+                    <img src="${src}" 
                         class="thumbnail"
                         data-bs-toggle="modal" 
                         data-bs-target="#imageModal"
-                        data-bs-image="${img.image_url}">
+                        data-bs-image="${src}">
                 `;
             });
-
             $('.carousel-images').html(thumbHtml);
         }
     });

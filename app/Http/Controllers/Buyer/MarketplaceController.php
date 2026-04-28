@@ -61,12 +61,14 @@ class MarketplaceController extends Controller {
 
         $id = $request->id;
     
+        // ambil produk
         $product = DB::table('products as p')
             ->leftJoin('categories as c', 'p.category_id', '=', 'c.id')
             ->select('p.*', 'c.name as category_name')
             ->where('p.id', $id)
             ->first();
     
+        // ambil semua gambar
         $images = DB::table('product_images')
             ->where('product_id', $id)
             ->get();

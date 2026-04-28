@@ -15,7 +15,7 @@ class ProductController extends Controller
     public function category()
     {
         $data['title'] = 'Kategori Produk';
-        return view('admin.category', $data);
+        return view('admin.product.category', $data);
     }
 
     public function categoryData()
