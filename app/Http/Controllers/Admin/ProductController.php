@@ -27,12 +27,14 @@ class ProductController extends Controller
                 'no'     => $index + 1,
                 'id'     => $item->id,
                 'name'   => $item->name,
+                'icon'   => '<i class="' . $item->icon . '"></i> ' . $item->icon,
                 'slug'   => $item->slug,
                 'action' =>
                     '<button class="btn btn-sm btn-warning btn-edit-category"
-                        data-id="' . $item->id . '"
-                        data-name="' . htmlspecialchars($item->name) . '">
-                        <i class="fas fa-edit"></i>
+                    data-id="' . $item->id . '"
+                    data-name="' . htmlspecialchars($item->name) . '"
+                    data-icon="' . htmlspecialchars($item->icon) . '">
+                    <i class="fa fa-edit"></i>
                     </button>
                     <button class="btn btn-sm btn-danger btn-delete-category" data-id="' . $item->id . '">
                         <i class="fas fa-trash"></i>
@@ -45,10 +47,14 @@ class ProductController extends Controller
 
     public function categoryStore(Request $request)
     {
-        $request->validate(['name' => 'required|string|max:255']);
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'icon' => 'required|string|max:255'
+        ]);
 
         DB::table('categories')->insert([
             'name' => $request->name,
+            'icon' => $request->icon,
             'slug' => Str::slug($request->name),
         ]);
 
@@ -57,10 +63,14 @@ class ProductController extends Controller
 
     public function categoryUpdate(Request $request, $id)
     {
-        $request->validate(['name' => 'required|string|max:255']);
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'icon' => 'required|string|max:255'
+        ]);
 
         DB::table('categories')->where('id', $id)->update([
             'name' => $request->name,
+            'icon' => $request->icon,
             'slug' => Str::slug($request->name),
         ]);
 

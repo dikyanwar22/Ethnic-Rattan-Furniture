@@ -30,6 +30,7 @@
                             <tr>
                                 <th width="5%">No</th>
                                 <th>Nama Kategori</th>
+                                <th>Icon</th>
                                 <th>Slug</th>
                                 <th width="12%">Aksi</th>
                             </tr>
@@ -55,6 +56,11 @@
                     <label>Nama Kategori <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" id="category_name" placeholder="Masukkan nama kategori">
                     <small class="text-danger d-none" id="err_category_name">Nama kategori wajib diisi</small>
+                </div>
+                <div class="form-group">
+                    <label>Icon <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="icon" placeholder="Masukkan icon">
+                    <small class="text-danger d-none" id="err_icon">Icon wajib diisi</small>
                 </div>
             </div>
             <div class="modal-footer">
@@ -109,6 +115,7 @@ $(document).ready(function () {
         columns: [
             { data: 'no',     width: '5%' },
             { data: 'name' },
+            { data: 'icon' },
             { data: 'slug' },
             { data: 'action', orderable: false, searchable: false },
         ],
@@ -123,6 +130,7 @@ $(document).ready(function () {
         $('#modalCategoryTitle').text('Tambah Kategori');
         $('#category_id').val('');
         $('#category_name').val('');
+        $('#icon').val('');
         $('#err_category_name').addClass('d-none');
         $('#modalCategory').modal('show');
     });
@@ -133,17 +141,27 @@ $(document).ready(function () {
         $('#category_id').val($(this).data('id'));
         $('#category_name').val($(this).data('name'));
         $('#err_category_name').addClass('d-none');
+        $('#icon').val($(this).data('icon'));
+        $('#err_icon').addClass('d-none');
         $('#modalCategory').modal('show');
     });
 
     // Simpan
     $('#btn-save-category').on('click', function () {
         var name = $('#category_name').val().trim();
+        var icon = $('#icon').val().trim();
+
         if (!name) {
             $('#err_category_name').removeClass('d-none');
             return;
         }
         $('#err_category_name').addClass('d-none');
+
+        if (!icon) {
+            $('#err_icon').removeClass('d-none');
+            return;
+        }
+        $('#err_icon').addClass('d-none');
 
         var id  = $('#category_id').val();
         var url = id
@@ -156,7 +174,11 @@ $(document).ready(function () {
         $.ajax({
             url: url,
             type: 'POST',
-            data: { _token: '{{ csrf_token() }}', name: name },
+            data: { 
+                _token: '{{ csrf_token() }}', 
+                name: name,
+                icon: icon
+            },
             success: function (res) {
                 if (res.success) {
                     $('#modalCategory').modal('hide');
