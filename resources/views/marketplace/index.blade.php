@@ -281,59 +281,13 @@
     <!-- Produk Populer -->
     <div class="container mt-3">
         <h5>Produk Populer</h5>
-        <div class="row">
-            <div class="col-6">
-                <div class="card product-card">
-                    <img src="https://down-id.img.susercontent.com/file/sg-11134201-23020-ohstey78idnvd2" class="card-img-top" alt="Produk 1">
-                    <div class="card-body">
-                        <p class="card-text mb-0">Produk A</p>
-                        <p class="product-original-price">Rp 150.000</p>
-                        <p class="text-primary fw-bold mb-0">Rp 100.000</p>
-                        <div class="product-rating">★★★★★ <span>(320)</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6">
-                <div class="card product-card">
-                    <img src="https://down-id.img.susercontent.com/file/sg-11134201-23020-ohstey78idnvd2" class="card-img-top" alt="Produk 2">
-                    <div class="card-body">
-                        <p class="card-text mb-0">Produk B</p>
-                        <p class="product-original-price">Rp 200.000</p>
-                        <p class="text-primary fw-bold mb-0">Rp 150.000</p>
-                        <div class="product-rating">★★★★☆ <span>(198)</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="row" id="popular-products"></div>
     </div>
 
     <!-- Flash Sale -->
     <div class="container mt-3 mb-5 pb-5">
         <h5>Flash Sale <i class="fas fa-bolt text-warning"></i></h5>
-        <div class="row">
-            <div class="col-6">
-                <div class="card product-card">
-                    <img src="https://down-id.img.susercontent.com/file/sg-11134201-23020-ohstey78idnvd2" class="card-img-top" alt="Produk 3">
-                    <div class="card-body">
-                        <p class="card-text mb-0">Produk C</p>
-                        <p class="product-original-price">Rp 120.000</p>
-                        <p class="text-danger fw-bold mb-0">Rp 80.000</p>
-                        <div class="product-rating">★★★★★ <span>(512)</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6">
-                <div class="card product-card">
-                    <img src="https://down-id.img.susercontent.com/file/sg-11134201-23020-ohstey78idnvd2" class="card-img-top" alt="Produk 4">
-                    <div class="card-body">
-                        <p class="card-text mb-0">Produk D</p>
-                        <p class="product-original-price">Rp 135.000</p>
-                        <p class="text-danger fw-bold mb-0">Rp 90.000</p>
-                        <div class="product-rating">★★★★☆ <span>(143)</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="row" id="flash-sale-products"></div>
     </div>
 
     <!-- Bottom Navbar dari Kode B -->
@@ -370,5 +324,73 @@
             </li>
         </ul>
     </nav>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function(){
+
+    $.ajax({
+        url: "{{ url('endpoint') }}",
+        type: 'GET',
+        success: function(res){
+
+            // =========================
+            // ⭐ POPULER
+            // =========================
+            let popularHtml = '';
+
+            res.popular.forEach(function(item){
+
+                popularHtml += `
+                <div class="col-6">
+                    <div class="card product-card">
+                        <img src="${item.cover ?? 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg'}" class="card-img-top">
+                        <div class="card-body">
+                            <p class="card-text mb-0">${item.name}</p>
+                            <p class="product-original-price">Rp ${formatRupiah(item.price)}</p>
+                            <p class="text-primary fw-bold mb-0">Rp ${formatRupiah(item.price_discount)}</p>
+                            <div class="product-rating">★★★★★ <span>(0)</span></div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            $('#popular-products').html(popularHtml);
+
+
+            // =========================
+            // 🔥 FLASH SALE
+            // =========================
+            let flashHtml = '';
+
+            res.flash_sale.forEach(function(item){
+
+                flashHtml += `
+                <div class="col-6">
+                    <div class="card product-card">
+                        <img src="${item.cover ?? 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg'}" class="card-img-top">
+                        <div class="card-body">
+                            <p class="card-text mb-0">${item.name}</p>
+                            <p class="product-original-price">Rp ${formatRupiah(item.price)}</p>
+                            <p class="text-danger fw-bold mb-0">Rp ${formatRupiah(item.price_discount)}</p>
+                            <div class="product-rating">★★★★★ <span>(0)</span></div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            $('#flash-sale-products').html(flashHtml);
+
+        }
+    });
+
+    function formatRupiah(angka){
+        if(!angka) return 0;
+        return parseInt(angka).toLocaleString('id-ID');
+    }
+
+});
+</script>
 </body>
 </html>
