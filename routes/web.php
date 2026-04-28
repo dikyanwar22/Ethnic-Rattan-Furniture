@@ -15,11 +15,7 @@ use App\Http\Controllers\helpdesk\Helpdesk;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-Route::get('/', [App\Http\Controllers\Admin\TaskController::class, 'dashboard'])->middleware('authenticate');
+Route::get('/', [App\Http\Controllers\Buyer\MarketplaceController::class, 'index']);
 
 //modul & Menu & Sub Menu
 Route::controller(ModulController::class)->group(function() {
@@ -69,6 +65,25 @@ Route::controller(Api_doc::class)->group(function() {
 //Membuat dokumentasi API
 
 Route::middleware('authenticate')->group(function () {
+
+    Route::prefix('dashboard')->group(function () {
+      Route::get('/', [App\Http\Controllers\Admin\TaskController::class, 'dashboard']);
+      Route::get('/get',  [App\Http\Controllers\Admin\TaskController::class, 'dashboard_get']);
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
     Route::prefix('dashboard')->group(function () {
       Route::get('/', [App\Http\Controllers\Admin\TaskController::class, 'dashboard']);
       Route::get('/get',  [App\Http\Controllers\Admin\TaskController::class, 'dashboard_get']);
