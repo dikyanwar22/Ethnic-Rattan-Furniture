@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +10,10 @@
     <!-- utuk menambahkan icon -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
-    <style>
+    <style type="text/css">
+        .product-info .row.mt-4 {
+            margin-bottom: 50px;
+        }
         .icon-container {
             display: flex;
             align-items: center;
@@ -52,10 +54,20 @@
             font-size: 16px;
         }
 
+        /* Default (HP & Tablet tetap seperti sekarang) */
         .product-image {
             max-width: 100%;
             height: auto;
-            cursor: pointer;
+        }
+
+        /* KHUSUS LAPTOP / DESKTOP */
+        @media (min-width: 992px) {
+            .product-image {
+                max-width: 500px; /* kamu bisa ubah: 400px / 450px / 600px */
+                width: 100%;
+                display: block;
+                margin: 0 auto; /* biar tetap di tengah */
+            }
         }
 
         .product-info {
@@ -286,8 +298,6 @@
                 </div>
             </div>
 
-            <!-- Buy Now Button -->
-            <!-- <button class="btn btn-primary buy-now-btn">Buy Now</button> -->
         </div>
     </div>
 
@@ -306,6 +316,42 @@
         </div>
     </div>
 
+    <!-- Bottom Navbar -->
+    <nav class="navbar-custom navbar-expand bg-primary">
+        <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
+            <li class="nav-item">
+                <a class="nav-link-custom" href="#">
+                    <i class="fas fa-home fa-lg"></i><br>
+                    <span>HOME</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link-custom" href="#">
+                    <i class="fas fa-tasks fa-lg"></i><br>
+                    <span>ACTIVITY</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link-custom report-button" href="#">
+                    <i class="fas fa-file-alt fa-2x"></i>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link-custom" href="#">
+                    <i class="fas fa-user fa-lg"></i><br>
+                    <span>PROFILE</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link-custom" href="#">
+                    <i class="fas fa-sign-out-alt fa-lg"></i><br>
+                    <span>LOGOUT</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- Bootstrap JS (Optional for interactive elements) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -352,42 +398,6 @@
         });
     </script>
 
-    <!-- Bottom Navbar -->
-    <nav class="navbar-custom navbar-expand bg-primary">
-        <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
-            <li class="nav-item">
-                <a class="nav-link-custom" href="#">
-                    <i class="fas fa-home fa-lg"></i><br>
-                    <span>HOME</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link-custom" href="#">
-                    <i class="fas fa-tasks fa-lg"></i><br>
-                    <span>ACTIVITY</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link-custom report-button" href="#">
-                    <i class="fas fa-file-alt fa-2x"></i>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link-custom" href="#">
-                    <i class="fas fa-user fa-lg"></i><br>
-                    <span>PROFILE</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link-custom" href="#">
-                    <i class="fas fa-sign-out-alt fa-lg"></i><br>
-                    <span>LOGOUT</span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 var baseUrl = '{{ asset("") }}';
 
@@ -402,7 +412,7 @@ $(document).ready(function(){
     const id = path[3];
 
     $.ajax({
-        url: '/endpoint/detail_product',
+        url: "{{ url('endpoint/detail_product') }}",
         type: 'GET',
         data: { id: id },
         success: function(res){
