@@ -82,8 +82,8 @@ Route::prefix('endpoint')->group(function () {
 Route::middleware('authenticate')->group(function () {
 
     Route::prefix('dashboard')->group(function () {
-      Route::get('/', [App\Http\Controllers\Admin\ProductController::class, 'dashboard']);
-      Route::get('/get',  [App\Http\Controllers\Admin\ProductController::class, 'dashboard_get']);
+      Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
+      Route::get('/get',  [App\Http\Controllers\Admin\DashboardController::class, 'dashboard_get']);
     });
     
     Route::prefix('Menu/product')->group(function () {

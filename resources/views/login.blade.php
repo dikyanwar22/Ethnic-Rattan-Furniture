@@ -315,7 +315,7 @@
       <div class="logo-icon">
         <i class="fas fa-layer-group"></i>
       </div>
-      <div class="login-title">Task Management</div>
+      <div class="login-title">Single Online Store</div>
       <div class="login-subtitle">Sign in to your workspace</div>
     </div>
 
@@ -376,7 +376,7 @@
       <a href="#"><i class="fas fa-user-plus mr-1"></i> Register</a>
     </div>
 
-    <div class="login-footer">TASK MANAGEMENT SYSTEM &copy; {{ date('Y') }}</div>
+    <div class="login-footer">Single Online Store &copy; {{ date('Y') }}</div>
 
   </div>
 </div>

@@ -8,7 +8,7 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <h1>Dashboard</h1>
-                    <small class="text-muted">Selamat datang kembali! Berikut ringkasan tugas Anda hari ini.</small>
+                    <small class="text-muted">Selamat datang kembali</small>
                 </div>
             </div>
         </div>
@@ -64,30 +64,6 @@
                         </div>
                         <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
                         <div class="small-box-footer">Perlu perhatian</div>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Aktivitas Terbaru --}}
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">
-                                <i class="fas fa-clock mr-1"></i> Aktivitas Terbaru
-                            </h3>
-                        </div>
-
-                        <div class="card-body p-0">
-                            <div style="max-height: 400px; overflow-y: auto; padding: 1rem;">
-                                <ul class="list-unstyled mb-0" id="aktivitas_list">
-                                    <li class="text-center py-3">
-                                        <i class="fas fa-spinner fa-spin"></i> Memuat...
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
             </div>
