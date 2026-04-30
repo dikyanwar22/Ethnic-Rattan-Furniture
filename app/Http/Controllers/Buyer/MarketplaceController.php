@@ -202,4 +202,9 @@ class MarketplaceController extends Controller {
         ]);
     }
 
+    public function cart() {
+        $data['title'] = 'My Cart';
+        return view('marketplace/cart', $data);
+    }
+
 }

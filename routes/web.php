@@ -69,6 +69,7 @@ Route::controller(Api_doc::class)->group(function() {
 Route::prefix('marketplace')->group(function () {
   Route::get('detail/{item1}/{item2}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'detail']);
   Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'searchPage']);
+  Route::get('cart', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cart']);
 });
 
 Route::prefix('endpoint')->group(function () {
