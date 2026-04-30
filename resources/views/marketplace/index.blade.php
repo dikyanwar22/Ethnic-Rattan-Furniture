@@ -189,98 +189,29 @@
     </nav>
 
     <!-- Banner Promo -->
-    <div class="container mt-3">
-        <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="https://img.freepik.com/free-vector/bank-customer-getting-loan-online-man-wheeling-cart-with-cash-from-gadget-screen-woman-flat-vector-illustration_74855-10543.jpg" class="d-block w-100" alt="Promo 1">
-                </div>
-                <div class="carousel-item">
-                    <img src="https://img.freepik.com/free-vector/bank-customer-getting-loan-online-man-wheeling-cart-with-cash-from-gadget-screen-woman-flat-vector-illustration_74855-10543.jpg" class="d-block w-100" alt="Promo 2">
-                </div>
-                <div class="carousel-item">
-                    <img src="https://img.freepik.com/free-vector/bank-customer-getting-loan-online-man-wheeling-cart-with-cash-from-gadget-screen-woman-flat-vector-illustration_74855-10543.jpg" class="d-block w-100" alt="Promo 3">
-                </div>
-                <div class="carousel-item">
-                    <img src="https://img.freepik.com/free-vector/bank-customer-getting-loan-online-man-wheeling-cart-with-cash-from-gadget-screen-woman-flat-vector-illustration_74855-10543.jpg" class="d-block w-100" alt="Promo 4">
-                </div>
-                <div class="carousel-item">
-                    <img src="https://img.freepik.com/free-vector/bank-customer-getting-loan-online-man-wheeling-cart-with-cash-from-gadget-screen-woman-flat-vector-illustration_74855-10543.jpg" class="d-block w-100" alt="Promo 5">
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
+<div class="container mt-3">
+    <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner" id="carousel-items">
+            <!-- diisi jQuery -->
         </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
     </div>
+</div>
 
     <!-- Categories -->
-    <div class="container mt-3">
-        <h5>Kategori</h5>
-        <div class="category-scroll">
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-tshirt fa-2x"></i></div>
-                <small>Pakaian</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-laptop fa-2x"></i></div>
-                <small>Elektronik</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-home fa-2x"></i></div>
-                <small>Rumah</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-car fa-2x"></i></div>
-                <small>Otomotif</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-utensils fa-2x"></i></div>
-                <small>Makanan</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-            <div class="text-center">
-                <div class="category-icon"><i class="fas fa-gamepad fa-2x"></i></div>
-                <small>Game</small>
-            </div>
-        </div>
+<div class="container mt-3">
+    <h5>Kategori</h5>
+    <div class="category-scroll" id="category-list">
+        <!-- diisi jQuery -->
     </div>
+</div>
 
     <!-- Produk Populer -->
     <div class="container mt-3">
@@ -328,85 +259,148 @@
             </li>
         </ul>
     </nav>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-$(document).ready(function(){
+$(document).ready(function () {
 
-    $.ajax({
-        url: "{{ url('endpoint') }}",
-        type: 'GET',
-        success: function(res){
-
-            // =========================
-            // ⭐ POPULER
-            // =========================
-            let popularHtml = '';
-
-            res.popular.forEach(function(item){
-
-                popularHtml += `
-                <div class="col-6">
-                    <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
-                    <div class="card product-card">
-                        <img src="${item.cover}" class="card-img-top">
-                        <div class="card-body">
-                            <p class="card-text mb-0">${item.name}</p>
-                            <p class="product-original-price">Rp ${formatRupiah(item.price)}</p>
-                            <p class="text-primary fw-bold mb-0">Rp ${formatRupiah(item.price_discount)}</p>
-                            <div class="product-rating">★★★★★ <span>(0)</span></div>
-                        </div>
-                    </div>
-                    </a>
-                </div>
-                `;
-            });
-
-            $('#popular-products').html(popularHtml);
-
-
-            // =========================
-            // 🔥 FLASH SALE
-            // =========================
-            let flashHtml = '';
-
-            res.flash_sale.forEach(function(item){
-
-                flashHtml += `
-                <div class="col-6">
-                    <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
-                    <div class="card product-card">
-                        <img src="${item.cover}" class="card-img-top">
-                        <div class="card-body">
-                            <p class="card-text mb-0">${item.name}</p>
-                            <p class="product-original-price">Rp ${formatRupiah(item.price)}</p>
-                            <p class="text-danger fw-bold mb-0">Rp ${formatRupiah(item.price_discount)}</p>
-                            <div class="product-rating">★★★★★ <span>(0)</span></div>
-                        </div>
-                    </div>
-                    </a>
-                </div>
-                `;
-            });
-
-            $('#flash-sale-products').html(flashHtml);
-
-        }
-    });
-
-    function formatRupiah(angka){
-        if(!angka) return 0;
+    // ── Format Rupiah ────────────────────────────────────────
+    function formatRupiah(angka) {
+        if (!angka) return '0';
         return parseInt(angka).toLocaleString('id-ID');
     }
 
-});
+    // ── Render kartu produk ──────────────────────────────────
+    function renderProductCard(item, priceClass) {
+        const discount = item.discount_percent >= 5
+            ? `<span style="
+                background:#e53935; color:#fff; font-size:10px; font-weight:700;
+                padding:2px 8px; border-radius:4px; margin-left:4px;
+               ">-${item.discount_percent}%</span>`
+            : '';
 
-$('#homeSearch').on('keypress', function(e) {
-    if (e.which === 13) {
-        const keyword = $(this).val().trim();
-        if (keyword !== '') {
-            window.location.href = "{{ url('marketplace/search') }}?q=" + encodeURIComponent(keyword);
-        }
+        const originalPrice = item.discount_percent >= 5
+            ? `<p class="product-original-price">Rp ${formatRupiah(item.price)}</p>`
+            : '';
+
+        return `
+        <div class="col-6">
+            <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
+                <div class="card product-card">
+                    <div style="position:relative;">
+                        <img src="${item.cover}" class="card-img-top">
+                        ${item.discount_percent >= 5 ? `
+                        <div style="
+                            position:absolute; top:10px; left:-4px;
+                            background:#e53935; color:#fff;
+                            font-size:11px; font-weight:700;
+                            padding:4px 10px 4px 8px;
+                            border-radius:0 4px 4px 0;
+                            box-shadow:2px 2px 4px rgba(229,57,53,0.4);
+                            line-height:1.2;
+                        ">
+                            DISKON<br>${item.discount_percent}%
+                            <span style="
+                                position:absolute; left:0; bottom:-4px;
+                                border-width:4px 4px 0 0;
+                                border-style:solid;
+                                border-color:#b71c1c transparent transparent transparent;
+                            "></span>
+                        </div>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text mb-0">${item.name}</p>
+                        ${originalPrice}
+                        <p class="${priceClass} fw-bold mb-0">Rp ${formatRupiah(item.price_discount || item.price)}</p>
+                        <div class="product-rating">★★★★★ <span>(0)</span></div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        `;
     }
+
+    // ── AJAX load semua data ─────────────────────────────────
+    $.ajax({
+        url: "{{ url('endpoint') }}",
+        type: 'GET',
+        success: function (res) {
+
+            // ── Carousel ─────────────────────────────────────
+            let carouselHtml = '';
+            if (res.carousel.length > 0) {
+                res.carousel.forEach(function (item, index) {
+                    carouselHtml += `
+                    <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                        <img src="${item.image_url}" class="d-block w-100" alt="Promo ${index + 1}"
+                             style="border-radius:10px; max-height:200px; object-fit:cover;">
+                    </div>`;
+                });
+            } else {
+                carouselHtml = `<div class="carousel-item active">
+                    <div style="height:150px;background:#e9ecef;border-radius:10px;
+                                display:flex;align-items:center;justify-content:center;color:#aaa;">
+                        Belum ada banner
+                    </div>
+                </div>`;
+            }
+            $('#carousel-items').html(carouselHtml);
+
+            // ── Kategori ──────────────────────────────────────
+            let catHtml = '';
+            res.categories.forEach(function (cat) {
+                catHtml += `
+                <a href="{{ url('marketplace/search') }}?category=${encodeURIComponent(cat.name)}"
+                   style="text-decoration:none; color:inherit;">
+                    <div class="text-center">
+                        <div class="category-icon">
+                            <i class="${cat.icon} fa-2x"></i>
+                        </div>
+                        <small>${cat.name}</small>
+                    </div>
+                </a>`;
+            });
+            $('#category-list').html(catHtml);
+
+            // ── Popular ───────────────────────────────────────
+            let popularHtml = '';
+            if (res.popular.length > 0) {
+                res.popular.forEach(function (item) {
+                    popularHtml += renderProductCard(item, 'text-primary');
+                });
+            } else {
+                popularHtml = `<div class="col-12 text-center text-muted py-3">Belum ada produk populer</div>`;
+            }
+            $('#popular-products').html(popularHtml);
+
+            // ── Flash Sale ────────────────────────────────────
+            let flashHtml = '';
+            if (res.flash_sale.length > 0) {
+                res.flash_sale.forEach(function (item) {
+                    flashHtml += renderProductCard(item, 'text-danger');
+                });
+            } else {
+                flashHtml = `<div class="col-12 text-center text-muted py-3">Belum ada flash sale</div>`;
+            }
+            $('#flash-sale-products').html(flashHtml);
+        },
+
+        error: function () {
+            $('#popular-products').html(`<div class="col-12 text-center text-danger py-3">Gagal memuat produk</div>`);
+            $('#flash-sale-products').html(`<div class="col-12 text-center text-danger py-3">Gagal memuat produk</div>`);
+        }
+    });
+
+    // ── Search dari home ke halaman search ───────────────────
+    $('#homeSearch').on('keypress', function (e) {
+        if (e.which === 13) {
+            const keyword = $(this).val().trim();
+            if (keyword !== '') {
+                window.location.href = "{{ url('marketplace/search') }}?q=" + encodeURIComponent(keyword);
+            }
+        }
+    });
+
 });
 </script>
 </body>

@@ -334,7 +334,7 @@
         </ul>
     </nav>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function () {
 
@@ -345,11 +345,47 @@ $(document).ready(function () {
     let currentCategory = '';
     let isLoading      = false;
 
+    // Jika category dari URL tidak ada di chip yang tersedia,
+    // tampilkan label kategori aktif di atas result info
+    if (currentCategory !== '') {
+        $('.result-info').before(`
+            <div style="padding: 6px 15px; background:#e8f0fe; font-size:12px; color:#1a56db;">
+                <i class="fas fa-tag" style="font-size:11px;"></i>
+                Filter kategori: <strong>${currentCategory}</strong>
+                <a href="#" id="clear-category" style="margin-left:8px; color:#e53935; font-size:11px;">✕ Hapus filter</a>
+            </div>
+        `);
+    }
+
+    // Klik hapus filter kategori
+    $(document).on('click', '#clear-category', function (e) {
+        e.preventDefault();
+        currentCategory = '';
+        currentPage = 1;
+        $('#clear-category').parent().remove();
+        $('.chip').removeClass('active');
+        $('.chip:first').addClass('active');
+        fetchProducts(1);
+    });
+
     // ── Ambil keyword dari URL jika ada ─────────────────────────
     const urlParams = new URLSearchParams(window.location.search);
+
     if (urlParams.get('q')) {
         currentKeyword = urlParams.get('q');
         $('#searchInput').val(currentKeyword);
+    }
+
+    if (urlParams.get('category')) {
+        currentCategory = urlParams.get('category');
+
+        // Aktifkan chip yang sesuai jika ada
+        $('.chip').each(function () {
+            if ($(this).text().trim() === currentCategory) {
+                $('.chip').removeClass('active');
+                $(this).addClass('active');
+            }
+        });
     }
 
     // ── Fungsi format Rupiah ─────────────────────────────────────
