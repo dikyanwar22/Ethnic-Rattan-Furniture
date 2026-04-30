@@ -14,7 +14,7 @@ class MarketplaceController extends Controller {
 
     public function index() {
         $data['title'] = 'Marketplace';
-        return view('marketplace/index', $data);
+        return view('marketplace.index', $data);
     }
 
     public function home() {
@@ -204,7 +204,12 @@ class MarketplaceController extends Controller {
 
     public function cart() {
         $data['title'] = 'My Cart';
-        return view('marketplace/cart', $data);
+        return view('marketplace.cart', $data);
+    }
+
+    public function checkout() {
+        $data['title'] = 'Checkout';
+        return view('marketplace.checkout', $data);
     }
 
 }
