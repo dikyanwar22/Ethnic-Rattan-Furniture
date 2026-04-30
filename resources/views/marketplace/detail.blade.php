@@ -11,6 +11,51 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
     <style type="text/css">
+        .pimg-wrapper {
+    position: relative;
+    max-width: 420px;
+    margin: 16px auto 0;
+    padding: 0 15px;
+}
+.pimg-frame {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid #d0d8e8;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.product-image {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.4s ease;
+}
+.pimg-frame:hover .product-image { transform: scale(1.03); }
+.pimg-ribbon {
+    position: absolute;
+    top: 18px;
+    left: -4px;
+    background: #e53935;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px 6px 12px;
+    border-radius: 0 4px 4px 0;
+    z-index: 10;
+    line-height: 1.2;
+    box-shadow: 2px 2px 6px rgba(229,57,53,0.35);
+}
+.pimg-ribbon::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -5px;
+    border-width: 5px 4px 0 0;
+    border-style: solid;
+    border-color: #b71c1c transparent transparent transparent;
+}
         .product-info .row.mt-4 {
             margin-bottom: 50px;
         }
@@ -216,9 +261,16 @@
 
     <div class="container">
         <!-- Product Image -->
-        <div class="text-center mt-4">
-            <img class="product-image" data-bs-toggle="modal" data-bs-target="#imageModal">
+        <div class="pimg-wrapper mt-4">
+    <div class="pimg-frame">
+        <div class="pimg-ribbon" id="badge-ribbon" style="display:none;">
+            DISKON<br><span id="badge-discount-pct">0</span>%
         </div>
+        <img class="product-image"
+             data-bs-toggle="modal"
+             data-bs-target="#imageModal">
+    </div>
+</div>
 
         <!-- Thumbnail Images with Carousel -->
         <div class="text-center mt-4">
@@ -237,7 +289,6 @@
                     <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
                     <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
                     <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <!-- More thumbnails... -->
                 </div>
                 <button class="carousel-arrow carousel-arrow-right" id="nextBtn">&#10095;</button>
             </div>
@@ -419,6 +470,12 @@ $(document).ready(function(){
 
             let product = res.product;
             let images = res.images || [];
+
+            if (product.price_discount && product.price_discount < product.price) {
+                let pct = Math.round((1 - product.price_discount / product.price) * 100);
+                $('#badge-discount-pct').text(pct);
+                $('#badge-ribbon').show();
+            }
 
             $('.product-title').text(product.name);
             $('.product-price-discount').text('Rp ' + formatRupiah(product.price_discount || product.price));
