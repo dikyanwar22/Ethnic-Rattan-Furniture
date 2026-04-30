@@ -25,17 +25,19 @@
                     <h3 class="card-title"><i class="fas fa-list mr-1"></i> Daftar Kategori</h3>
                 </div>
                 <div class="card-body">
-                    <table id="table-category" class="table table-bordered table-striped table-hover" width="100%">
-                        <thead>
-                            <tr>
-                                <th width="5%">No</th>
-                                <th>Nama Kategori</th>
-                                <th>Icon</th>
-                                <th>Slug</th>
-                                <th width="12%">Aksi</th>
-                            </tr>
-                        </thead>
-                    </table>
+                    <div class="table-responsive">
+                        <table id="table-category" class="table table-bordered table-striped table-hover" width="100%">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No</th>
+                                    <th>Nama Kategori</th>
+                                    <th>Icon</th>
+                                    <th>Slug</th>
+                                    <th width="12%">Aksi</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

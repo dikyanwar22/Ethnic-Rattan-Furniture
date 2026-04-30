@@ -40,6 +40,7 @@
                     <h3 class="card-title"><i class="fas fa-list mr-1"></i> Daftar Produk</h3>
                 </div>
                 <div class="card-body">
+                <div class="table-responsive">
                     <table id="table-product" class="table table-bordered table-striped table-hover" width="100%">
                         <thead>
                             <tr>
@@ -55,6 +56,7 @@
                             </tr>
                         </thead>
                     </table>
+                    </div>
                 </div>
             </div>
         </div>
