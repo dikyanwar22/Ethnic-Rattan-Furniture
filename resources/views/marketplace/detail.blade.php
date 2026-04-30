@@ -484,7 +484,7 @@ $(document).ready(function(){
             } else {
                 $('.product-price-original').text('');
             }
-            $('.product-description').text(product.description);
+            $('.product-description').html(product.description);
 
             let Qty = product.is_preorder ? 'Pre Order' : product.stock;
             $('li:contains("Category")').html('<strong>Category:</strong> ' + (product.category_name || '-'));
