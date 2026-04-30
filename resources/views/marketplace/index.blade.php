@@ -172,7 +172,7 @@
             <div class="d-flex align-items-center flex-grow-1">
                 <div class="search-container me-2 w-100">
                     <i class="fas fa-search"></i>
-                    <input class="form-control" type="search" placeholder="Cari produk..." aria-label="Search">
+                    <input id="homeSearch" class="form-control" type="search" placeholder="Cari produk..." aria-label="Search" autocomplete="off">
                 </div>
                 <div class="icon-container">
                     <!-- <div style="position: relative;">
@@ -348,7 +348,7 @@ $(document).ready(function(){
                 <div class="col-6">
                     <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
                     <div class="card product-card">
-                        <img src="${item.cover ?? 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg'}" class="card-img-top">
+                        <img src="${item.cover}" class="card-img-top">
                         <div class="card-body">
                             <p class="card-text mb-0">${item.name}</p>
                             <p class="product-original-price">Rp ${formatRupiah(item.price)}</p>
@@ -375,7 +375,7 @@ $(document).ready(function(){
                 <div class="col-6">
                     <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
                     <div class="card product-card">
-                        <img src="${item.cover ?? 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg'}" class="card-img-top">
+                        <img src="${item.cover}" class="card-img-top">
                         <div class="card-body">
                             <p class="card-text mb-0">${item.name}</p>
                             <p class="product-original-price">Rp ${formatRupiah(item.price)}</p>
@@ -398,6 +398,15 @@ $(document).ready(function(){
         return parseInt(angka).toLocaleString('id-ID');
     }
 
+});
+
+$('#homeSearch').on('keypress', function(e) {
+    if (e.which === 13) {
+        const keyword = $(this).val().trim();
+        if (keyword !== '') {
+            window.location.href = "{{ url('marketplace/search') }}?q=" + encodeURIComponent(keyword);
+        }
+    }
 });
 </script>
 </body>

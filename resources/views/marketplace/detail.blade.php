@@ -217,26 +217,26 @@
     <div class="container">
         <!-- Product Image -->
         <div class="text-center mt-4">
-            <img src="https://via.placeholder.com/300" alt="Product Image" class="product-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
+            <img class="product-image" data-bs-toggle="modal" data-bs-target="#imageModal">
         </div>
 
         <!-- Thumbnail Images with Carousel -->
         <div class="text-center mt-4">
-            <h3>More Images</h3>
+            <!-- <h3>More Images</h3> -->
             <div class="carousel-container">
                 <button class="carousel-arrow carousel-arrow-left" id="prevBtn">&#10094;</button>
                 <div class="carousel-images">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 1" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
-                    <img src="https://via.placeholder.com/100" alt="Thumbnail 2" class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image="https://via.placeholder.com/300">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
+                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
                     <!-- More thumbnails... -->
                 </div>
                 <button class="carousel-arrow carousel-arrow-right" id="nextBtn">&#10095;</button>
