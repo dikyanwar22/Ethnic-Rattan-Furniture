@@ -68,11 +68,13 @@ Route::controller(Api_doc::class)->group(function() {
 //Marketplace
 Route::prefix('marketplace')->group(function () {
   Route::get('detail/{item1}/{item2}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'detail']);
+  Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'searchPage']);
 });
 
 Route::prefix('endpoint')->group(function () {
   Route::get('/', [App\Http\Controllers\Buyer\MarketplaceController::class, 'home']);
   Route::get('detail_product', [App\Http\Controllers\Buyer\MarketplaceController::class, 'detail_product']);
+  Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'search']);
 });
 
 Route::middleware('authenticate')->group(function () {

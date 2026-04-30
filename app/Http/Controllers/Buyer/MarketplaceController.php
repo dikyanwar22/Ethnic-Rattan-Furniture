@@ -79,4 +79,89 @@ class MarketplaceController extends Controller {
         ]);
     }
 
+    public function searchPage(Request $request) {
+        $data['title']   = 'Pencarian Produk';
+        $data['keyword'] = $request->get('q', '');
+        return view('marketplace/search', $data);
+    }
+
+    public function search(Request $request) {
+
+        $keyword  = trim($request->get('q', ''));
+        $filter   = $request->get('filter', 'semua');
+        $category = trim($request->get('category', ''));
+        $perPage  = 50;
+        $page     = max(1, (int) $request->get('page', 1));
+        $offset   = ($page - 1) * $perPage;
+    
+        $base = DB::table('products as p')
+            ->leftJoin('product_images as pi', function ($join) {
+                $join->on('p.id', '=', 'pi.product_id')
+                     ->where('pi.is_primary', true);
+            })
+            ->leftJoin('categories as c', 'p.category_id', '=', 'c.id')
+            ->select(
+                'p.id',
+                'p.slug',
+                'p.name',
+                'p.price',
+                'p.price_discount',
+                'p.created_at',
+                'pi.image_url as cover',   // ← sama persis dengan method home()
+                'c.name as category_name'
+            );
+    
+        if ($keyword !== '') {
+            $base->where(function ($q) use ($keyword) {
+                $q->where('p.name', 'like', "%{$keyword}%")
+                  ->orWhere('c.name', 'like', "%{$keyword}%");
+                  // ↑ hapus p.description karena kolom itu belum tentu ada
+            });
+        }
+    
+        if ($category !== '' && $category !== 'semua') {
+            $base->where('c.name', $category);
+        }
+    
+        switch ($filter) {
+            case 'termurah':
+                $base->orderBy(DB::raw('COALESCE(p.price_discount, p.price)'));
+                break;
+            case 'terbaru':
+            default:
+                $base->orderByDesc('p.created_at');
+                break;
+        }
+    
+        $total    = (clone $base)->count();
+        $products = (clone $base)->limit($perPage)->offset($offset)->get();
+    
+        $products->transform(function ($item) {
+
+            $item->cover = ($item->cover && trim($item->cover) !== '')
+                ? asset('uploads/product/' . basename($item->cover))
+                : 'https://placehold.co/400x400?text=No+Image';
+        
+            $item->discount_percent = 0;
+            if (
+                !empty($item->price) &&
+                !empty($item->price_discount) &&
+                $item->price_discount < $item->price
+            ) {
+                $item->discount_percent = round((1 - $item->price_discount / $item->price) * 100);
+            }
+        
+            return $item;
+        });
+    
+        return response()->json([
+            'data'         => $products,
+            'total'        => $total,
+            'per_page'     => $perPage,
+            'current_page' => $page,
+            'last_page'    => (int) ceil($total / $perPage),
+            'keyword'      => $keyword,
+        ]);
+    }
+
 }
