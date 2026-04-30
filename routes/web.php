@@ -113,6 +113,10 @@ Route::middleware('authenticate')->group(function () {
       Route::post('carousel/store', [App\Http\Controllers\Admin\SettingController::class, 'carouselStore']);
       Route::post('carousel/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'carouselUpdate']);
       Route::delete('carousel/delete/{id}', [App\Http\Controllers\Admin\SettingController::class, 'carouselDestroy']);
+
+      Route::get('flash_sale', [App\Http\Controllers\Admin\SettingController::class, 'flash_sale']);
+      Route::get('flash_sale/data', [App\Http\Controllers\Admin\SettingController::class, 'flashSaleData']);
+      Route::post('flash_sale/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'flashSaleUpdate']);
     });
 
     Route::prefix('Profile')->group(function () {

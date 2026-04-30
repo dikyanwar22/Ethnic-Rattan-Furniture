@@ -111,4 +111,75 @@ public function carouselDestroy($id)
     ]);
 }
 
+public function flash_sale()
+{
+    $data['title'] = 'Flash Sale';
+    return view('admin.setting.flash_sale', $data);
+}
+
+public function flashSaleData()
+{
+    $data = DB::table('product_campaigns')
+        ->where('type', 'flash_sale')
+        ->orderBy('id', 'desc')
+        ->get();
+
+    $result = $data->map(function ($item, $index) {
+        $now       = now();
+        $start     = \Carbon\Carbon::parse($item->start_date);
+        $end       = \Carbon\Carbon::parse($item->end_date);
+
+        if ($now->lt($start)) {
+            $badge = '<span class="badge badge-secondary">Belum Mulai</span>';
+        } elseif ($now->between($start, $end)) {
+            $badge = '<span class="badge badge-success">Aktif</span>';
+        } else {
+            $badge = '<span class="badge badge-danger">Selesai</span>';
+        }
+
+        return [
+            'no'         => $index + 1,
+            'name'       => $item->name,
+            'type'       => '<span class="badge badge-info">' . $item->type . '</span>',
+            'start_date' => $item->start_date,
+            'end_date'   => $item->end_date,
+            'status'     => $badge,
+            'action'     => '
+                <button class="btn btn-sm btn-warning btn-edit"
+                    data-id="'       . $item->id         . '"
+                    data-name="'     . $item->name       . '"
+                    data-type="'     . $item->type       . '"
+                    data-start="'    . $item->start_date . '"
+                    data-end="'      . $item->end_date   . '">
+                    <i class="fas fa-edit"></i> Edit
+                </button>',
+        ];
+    });
+
+    return response()->json(['data' => $result]);
+}
+
+public function flashSaleUpdate(Request $request, $id)
+{
+    $request->validate([
+        'name'       => 'required|string|max:255',
+        'type'       => 'required|string|max:100',
+        'start_date' => 'required|date',
+        'end_date'   => 'required|date|after:start_date',
+    ]);
+
+    DB::table('product_campaigns')->where('id', $id)->update([
+        'name'       => $request->name,
+        'type'       => $request->type,
+        'start_date' => $request->start_date,
+        'end_date'   => $request->end_date,
+        'updated_at' => now(),
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Flash Sale berhasil diupdate',
+    ]);
+}
+
 }
