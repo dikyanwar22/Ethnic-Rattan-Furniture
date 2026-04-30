@@ -98,6 +98,9 @@
 @endsection
 
 @push('scripts')
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
 <!-- CSS - di dalam <head> -->
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
 
@@ -147,53 +150,63 @@ $(document).ready(function () {
     });
 
     // Simpan
-    $('#btn-save-category').on('click', function () {
-        var name = $('#category_name').val().trim();
-        var icon = $('#icon').val().trim();
+$('#btn-save-category').on('click', function () {
+    var name = $('#category_name').val().trim();
+    var icon = $('#icon').val().trim();
 
-        if (!name) {
-            $('#err_category_name').removeClass('d-none');
-            return;
-        }
-        $('#err_category_name').addClass('d-none');
+    if (!name) {
+        $('#err_category_name').removeClass('d-none');
+        return;
+    }
+    $('#err_category_name').addClass('d-none');
 
-        if (!icon) {
-            $('#err_icon').removeClass('d-none');
-            return;
-        }
-        $('#err_icon').addClass('d-none');
+    if (!icon) {
+        $('#err_icon').removeClass('d-none');
+        return;
+    }
+    $('#err_icon').addClass('d-none');
 
-        var id  = $('#category_id').val();
-        var url = id
-            ? '{{ url("Menu/product/category/update") }}/' + id
-            : '{{ url("Menu/product/category/store") }}';
+    var id  = $('#category_id').val();
+    var url = id
+        ? '{{ url("Menu/product/category/update") }}/' + id
+        : '{{ url("Menu/product/category/store") }}';
 
-        var btn = $(this);
-        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i>');
+    var btn = $(this);
+    btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
 
-        $.ajax({
-            url: url,
-            type: 'POST',
-            data: { 
-                _token: '{{ csrf_token() }}', 
-                name: name,
-                icon: icon
-            },
-            success: function (res) {
-                if (res.success) {
-                    $('#modalCategory').modal('hide');
-                    table.ajax.reload();
-                    toastr.success(res.message);
-                }
-            },
-            error: function () {
-                toastr.error('Terjadi kesalahan, coba lagi.');
-            },
-            complete: function () {
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: { 
+            _token: '{{ csrf_token() }}', 
+            name: name,
+            icon: icon
+        },
+        success: function (res) {
+            console.log(res);
+            if (res.success) {
+                table.ajax.reload();
+                toastr.success(res.message);
+
+                // ── FIX: reset button SEBELUM hide modal ──────
                 btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan');
+
+                // Reset form
+                $('#category_id').val('');
+                $('#category_name').val('');
+                $('#icon').val('');
+
+                $('#modalCategory').modal('hide');
             }
-        });
+        },
+        error: function () {
+            toastr.error('Terjadi kesalahan, coba lagi.');
+            // ── FIX: reset button di error juga ──────────────
+            btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan');
+        }
+        // ── Hapus complete, sudah ditangani di success & error
     });
+});
 
     // Buka modal hapus
     $(document).on('click', '.btn-delete-category', function () {

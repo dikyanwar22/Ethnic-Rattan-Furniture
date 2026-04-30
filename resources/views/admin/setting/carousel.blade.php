@@ -89,6 +89,8 @@
 @endsection
 
 @push('scripts')
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
@@ -143,6 +145,14 @@ $(document).ready(function () {
         $('#modalCarousel').modal('show');
     });
 
+    $('#modalCarousel').on('hidden.bs.modal', function () {
+    $('#btn-save')
+        .prop('disabled', false)
+        .html('<i class="fas fa-save mr-1"></i> Simpan');
+    $('#image').val('');
+    $('#preview').hide();
+});
+
     // =========================
     // PREVIEW IMAGE
     // =========================
@@ -165,54 +175,61 @@ $(document).ready(function () {
     // =========================
     // SAVE
     // =========================
-    $('#btn-save').click(function () {
+$('#btn-save').click(function () {
 
-        let id = $('#carousel_id').val();
-        let image = $('#image')[0].files[0];
+let id    = $('#carousel_id').val();
+let image = $('#image')[0].files[0];
 
-        if (!image && !id) {
-            toastr.error('Gambar wajib diupload');
-            return;
-        }
+if (!image && !id) {
+    toastr.error('Gambar wajib diupload');
+    return;
+}
 
-        let formData = new FormData();
-        formData.append('_token', '{{ csrf_token() }}');
+let formData = new FormData();
+formData.append('_token', '{{ csrf_token() }}');
 
-        if (image) {
-            formData.append('image', image);
-        }
+if (image) {
+    formData.append('image', image);
+}
 
-        let url = id
-            ? '{{ url("Menu/setting/carousel/update") }}/' + id
-            : '{{ url("Menu/setting/carousel/store") }}';
+let url = id
+    ? '{{ url("Menu/setting/carousel/update") }}/' + id
+    : '{{ url("Menu/setting/carousel/store") }}';
 
-        let btn = $(this);
-        btn.prop('disabled', true)
-           .html('<i class="fas fa-spinner fa-spin mr-1"></i>');
+let btn = $(this);
+btn.prop('disabled', true)
+   .html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
 
-        $.ajax({
-            url: url,
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
+$.ajax({
+    url: url,
+    type: 'POST',
+    data: formData,
+    processData: false,
+    contentType: false,
 
-            success: function (res) {
-                $('#modalCarousel').modal('hide');
-                table.ajax.reload();
-                toastr.success(res.message);
-            },
+    success: function (res) {
+        // ── FIX: reset button SEBELUM hide modal ──────────
+        btn.prop('disabled', false)
+           .html('<i class="fas fa-save mr-1"></i> Simpan');
 
-            error: function () {
-                toastr.error('Terjadi kesalahan');
-            },
+        $('#carousel_id').val('');
+        $('#image').val('');
+        $('#preview').hide();
 
-            complete: function () {
-                btn.prop('disabled', false)
-                   .html('<i class="fas fa-save mr-1"></i> Simpan');
-            }
-        });
-    });
+        table.ajax.reload();
+        toastr.success(res.message || 'Berhasil disimpan');
+        $('#modalCarousel').modal('hide');
+    },
+
+    error: function () {
+        toastr.error('Terjadi kesalahan');
+        // ── FIX: reset button di error juga ───────────────
+        btn.prop('disabled', false)
+           .html('<i class="fas fa-save mr-1"></i> Simpan');
+    }
+    // ── Hapus complete ─────────────────────────────────────
+});
+});
 
     // =========================
     // DELETE
