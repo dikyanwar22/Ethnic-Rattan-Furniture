@@ -180,8 +180,10 @@
                         <span class="notification-badge">15</span>
                     </div> -->
                     <div style="position: relative;">
-                        <i class="fas fa-shopping-cart fa-lg"></i>
-                        <span class="notification-badge">99</span>
+                        <a href="{{ url('marketplace/cart') }}">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="notification-badge">99</span>
+                        </a>                        
                     </div>
                 </div>
             </div>
