@@ -71,6 +71,8 @@ Route::prefix('marketplace')->group(function () {
   Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'searchPage']);
   Route::get('cart', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cart']);
   Route::get('checkout', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkout']);
+  Route::get('order-success/{order_code}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'orderSuccess']);
+  Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrder']);
 });
 
 Route::prefix('endpoint')->group(function () {
@@ -87,7 +89,7 @@ Route::prefix('endpoint')->group(function () {
 
   // ── Checkout ──────────────────────────────────────────────── ← tambah
   Route::post('checkout/process', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkoutProcess']);
-
+  Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrderData']);
 });
 
 Route::middleware('authenticate')->group(function () {

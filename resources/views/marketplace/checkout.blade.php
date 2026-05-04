@@ -1,88 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout Screen</title>
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-  <style>
-    .checkout-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .checkout-card {
-      border-radius: 10px;
-      padding: 15px;
-      margin-bottom: 20px;
-    }
-    .total-price {
-      font-size: 1.5em;
-      font-weight: bold;
-    }
-    .payment-method {
-      margin-top: 15px;
-    }
-    .complete-purchase-btn {
-      margin-top: 20px; /* Adds space between button and previous content */
-      margin-bottom: 20px; /* Adds space between button and bottom of viewport */
-    }
-  
-        /* Bottom Navbar */
-        .navbar-custom {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background-color: #007bff;
-            padding: 0.2rem 0;
-        }
-        .nav-link-custom {
-            color: white;
-            text-align: center;
-            padding: 0.5rem;
-            text-decoration: none;
-        }
-        .nav-link-custom span {
-            display: block;
-            font-size: 10px;
-        }
-        .report-button {
-            position: relative;
-            transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background-color: #32CD32;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 18px;
-        }
-        .report-button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 70px;
-            height: 70px;
-            background-color: white;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -2;
-        }
-        .report-button::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 58px;
-            height: 58px;
-            background-color: #32CD32;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body { background: #f4f6f9; padding-bottom: 80px; font-family: 'Segoe UI', sans-serif; }
 
         .top-navbar {
             background: #007bff;
@@ -94,59 +20,247 @@
             top: 0;
             z-index: 100;
         }
-        .top-navbar .back-btn {
-            color: white;
-            font-size: 18px;
-            text-decoration: none;
+        .top-navbar .back-btn { color: white; font-size: 18px; text-decoration: none; }
+        .top-navbar .title { color: white; font-weight: bold; font-size: 16px; }
+
+        /* Section card */
+        .section-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        .top-navbar .title {
-            color: white;
-            font-weight: bold;
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        /* Form */
+        .form-control {
+            border-radius: 8px;
+            font-size: 14px;
+            border: 1.5px solid #e0e0e0;
+        }
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+        label { font-size: 13px; font-weight: 600; color: #444; margin-bottom: 4px; }
+
+        /* Order item */
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .order-item:last-child { border-bottom: none; }
+        .order-item img {
+            width: 50px; height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .order-item .item-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            margin: 0 0 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 160px;
+        }
+        .order-item .item-qty { font-size: 11px; color: #888; margin: 0; }
+        .order-item .item-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: #007bff;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        /* Summary */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        .summary-row.total {
             font-size: 16px;
+            font-weight: 700;
+            color: #222;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+
+        /* Button checkout */
+        .btn-checkout-final {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+            transition: opacity 0.2s;
+        }
+        .btn-checkout-final:hover { opacity: 0.9; color: #fff; }
+        .btn-checkout-final:disabled { opacity: 0.6; }
+
+        /* Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite;
+            border-radius: 8px;
+        }
+        @keyframes shimmer {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Empty */
+        .empty-box {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .empty-box img { width: 100px; opacity: 0.35; margin-bottom: 12px; }
+        .empty-box p { color: #aaa; font-size: 14px; }
+
+        /* Bottom Navbar */
+        .navbar-custom {
+            position: fixed; bottom: 0; width: 100%;
+            background-color: #007bff; padding: 0.2rem 0;
+        }
+        .nav-link-custom {
+            color: white; text-align: center;
+            padding: 0.5rem; text-decoration: none;
+        }
+        .nav-link-custom span { display: block; font-size: 10px; }
+        .report-button {
+            position: relative; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            background-color: #32CD32; display: flex;
+            justify-content: center; align-items: center;
+            color: white; font-size: 18px;
+        }
+        .report-button::before {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 70px; height: 70px; background-color: white;
+            border-radius: 50%; transform: translate(-50%, -50%); z-index: -2;
+        }
+        .report-button::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 58px; height: 58px; background-color: #32CD32;
+            border-radius: 50%; transform: translate(-50%, -50%); z-index: -1;
         }
     </style>
 </head>
-<body style="padding-bottom: 70px;">
-<div class="top-navbar">
-    <a href="#" onclick="window.history.back()" class="back-btn"><i class="fas fa-arrow-left"></i></a>
-    <span class="title">Checkout</span>
-</div>
+<body>
 
-  <div class="container">
-    <div class="checkout-header">
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+        <a href="#" onclick="window.history.back()" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <span class="title">Checkout</span>
+        <span style="width:24px;"></span>
     </div>
 
-    <div class="card checkout-card">
-      <div class="card-body">
-        <h5 class="card-title">Order Summary</h5>
-        <div class="d-flex justify-content-between">
-          <span>Item 1</span>
-          <span>$10.00</span>
+    <div class="container mt-3">
+
+        <!-- ── Order Summary ── -->
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Ringkasan Pesanan</div>
+            <div id="order-items">
+                <!-- Skeleton -->
+                <div class="skeleton mb-2" style="height:50px;"></div>
+                <div class="skeleton mb-2" style="height:50px; opacity:0.6;"></div>
+            </div>
         </div>
-        <div class="d-flex justify-content-between">
-          <span>Item 2</span>
-          <span>$15.00</span>
+
+        <!-- ── Form Data Pembeli ── -->
+        <div class="section-card" id="form-section" style="display:none;">
+            <div class="section-title"><i class="fas fa-map-marker-alt mr-1"></i> Data Pengiriman</div>
+
+            <div class="form-group mb-3">
+                <label>Nama Lengkap <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="customer_name"
+                       placeholder="Masukkan nama lengkap">
+                <small class="text-danger d-none" id="err_name">Nama wajib diisi</small>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                            <i class="fas fa-phone"></i>
+                        </span>
+                    </div>
+                    <input type="tel" class="form-control" id="customer_phone"
+                           placeholder="08xxxxxxxxxx" style="border-radius:0 8px 8px 0;">
+                </div>
+                <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Alamat Lengkap <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="customer_address" rows="3"
+                          placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
+                <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
+            </div>
+
+            <div class="form-group mb-0">
+                <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
+                <input type="text" class="form-control" id="notes"
+                       placeholder="Contoh: Warna merah, ukuran L">
+            </div>
         </div>
-        <hr>
-        <div class="d-flex justify-content-between">
-          <span class="total-price">Total</span>
-          <span class="total-price">$25.00</span>
+
+        <!-- ── Ringkasan Harga ── -->
+        <div class="section-card" id="summary-section" style="display:none;">
+            <div class="section-title"><i class="fas fa-receipt mr-1"></i> Rincian Harga</div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Ongkos Kirim</span>
+                <span style="color:#28a745; font-weight:600;">Gratis</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total Pembayaran</span>
+                <span id="summary-total">Rp 0</span>
+            </div>
         </div>
-      </div>
+
+        <!-- ── Tombol Checkout ── -->
+        <div id="checkout-btn-wrapper" style="display:none;" class="mb-4">
+            <button class="btn-checkout-final" id="btn-complete">
+                <i class="fas fa-lock mr-1"></i> Buat Pesanan
+            </button>
+        </div>
+
     </div>
-
-    <button type="button" class="btn btn-primary btn-block complete-purchase-btn">Complete Purchase</button>
-  </div>
-
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
     <!-- Bottom Navbar -->
     <nav class="navbar-custom navbar-expand bg-primary">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">
-                <a class="nav-link-custom" href="#">
+                <a class="nav-link-custom" href="{{ url('marketplace') }}">
                     <i class="fas fa-home fa-lg"></i><br>
                     <span>HOME</span>
                 </a>
@@ -176,5 +290,196 @@
             </li>
         </ul>
     </nav>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+
+// ══════════════════════════════════════════════
+// GUEST TOKEN
+// ══════════════════════════════════════════════
+function getGuestToken() {
+    let token = localStorage.getItem('guest_token');
+    if (!token) {
+        token = 'guest_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('guest_token', token);
+    }
+    return token;
+}
+
+function formatRupiah(angka) {
+    if (!angka) return '0';
+    return parseInt(angka).toLocaleString('id-ID');
+}
+
+// ══════════════════════════════════════════════
+// LOAD CART UNTUK DITAMPILKAN DI CHECKOUT
+// ══════════════════════════════════════════════
+function loadOrderSummary() {
+    $.ajax({
+        url    : "{{ url('endpoint/cart/list') }}",
+        type   : 'GET',
+        headers: { 'X-Guest-Token': getGuestToken() },
+        success: function (res) {
+
+            if (!res.data || res.data.length === 0) {
+                $('#order-items').html(`
+                    <div class="empty-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" alt="empty">
+                        <p>Keranjang kosong, tambahkan produk dulu</p>
+                        <a href="{{ url('marketplace') }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-store"></i> Belanja Sekarang
+                        </a>
+                    </div>
+                `);
+                return;
+            }
+
+            // Render item
+            let html = '';
+            res.data.forEach(function (item) {
+                html += `
+                <div class="order-item">
+                    <img src="${item.cover}" alt="${item.name}">
+                    <div style="flex:1; min-width:0;">
+                        <p class="item-name">${item.name}</p>
+                        <p class="item-qty">${item.quantity} x Rp ${formatRupiah(item.final_price)}</p>
+                    </div>
+                    <span class="item-price">Rp ${formatRupiah(item.subtotal)}</span>
+                </div>
+                `;
+            });
+            $('#order-items').html(html);
+
+            // Update summary
+            $('#summary-subtotal').text('Rp ' + formatRupiah(res.total));
+            $('#summary-total').text('Rp ' + formatRupiah(res.total));
+
+            // Tampilkan semua section
+            $('#form-section').show();
+            $('#summary-section').show();
+            $('#checkout-btn-wrapper').show();
+        },
+        error: function () {
+            $('#order-items').html(`
+                <p class="text-danger text-center">Gagal memuat data. Coba refresh halaman.</p>
+            `);
+        }
+    });
+}
+
+$(document).ready(function () {
+
+    loadOrderSummary();
+
+    // ══════════════════════════════════════════════
+    // TOMBOL BUAT PESANAN
+    // ══════════════════════════════════════════════
+    $('#btn-complete').on('click', function () {
+
+        const name    = $('#customer_name').val().trim();
+        const phone   = $('#customer_phone').val().trim();
+        const address = $('#customer_address').val().trim();
+        const notes   = $('#notes').val().trim();
+        let valid     = true;
+
+        // Validasi
+        if (!name) {
+            $('#err_name').removeClass('d-none'); valid = false;
+        } else {
+            $('#err_name').addClass('d-none');
+        }
+
+        if (!phone) {
+            $('#err_phone').removeClass('d-none'); valid = false;
+        } else {
+            $('#err_phone').addClass('d-none');
+        }
+
+        if (!address) {
+            $('#err_address').removeClass('d-none'); valid = false;
+        } else {
+            $('#err_address').addClass('d-none');
+        }
+
+        if (!valid) {
+            Swal.fire({
+                icon             : 'warning',
+                title            : 'Lengkapi Data',
+                text             : 'Mohon isi semua field yang wajib diisi.',
+                confirmButtonColor: '#007bff',
+            });
+            return;
+        }
+
+        // Konfirmasi sebelum order
+        Swal.fire({
+            icon             : 'question',
+            title            : 'Konfirmasi Pesanan',
+            html             : `Pesanan akan dikirim ke:<br><strong>${address}</strong><br><br>Lanjutkan?`,
+            showCancelButton : true,
+            confirmButtonText: 'Ya, Pesan Sekarang',
+            cancelButtonText : 'Cek Lagi',
+            confirmButtonColor: '#007bff',
+        }).then(function (result) {
+            if (!result.isConfirmed) return;
+
+            const btn = $('#btn-complete');
+            btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Memproses...');
+
+            $.ajax({
+                url    : "{{ url('endpoint/checkout/process') }}",
+                type   : 'POST',
+                headers: {
+                    'X-Guest-Token': getGuestToken(),
+                    'X-CSRF-TOKEN' : '{{ csrf_token() }}'
+                },
+                data: {
+                    customer_name    : name,
+                    customer_phone   : phone,
+                    customer_address : address,
+                    notes            : notes,
+                },
+                success: function (res) {
+                    if (res.success) {
+                        Swal.fire({
+                            icon             : 'success',
+                            title            : 'Pesanan Berhasil! 🎉',
+                            html             : `
+                                Kode pesanan Anda:<br>
+                                <strong style="font-size:1.4rem; color:#007bff; letter-spacing:1px;">
+                                    ${res.order_code}
+                                </strong><br>
+                                <small style="color:#888;">Simpan kode ini untuk melacak pesanan</small>
+                            `,
+                            confirmButtonText : 'Lihat Detail Pesanan',
+                            confirmButtonColor: '#007bff',
+                            allowOutsideClick : false,
+                        }).then(function () {
+                            window.location.href = "{{ url('marketplace/order-success') }}/" + res.order_code;
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    btn.prop('disabled', false).html('<i class="fas fa-lock mr-1"></i> Buat Pesanan');
+
+                    let msg = 'Terjadi kesalahan, coba lagi.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+
+                    Swal.fire({
+                        icon             : 'error',
+                        title            : 'Gagal!',
+                        text             : msg,
+                        confirmButtonColor: '#007bff',
+                    });
+                }
+            });
+        });
+    });
+
+});
+</script>
 </body>
 </html>

@@ -461,9 +461,78 @@ public function checkoutProcess(Request $request) {
 // PAGE — Order Success
 // ══════════════════════════════════════════════
 public function orderSuccess($order_code) {
+
+    // Ambil data order
+    $order = DB::table('orders')
+        ->where('order_code', $order_code)
+        ->first();
+
+    // Ambil item order
+    $items = DB::table('order_items')
+        ->where('order_id', $order->id)
+        ->get();
+
     $data['title']      = 'Pesanan Berhasil';
     $data['order_code'] = $order_code;
+    $data['order']      = $order;
+    $data['items']      = $items;
+
     return view('marketplace.order_success', $data);
+}
+
+public function trackOrder() {
+    $data['title'] = 'Lacak Pesanan';
+    return view('marketplace.order_track', $data);
+}
+
+public function trackOrderData(Request $request) {
+
+    $order_code = trim($request->get('order_code', ''));
+    $phone      = trim($request->get('phone', ''));
+
+    if (!$order_code || !$phone) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Kode pesanan dan nomor HP wajib diisi'
+        ], 422);
+    }
+
+    $order = DB::table('orders')
+        ->where('order_code', $order_code)
+        ->where('customer_phone', $phone)
+        ->first();
+
+    if (!$order) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Pesanan tidak ditemukan. Cek kembali kode pesanan dan nomor HP.'
+        ], 404);
+    }
+
+    $items = DB::table('order_items')
+        ->where('order_id', $order->id)
+        ->get();
+
+    // Timeline status
+    $statusTimeline = [
+        'pending'   => ['label' => 'Menunggu Konfirmasi', 'icon' => 'fas fa-clock',        'color' => '#ffc107'],
+        'confirmed' => ['label' => 'Pesanan Dikonfirmasi', 'icon' => 'fas fa-check-circle', 'color' => '#17a2b8'],
+        'shipping'  => ['label' => 'Sedang Dikirim',       'icon' => 'fas fa-truck',        'color' => '#007bff'],
+        'done'      => ['label' => 'Pesanan Selesai',       'icon' => 'fas fa-box-open',     'color' => '#28a745'],
+        'cancelled' => ['label' => 'Dibatalkan',            'icon' => 'fas fa-times-circle', 'color' => '#dc3545'],
+    ];
+
+    $currentStatus = $order->status;
+    $statusOrder   = ['pending', 'confirmed', 'shipping', 'done'];
+
+    return response()->json([
+        'success'         => true,
+        'order'           => $order,
+        'items'           => $items,
+        'status_timeline' => $statusTimeline,
+        'status_order'    => $statusOrder,
+        'current_status'  => $currentStatus,
+    ]);
 }
 
 }
