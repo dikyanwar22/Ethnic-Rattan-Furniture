@@ -77,6 +77,17 @@ Route::prefix('endpoint')->group(function () {
   Route::get('/', [App\Http\Controllers\Buyer\MarketplaceController::class, 'home']);
   Route::get('detail_product', [App\Http\Controllers\Buyer\MarketplaceController::class, 'detail_product']);
   Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'search']);
+
+  // ── Cart ─────────────────────────────────────────────────── ← tambah semua ini
+  Route::post('cart/add', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartAdd']);
+  Route::get('cart/list', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartList']);
+  Route::post('cart/update', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartUpdate']);
+  Route::delete('cart/remove/{id}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartRemove']);
+  Route::get('cart/count', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartCount']);
+
+  // ── Checkout ──────────────────────────────────────────────── ← tambah
+  Route::post('checkout/process', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkoutProcess']);
+
 });
 
 Route::middleware('authenticate')->group(function () {

@@ -212,4 +212,258 @@ class MarketplaceController extends Controller {
         return view('marketplace.checkout', $data);
     }
 
+    // ══════════════════════════════════════════════
+// HELPER — Guest Token
+// ══════════════════════════════════════════════
+private function getGuestToken(Request $request) {
+    return $request->header('X-Guest-Token') ?? $request->get('guest_token', '');
+}
+
+// ══════════════════════════════════════════════
+// CART — Tambah produk
+// ══════════════════════════════════════════════
+public function cartAdd(Request $request) {
+
+    $token      = $this->getGuestToken($request);
+    $product_id = $request->product_id;
+    $quantity   = max(1, (int) $request->get('quantity', 1));
+
+    if (!$token || !$product_id) {
+        return response()->json(['success' => false, 'message' => 'Data tidak valid'], 422);
+    }
+
+    // Cek produk ada
+    $product = DB::table('products')->where('id', $product_id)->first();
+    if (!$product) {
+        return response()->json(['success' => false, 'message' => 'Produk tidak ditemukan'], 404);
+    }
+
+    // Cek apakah sudah ada di keranjang
+    $existing = DB::table('carts')
+        ->where('guest_token', $token)
+        ->where('product_id', $product_id)
+        ->first();
+
+    if ($existing) {
+        // Tambah quantity
+        DB::table('carts')
+            ->where('id', $existing->id)
+            ->update([
+                'quantity'   => $existing->quantity + $quantity,
+                'updated_at' => now(),
+            ]);
+    } else {
+        // Insert baru
+        DB::table('carts')->insert([
+            'guest_token' => $token,
+            'product_id'  => $product_id,
+            'quantity'    => $quantity,
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+    }
+
+    $count = DB::table('carts')->where('guest_token', $token)->sum('quantity');
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Produk ditambahkan ke keranjang',
+        'count'   => $count,
+    ]);
+}
+
+// ══════════════════════════════════════════════
+// CART — List isi keranjang
+// ══════════════════════════════════════════════
+public function cartList(Request $request) {
+
+    $token = $this->getGuestToken($request);
+
+    if (!$token) {
+        return response()->json(['success' => false, 'data' => [], 'total' => 0]);
+    }
+
+    $items = DB::table('carts as c')
+        ->join('products as p', 'c.product_id', '=', 'p.id')
+        ->leftJoin('product_images as pi', function ($join) {
+            $join->on('p.id', '=', 'pi.product_id')
+                 ->where('pi.is_primary', true);
+        })
+        ->select(
+            'c.id as cart_id',
+            'c.quantity',
+            'p.id as product_id',
+            'p.name',
+            'p.price',
+            'p.price_discount',
+            'p.stock',
+            'p.is_preorder',
+            'pi.image_url as cover'
+        )
+        ->where('c.guest_token', $token)
+        ->orderByDesc('c.id')
+        ->get();
+
+    $items->transform(function ($item) {
+        $item->cover = ($item->cover && trim($item->cover) !== '')
+            ? asset('uploads/product/' . basename($item->cover))
+            : asset('uploads/product/no-image.png');
+
+        $item->final_price = $item->price_discount && $item->price_discount < $item->price
+            ? $item->price_discount
+            : $item->price;
+
+        $item->subtotal = $item->final_price * $item->quantity;
+
+        return $item;
+    });
+
+    $total = $items->sum('subtotal');
+
+    return response()->json([
+        'success' => true,
+        'data'    => $items,
+        'total'   => $total,
+        'count'   => $items->sum('quantity'),
+    ]);
+}
+
+// ══════════════════════════════════════════════
+// CART — Update quantity
+// ══════════════════════════════════════════════
+public function cartUpdate(Request $request) {
+
+    $token    = $this->getGuestToken($request);
+    $cart_id  = $request->cart_id;
+    $quantity = max(1, (int) $request->quantity);
+
+    DB::table('carts')
+        ->where('id', $cart_id)
+        ->where('guest_token', $token)
+        ->update(['quantity' => $quantity, 'updated_at' => now()]);
+
+    return response()->json(['success' => true]);
+}
+
+// ══════════════════════════════════════════════
+// CART — Hapus item
+// ══════════════════════════════════════════════
+public function cartRemove(Request $request, $id) {
+
+    $token = $this->getGuestToken($request);
+
+    DB::table('carts')
+        ->where('id', $id)
+        ->where('guest_token', $token)
+        ->delete();
+
+    $count = DB::table('carts')->where('guest_token', $token)->sum('quantity');
+
+    return response()->json(['success' => true, 'count' => $count]);
+}
+
+// ══════════════════════════════════════════════
+// CART — Jumlah item (untuk badge navbar)
+// ══════════════════════════════════════════════
+public function cartCount(Request $request) {
+
+    $token = $this->getGuestToken($request);
+    $count = $token ? DB::table('carts')->where('guest_token', $token)->sum('quantity') : 0;
+
+    return response()->json(['count' => $count]);
+}
+
+// ══════════════════════════════════════════════
+// CHECKOUT — Proses order
+// ══════════════════════════════════════════════
+public function checkoutProcess(Request $request) {
+
+    $token = $this->getGuestToken($request);
+
+    $request->validate([
+        'customer_name'    => 'required|string|max:100',
+        'customer_phone'   => 'required|string|max:20',
+        'customer_address' => 'required|string',
+    ]);
+
+    if (!$token) {
+        return response()->json(['success' => false, 'message' => 'Token tidak valid'], 422);
+    }
+
+    // Ambil cart
+    $cartItems = DB::table('carts as c')
+        ->join('products as p', 'c.product_id', '=', 'p.id')
+        ->leftJoin('product_images as pi', function ($join) {
+            $join->on('p.id', '=', 'pi.product_id')
+                 ->where('pi.is_primary', true);
+        })
+        ->select('c.*', 'p.name', 'p.price', 'p.price_discount', 'pi.image_url as cover')
+        ->where('c.guest_token', $token)
+        ->get();
+
+    if ($cartItems->isEmpty()) {
+        return response()->json(['success' => false, 'message' => 'Keranjang kosong'], 422);
+    }
+
+    // Hitung total
+    $total = $cartItems->sum(function ($item) {
+        $price = ($item->price_discount && $item->price_discount < $item->price)
+            ? $item->price_discount : $item->price;
+        return $price * $item->quantity;
+    });
+
+    // Generate order code
+    $orderCode = 'ORD-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
+
+    // Insert order
+    $orderId = DB::table('orders')->insertGetId([
+        'order_code'       => $orderCode,
+        'guest_token'      => $token,
+        'customer_name'    => $request->customer_name,
+        'customer_phone'   => $request->customer_phone,
+        'customer_address' => $request->customer_address,
+        'notes'            => $request->notes ?? null,
+        'total_price'      => $total,
+        'status'           => 'pending',
+        'created_at'       => now(),
+    ]);
+
+    // Insert order items — snapshot harga saat beli
+    foreach ($cartItems as $item) {
+        $price = ($item->price_discount && $item->price_discount < $item->price)
+            ? $item->price_discount : $item->price;
+
+        $cover = ($item->cover && trim($item->cover) !== '')
+            ? asset('uploads/product/' . basename($item->cover))
+            : null;
+
+        DB::table('order_items')->insert([
+            'order_id'      => $orderId,
+            'product_id'    => $item->product_id,
+            'product_name'  => $item->name,
+            'product_cover' => $cover,
+            'price'         => $price,
+            'quantity'      => $item->quantity,
+        ]);
+    }
+
+    // Hapus cart setelah checkout
+    DB::table('carts')->where('guest_token', $token)->delete();
+
+    return response()->json([
+        'success'    => true,
+        'message'    => 'Pesanan berhasil dibuat',
+        'order_code' => $orderCode,
+    ]);
+}
+
+// ══════════════════════════════════════════════
+// PAGE — Order Success
+// ══════════════════════════════════════════════
+public function orderSuccess($order_code) {
+    $data['title']      = 'Pesanan Berhasil';
+    $data['order_code'] = $order_code;
+    return view('marketplace.order_success', $data);
+}
+
 }

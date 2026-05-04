@@ -402,122 +402,260 @@
         </ul>
     </nav>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <!-- Bootstrap JS (Optional for interactive elements) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // JavaScript to change modal image source
-        document.querySelectorAll('.thumbnail, .product-image').forEach(item => {
-            item.addEventListener('click', function() {
-                const imageUrl = this.getAttribute('data-bs-image');
-                document.getElementById('modalImage').src = imageUrl;
-            });
-        });
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-        // JavaScript for carousel arrows
-        const carouselImages = document.querySelector('.carousel-images');
-        const images = carouselImages.querySelectorAll('img');
-        const totalImages = images.length;
-        let currentIndex = 0;
+<script>
+// ══════════════════════════════════════════════
+// CAROUSEL THUMBNAIL
+// ══════════════════════════════════════════════
+document.querySelectorAll('.thumbnail, .product-image').forEach(item => {
+    item.addEventListener('click', function() {
+        const imageUrl = this.getAttribute('data-bs-image');
+        document.getElementById('modalImage').src = imageUrl;
+    });
+});
 
-        document.getElementById('nextBtn').addEventListener('click', () => {
-            if (currentIndex < totalImages - 1) {
-                currentIndex++;
-                updateCarousel();
-            }
-        });
+const carouselImages = document.querySelector('.carousel-images');
+let currentIndex = 0;
 
-        document.getElementById('prevBtn').addEventListener('click', () => {
-            if (currentIndex > 0) {
-                currentIndex--;
-                updateCarousel();
-            }
-        });
+document.getElementById('nextBtn').addEventListener('click', () => {
+    const images = carouselImages.querySelectorAll('img');
+    if (currentIndex < images.length - 1) {
+        currentIndex++;
+        const offset = -currentIndex * (images[0].offsetWidth + 10);
+        carouselImages.style.transform = `translateX(${offset}px)`;
+    }
+});
 
-        function updateCarousel() {
-            const offset = -currentIndex * (images[0].offsetWidth + 10); // Adjust offset for margin
-            carouselImages.style.transform = `translateX(${offset}px)`;
-        }
-        // Rotate chevron icon on collapse toggle
-        const descCollapse = document.getElementById('descCollapse');
-        const descIcon = document.getElementById('descIcon');
-        descCollapse.addEventListener('show.bs.collapse', () => {
-            descIcon.style.transform = 'rotate(180deg)';
-        });
-        descCollapse.addEventListener('hide.bs.collapse', () => {
-            descIcon.style.transform = 'rotate(0deg)';
-        });
-    </script>
+document.getElementById('prevBtn').addEventListener('click', () => {
+    const images = carouselImages.querySelectorAll('img');
+    if (currentIndex > 0) {
+        currentIndex--;
+        const offset = -currentIndex * (images[0].offsetWidth + 10);
+        carouselImages.style.transform = `translateX(${offset}px)`;
+    }
+});
+
+// Rotate chevron icon on collapse toggle
+const descCollapse = document.getElementById('descCollapse');
+const descIcon     = document.getElementById('descIcon');
+descCollapse.addEventListener('show.bs.collapse', () => {
+    descIcon.style.transform = 'rotate(180deg)';
+});
+descCollapse.addEventListener('hide.bs.collapse', () => {
+    descIcon.style.transform = 'rotate(0deg)';
+});
+</script>
 
 <script>
 var baseUrl = '{{ asset("") }}';
 
-$(document).ready(function(){
+// ══════════════════════════════════════════════
+// GUEST TOKEN
+// ══════════════════════════════════════════════
+function getGuestToken() {
+    let token = localStorage.getItem('guest_token');
+    if (!token) {
+        token = 'guest_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('guest_token', token);
+    }
+    return token;
+}
 
-    function formatRupiah(angka){
-        if(!angka) return 0;
+// ══════════════════════════════════════════════
+// UPDATE BADGE CART DI NAVBAR
+// ══════════════════════════════════════════════
+function updateCartBadge() {
+    $.ajax({
+        url: "{{ url('endpoint/cart/count') }}",
+        type: 'GET',
+        headers: { 'X-Guest-Token': getGuestToken() },
+        success: function (res) {
+            if (res.count > 0) {
+                $('.notification-badge').text(res.count).show();
+            } else {
+                $('.notification-badge').text('0');
+            }
+        }
+    });
+}
+
+$(document).ready(function () {
+
+    function formatRupiah(angka) {
+        if (!angka) return 0;
         return parseInt(angka).toLocaleString('id-ID');
     }
 
     const path = window.location.pathname.split('/');
-    const id = path[3];
+    const id   = path[3];
 
+    // ══════════════════════════════════════════════
+    // LOAD DATA PRODUK
+    // ══════════════════════════════════════════════
     $.ajax({
         url: "{{ url('endpoint/detail_product') }}",
         type: 'GET',
         data: { id: id },
-        success: function(res){
+        success: function (res) {
 
             let product = res.product;
-            let images = res.images || [];
+            let images  = res.images || [];
 
+            // Badge diskon
             if (product.price_discount && product.price_discount < product.price) {
                 let pct = Math.round((1 - product.price_discount / product.price) * 100);
                 $('#badge-discount-pct').text(pct);
                 $('#badge-ribbon').show();
             }
 
+            // Info produk
             $('.product-title').text(product.name);
             $('.product-price-discount').text('Rp ' + formatRupiah(product.price_discount || product.price));
-            if(product.price_discount && product.price_discount < product.price){
+
+            if (product.price_discount && product.price_discount < product.price) {
                 $('.product-price-original').text('Rp ' + formatRupiah(product.price));
             } else {
                 $('.product-price-original').text('');
             }
+
             $('.product-description').html(product.description);
 
             let Qty = product.is_preorder ? 'Pre Order' : product.stock;
             $('li:contains("Category")').html('<strong>Category:</strong> ' + (product.category_name || '-'));
             $('li:contains("Qty")').html('<strong>Qty:</strong> ' + Qty);
 
+            // Gambar utama
             let primary = images.find(img => img.is_primary == 1);
-            if(primary){
+            if (primary) {
                 let src = baseUrl + primary.image_url;
                 $('.product-image').attr('src', src).attr('data-bs-image', src);
             }
 
+            // Thumbnail
             let thumbHtml = '';
-            images.forEach(function(img){
+            images.forEach(function (img) {
                 let src = baseUrl + img.image_url;
                 thumbHtml += `
-                    <img src="${src}" 
-                        class="thumbnail"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#imageModal"
-                        data-bs-image="${src}">
+                    <img src="${src}"
+                         class="thumbnail"
+                         data-bs-toggle="modal"
+                         data-bs-target="#imageModal"
+                         data-bs-image="${src}">
                 `;
             });
             $('.carousel-images').html(thumbHtml);
         }
     });
 
-});
+    // Update badge saat halaman dibuka
+    updateCartBadge();
 
-$(document).on('click', '.thumbnail, .product-image', function(){
-    const imageUrl = $(this).data('bs-image');
-    $('#modalImage').attr('src', imageUrl);
+    // ══════════════════════════════════════════════
+    // KLIK THUMBNAIL — update modal image
+    // ══════════════════════════════════════════════
+    $(document).on('click', '.thumbnail, .product-image', function () {
+        const imageUrl = $(this).data('bs-image');
+        $('#modalImage').attr('src', imageUrl);
+    });
+
+    // ══════════════════════════════════════════════
+    // TOMBOL ADD TO CART
+    // ══════════════════════════════════════════════
+    $('.add-to-cart-btn').on('click', function () {
+
+        const productId = window.location.pathname.split('/')[3];
+        const btn       = $(this);
+
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+
+        $.ajax({
+            url: "{{ url('endpoint/cart/add') }}",
+            type: 'POST',
+            headers: {
+                'X-Guest-Token': getGuestToken(),
+                'X-CSRF-TOKEN' : '{{ csrf_token() }}'
+            },
+            data: { product_id: productId, quantity: 1 },
+            success: function (res) {
+                if (res.success) {
+                    $('.notification-badge').text(res.count);
+
+                    Swal.fire({
+                        icon             : 'success',
+                        title            : 'Berhasil!',
+                        text             : 'Produk ditambahkan ke keranjang',
+                        showConfirmButton: false,
+                        timer            : 1500,
+                        timerProgressBar : true,
+                        toast            : true,
+                        position         : 'top-end',
+                    });
+
+                    btn.prop('disabled', false).html('<i class="bi bi-cart-plus"></i> Add to Cart');
+                }
+            },
+            error: function () {
+                btn.prop('disabled', false).html('<i class="bi bi-cart-plus"></i> Add to Cart');
+
+                Swal.fire({
+                    icon             : 'error',
+                    title            : 'Gagal!',
+                    text             : 'Gagal menambahkan ke keranjang, coba lagi.',
+                    confirmButtonColor: '#007bff',
+                });
+            }
+        });
+    });
+
+    // ══════════════════════════════════════════════
+    // TOMBOL BUY — langsung ke checkout
+    // ══════════════════════════════════════════════
+    $('.buy-btn').on('click', function () {
+
+        const productId = window.location.pathname.split('/')[3];
+        const btn       = $(this);
+
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+
+        $.ajax({
+            url: "{{ url('endpoint/cart/add') }}",
+            type: 'POST',
+            headers: {
+                'X-Guest-Token': getGuestToken(),
+                'X-CSRF-TOKEN' : '{{ csrf_token() }}'
+            },
+            data: { product_id: productId, quantity: 1 },
+            success: function (res) {
+                if (res.success) {
+                    Swal.fire({
+                        icon             : 'success',
+                        title            : 'Siap!',
+                        text             : 'Mengarahkan ke halaman checkout...',
+                        showConfirmButton : false,
+                        timer            : 1200,
+                        timerProgressBar : true,
+                    }).then(function () {
+                        window.location.href = "{{ url('marketplace/checkout') }}";
+                    });
+                }
+            },
+            error: function () {
+                btn.prop('disabled', false).html('<i class="bi bi-bag-check"></i> Buy');
+
+                Swal.fire({
+                    icon             : 'error',
+                    title            : 'Gagal!',
+                    text             : 'Terjadi kesalahan, coba lagi.',
+                    confirmButtonColor: '#007bff',
+                });
+            }
+        });
+    });
+
 });
 </script>
 </body>
-
 </html>
