@@ -182,7 +182,7 @@
                     <div style="position: relative;">
                         <a href="{{ url('marketplace/cart') }}">
                             <i class="fas fa-shopping-cart fa-lg"></i>
-                            <span class="notification-badge">99</span>
+                            <span class="notification-badge">0</span>
                         </a>                        
                     </div>
                 </div>
@@ -265,7 +265,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function () {
-
+    updateCartBadge();
     // ── Format Rupiah ────────────────────────────────────────
     function formatRupiah(angka) {
         if (!angka) return '0';
@@ -404,6 +404,30 @@ $(document).ready(function () {
     });
 
 });
+
+function getGuestToken() {
+    let token = localStorage.getItem('guest_token');
+    if (!token) {
+        token = 'guest_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('guest_token', token);
+    }
+    return token;
+}
+
+function updateCartBadge() {
+    $.ajax({
+        url: "{{ url('endpoint/cart/count') }}",
+        type: 'GET',
+        headers: { 'X-Guest-Token': getGuestToken() },
+        success: function (res) {
+            if (res.count > 0) {
+                $('.notification-badge').text(res.count).show();
+            } else {
+                $('.notification-badge').text('0');
+            }
+        }
+    });
+}
 </script>
 </body>
 </html>
