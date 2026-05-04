@@ -98,7 +98,14 @@ Route::middleware('authenticate')->group(function () {
       Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
       Route::get('/get',  [App\Http\Controllers\Admin\DashboardController::class, 'dashboard_get']);
     });
-    
+
+    Route::prefix('orders')->name('orders.')->group(function () {
+      Route::get('/',                 [App\Http\Controllers\Admin\OrdersController::class, 'index'])->name('index');
+      Route::get('/data',             [App\Http\Controllers\Admin\OrdersController::class, 'data'])->name('data');
+      Route::get('/{id}',             [App\Http\Controllers\Admin\OrdersController::class, 'show'])->name('show');
+      Route::patch('/{id}/status',    [App\Http\Controllers\Admin\OrdersController::class, 'updateStatus'])->name('updateStatus');
+    });  
+
     Route::prefix('Menu/product')->group(function () {
     
         // ===== CATEGORY (modal) =====
