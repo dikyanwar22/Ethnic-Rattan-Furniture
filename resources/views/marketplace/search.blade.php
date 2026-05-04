@@ -33,7 +33,7 @@
             justify-content: center;
         }
 
-        /* Search Bar */
+        /* ── Search Bar ── */
         .search-wrapper {
             position: sticky;
             top: 0;
@@ -67,11 +67,9 @@
             border-left: 1px solid #e0e0e0;
             cursor: pointer;
         }
-        .search-wrapper .btn-search:hover {
-            background: #f0f4ff;
-        }
+        .search-wrapper .btn-search:hover { background: #f0f4ff; }
 
-        /* Filter chips */
+        /* ── Filter chips ── */
         .filter-chips {
             display: flex;
             gap: 8px;
@@ -100,14 +98,14 @@
             color: #fff;
         }
 
-        /* Result info */
+        /* ── Result info ── */
         .result-info {
             padding: 10px 15px 4px;
             font-size: 13px;
             color: #888;
         }
 
-        /* Product Grid */
+        /* ── Product Grid ── */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -117,11 +115,8 @@
         @media (min-width: 576px) {
             .product-grid { grid-template-columns: repeat(3, 1fr); }
         }
-        @media (min-width: 768px) {
-            .product-grid { grid-template-columns: repeat(4, 1fr); padding: 10px 20px; }
-        }
 
-        /* Product Card */
+        /* ── Product Card ── */
         .product-card {
             background: #fff;
             border-radius: 12px;
@@ -137,8 +132,7 @@
         }
         .product-card .badge-sale {
             position: absolute;
-            top: 8px;
-            left: 8px;
+            top: 8px; left: 8px;
             background: #ff3b3b;
             color: #fff;
             font-size: 10px;
@@ -147,9 +141,7 @@
             border-radius: 6px;
             z-index: 1;
         }
-        .product-card .badge-new {
-            background: #28a745;
-        }
+        .product-card .badge-new { background: #28a745; }
         .product-card .img-wrap {
             width: 100%;
             padding-top: 100%;
@@ -164,12 +156,8 @@
             object-fit: cover;
             transition: transform 0.3s;
         }
-        .product-card:hover .img-wrap img {
-            transform: scale(1.05);
-        }
-        .product-card .card-info {
-            padding: 9px 10px 11px;
-        }
+        .product-card:hover .img-wrap img { transform: scale(1.05); }
+        .product-card .card-info { padding: 9px 10px 11px; }
         .product-card .product-name {
             font-size: 13px;
             font-weight: 500;
@@ -196,12 +184,9 @@
             color: #f5a623;
             margin-top: 3px;
         }
-        .product-card .product-rating span {
-            color: #999;
-            font-size: 10px;
-        }
+        .product-card .product-rating span { color: #999; font-size: 10px; }
 
-        /* Bottom Navbar */
+        /* ── Bottom Navbar (mobile only) ── */
         .navbar-custom {
             position: fixed;
             bottom: 0;
@@ -216,15 +201,11 @@
             padding: 0.5rem;
             text-decoration: none;
         }
-        .nav-link-custom span {
-            display: block;
-            font-size: 10px;
-        }
+        .nav-link-custom span { display: block; font-size: 10px; }
         .report-button {
             position: relative;
             transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
+            width: 50px; height: 50px;
             border-radius: 50%;
             background-color: #32CD32;
             display: flex;
@@ -236,10 +217,8 @@
         .report-button::before {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 70px;
-            height: 70px;
+            top: 50%; left: 50%;
+            width: 70px; height: 70px;
             background-color: white;
             border-radius: 50%;
             transform: translate(-50%, -50%);
@@ -248,22 +227,111 @@
         .report-button::after {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 58px;
-            height: 58px;
+            top: 50%; left: 50%;
+            width: 58px; height: 58px;
             background-color: #32CD32;
             border-radius: 50%;
             transform: translate(-50%, -50%);
             z-index: -1;
         }
+
+        /* ── Mobile spacer ── */
+        @media (max-width: 991.98px) {
+            .page-bottom-spacer { height: 70px; }
+        }
+
+        /* ── Desktop overrides (≥992px) ── */
+        @media (min-width: 992px) {
+
+            /* Sembunyikan bottom navbar */
+            .navbar-custom { display: none !important; }
+            body { padding-bottom: 0 !important; }
+
+            /* Layout wrapper */
+            .desktop-layout {
+                display: flex;
+                min-height: calc(100vh - 60px);
+            }
+
+            /* Sidebar */
+            .desktop-sidebar {
+                width: 220px;
+                flex-shrink: 0;
+                background: #fff;
+                border-right: 1px solid #e9ecef;
+                padding: 20px 0;
+                position: fixed;
+                top: 60px; /* tinggi search-wrapper */
+                bottom: 0;
+                overflow-y: auto;
+            }
+            .desktop-sidebar .sidebar-title {
+                font-size: 11px;
+                font-weight: 700;
+                color: #aaa;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 0 20px 8px;
+            }
+            .desktop-sidebar .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 20px;
+                color: #444;
+                font-size: 14px;
+                text-decoration: none;
+                transition: background .15s, color .15s;
+            }
+            .desktop-sidebar .sidebar-link:hover,
+            .desktop-sidebar .sidebar-link.active {
+                background: #e8f0fe;
+                color: #007bff;
+            }
+            .desktop-sidebar .sidebar-link i {
+                width: 20px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            /* Main content */
+            .desktop-main {
+                margin-left: 220px;
+                flex: 1;
+                box-sizing: border-box;
+                min-width: 0;
+            }
+
+            /* Grid 4 kolom di desktop */
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                padding: 10px 20px;
+                gap: 16px;
+            }
+
+            /* Search bar lebih lebar tapi tetap rapi */
+            .search-wrapper {
+                padding: 12px 24px;
+            }
+
+            /* Filter chips padding sesuai */
+            .filter-chips {
+                padding: 10px 20px;
+            }
+
+            .result-info {
+                padding: 10px 20px 4px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Search Bar -->
+    <!-- Search Bar (sticky, full width) -->
     <div class="search-wrapper">
         <div class="d-flex align-items-center gap-2">
+            <!-- Spacer sidebar di desktop -->
+            <div class="d-none d-lg-block" style="width:220px; flex-shrink:0;"></div>
             <div class="input-group flex-grow-1">
                 <input type="text" class="form-control" placeholder="Cari produk, merek, kategori..." id="searchInput" value="{{ $keyword ?? '' }}">
                 <button class="btn-search" type="button">
@@ -279,27 +347,63 @@
         </div>
     </div>
 
-    <!-- Filter Chips -->
-    <div class="filter-chips">
-        <div class="chip active">Semua</div>
-        <div class="chip">Terlaris</div>
-        <div class="chip">Termurah</div>
-        <div class="chip">Terbaru</div>
-        <div class="chip">Rating</div>
+    <!-- Desktop Layout Wrapper -->
+    <div class="desktop-layout">
+
+        <!-- Sidebar Desktop -->
+        <aside class="desktop-sidebar d-none d-lg-block">
+            <div class="sidebar-title">Menu</div>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-home"></i> Beranda
+            </a>
+            <a class="sidebar-link active" href="#">
+                <i class="fas fa-search"></i> Pencarian
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-tasks"></i> Aktivitas
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-file-alt"></i> Laporan
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-user"></i> Profil
+            </a>
+            <hr class="mx-3">
+            <a class="sidebar-link text-danger" href="#">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main class="desktop-main w-100">
+
+            <!-- Filter Chips -->
+            <div class="filter-chips">
+                <div class="chip active">Semua</div>
+                <div class="chip">Terlaris</div>
+                <div class="chip">Termurah</div>
+                <div class="chip">Terbaru</div>
+                <div class="chip">Rating</div>
+            </div>
+
+            <!-- Result Info -->
+            <div class="result-info">
+                Menampilkan <strong>128</strong> produk
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid"></div>
+
+            <!-- Pagination -->
+            <div id="pagination-wrapper" class="d-flex justify-content-center align-items-center gap-2 py-3 px-3 flex-wrap" style="margin-bottom: 20px;"></div>
+
+            <!-- Spacer mobile -->
+            <div class="page-bottom-spacer"></div>
+
+        </main>
     </div>
 
-    <!-- Result Info -->
-    <div class="result-info">
-        Menampilkan <strong>128</strong> produk
-    </div>
-
-    <!-- Product Grid -->
-    <div class="product-grid"></div>
-
-    <!-- Pagination -->
-    <div id="pagination-wrapper" class="d-flex justify-content-center align-items-center gap-2 py-3 px-3 flex-wrap" style="margin-bottom: 80px;"></div>
-
-    <!-- Bottom Navbar -->
+    <!-- Bottom Navbar (mobile only) -->
     <nav class="navbar-custom navbar-expand bg-primary">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">

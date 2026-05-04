@@ -10,6 +10,7 @@
     <style>
         body { background: #f4f6f9; padding-bottom: 80px; }
 
+        /* ── Top Navbar ── */
         .top-navbar {
             background: #007bff;
             padding: 10px 15px;
@@ -23,7 +24,7 @@
         .top-navbar .back-btn { color: white; font-size: 18px; text-decoration: none; }
         .top-navbar .title { color: white; font-weight: bold; font-size: 16px; }
 
-        /* Cart Item */
+        /* ── Cart Item ── */
         .cart-item {
             background: #fff;
             border-radius: 12px;
@@ -61,7 +62,7 @@
             margin: 0 0 4px;
         }
 
-        /* Quantity control */
+        /* ── Quantity control ── */
         .qty-control {
             display: flex;
             align-items: center;
@@ -90,7 +91,7 @@
             text-align: center;
         }
 
-        /* Empty state */
+        /* ── Empty state ── */
         .empty-cart {
             text-align: center;
             padding: 60px 20px;
@@ -98,7 +99,7 @@
         .empty-cart img { width: 120px; opacity: 0.35; margin-bottom: 16px; }
         .empty-cart p { color: #aaa; font-size: 14px; }
 
-        /* Summary */
+        /* ── Summary ── */
         .summary-box {
             background: #fff;
             border-radius: 12px;
@@ -122,7 +123,7 @@
             margin-top: 6px;
         }
 
-        /* Skeleton */
+        /* ── Skeleton ── */
         .skeleton {
             background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
             background-size: 200% 100%;
@@ -134,10 +135,14 @@
             100% { background-position: -200% 0; }
         }
 
-        /* Bottom Navbar */
+        /* ── Bottom Navbar (mobile only) ── */
         .navbar-custom {
-            position: fixed; bottom: 0; width: 100%;
-            background-color: #007bff; padding: 0.2rem 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #007bff;
+            padding: 0.2rem 0;
+            z-index: 1000;
         }
         .nav-link-custom {
             color: white; text-align: center;
@@ -161,6 +166,88 @@
             width: 58px; height: 58px; background-color: #32CD32;
             border-radius: 50%; transform: translate(-50%, -50%); z-index: -1;
         }
+
+        /* ── Mobile spacer ── */
+        @media (max-width: 991.98px) {
+            .page-bottom-spacer { height: 70px; }
+        }
+
+        /* ── Desktop overrides (≥992px) ── */
+        @media (min-width: 992px) {
+
+            /* Sembunyikan bottom navbar */
+            .navbar-custom { display: none !important; }
+            body { padding-bottom: 0 !important; }
+
+            /* Layout wrapper */
+            .desktop-layout {
+                display: flex;
+                min-height: calc(100vh - 50px);
+            }
+
+            /* Sidebar */
+            .desktop-sidebar {
+                width: 220px;
+                flex-shrink: 0;
+                background: #fff;
+                border-right: 1px solid #e9ecef;
+                padding: 20px 0;
+                position: fixed;
+                top: 50px;
+                bottom: 0;
+                overflow-y: auto;
+            }
+            .desktop-sidebar .sidebar-title {
+                font-size: 11px;
+                font-weight: 700;
+                color: #aaa;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 0 20px 8px;
+            }
+            .desktop-sidebar .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 20px;
+                color: #444;
+                font-size: 14px;
+                text-decoration: none;
+                transition: background .15s, color .15s;
+            }
+            .desktop-sidebar .sidebar-link:hover,
+            .desktop-sidebar .sidebar-link.active {
+                background: #e8f0fe;
+                color: #007bff;
+            }
+            .desktop-sidebar .sidebar-link i {
+                width: 20px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            /* Main content */
+            .desktop-main {
+                margin-left: 220px;
+                flex: 1;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+
+            /* Dua kolom: cart kiri, summary kanan */
+            .cart-grid {
+                display: grid;
+                grid-template-columns: 1fr 320px;
+                gap: 24px;
+                align-items: start;
+            }
+
+            /* Item name tidak terpotong di desktop */
+            .cart-item .item-name {
+                max-width: 100%;
+                white-space: normal;
+            }
+        }
     </style>
 </head>
 <body>
@@ -174,50 +261,100 @@
         <span style="width:24px;"></span>
     </div>
 
-    <div class="container mt-3">
+    <!-- Desktop Layout Wrapper -->
+    <div class="desktop-layout">
 
-        <!-- Cart Items -->
-        <div id="cart-list">
-            <!-- Skeleton loading -->
-            <div class="cart-item skeleton" style="height:100px;"></div>
-            <div class="cart-item skeleton" style="height:100px; opacity:0.6;"></div>
-        </div>
+        <!-- Sidebar Desktop -->
+        <aside class="desktop-sidebar d-none d-lg-block">
+            <div class="sidebar-title">Menu</div>
+            <a class="sidebar-link" href="{{ url('marketplace') }}">
+                <i class="fas fa-home"></i> Beranda
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-tasks"></i> Aktivitas
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-file-alt"></i> Laporan
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-user"></i> Profil
+            </a>
+            <hr class="mx-3">
+            <a class="sidebar-link text-danger" href="#">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </aside>
 
-        <!-- Summary Box -->
-        <div class="summary-box" id="summary-box" style="display:none;">
-            <div class="summary-row">
-                <span>Subtotal</span>
-                <span id="summary-subtotal">Rp 0</span>
-            </div>
-            <div class="summary-row">
-                <span>Ongkos Kirim</span>
-                <span style="color:#28a745;">Gratis</span>
-            </div>
-            <div class="summary-row total">
-                <span>Total</span>
-                <span id="summary-total">Rp 0</span>
-            </div>
-        </div>
+        <!-- Konten Utama -->
+        <main class="desktop-main w-100">
+            <div class="container-fluid px-0">
 
-        <!-- Action Buttons -->
-        <div id="action-buttons" style="display:none;" class="mt-3 mb-4">
-            <div class="row">
-                <div class="col-5">
-                    <button class="btn btn-outline-danger btn-block" id="btn-clear-cart">
-                        <i class="fas fa-trash"></i> Kosongkan
-                    </button>
-                </div>
-                <div class="col-7">
-                    <button class="btn btn-success btn-block" id="btn-checkout">
-                        <i class="fas fa-shopping-cart"></i> Checkout
-                    </button>
-                </div>
-            </div>
-        </div>
+                <div class="cart-grid">
 
+                    <!-- Kolom kiri: daftar item -->
+                    <div>
+                        <div id="cart-list">
+                            <!-- Skeleton loading -->
+                            <div class="cart-item skeleton" style="height:100px;"></div>
+                            <div class="cart-item skeleton" style="height:100px; opacity:0.6;"></div>
+                        </div>
+
+                        <!-- Tombol aksi (mobile: di bawah list, desktop: ikut kolom kiri) -->
+                        <div id="action-buttons" style="display:none;" class="mt-3 mb-4 d-lg-none">
+                            <div class="row">
+                                <div class="col-5">
+                                    <button class="btn btn-outline-danger btn-block" id="btn-clear-cart-mobile">
+                                        <i class="fas fa-trash"></i> Kosongkan
+                                    </button>
+                                </div>
+                                <div class="col-7">
+                                    <button class="btn btn-success btn-block" id="btn-checkout-mobile">
+                                        <i class="fas fa-shopping-cart"></i> Checkout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom kanan: summary (desktop) / bawah list (mobile diatur JS) -->
+                    <div id="sidebar-summary">
+                        <div class="summary-box" id="summary-box" style="display:none;">
+                            <h6 class="font-weight-bold mb-3">Ringkasan Belanja</h6>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="summary-subtotal">Rp 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ongkos Kirim</span>
+                                <span style="color:#28a745;">Gratis</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="summary-total">Rp 0</span>
+                            </div>
+
+                            <!-- Tombol aksi desktop -->
+                            <div id="action-buttons-desktop" style="display:none;" class="mt-3 d-none d-lg-block">
+                                <button class="btn btn-outline-danger btn-block mb-2" id="btn-clear-cart-desktop">
+                                    <i class="fas fa-trash"></i> Kosongkan Keranjang
+                                </button>
+                                <button class="btn btn-success btn-block" id="btn-checkout-desktop">
+                                    <i class="fas fa-shopping-cart"></i> Checkout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /cart-grid -->
+
+                <!-- Spacer mobile -->
+                <div class="page-bottom-spacer"></div>
+
+            </div>
+        </main>
     </div>
 
-    <!-- Bottom Navbar -->
+    <!-- Bottom Navbar (mobile only) -->
     <nav class="navbar-custom navbar-expand bg-primary">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">
@@ -312,6 +449,7 @@ function renderCart(res) {
         `);
         $('#summary-box').hide();
         $('#action-buttons').hide();
+        $('#action-buttons-desktop').hide();
         return;
     }
 
@@ -363,6 +501,7 @@ function renderCart(res) {
     $('#summary-total').text('Rp ' + formatRupiah(res.total));
     $('#summary-box').show();
     $('#action-buttons').show();
+    $('#action-buttons-desktop').show();
 }
 
 // ══════════════════════════════════════════════
@@ -378,114 +517,10 @@ function updateQty(cartId, qty) {
         },
         data: { cart_id: cartId, quantity: qty },
         success: function () {
-            loadCart(); // reload untuk update subtotal & total
+            loadCart();
         }
     });
 }
-
-$(document).ready(function () {
-
-    // Load cart saat halaman dibuka
-    loadCart();
-
-    // ── Tombol + ────────────────────────────────────────────
-    $(document).on('click', '.btn-qty-plus', function () {
-        const cartId = $(this).data('id');
-        const qty    = parseInt($('#qty-' + cartId).text()) + 1;
-        updateQty(cartId, qty);
-    });
-
-    // ── Tombol - ────────────────────────────────────────────
-    $(document).on('click', '.btn-qty-minus', function () {
-        const cartId = $(this).data('id');
-        const qty    = parseInt($('#qty-' + cartId).text()) - 1;
-
-        if (qty < 1) {
-            // Konfirmasi hapus jika qty sudah 0
-            Swal.fire({
-                icon             : 'warning',
-                title            : 'Hapus produk?',
-                text             : 'Quantity sudah minimum, hapus produk ini dari keranjang?',
-                showCancelButton : true,
-                confirmButtonText: 'Ya, hapus',
-                cancelButtonText : 'Batal',
-                confirmButtonColor: '#dc3545',
-            }).then(function (result) {
-                if (result.isConfirmed) removeItem(cartId);
-            });
-            return;
-        }
-
-        updateQty(cartId, qty);
-    });
-
-    // ── Tombol hapus item ────────────────────────────────────
-    $(document).on('click', '.btn-remove', function () {
-        const cartId = $(this).data('id');
-
-        Swal.fire({
-            icon             : 'warning',
-            title            : 'Hapus produk?',
-            text             : 'Produk ini akan dihapus dari keranjang.',
-            showCancelButton : true,
-            confirmButtonText: 'Ya, hapus',
-            cancelButtonText : 'Batal',
-            confirmButtonColor: '#dc3545',
-        }).then(function (result) {
-            if (result.isConfirmed) removeItem(cartId);
-        });
-    });
-
-    // ── Tombol kosongkan semua ───────────────────────────────
-    $('#btn-clear-cart').on('click', function () {
-        Swal.fire({
-            icon             : 'warning',
-            title            : 'Kosongkan keranjang?',
-            text             : 'Semua produk akan dihapus dari keranjang.',
-            showCancelButton : true,
-            confirmButtonText: 'Ya, kosongkan',
-            cancelButtonText : 'Batal',
-            confirmButtonColor: '#dc3545',
-        }).then(function (result) {
-            if (result.isConfirmed) {
-                // Hapus semua item satu per satu
-                const cartIds = [];
-                $('.cart-item').each(function () {
-                    cartIds.push($(this).data('id'));
-                });
-
-                let promises = cartIds.map(function (id) {
-                    return $.ajax({
-                        url    : "{{ url('endpoint/cart/remove') }}/" + id,
-                        type   : 'DELETE',
-                        headers: {
-                            'X-Guest-Token': getGuestToken(),
-                            'X-CSRF-TOKEN' : '{{ csrf_token() }}'
-                        }
-                    });
-                });
-
-                $.when(...promises).then(function () {
-                    Swal.fire({
-                        icon             : 'success',
-                        title            : 'Keranjang dikosongkan',
-                        showConfirmButton : false,
-                        timer            : 1200,
-                        timerProgressBar : true,
-                    }).then(function () {
-                        loadCart();
-                    });
-                });
-            }
-        });
-    });
-
-    // ── Tombol Checkout ──────────────────────────────────────
-    $('#btn-checkout').on('click', function () {
-        window.location.href = "{{ url('marketplace/checkout') }}";
-    });
-
-});
 
 // ══════════════════════════════════════════════
 // HAPUS ITEM
@@ -522,6 +557,112 @@ function removeItem(cartId) {
     });
 }
 
+// ══════════════════════════════════════════════
+// KOSONGKAN SEMUA
+// ══════════════════════════════════════════════
+function clearCart() {
+    Swal.fire({
+        icon             : 'warning',
+        title            : 'Kosongkan keranjang?',
+        text             : 'Semua produk akan dihapus dari keranjang.',
+        showCancelButton : true,
+        confirmButtonText: 'Ya, kosongkan',
+        cancelButtonText : 'Batal',
+        confirmButtonColor: '#dc3545',
+    }).then(function (result) {
+        if (result.isConfirmed) {
+            const cartIds = [];
+            $('.cart-item').each(function () {
+                cartIds.push($(this).data('id'));
+            });
+
+            let promises = cartIds.map(function (id) {
+                return $.ajax({
+                    url    : "{{ url('endpoint/cart/remove') }}/" + id,
+                    type   : 'DELETE',
+                    headers: {
+                        'X-Guest-Token': getGuestToken(),
+                        'X-CSRF-TOKEN' : '{{ csrf_token() }}'
+                    }
+                });
+            });
+
+            $.when(...promises).then(function () {
+                Swal.fire({
+                    icon             : 'success',
+                    title            : 'Keranjang dikosongkan',
+                    showConfirmButton : false,
+                    timer            : 1200,
+                    timerProgressBar : true,
+                }).then(function () {
+                    loadCart();
+                });
+            });
+        }
+    });
+}
+
+$(document).ready(function () {
+
+    loadCart();
+
+    // ── Tombol + ────────────────────────────────────────────
+    $(document).on('click', '.btn-qty-plus', function () {
+        const cartId = $(this).data('id');
+        const qty    = parseInt($('#qty-' + cartId).text()) + 1;
+        updateQty(cartId, qty);
+    });
+
+    // ── Tombol - ────────────────────────────────────────────
+    $(document).on('click', '.btn-qty-minus', function () {
+        const cartId = $(this).data('id');
+        const qty    = parseInt($('#qty-' + cartId).text()) - 1;
+
+        if (qty < 1) {
+            Swal.fire({
+                icon             : 'warning',
+                title            : 'Hapus produk?',
+                text             : 'Quantity sudah minimum, hapus produk ini dari keranjang?',
+                showCancelButton : true,
+                confirmButtonText: 'Ya, hapus',
+                cancelButtonText : 'Batal',
+                confirmButtonColor: '#dc3545',
+            }).then(function (result) {
+                if (result.isConfirmed) removeItem(cartId);
+            });
+            return;
+        }
+
+        updateQty(cartId, qty);
+    });
+
+    // ── Tombol hapus item ────────────────────────────────────
+    $(document).on('click', '.btn-remove', function () {
+        const cartId = $(this).data('id');
+        Swal.fire({
+            icon             : 'warning',
+            title            : 'Hapus produk?',
+            text             : 'Produk ini akan dihapus dari keranjang.',
+            showCancelButton : true,
+            confirmButtonText: 'Ya, hapus',
+            cancelButtonText : 'Batal',
+            confirmButtonColor: '#dc3545',
+        }).then(function (result) {
+            if (result.isConfirmed) removeItem(cartId);
+        });
+    });
+
+    // ── Kosongkan (mobile & desktop) ─────────────────────────
+    $('#btn-clear-cart-mobile, #btn-clear-cart-desktop').on('click', function () {
+        clearCart();
+    });
+
+    // ── Checkout (mobile & desktop) ──────────────────────────
+    $('#btn-checkout-mobile, #btn-checkout-desktop').on('click', function () {
+        window.location.href = "{{ url('marketplace/checkout') }}";
+    });
+
+});
 </script>
 </body>
 </html>

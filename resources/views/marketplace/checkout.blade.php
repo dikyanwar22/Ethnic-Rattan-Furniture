@@ -10,6 +10,7 @@
     <style>
         body { background: #f4f6f9; padding-bottom: 80px; font-family: 'Segoe UI', sans-serif; }
 
+        /* ── Top Navbar ── */
         .top-navbar {
             background: #007bff;
             padding: 10px 15px;
@@ -23,7 +24,7 @@
         .top-navbar .back-btn { color: white; font-size: 18px; text-decoration: none; }
         .top-navbar .title { color: white; font-weight: bold; font-size: 16px; }
 
-        /* Section card */
+        /* ── Section card ── */
         .section-card {
             background: #fff;
             border-radius: 12px;
@@ -40,7 +41,7 @@
             margin-bottom: 12px;
         }
 
-        /* Form */
+        /* ── Form ── */
         .form-control {
             border-radius: 8px;
             font-size: 14px;
@@ -52,7 +53,7 @@
         }
         label { font-size: 13px; font-weight: 600; color: #444; margin-bottom: 4px; }
 
-        /* Order item */
+        /* ── Order item ── */
         .order-item {
             display: flex;
             align-items: center;
@@ -72,10 +73,6 @@
             font-weight: 600;
             color: #222;
             margin: 0 0 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 160px;
         }
         .order-item .item-qty { font-size: 11px; color: #888; margin: 0; }
         .order-item .item-price {
@@ -86,7 +83,7 @@
             white-space: nowrap;
         }
 
-        /* Summary */
+        /* ── Summary ── */
         .summary-row {
             display: flex;
             justify-content: space-between;
@@ -103,7 +100,7 @@
             margin-top: 4px;
         }
 
-        /* Button checkout */
+        /* ── Button checkout ── */
         .btn-checkout-final {
             background: linear-gradient(135deg, #007bff, #0056b3);
             color: #fff;
@@ -119,7 +116,7 @@
         .btn-checkout-final:hover { opacity: 0.9; color: #fff; }
         .btn-checkout-final:disabled { opacity: 0.6; }
 
-        /* Skeleton */
+        /* ── Skeleton ── */
         .skeleton {
             background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
             background-size: 200% 100%;
@@ -131,7 +128,7 @@
             100% { background-position: -200% 0; }
         }
 
-        /* Empty */
+        /* ── Empty ── */
         .empty-box {
             text-align: center;
             padding: 40px 20px;
@@ -139,10 +136,11 @@
         .empty-box img { width: 100px; opacity: 0.35; margin-bottom: 12px; }
         .empty-box p { color: #aaa; font-size: 14px; }
 
-        /* Bottom Navbar */
+        /* ── Bottom Navbar (mobile only) ── */
         .navbar-custom {
             position: fixed; bottom: 0; width: 100%;
             background-color: #007bff; padding: 0.2rem 0;
+            z-index: 1000;
         }
         .nav-link-custom {
             color: white; text-align: center;
@@ -166,6 +164,88 @@
             width: 58px; height: 58px; background-color: #32CD32;
             border-radius: 50%; transform: translate(-50%, -50%); z-index: -1;
         }
+
+        /* ── Mobile spacer ── */
+        @media (max-width: 991.98px) {
+            .page-bottom-spacer { height: 70px; }
+        }
+
+        /* ── Desktop overrides (≥992px) ── */
+        @media (min-width: 992px) {
+
+            /* Sembunyikan bottom navbar */
+            .navbar-custom { display: none !important; }
+            body { padding-bottom: 0 !important; }
+
+            /* Layout wrapper */
+            .desktop-layout {
+                display: flex;
+                min-height: calc(100vh - 50px);
+            }
+
+            /* Sidebar */
+            .desktop-sidebar {
+                width: 220px;
+                flex-shrink: 0;
+                background: #fff;
+                border-right: 1px solid #e9ecef;
+                padding: 20px 0;
+                position: fixed;
+                top: 50px;
+                bottom: 0;
+                overflow-y: auto;
+            }
+            .desktop-sidebar .sidebar-title {
+                font-size: 11px;
+                font-weight: 700;
+                color: #aaa;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 0 20px 8px;
+            }
+            .desktop-sidebar .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 20px;
+                color: #444;
+                font-size: 14px;
+                text-decoration: none;
+                transition: background .15s, color .15s;
+            }
+            .desktop-sidebar .sidebar-link:hover,
+            .desktop-sidebar .sidebar-link.active {
+                background: #e8f0fe;
+                color: #007bff;
+            }
+            .desktop-sidebar .sidebar-link i {
+                width: 20px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            /* Main content */
+            .desktop-main {
+                margin-left: 220px;
+                flex: 1;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+
+            /* Dua kolom: form kiri, summary kanan */
+            .checkout-grid {
+                display: grid;
+                grid-template-columns: 1fr 340px;
+                gap: 24px;
+                align-items: start;
+            }
+
+            /* Item name tidak terpotong */
+            .order-item .item-name {
+                white-space: normal;
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -179,84 +259,125 @@
         <span style="width:24px;"></span>
     </div>
 
-    <div class="container mt-3">
+    <!-- Desktop Layout Wrapper -->
+    <div class="desktop-layout">
 
-        <!-- ── Order Summary ── -->
-        <div class="section-card">
-            <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Ringkasan Pesanan</div>
-            <div id="order-items">
-                <!-- Skeleton -->
-                <div class="skeleton mb-2" style="height:50px;"></div>
-                <div class="skeleton mb-2" style="height:50px; opacity:0.6;"></div>
-            </div>
-        </div>
+        <!-- Sidebar Desktop -->
+        <aside class="desktop-sidebar d-none d-lg-block">
+            <div class="sidebar-title">Menu</div>
+            <a class="sidebar-link" href="{{ url('marketplace') }}">
+                <i class="fas fa-home"></i> Beranda
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-tasks"></i> Aktivitas
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-file-alt"></i> Laporan
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-user"></i> Profil
+            </a>
+            <hr class="mx-3">
+            <a class="sidebar-link text-danger" href="#">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </aside>
 
-        <!-- ── Form Data Pembeli ── -->
-        <div class="section-card" id="form-section" style="display:none;">
-            <div class="section-title"><i class="fas fa-map-marker-alt mr-1"></i> Data Pengiriman</div>
+        <!-- Konten Utama -->
+        <main class="desktop-main w-100">
+            <div class="container-fluid px-0">
 
-            <div class="form-group mb-3">
-                <label>Nama Lengkap <span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="customer_name"
-                       placeholder="Masukkan nama lengkap">
-                <small class="text-danger d-none" id="err_name">Nama wajib diisi</small>
-            </div>
+                <div class="checkout-grid">
 
-            <div class="form-group mb-3">
-                <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
-                <div class="input-group">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text" style="border-radius:8px 0 0 8px;">
-                            <i class="fas fa-phone"></i>
-                        </span>
+                    <!-- Kolom kiri: form data pembeli -->
+                    <div>
+                        <!-- Form Data Pembeli -->
+                        <div class="section-card" id="form-section">
+                            <div class="section-title"><i class="fas fa-map-marker-alt mr-1"></i> Data Pengiriman</div>
+
+                            <div class="form-group mb-3">
+                                <label>Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="customer_name"
+                                       placeholder="Masukkan nama lengkap">
+                                <small class="text-danger d-none" id="err_name">Nama wajib diisi</small>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                                            <i class="fas fa-phone"></i>
+                                        </span>
+                                    </div>
+                                    <input type="tel" class="form-control" id="customer_phone"
+                                           placeholder="08xxxxxxxxxx" style="border-radius:0 8px 8px 0;">
+                                </div>
+                                <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>Alamat Lengkap <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="customer_address" rows="3"
+                                          placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
+                                <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
+                                <input type="text" class="form-control" id="notes"
+                                       placeholder="Contoh: Warna merah, ukuran L">
+                            </div>
+                        </div>
                     </div>
-                    <input type="tel" class="form-control" id="customer_phone"
-                           placeholder="08xxxxxxxxxx" style="border-radius:0 8px 8px 0;">
-                </div>
-                <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
-            </div>
 
-            <div class="form-group mb-3">
-                <label>Alamat Lengkap <span class="text-danger">*</span></label>
-                <textarea class="form-control" id="customer_address" rows="3"
-                          placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
-                <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
-            </div>
+                    <!-- Kolom kanan: ringkasan pesanan + harga + tombol -->
+                    <div>
+                        <!-- Ringkasan Pesanan -->
+                        <div class="section-card">
+                            <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Ringkasan Pesanan</div>
+                            <div id="order-items">
+                                <!-- Skeleton -->
+                                <div class="skeleton mb-2" style="height:50px;"></div>
+                                <div class="skeleton mb-2" style="height:50px; opacity:0.6;"></div>
+                            </div>
+                        </div>
 
-            <div class="form-group mb-0">
-                <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
-                <input type="text" class="form-control" id="notes"
-                       placeholder="Contoh: Warna merah, ukuran L">
-            </div>
-        </div>
+                        <!-- Rincian Harga -->
+                        <div class="section-card" id="summary-section" style="display:none;">
+                            <div class="section-title"><i class="fas fa-receipt mr-1"></i> Rincian Harga</div>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="summary-subtotal">Rp 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ongkos Kirim</span>
+                                <span style="color:#28a745; font-weight:600;">Gratis</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total Pembayaran</span>
+                                <span id="summary-total">Rp 0</span>
+                            </div>
+                        </div>
 
-        <!-- ── Ringkasan Harga ── -->
-        <div class="section-card" id="summary-section" style="display:none;">
-            <div class="section-title"><i class="fas fa-receipt mr-1"></i> Rincian Harga</div>
-            <div class="summary-row">
-                <span>Subtotal</span>
-                <span id="summary-subtotal">Rp 0</span>
-            </div>
-            <div class="summary-row">
-                <span>Ongkos Kirim</span>
-                <span style="color:#28a745; font-weight:600;">Gratis</span>
-            </div>
-            <div class="summary-row total">
-                <span>Total Pembayaran</span>
-                <span id="summary-total">Rp 0</span>
-            </div>
-        </div>
+                        <!-- Tombol Checkout -->
+                        <div id="checkout-btn-wrapper" style="display:none;" class="mb-4">
+                            <button class="btn-checkout-final" id="btn-complete">
+                                <i class="fas fa-lock mr-1"></i> Buat Pesanan
+                            </button>
+                        </div>
+                    </div>
 
-        <!-- ── Tombol Checkout ── -->
-        <div id="checkout-btn-wrapper" style="display:none;" class="mb-4">
-            <button class="btn-checkout-final" id="btn-complete">
-                <i class="fas fa-lock mr-1"></i> Buat Pesanan
-            </button>
-        </div>
+                </div><!-- /checkout-grid -->
 
+                <!-- Spacer mobile -->
+                <div class="page-bottom-spacer"></div>
+
+            </div>
+        </main>
     </div>
 
-    <!-- Bottom Navbar -->
+    <!-- Bottom Navbar (mobile only) -->
     <nav class="navbar-custom navbar-expand bg-primary">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">
@@ -356,7 +477,6 @@ function loadOrderSummary() {
             $('#summary-total').text('Rp ' + formatRupiah(res.total));
 
             // Tampilkan semua section
-            $('#form-section').show();
             $('#summary-section').show();
             $('#checkout-btn-wrapper').show();
         },

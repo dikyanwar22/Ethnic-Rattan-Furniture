@@ -4,61 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Detail</title>
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- utuk menambahkan icon -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 
     <style type="text/css">
+        /* ── Image frame ── */
         .pimg-wrapper {
-    position: relative;
-    max-width: 420px;
-    margin: 16px auto 0;
-    padding: 0 15px;
-}
-.pimg-frame {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1.5px solid #d0d8e8;
-    background: #fff;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-}
-.product-image {
-    width: 100%;
-    aspect-ratio: 1/1;
-    object-fit: cover;
-    display: block;
-    cursor: zoom-in;
-    transition: transform 0.4s ease;
-}
-.pimg-frame:hover .product-image { transform: scale(1.03); }
-.pimg-ribbon {
-    position: absolute;
-    top: 18px;
-    left: -4px;
-    background: #e53935;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 14px 6px 12px;
-    border-radius: 0 4px 4px 0;
-    z-index: 10;
-    line-height: 1.2;
-    box-shadow: 2px 2px 6px rgba(229,57,53,0.35);
-}
-.pimg-ribbon::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -5px;
-    border-width: 5px 4px 0 0;
-    border-style: solid;
-    border-color: #b71c1c transparent transparent transparent;
-}
-        .product-info .row.mt-4 {
-            margin-bottom: 50px;
+            position: relative;
+            max-width: 420px;
+            margin: 16px auto 0;
+            padding: 0 15px;
         }
+        .pimg-frame {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1.5px solid #d0d8e8;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.4s ease;
+        }
+        .pimg-frame:hover .product-image { transform: scale(1.03); }
+        .pimg-ribbon {
+            position: absolute;
+            top: 18px;
+            left: -4px;
+            background: #e53935;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px 6px 12px;
+            border-radius: 0 4px 4px 0;
+            z-index: 10;
+            line-height: 1.2;
+            box-shadow: 2px 2px 6px rgba(229,57,53,0.35);
+        }
+        .pimg-ribbon::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -5px;
+            border-width: 5px 4px 0 0;
+            border-style: solid;
+            border-color: #b71c1c transparent transparent transparent;
+        }
+
+        /* ── Icon & badge ── */
         .icon-container {
             display: flex;
             align-items: center;
@@ -78,6 +76,8 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* ── Top Navbar ── */
         .top-navbar {
             background: #007bff;
             padding: 10px 15px;
@@ -99,101 +99,70 @@
             font-size: 16px;
         }
 
-        /* Default (HP & Tablet tetap seperti sekarang) */
-        .product-image {
-            max-width: 100%;
-            height: auto;
-        }
-
-        /* KHUSUS LAPTOP / DESKTOP */
-        @media (min-width: 992px) {
-            .product-image {
-                max-width: 500px; /* kamu bisa ubah: 400px / 450px / 600px */
-                width: 100%;
-                display: block;
-                margin: 0 auto; /* biar tetap di tengah */
-            }
-        }
-
+        /* ── Product info ── */
         .product-info {
             padding: 15px;
         }
-
         .product-title {
             font-size: 1.5rem;
             font-weight: bold;
         }
-
         .product-price {
             font-size: 1.25rem;
             color: #007bff;
         }
-
         .product-description {
             margin-top: 15px;
         }
-
         .buy-now-btn, .add-to-cart-btn, .buy-btn {
             width: 100%;
         }
 
+        /* ── Thumbnail carousel ── */
         .thumbnail {
             cursor: pointer;
             transition: transform 0.2s;
         }
-
-        .thumbnail:hover {
-            transform: scale(1.05);
-        }
-
+        .thumbnail:hover { transform: scale(1.05); }
         .modal-img {
             max-width: 100%;
             height: auto;
         }
-
         .carousel-container {
             position: relative;
             overflow: hidden;
             width: 100%;
         }
-
         .carousel-images {
             display: flex;
             transition: transform 0.5s ease;
         }
-
         .carousel-images img {
-            width: 100px; /* Adjust this width as needed */
+            width: 100px;
             margin: 0 5px;
         }
-
         .carousel-arrow {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0,0,0,0.5);
             color: white;
             border: none;
             padding: 10px;
             cursor: pointer;
             z-index: 1;
         }
+        .carousel-arrow-left { left: 0; }
+        .carousel-arrow-right { right: 0; }
 
-        .carousel-arrow-left {
-            left: 0;
-        }
-
-        .carousel-arrow-right {
-            right: 0;
-        }
-    
-        /* Bottom Navbar */
+        /* ── Bottom Navbar (mobile only) ── */
         .navbar-custom {
             position: fixed;
             bottom: 0;
             width: 100%;
             background-color: #007bff;
             padding: 0.2rem 0;
+            z-index: 1000;
         }
         .nav-link-custom {
             color: white;
@@ -221,10 +190,8 @@
         .report-button::before {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 70px;
-            height: 70px;
+            top: 50%; left: 50%;
+            width: 70px; height: 70px;
             background-color: white;
             border-radius: 50%;
             transform: translate(-50%, -50%);
@@ -233,20 +200,121 @@
         .report-button::after {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 58px;
-            height: 58px;
+            top: 50%; left: 50%;
+            width: 58px; height: 58px;
             background-color: #32CD32;
             border-radius: 50%;
             transform: translate(-50%, -50%);
             z-index: -1;
         }
+
+        /* ── Mobile spacer ── */
+        @media (max-width: 991.98px) {
+            .page-bottom-spacer { height: 70px; }
+        }
+
+        /* ── Desktop overrides (≥992px) ── */
+        @media (min-width: 992px) {
+
+            /* Sembunyikan bottom navbar */
+            .navbar-custom { display: none !important; }
+            body { padding-bottom: 0 !important; }
+
+            /* Layout wrapper */
+            .desktop-layout {
+                display: flex;
+                min-height: calc(100vh - 56px);
+            }
+
+            /* Sidebar */
+            .desktop-sidebar {
+                width: 220px;
+                flex-shrink: 0;
+                background: #fff;
+                border-right: 1px solid #e9ecef;
+                padding: 20px 0;
+                position: fixed;
+                top: 56px;
+                bottom: 0;
+                overflow-y: auto;
+            }
+            .desktop-sidebar .sidebar-title {
+                font-size: 11px;
+                font-weight: 700;
+                color: #aaa;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 0 20px 8px;
+            }
+            .desktop-sidebar .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 20px;
+                color: #444;
+                font-size: 14px;
+                text-decoration: none;
+                transition: background .15s, color .15s;
+            }
+            .desktop-sidebar .sidebar-link:hover,
+            .desktop-sidebar .sidebar-link.active {
+                background: #e8f0fe;
+                color: #007bff;
+            }
+            .desktop-sidebar .sidebar-link i {
+                width: 20px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            /* Main content */
+            .desktop-main {
+                margin-left: 220px;
+                flex: 1;
+                padding: 24px;
+                max-width: 1200px;
+                box-sizing: border-box;
+            }
+
+            /* Two-column layout: image kiri, info kanan */
+            .detail-grid {
+                display: grid;
+                grid-template-columns: 420px 1fr;
+                gap: 32px;
+                align-items: start;
+            }
+
+            /* Image wrapper di desktop tidak perlu margin auto */
+            .pimg-wrapper {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            /* Section title style */
+            h5.section-title {
+                font-size: 18px;
+                font-weight: 700;
+                margin-bottom: 16px;
+                color: #222;
+                border-left: 4px solid #007bff;
+                padding-left: 10px;
+            }
+
+            /* Hover card effect tombol */
+            .add-to-cart-btn, .buy-btn {
+                transition: transform .15s, box-shadow .15s;
+            }
+            .add-to-cart-btn:hover, .buy-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0,0,0,.15);
+            }
+        }
     </style>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 </head>
 
 <body style="padding-bottom: 70px;">
+
     <!-- Top Navbar -->
     <div class="top-navbar">
         <a href="#" onclick="window.history.back()" class="back-btn"><i class="fas fa-arrow-left"></i></a>
@@ -261,100 +329,129 @@
         </div>
     </div>
 
-    <div class="container">
-        <!-- Product Image -->
-        <div class="pimg-wrapper mt-4">
-    <div class="pimg-frame">
-        <div class="pimg-ribbon" id="badge-ribbon" style="display:none;">
-            DISKON<br><span id="badge-discount-pct">0</span>%
-        </div>
-        <img class="product-image"
-             data-bs-toggle="modal"
-             data-bs-target="#imageModal">
-    </div>
-</div>
+    <!-- Desktop Layout Wrapper -->
+    <div class="desktop-layout">
 
-        <!-- Thumbnail Images with Carousel -->
-        <div class="text-center mt-4">
-            <!-- <h3>More Images</h3> -->
-            <div class="carousel-container">
-                <button class="carousel-arrow carousel-arrow-left" id="prevBtn">&#10094;</button>
-                <div class="carousel-images">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <img class="thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal">
-                </div>
-                <button class="carousel-arrow carousel-arrow-right" id="nextBtn">&#10095;</button>
-            </div>
-        </div>
+        <!-- Sidebar Desktop -->
+        <aside class="desktop-sidebar d-none d-lg-block">
+            <div class="sidebar-title">Menu</div>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-home"></i> Beranda
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-tasks"></i> Aktivitas
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-file-alt"></i> Laporan
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-user"></i> Profil
+            </a>
+            <hr class="mx-3">
+            <a class="sidebar-link text-danger" href="#">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </aside>
 
-        <!-- Product Info -->
-        <div class="product-info">
-            <h1 class="product-title">Product Name</h1>
-            
-            <!-- Harga dengan coret -->
-            <div class="mb-1">
-                <span class="product-price-discount" style="font-size:1.25rem; color:#007bff; font-weight:bold;"></span>
-                <span class="product-price-original" style="font-size:0.95rem; color:#aaa; text-decoration:line-through; margin-left:8px;"></span>
-            </div>
+        <!-- Konten Utama -->
+        <main class="desktop-main w-100">
+            <div class="container-fluid px-0">
 
-            <!-- Rating bintang -->
-            <div class="mb-2">
-                <span style="color:#ffc107; font-size:1.1rem;">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star-half-alt"></i>
-                </span>
-                <span style="font-size:0.85rem; color:#888; margin-left:4px;">4.5 / 5</span>
-            </div>
-           
-            <!-- Additional Details (Optional) -->
-            <ul class="list-group list-group-flush mt-3">
-                <li class="list-group-item"><strong>Qty:</strong></li>
-                <li class="list-group-item"><strong>Category:</strong></li>            
-            </ul>
+                <!-- Grid dua kolom di desktop, satu kolom di mobile -->
+                <div class="detail-grid">
 
-            <!-- Collapsible Description -->
-            <div class="mt-3">
-                <div class="d-flex justify-content-between align-items-center"
-                     data-bs-toggle="collapse" data-bs-target="#descCollapse"
-                     style="cursor:pointer; background:#f8f9fa; padding:10px 12px; border-radius:8px; border:1px solid #dee2e6;">
-                    <strong>Deskripsi Produk</strong>
-                    <i class="fas fa-chevron-down" id="descIcon" style="transition: transform 0.3s;"></i>
-                </div>
-                <div class="collapse" id="descCollapse">
-                    <div style="padding:12px; border:1px solid #dee2e6; border-top:none; border-radius:0 0 8px 8px; background:#fff;">
-                        <p class="product-description"></p>
+                    <!-- Kolom kiri: gambar + thumbnail -->
+                    <div>
+                        <!-- Product Image -->
+                        <div class="pimg-wrapper mt-2">
+                            <div class="pimg-frame">
+                                <div class="pimg-ribbon" id="badge-ribbon" style="display:none;">
+                                    DISKON<br><span id="badge-discount-pct">0</span>%
+                                </div>
+                                <img class="product-image"
+                                     data-bs-toggle="modal"
+                                     data-bs-target="#imageModal">
+                            </div>
+                        </div>
+
+                        <!-- Thumbnail Carousel -->
+                        <div class="text-center mt-3">
+                            <div class="carousel-container">
+                                <button class="carousel-arrow carousel-arrow-left" id="prevBtn">&#10094;</button>
+                                <div class="carousel-images"></div>
+                                <button class="carousel-arrow carousel-arrow-right" id="nextBtn">&#10095;</button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- Buttons -->
-            <div class="row mt-4">
-                <div class="col-6">
-                    <button class="btn btn-warning add-to-cart-btn">
-                    <i class="bi bi-cart-plus"></i> Add to Cart</button>
-                </div>
-                <div class="col-6">
-                    <button class="btn btn-success buy-btn">
-                    <i class="bi bi-bag-check"></i> Buy</button>
-                </div>
-            </div>
+                    <!-- Kolom kanan: info produk -->
+                    <div class="product-info">
+                        <h1 class="product-title">Product Name</h1>
 
-        </div>
+                        <!-- Harga -->
+                        <div class="mb-1">
+                            <span class="product-price-discount" style="font-size:1.25rem; color:#007bff; font-weight:bold;"></span>
+                            <span class="product-price-original" style="font-size:0.95rem; color:#aaa; text-decoration:line-through; margin-left:8px;"></span>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="mb-2">
+                            <span style="color:#ffc107; font-size:1.1rem;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </span>
+                            <span style="font-size:0.85rem; color:#888; margin-left:4px;">4.5 / 5</span>
+                        </div>
+
+                        <!-- Detail -->
+                        <ul class="list-group list-group-flush mt-3">
+                            <li class="list-group-item"><strong>Qty:</strong></li>
+                            <li class="list-group-item"><strong>Category:</strong></li>
+                        </ul>
+
+                        <!-- Deskripsi collapsible -->
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between align-items-center"
+                                 data-bs-toggle="collapse" data-bs-target="#descCollapse"
+                                 style="cursor:pointer; background:#f8f9fa; padding:10px 12px; border-radius:8px; border:1px solid #dee2e6;">
+                                <strong>Deskripsi Produk</strong>
+                                <i class="fas fa-chevron-down" id="descIcon" style="transition: transform 0.3s;"></i>
+                            </div>
+                            <div class="collapse" id="descCollapse">
+                                <div style="padding:12px; border:1px solid #dee2e6; border-top:none; border-radius:0 0 8px 8px; background:#fff;">
+                                    <p class="product-description"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol -->
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <button class="btn btn-warning add-to-cart-btn">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-success buy-btn">
+                                    <i class="bi bi-bag-check"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /detail-grid -->
+
+                <!-- Spacer mobile -->
+                <div class="page-bottom-spacer"></div>
+
+            </div>
+        </main>
     </div>
 
-    <!-- Modal -->
+    <!-- Modal Zoom -->
     <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -369,7 +466,7 @@
         </div>
     </div>
 
-    <!-- Bottom Navbar -->
+    <!-- Bottom Navbar (mobile only) -->
     <nav class="navbar-custom navbar-expand bg-primary">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">
@@ -405,8 +502,8 @@
     </nav>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 // ══════════════════════════════════════════════
