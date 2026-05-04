@@ -503,6 +503,12 @@ $(document).ready(function () {
                 </div>`;
             }
             $('#carousel-items').html(carouselHtml);
+            var myCarousel = document.querySelector('#promoCarousel');
+            var carousel = new bootstrap.Carousel(myCarousel, {
+                interval: 4000,   // 4 detik
+                ride: 'carousel',
+                pause: false      // biar tidak berhenti saat di-hover
+            });
 
             // ── Kategori ──────────────────────────────────────
             let catHtml = '';
