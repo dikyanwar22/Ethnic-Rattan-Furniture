@@ -248,6 +248,13 @@
             width: 58px; height: 58px; background-color: #32CD32;
             border-radius: 50%; transform: translate(-50%, -50%); z-index: -1;
         }
+
+        .wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+            padding-bottom: 70px;
+        }
     </style>
 </head>
 <body>
@@ -347,7 +354,7 @@
             </div>
 
             <!-- Tombol -->
-            <a href="{{ url('marketplace') }}"
+            <a href="{{ url('/') }}"
                class="d-block text-center text-decoration-none"
                style="background:linear-gradient(135deg,#007bff,#0056b3); color:#fff;
                       border-radius:12px; padding:13px; font-size:14px; font-weight:700;
