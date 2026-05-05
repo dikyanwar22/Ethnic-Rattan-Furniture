@@ -8,8 +8,9 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
-        body { background: #f4f6f9; font-family: 'Segoe UI', sans-serif; padding-bottom: 40px; }
+        body { background: #f4f6f9; font-family: 'Segoe UI', sans-serif; padding-bottom: 80px; }
 
+        /* ── Top Navbar ── */
         .top-navbar {
             background: #007bff;
             padding: 10px 15px;
@@ -23,9 +24,15 @@
         .top-navbar .back-btn { color: white; font-size: 18px; text-decoration: none; }
         .top-navbar .title { color: white; font-weight: bold; font-size: 16px; }
 
-        .wrapper { max-width: 480px; margin: 0 auto; padding: 16px; }
+        /* ── Mobile wrapper ── */
+        .wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+            padding-bottom: 70px;
+        }
 
-        /* Search Box */
+        /* ── Search Card ── */
         .search-card {
             background: #fff;
             border-radius: 16px;
@@ -41,43 +48,26 @@
             margin: 0 auto 14px;
         }
         .search-card .card-icon i { font-size: 24px; color: #fff; }
-        .search-card h6 {
-            text-align: center;
-            font-weight: 700;
-            color: #222;
-            margin-bottom: 4px;
-        }
-        .search-card p {
-            text-align: center;
-            font-size: 12px;
-            color: #888;
-            margin-bottom: 16px;
-        }
+        .search-card h6 { text-align: center; font-weight: 700; color: #222; margin-bottom: 4px; }
+        .search-card p { text-align: center; font-size: 12px; color: #888; margin-bottom: 16px; }
+
         .form-control {
-            border-radius: 8px;
-            font-size: 14px;
-            border: 1.5px solid #e0e0e0;
+            border-radius: 8px; font-size: 14px; border: 1.5px solid #e0e0e0;
         }
         .form-control:focus {
-            border-color: #007bff;
-            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+            border-color: #007bff; box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
         }
         label { font-size: 13px; font-weight: 600; color: #444; margin-bottom: 4px; }
 
         .btn-track {
             background: linear-gradient(135deg, #007bff, #0056b3);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            width: 100%;
+            color: #fff; border: none; border-radius: 10px; padding: 12px;
+            font-size: 14px; font-weight: 700; width: 100%;
             box-shadow: 0 4px 12px rgba(0,123,255,0.25);
         }
         .btn-track:disabled { opacity: 0.6; }
 
-        /* Section card */
+        /* ── Section card ── */
         .section-card {
             background: #fff;
             border-radius: 12px;
@@ -86,150 +76,90 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
         .section-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: #888;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 12px;
+            font-size: 12px; font-weight: 700; color: #888;
+            text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;
         }
 
-        /* Order code box */
+        /* ── Order code box ── */
         .order-code-box {
             background: #f0f8ff;
             border: 1.5px dashed #007bff;
             border-radius: 10px;
-            padding: 10px 16px;
-            text-align: center;
-            margin-bottom: 14px;
+            padding: 10px 16px; text-align: center; margin-bottom: 14px;
         }
         .order-code-label { font-size: 11px; color: #888; margin: 0 0 2px; }
         .order-code-value { font-size: 18px; font-weight: 800; color: #007bff; letter-spacing: 1px; }
 
-        /* Info row */
+        /* ── Info row ── */
         .info-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            margin-bottom: 8px;
-            color: #444;
+            display: flex; justify-content: space-between;
+            font-size: 13px; margin-bottom: 8px; color: #444;
         }
         .info-row .label { color: #888; }
         .info-row .value { font-weight: 600; text-align: right; max-width: 60%; }
 
-        /* ── Timeline Status ── */
+        /* ── Timeline ── */
         .timeline { position: relative; padding: 8px 0; }
         .timeline-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            margin-bottom: 0;
-            position: relative;
+            display: flex; align-items: flex-start; gap: 14px;
+            margin-bottom: 0; position: relative;
         }
         .timeline-item:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            left: 19px;
-            top: 40px;
-            width: 2px;
-            height: calc(100% - 10px);
-            background: #e0e0e0;
-            z-index: 0;
+            content: ''; position: absolute; left: 19px; top: 40px;
+            width: 2px; height: calc(100% - 10px);
+            background: #e0e0e0; z-index: 0;
         }
-        .timeline-item.done-step:not(:last-child)::after {
-            background: #007bff;
-        }
+        .timeline-item.done-step:not(:last-child)::after { background: #007bff; }
         .timeline-dot {
-            width: 40px; height: 40px;
-            border-radius: 50%;
+            width: 40px; height: 40px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-            font-size: 15px;
-            position: relative;
-            z-index: 1;
-            border: 2px solid #e0e0e0;
-            background: #f8f9fa;
-            color: #ccc;
+            flex-shrink: 0; font-size: 15px; position: relative; z-index: 1;
+            border: 2px solid #e0e0e0; background: #f8f9fa; color: #ccc;
         }
         .timeline-dot.active {
-            border-color: transparent;
-            color: #fff;
+            border-color: transparent; color: #fff;
             box-shadow: 0 3px 10px rgba(0,0,0,0.15);
         }
-        .timeline-dot.passed {
-            border-color: #007bff;
-            background: #e8f4ff;
-            color: #007bff;
-        }
-        .timeline-content {
-            padding: 8px 0 20px;
-            flex: 1;
-        }
-        .timeline-content .tl-label {
-            font-size: 14px;
-            font-weight: 700;
-            color: #222;
-            margin: 0 0 2px;
-        }
+        .timeline-dot.passed { border-color: #007bff; background: #e8f4ff; color: #007bff; }
+        .timeline-content { padding: 8px 0 20px; flex: 1; }
+        .timeline-content .tl-label { font-size: 14px; font-weight: 700; color: #222; margin: 0 0 2px; }
         .timeline-content .tl-label.inactive { color: #bbb; font-weight: 500; }
-        .timeline-content .tl-desc {
-            font-size: 12px;
-            color: #888;
-            margin: 0;
-        }
+        .timeline-content .tl-desc { font-size: 12px; color: #888; margin: 0; }
         .timeline-content .tl-badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            margin-top: 4px;
+            display: inline-block; padding: 2px 10px; border-radius: 20px;
+            font-size: 10px; font-weight: 700; margin-top: 4px;
         }
 
-        /* Order item */
+        /* ── Order item ── */
         .order-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 0;
-            border-bottom: 1px solid #f0f0f0;
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 0; border-bottom: 1px solid #f0f0f0;
         }
         .order-item:last-child { border-bottom: none; }
         .order-item img {
-            width: 50px; height: 50px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #eee;
+            width: 50px; height: 50px; object-fit: cover;
+            border-radius: 8px; border: 1px solid #eee;
         }
-        .order-item .item-name {
-            font-size: 13px; font-weight: 600;
-            color: #222; margin: 0 0 2px;
-        }
+        .order-item .item-name { font-size: 13px; font-weight: 600; color: #222; margin: 0 0 2px; }
         .order-item .item-qty { font-size: 11px; color: #888; margin: 0; }
         .order-item .item-price {
-            font-size: 13px; font-weight: 700;
-            color: #007bff; margin-left: auto; white-space: nowrap;
+            font-size: 13px; font-weight: 700; color: #007bff;
+            margin-left: auto; white-space: nowrap;
         }
         .total-row {
-            display: flex;
-            justify-content: space-between;
+            display: flex; justify-content: space-between;
             font-size: 15px; font-weight: 700; color: #222;
-            border-top: 1px solid #eee;
-            padding-top: 10px; margin-top: 6px;
+            border-top: 1px solid #eee; padding-top: 10px; margin-top: 6px;
         }
 
-        /* Result section hidden by default */
         #result-section { display: none; }
 
-        /* Bottom Navbar */
+        /* ── Bottom Navbar (mobile only) ── */
         .navbar-custom {
             position: fixed; bottom: 0; width: 100%;
-            background-color: #007bff; padding: 0.2rem 0;
+            background-color: #007bff; padding: 0.2rem 0; z-index: 1000;
         }
-        .nav-link-custom {
-            color: white; text-align: center;
-            padding: 0.5rem; text-decoration: none;
-        }
+        .nav-link-custom { color: white; text-align: center; padding: 0.5rem; text-decoration: none; }
         .nav-link-custom span { display: block; font-size: 10px; }
         .report-button {
             position: relative; transform: translateY(-50%);
@@ -249,11 +179,85 @@
             border-radius: 50%; transform: translate(-50%, -50%); z-index: -1;
         }
 
-        .wrapper {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 16px;
-            padding-bottom: 70px;
+        /* ── Mobile spacer ── */
+        @media (max-width: 991.98px) {
+            .page-bottom-spacer { height: 70px; }
+        }
+
+        /* ── Desktop (≥992px) ── */
+        @media (min-width: 992px) {
+
+            .navbar-custom { display: none !important; }
+            body { padding-bottom: 0 !important; }
+
+            /* Layout */
+            .desktop-layout {
+                display: flex;
+                min-height: calc(100vh - 50px);
+            }
+
+            /* Sidebar */
+            .desktop-sidebar {
+                width: 220px;
+                flex-shrink: 0;
+                background: #fff;
+                border-right: 1px solid #e9ecef;
+                padding: 20px 0;
+                position: fixed;
+                top: 50px;
+                bottom: 0;
+                overflow-y: auto;
+            }
+            .desktop-sidebar .sidebar-title {
+                font-size: 11px; font-weight: 700; color: #aaa;
+                text-transform: uppercase; letter-spacing: 1px; padding: 0 20px 8px;
+            }
+            .desktop-sidebar .sidebar-link {
+                display: flex; align-items: center; gap: 12px;
+                padding: 10px 20px; color: #444; font-size: 14px;
+                text-decoration: none; transition: background .15s, color .15s;
+            }
+            .desktop-sidebar .sidebar-link:hover,
+            .desktop-sidebar .sidebar-link.active {
+                background: #e8f0fe; color: #007bff;
+            }
+            .desktop-sidebar .sidebar-link i { width: 20px; text-align: center; font-size: 15px; }
+
+            /* Main */
+            .desktop-main {
+                margin-left: 220px;
+                flex: 1;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+
+            /* Sembunyikan mobile wrapper */
+            .wrapper { display: none !important; }
+
+            /* Search card desktop: lebih compact, centered */
+            .desktop-search-card {
+                max-width: 520px;
+                margin: 0 auto 24px;
+            }
+
+            /* Grid dua kolom untuk hasil */
+            .result-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            /* Info + timeline di kiri, produk di kanan */
+            .result-grid .col-left { display: flex; flex-direction: column; gap: 12px; }
+            .result-grid .col-right { display: flex; flex-direction: column; gap: 12px; }
+            .result-grid .section-card { margin-bottom: 0; }
+
+            /* Tombol belanja span full */
+            .result-grid .full-col {
+                grid-column: 1 / -1;
+            }
         }
     </style>
 </head>
@@ -268,23 +272,22 @@
         <span style="width:24px;"></span>
     </div>
 
-    <div class="wrapper">
+    <!-- ══════════════════════════════
+         MOBILE (< 992px)
+    ══════════════════════════════ -->
+    <div class="wrapper d-lg-none">
 
-        <!-- ── Search Box ── -->
+        <!-- Search Box -->
         <div class="search-card">
-            <div class="card-icon">
-                <i class="fas fa-search"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-search"></i></div>
             <h6>Lacak Pesanan Kamu</h6>
             <p>Masukkan kode pesanan dan nomor HP yang digunakan saat checkout</p>
-
             <div class="form-group mb-3">
                 <label>Kode Pesanan <span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="input_order_code"
+                <input type="text" class="form-control input-order-code"
                        placeholder="Contoh: ORD-20260504-ABC12"
                        style="text-transform:uppercase; letter-spacing:1px;">
             </div>
-
             <div class="form-group mb-3">
                 <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
                 <div class="input-group">
@@ -293,57 +296,35 @@
                             <i class="fas fa-phone"></i>
                         </span>
                     </div>
-                    <input type="tel" class="form-control" id="input_phone"
-                           placeholder="08xxxxxxxxxx"
-                           style="border-radius: 0 8px 8px 0;">
+                    <input type="tel" class="form-control input-phone"
+                           placeholder="08xxxxxxxxxx" style="border-radius:0 8px 8px 0;">
                 </div>
             </div>
-
-            <button class="btn-track" id="btn-track">
+            <button class="btn-track btn-track-mobile">
                 <i class="fas fa-search mr-1"></i> Lacak Pesanan
             </button>
         </div>
 
-        <!-- ── Hasil Lacak ── -->
+        <!-- Hasil -->
         <div id="result-section">
-
-            <!-- Order Code -->
             <div class="section-card">
                 <div class="order-code-box">
                     <p class="order-code-label">Kode Pesanan</p>
                     <div class="order-code-value" id="res-order-code"></div>
                 </div>
-
                 <div class="section-title"><i class="fas fa-map-marker-alt mr-1"></i> Info Pengiriman</div>
-                <div class="info-row">
-                    <span class="label">Nama</span>
-                    <span class="value" id="res-name"></span>
-                </div>
-                <div class="info-row">
-                    <span class="label">No. HP</span>
-                    <span class="value" id="res-phone"></span>
-                </div>
-                <div class="info-row">
-                    <span class="label">Alamat</span>
-                    <span class="value" id="res-address"></span>
-                </div>
+                <div class="info-row"><span class="label">Nama</span><span class="value" id="res-name"></span></div>
+                <div class="info-row"><span class="label">No. HP</span><span class="value" id="res-phone"></span></div>
+                <div class="info-row"><span class="label">Alamat</span><span class="value" id="res-address"></span></div>
                 <div id="res-notes-row" class="info-row" style="display:none;">
-                    <span class="label">Catatan</span>
-                    <span class="value" id="res-notes"></span>
+                    <span class="label">Catatan</span><span class="value" id="res-notes"></span>
                 </div>
-                <div class="info-row">
-                    <span class="label">Tanggal Order</span>
-                    <span class="value" id="res-date"></span>
-                </div>
+                <div class="info-row"><span class="label">Tanggal Order</span><span class="value" id="res-date"></span></div>
             </div>
-
-            <!-- Timeline Status -->
             <div class="section-card">
                 <div class="section-title"><i class="fas fa-shipping-fast mr-1"></i> Status Pengiriman</div>
                 <div class="timeline" id="status-timeline"></div>
             </div>
-
-            <!-- Order Items -->
             <div class="section-card">
                 <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Produk Dipesan</div>
                 <div id="res-items"></div>
@@ -352,21 +333,133 @@
                     <span style="color:#007bff;" id="res-total"></span>
                 </div>
             </div>
-
-            <!-- Tombol -->
-            <a href="{{ url('/') }}"
-               class="d-block text-center text-decoration-none"
+            <a href="{{ url('/') }}" class="d-block text-center text-decoration-none"
                style="background:linear-gradient(135deg,#007bff,#0056b3); color:#fff;
                       border-radius:12px; padding:13px; font-size:14px; font-weight:700;
                       box-shadow:0 4px 12px rgba(0,123,255,0.3); margin-bottom:8px;">
                 <i class="fas fa-store mr-1"></i> Belanja Lagi
             </a>
-
         </div>
 
+        <div class="page-bottom-spacer"></div>
     </div>
 
-    <!-- Bottom Navbar -->
+    <!-- ══════════════════════════════
+         DESKTOP (≥ 992px)
+    ══════════════════════════════ -->
+    <div class="desktop-layout">
+
+        <!-- Sidebar -->
+        <aside class="desktop-sidebar d-none d-lg-block">
+            <div class="sidebar-title">Menu</div>
+            <a class="sidebar-link" href="{{ url('marketplace') }}">
+                <i class="fas fa-home"></i> Beranda
+            </a>
+            <a class="sidebar-link active" href="#">
+                <i class="fas fa-search"></i> Lacak Pesanan
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-tasks"></i> Aktivitas
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-file-alt"></i> Laporan
+            </a>
+            <a class="sidebar-link" href="#">
+                <i class="fas fa-user"></i> Profil
+            </a>
+            <hr class="mx-3">
+            <a class="sidebar-link text-danger" href="#">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </aside>
+
+        <!-- Konten Utama Desktop -->
+        <main class="desktop-main d-none d-lg-block w-100">
+
+            <!-- Search Card desktop -->
+            <div class="search-card desktop-search-card">
+                <div class="card-icon"><i class="fas fa-search"></i></div>
+                <h6>Lacak Pesanan Kamu</h6>
+                <p>Masukkan kode pesanan dan nomor HP yang digunakan saat checkout</p>
+                <div class="form-group mb-3">
+                    <label>Kode Pesanan <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control input-order-code"
+                           placeholder="Contoh: ORD-20260504-ABC12"
+                           style="text-transform:uppercase; letter-spacing:1px;">
+                </div>
+                <div class="form-group mb-3">
+                    <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                                <i class="fas fa-phone"></i>
+                            </span>
+                        </div>
+                        <input type="tel" class="form-control input-phone"
+                               placeholder="08xxxxxxxxxx" style="border-radius:0 8px 8px 0;">
+                    </div>
+                </div>
+                <button class="btn-track btn-track-desktop">
+                    <i class="fas fa-search mr-1"></i> Lacak Pesanan
+                </button>
+            </div>
+
+            <!-- Hasil desktop: dua kolom -->
+            <div id="result-section-desktop" style="display:none;">
+                <div class="result-grid">
+
+                    <!-- Kiri: info pengiriman + timeline -->
+                    <div class="col-left">
+                        <div class="section-card">
+                            <div class="order-code-box">
+                                <p class="order-code-label">Kode Pesanan</p>
+                                <div class="order-code-value" id="res-order-code-d"></div>
+                            </div>
+                            <div class="section-title"><i class="fas fa-map-marker-alt mr-1"></i> Info Pengiriman</div>
+                            <div class="info-row"><span class="label">Nama</span><span class="value" id="res-name-d"></span></div>
+                            <div class="info-row"><span class="label">No. HP</span><span class="value" id="res-phone-d"></span></div>
+                            <div class="info-row"><span class="label">Alamat</span><span class="value" id="res-address-d"></span></div>
+                            <div id="res-notes-row-d" class="info-row" style="display:none;">
+                                <span class="label">Catatan</span><span class="value" id="res-notes-d"></span>
+                            </div>
+                            <div class="info-row"><span class="label">Tanggal Order</span><span class="value" id="res-date-d"></span></div>
+                        </div>
+
+                        <div class="section-card">
+                            <div class="section-title"><i class="fas fa-shipping-fast mr-1"></i> Status Pengiriman</div>
+                            <div class="timeline" id="status-timeline-d"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: produk dipesan -->
+                    <div class="col-right">
+                        <div class="section-card">
+                            <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Produk Dipesan</div>
+                            <div id="res-items-d"></div>
+                            <div class="total-row">
+                                <span>Total Pembayaran</span>
+                                <span style="color:#007bff;" id="res-total-d"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol full width -->
+                    <div class="full-col">
+                        <a href="{{ url('/') }}" class="d-block text-center text-decoration-none"
+                           style="background:linear-gradient(135deg,#007bff,#0056b3); color:#fff;
+                                  border-radius:12px; padding:13px; font-size:14px; font-weight:700;
+                                  box-shadow:0 4px 12px rgba(0,123,255,0.3);">
+                            <i class="fas fa-store mr-1"></i> Belanja Lagi
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Bottom Navbar (mobile only) -->
     <nav class="navbar-custom navbar-expand bg-primary">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">
@@ -418,11 +511,10 @@ function formatDate(dateStr) {
 // ══════════════════════════════════════════════
 // RENDER TIMELINE
 // ══════════════════════════════════════════════
-function renderTimeline(currentStatus, statusTimeline, statusOrder) {
+function renderTimeline(currentStatus, statusTimeline, statusOrder, targetId) {
 
-    // Khusus cancelled
     if (currentStatus === 'cancelled') {
-        $('#status-timeline').html(`
+        $('#' + targetId).html(`
             <div class="timeline-item">
                 <div class="timeline-dot active" style="background:#dc3545;">
                     <i class="fas fa-times-circle"></i>
@@ -453,31 +545,20 @@ function renderTimeline(currentStatus, statusTimeline, statusOrder) {
 
     let html = '';
     statusOrder.forEach(function (status, idx) {
-        const info      = statusTimeline[status];
-        const isPassed  = idx < currentIdx;
-        const isActive  = idx === currentIdx;
+        const info       = statusTimeline[status];
+        const isPassed   = idx < currentIdx;
+        const isActive   = idx === currentIdx;
         const isInactive = idx > currentIdx;
 
-        let dotClass  = '';
-        let dotStyle  = '';
-        let labelClass = '';
-
-        if (isActive) {
-            dotClass = 'active';
-            dotStyle = `background:${colors[status]};`;
-        } else if (isPassed) {
-            dotClass = 'passed';
-        }
-
+        let dotClass = '', dotStyle = '', labelClass = '';
+        if (isActive) { dotClass = 'active'; dotStyle = `background:${colors[status]};`; }
+        else if (isPassed) { dotClass = 'passed'; }
         if (isInactive) labelClass = 'inactive';
 
         const itemClass = (isPassed || isActive) ? 'done-step' : '';
-
         let badge = '';
         if (isActive) {
-            badge = `<span class="tl-badge" style="background:${colors[status]}22; color:${colors[status]};">
-                        ● ${info.label}
-                     </span>`;
+            badge = `<span class="tl-badge" style="background:${colors[status]}22; color:${colors[status]};">● ${info.label}</span>`;
         } else if (isPassed) {
             badge = `<span class="tl-badge" style="background:#e8f4ff; color:#007bff;">✓ Selesai</span>`;
         }
@@ -496,125 +577,142 @@ function renderTimeline(currentStatus, statusTimeline, statusOrder) {
         `;
     });
 
-    $('#status-timeline').html(html);
+    $('#' + targetId).html(html);
 }
 
 // ══════════════════════════════════════════════
-// LACAK PESANAN
+// ISI HASIL KE DOM
 // ══════════════════════════════════════════════
-$('#btn-track').on('click', function () {
+function fillResult(res, suffix) {
+    const s   = suffix;
+    const order = res.order;
+    const items = res.items;
 
-    const orderCode = $('#input_order_code').val().trim();
-    const phone     = $('#input_phone').val().trim();
+    $('#res-order-code' + s).text(order.order_code);
+    $('#res-name' + s).text(order.customer_name);
+    $('#res-phone' + s).text(order.customer_phone);
+    $('#res-address' + s).text(order.customer_address);
+    $('#res-date' + s).text(formatDate(order.created_at));
+    $('#res-total' + s).text('Rp ' + formatRupiah(order.total_price));
 
-    if (!orderCode || !phone) {
+    if (order.notes) {
+        $('#res-notes' + s).text(order.notes);
+        $('#res-notes-row' + s).show();
+    } else {
+        $('#res-notes-row' + s).hide();
+    }
+
+    const timelineId = suffix === '-d' ? 'status-timeline-d' : 'status-timeline';
+    renderTimeline(res.current_status, res.status_timeline, res.status_order, timelineId);
+
+    let itemsHtml = '';
+    items.forEach(function (item) {
+        const cover = item.product_cover || 'https://placehold.co/50x50?text=No+Img';
+        itemsHtml += `
+        <div class="order-item">
+            <img src="${cover}" alt="${item.product_name}">
+            <div style="flex:1; min-width:0;">
+                <p class="item-name">${item.product_name}</p>
+                <p class="item-qty">${item.quantity} x Rp ${formatRupiah(item.price)}</p>
+            </div>
+            <span class="item-price">Rp ${formatRupiah(item.price * item.quantity)}</span>
+        </div>
+        `;
+    });
+    $('#res-items' + s).html(itemsHtml);
+}
+
+// ══════════════════════════════════════════════
+// LACAK PESANAN (shared logic)
+// ══════════════════════════════════════════════
+function doTrack(btn, isMobile) {
+    const orderCode = $('.input-order-code').first().val().trim() ||
+                      $('.input-order-code').last().val().trim();
+    const phone     = isMobile
+                        ? $('.wrapper .input-phone').val().trim()
+                        : $('.desktop-main .input-phone').val().trim();
+
+    const orderCodeVal = isMobile
+        ? $('.wrapper .input-order-code').val().trim()
+        : $('.desktop-main .input-order-code').val().trim();
+
+    if (!orderCodeVal || !phone) {
         Swal.fire({
-            icon             : 'warning',
-            title            : 'Lengkapi Data',
-            text             : 'Kode pesanan dan nomor HP wajib diisi.',
+            icon: 'warning', title: 'Lengkapi Data',
+            text: 'Kode pesanan dan nomor HP wajib diisi.',
             confirmButtonColor: '#007bff',
         });
         return;
     }
 
-    const btn = $(this);
     btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Mencari...');
-
     $('#result-section').hide();
+    $('#result-section-desktop').hide();
 
     $.ajax({
         url : "{{ url('endpoint/track-order') }}",
         type: 'GET',
-        data: { order_code: orderCode, phone: phone },
+        data: { order_code: orderCodeVal, phone: phone },
         success: function (res) {
-
             if (!res.success) {
                 Swal.fire({
-                    icon             : 'error',
-                    title            : 'Tidak Ditemukan',
-                    text             : res.message,
-                    confirmButtonColor: '#007bff',
+                    icon: 'error', title: 'Tidak Ditemukan',
+                    text: res.message, confirmButtonColor: '#007bff',
                 });
                 return;
             }
 
-            const order = res.order;
-            const items = res.items;
-
-            // Isi info
-            $('#res-order-code').text(order.order_code);
-            $('#res-name').text(order.customer_name);
-            $('#res-phone').text(order.customer_phone);
-            $('#res-address').text(order.customer_address);
-            $('#res-date').text(formatDate(order.created_at));
-            $('#res-total').text('Rp ' + formatRupiah(order.total_price));
-
-            if (order.notes) {
-                $('#res-notes').text(order.notes);
-                $('#res-notes-row').show();
+            if (isMobile) {
+                fillResult(res, '');
+                $('#result-section').show();
+                $('html, body').animate({ scrollTop: $('#result-section').offset().top - 80 }, 400);
             } else {
-                $('#res-notes-row').hide();
+                fillResult(res, '-d');
+                $('#result-section-desktop').show();
+                $('html, body').animate({ scrollTop: $('#result-section-desktop').offset().top - 100 }, 400);
             }
-
-            // Render timeline
-            renderTimeline(res.current_status, res.status_timeline, res.status_order);
-
-            // Render items
-            let itemsHtml = '';
-            items.forEach(function (item) {
-                const cover = item.product_cover
-                    ? item.product_cover
-                    : 'https://placehold.co/50x50?text=No+Img';
-
-                itemsHtml += `
-                <div class="order-item">
-                    <img src="${cover}" alt="${item.product_name}">
-                    <div style="flex:1; min-width:0;">
-                        <p class="item-name">${item.product_name}</p>
-                        <p class="item-qty">${item.quantity} x Rp ${formatRupiah(item.price)}</p>
-                    </div>
-                    <span class="item-price">Rp ${formatRupiah(item.price * item.quantity)}</span>
-                </div>
-                `;
-            });
-            $('#res-items').html(itemsHtml);
-
-            // Tampilkan result
-            $('#result-section').show();
-
-            // Scroll ke hasil
-            $('html, body').animate({
-                scrollTop: $('#result-section').offset().top - 80
-            }, 400);
         },
         error: function (xhr) {
             let msg = 'Pesanan tidak ditemukan.';
-            if (xhr.responseJSON && xhr.responseJSON.message) {
-                msg = xhr.responseJSON.message;
-            }
+            if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
             Swal.fire({
-                icon             : 'error',
-                title            : 'Tidak Ditemukan',
-                text             : msg,
-                confirmButtonColor: '#007bff',
+                icon: 'error', title: 'Tidak Ditemukan',
+                text: msg, confirmButtonColor: '#007bff',
             });
         },
         complete: function () {
             btn.prop('disabled', false).html('<i class="fas fa-search mr-1"></i> Lacak Pesanan');
         }
     });
-});
+}
 
-// Enter key trigger
-$('#input_order_code, #input_phone').on('keypress', function (e) {
-    if (e.which === 13) $('#btn-track').click();
-});
+$(document).ready(function () {
 
-// Auto uppercase kode pesanan
-$('#input_order_code').on('input', function () {
-    $(this).val($(this).val().toUpperCase());
-});
+    // Tombol mobile
+    $(document).on('click', '.btn-track-mobile', function () {
+        doTrack($(this), true);
+    });
 
+    // Tombol desktop
+    $(document).on('click', '.btn-track-desktop', function () {
+        doTrack($(this), false);
+    });
+
+    // Enter key
+    $(document).on('keypress', '.input-order-code, .input-phone', function (e) {
+        if (e.which === 13) {
+            const isMobile = $(this).closest('.wrapper').length > 0;
+            const btn = isMobile ? $('.btn-track-mobile') : $('.btn-track-desktop');
+            doTrack(btn, isMobile);
+        }
+    });
+
+    // Auto uppercase
+    $(document).on('input', '.input-order-code', function () {
+        $(this).val($(this).val().toUpperCase());
+    });
+
+});
 </script>
 </body>
 </html>
