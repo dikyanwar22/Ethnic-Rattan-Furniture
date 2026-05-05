@@ -96,7 +96,7 @@ Route::middleware('authenticate')->group(function () {
 
     Route::prefix('dashboard')->group(function () {
       Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
-      Route::get('/get',  [App\Http\Controllers\Admin\DashboardController::class, 'dashboard_get']);
+      Route::get('get', [App\Http\Controllers\Admin\DashboardController::class, 'get']);
     });
 
     Route::prefix('orders')->name('orders.')->group(function () {

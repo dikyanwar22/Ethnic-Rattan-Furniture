@@ -22,8 +22,8 @@
                 <div class="col-lg-3 col-6">
                     <div class="small-box bg-primary">
                         <div class="inner">
-                            <h3 id="stat_total">-</h3>
-                            <p>Total Tugas</p>
+                            <h3 id="category">-</h3>
+                            <p>Total Kategori</p>
                         </div>
                         <div class="icon"><i class="fas fa-folder"></i></div>
                         <a href="{{ url('Navigation/task/my_task') }}" class="small-box-footer text-white">
@@ -35,8 +35,8 @@
                 <div class="col-lg-3 col-6">
                     <div class="small-box bg-success">
                         <div class="inner">
-                            <h3 id="stat_selesai">-</h3>
-                            <p>Tugas Selesai</p>
+                            <h3 id="product">-</h3>
+                            <p>Total Produk</p>
                         </div>
                         <div class="icon"><i class="fas fa-check-circle"></i></div>
                         <a href="{{ url('Navigation/task/my_task') }}" class="small-box-footer text-white">
@@ -48,8 +48,8 @@
                 <div class="col-lg-3 col-6">
                     <div class="small-box bg-warning">
                         <div class="inner">
-                            <h3 id="stat_progress">-</h3>
-                            <p>Dalam Progress</p>
+                            <h3 id="waiting">-</h3>
+                            <p>Total Menunggu</p>
                         </div>
                         <div class="icon"><i class="fas fa-hourglass-half"></i></div>
                         <div class="small-box-footer">Sedang berjalan</div>
@@ -59,8 +59,8 @@
                 <div class="col-lg-3 col-6">
                     <div class="small-box bg-danger">
                         <div class="inner">
-                            <h3 id="stat_terlambat">-</h3>
-                            <p>Terlambat</p>
+                            <h3 id="confirmed">-</h3>
+                            <p>Total Dikonfirmasi</p>
                         </div>
                         <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
                         <div class="small-box-footer">Perlu perhatian</div>
@@ -74,53 +74,20 @@
 @endsection
 
 @push('scripts')
-<script>
+<script type="text/javascript">
 $(document).ready(function () {
 
-    $.ajax({
-        url: '{{ url("dashboard/get") }}',
-        method: 'GET',
-        success: function (res) {
-            if (res.status !== 'success') return;
-
-            // Statistik
-            $('#stat_total').text(res.statistik.total);
-            $('#stat_selesai').text(res.statistik.selesai);
-            $('#stat_progress').text(res.statistik.in_progress);
-            $('#stat_terlambat').text(res.statistik.terlambat);
-
-            // Aktivitas
-            if (res.aktivitas.length === 0) {
-                $('#aktivitas_list').html('<li class="text-center text-muted">Belum ada aktivitas</li>');
-                return;
-            }
-
-            var html = '';
-            $.each(res.aktivitas, function (i, a) {
-                html += '<li class="mb-3 d-flex align-items-start">';
-                html += '  <div class="mr-3 mt-1">';
-                html += '    <span class="badge badge-circle badge-primary p-2"><i class="fas fa-user"></i></span>';
-                html += '  </div>';
-                html += '  <div>';
-                html += '    <strong>' + a.user_name + '</strong> ' + a.aksi + ' ';
-                html += '    <a href="{{ url("Navigation/task/all_task_detail") }}/' + a.task_id + '">' + a.task_name + '</a>';
-                html += '    <br><small class="text-muted"><i class="far fa-clock mr-1"></i>' + a.waktu + '</small>';
-                if (a.timeline) {
-                    html += '    <br><small class="text-muted">— ' + a.timeline + '</small>';
-                }
-                html += '  </div>';
-                html += '</li>';
-                if (i < res.aktivitas.length - 1) {
-                    html += '<hr class="my-2">';
-                }
-            });
-
-            $('#aktivitas_list').html(html);
-        },
-        error: function () {
-            $('#aktivitas_list').html('<li class="text-center text-danger">Gagal memuat aktivitas</li>');
-        }
-    });
+$.ajax({
+    url: '{{ url("dashboard/get") }}',
+    method: 'GET',
+    success: function (res) {
+        if (res.status !== 'success') return;
+        $('#category').text(res.statistik.category);
+        $('#product').text(res.statistik.product);
+        $('#waiting').text(res.statistik.waiting);
+        $('#confirmed').text(res.statistik.confirmed);
+    }
+});
 
 });
 </script>
