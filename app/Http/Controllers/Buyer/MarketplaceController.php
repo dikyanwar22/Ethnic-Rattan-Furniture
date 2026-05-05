@@ -513,25 +513,30 @@ public function trackOrderData(Request $request) {
         ->where('order_id', $order->id)
         ->get();
 
-    // Timeline status
-    $statusTimeline = [
+    // ── Ambil tracking dari DB ────────────────────────────
+    $trackings = DB::table('order_trackings')
+        ->where('order_id', $order->id)
+        ->orderBy('created_at', 'asc')
+        ->get();
+
+    // ── Definisi semua step ───────────────────────────────
+    $allSteps = [
         'pending'   => ['label' => 'Menunggu Konfirmasi', 'icon' => 'fas fa-clock',        'color' => '#ffc107'],
         'confirmed' => ['label' => 'Pesanan Dikonfirmasi', 'icon' => 'fas fa-check-circle', 'color' => '#17a2b8'],
         'shipping'  => ['label' => 'Sedang Dikirim',       'icon' => 'fas fa-truck',        'color' => '#007bff'],
-        'done'      => ['label' => 'Pesanan Selesai',       'icon' => 'fas fa-box-open',     'color' => '#28a745'],
-        'cancelled' => ['label' => 'Dibatalkan',            'icon' => 'fas fa-times-circle', 'color' => '#dc3545'],
+        'delivered' => ['label' => 'Pesanan Diterima',     'icon' => 'fas fa-box-open',     'color' => '#28a745'],
+        'cancelled' => ['label' => 'Dibatalkan',           'icon' => 'fas fa-times-circle', 'color' => '#dc3545'],
     ];
 
-    $currentStatus = $order->status;
-    $statusOrder   = ['pending', 'confirmed', 'shipping', 'done'];
+    $statusOrder = ['pending', 'confirmed', 'shipping', 'delivered'];
 
     return response()->json([
-        'success'         => true,
-        'order'           => $order,
-        'items'           => $items,
-        'status_timeline' => $statusTimeline,
-        'status_order'    => $statusOrder,
-        'current_status'  => $currentStatus,
+        'success'      => true,
+        'order'        => $order,
+        'items'        => $items,
+        'trackings'    => $trackings,
+        'all_steps'    => $allSteps,
+        'status_order' => $statusOrder,
     ]);
 }
 

@@ -509,10 +509,13 @@ function formatDate(dateStr) {
 }
 
 // ══════════════════════════════════════════════
-// RENDER TIMELINE
+// RENDER TIMELINE — dari data order_trackings
 // ══════════════════════════════════════════════
-function renderTimeline(currentStatus, statusTimeline, statusOrder, targetId) {
+function renderTimeline(order, trackings, allSteps, statusOrder, targetId) {
 
+    const currentStatus = order.status;
+
+    // Jika cancelled
     if (currentStatus === 'cancelled') {
         $('#' + targetId).html(`
             <div class="timeline-item">
@@ -521,7 +524,7 @@ function renderTimeline(currentStatus, statusTimeline, statusOrder, targetId) {
                 </div>
                 <div class="timeline-content">
                     <p class="tl-label">Pesanan Dibatalkan</p>
-                    <p class="tl-desc">Pesanan ini telah dibatalkan</p>
+                    <p class="tl-desc">Pesanan ini telah dibatalkan oleh admin</p>
                     <span class="tl-badge" style="background:#fde8e8; color:#dc3545;">Dibatalkan</span>
                 </div>
             </div>
@@ -529,49 +532,79 @@ function renderTimeline(currentStatus, statusTimeline, statusOrder, targetId) {
         return;
     }
 
-    const currentIdx = statusOrder.indexOf(currentStatus);
-    const descriptions = {
-        'pending'   : 'Pesanan kamu sedang menunggu konfirmasi dari penjual',
-        'confirmed' : 'Penjual telah mengkonfirmasi pesanan kamu',
-        'shipping'  : 'Pesanan sedang dalam perjalanan menuju alamat kamu',
-        'done'      : 'Pesanan telah sampai dan transaksi selesai',
-    };
-    const colors = {
-        'pending'   : '#ffc107',
-        'confirmed' : '#17a2b8',
-        'shipping'  : '#007bff',
-        'done'      : '#28a745',
-    };
+    // Map tracking by status untuk akses cepat
+    const trackingMap = {};
+    trackings.forEach(function (t) {
+        trackingMap[t.status] = t;
+    });
 
+    const currentIdx = statusOrder.indexOf(currentStatus);
     let html = '';
+
+    // ── Step 1: pending selalu ada (dari created_at order) ──
     statusOrder.forEach(function (status, idx) {
-        const info       = statusTimeline[status];
-        const isPassed   = idx < currentIdx;
-        const isActive   = idx === currentIdx;
+        const step      = allSteps[status];
+        const tracked   = trackingMap[status] || null;
+        const isPassed  = idx < currentIdx;
+        const isActive  = idx === currentIdx;
         const isInactive = idx > currentIdx;
 
         let dotClass = '', dotStyle = '', labelClass = '';
-        if (isActive) { dotClass = 'active'; dotStyle = `background:${colors[status]};`; }
-        else if (isPassed) { dotClass = 'passed'; }
+        if (isActive) {
+            dotClass = 'active';
+            dotStyle = `background:${step.color};`;
+        } else if (isPassed) {
+            dotClass = 'passed';
+        }
         if (isInactive) labelClass = 'inactive';
 
         const itemClass = (isPassed || isActive) ? 'done-step' : '';
+
+        // Deskripsi: ambil dari DB tracking jika ada, fallback default
+        let desc = 'Menunggu...';
+        let dateStr = '';
+        let actor = '';
+
+        if (status === 'pending') {
+            desc    = 'Pesanan masuk dan menunggu konfirmasi dari penjual';
+            dateStr = formatDate(order.created_at);
+            actor   = 'Sistem';
+        } else if (tracked) {
+            desc    = tracked.description;
+            dateStr = formatDate(tracked.created_at);
+            actor   = tracked.actor || 'Admin';
+        }
+
+        // Badge
         let badge = '';
         if (isActive) {
-            badge = `<span class="tl-badge" style="background:${colors[status]}22; color:${colors[status]};">● ${info.label}</span>`;
+            badge = `<span class="tl-badge" style="background:${step.color}22; color:${step.color};">
+                        ● ${step.label}
+                     </span>`;
         } else if (isPassed) {
             badge = `<span class="tl-badge" style="background:#e8f4ff; color:#007bff;">✓ Selesai</span>`;
+        }
+
+        // Info tanggal & aktor
+        let meta = '';
+        if ((isActive || isPassed) && dateStr) {
+            meta = `<small style="color:#aaa; font-size:11px; display:block; margin-top:3px;">
+                        <i class="fas fa-clock" style="font-size:10px;"></i> ${dateStr}
+                        &nbsp;·&nbsp;
+                        <i class="fas fa-user" style="font-size:10px;"></i> ${actor}
+                    </small>`;
         }
 
         html += `
         <div class="timeline-item ${itemClass}">
             <div class="timeline-dot ${dotClass}" style="${dotStyle}">
-                <i class="${info.icon}"></i>
+                <i class="${step.icon}"></i>
             </div>
             <div class="timeline-content">
-                <p class="tl-label ${labelClass}">${info.label}</p>
-                <p class="tl-desc">${isInactive ? 'Menunggu...' : descriptions[status]}</p>
+                <p class="tl-label ${labelClass}">${step.label}</p>
+                <p class="tl-desc">${desc}</p>
                 ${badge}
+                ${meta}
             </div>
         </div>
         `;
@@ -584,27 +617,29 @@ function renderTimeline(currentStatus, statusTimeline, statusOrder, targetId) {
 // ISI HASIL KE DOM
 // ══════════════════════════════════════════════
 function fillResult(res, suffix) {
-    const s   = suffix;
-    const order = res.order;
-    const items = res.items;
+    const order  = res.order;
+    const items  = res.items;
 
-    $('#res-order-code' + s).text(order.order_code);
-    $('#res-name' + s).text(order.customer_name);
-    $('#res-phone' + s).text(order.customer_phone);
-    $('#res-address' + s).text(order.customer_address);
-    $('#res-date' + s).text(formatDate(order.created_at));
-    $('#res-total' + s).text('Rp ' + formatRupiah(order.total_price));
+    // Info pengiriman
+    $('#res-order-code' + suffix).text(order.order_code);
+    $('#res-name' + suffix).text(order.customer_name);
+    $('#res-phone' + suffix).text(order.customer_phone);
+    $('#res-address' + suffix).text(order.customer_address);
+    $('#res-date' + suffix).text(formatDate(order.created_at));
+    $('#res-total' + suffix).text('Rp ' + formatRupiah(order.total_price));
 
     if (order.notes) {
-        $('#res-notes' + s).text(order.notes);
-        $('#res-notes-row' + s).show();
+        $('#res-notes' + suffix).text(order.notes);
+        $('#res-notes-row' + suffix).show();
     } else {
-        $('#res-notes-row' + s).hide();
+        $('#res-notes-row' + suffix).hide();
     }
 
+    // Timeline
     const timelineId = suffix === '-d' ? 'status-timeline-d' : 'status-timeline';
-    renderTimeline(res.current_status, res.status_timeline, res.status_order, timelineId);
+    renderTimeline(order, res.trackings, res.all_steps, res.status_order, timelineId);
 
+    // Produk
     let itemsHtml = '';
     items.forEach(function (item) {
         const cover = item.product_cover || 'https://placehold.co/50x50?text=No+Img';
@@ -619,22 +654,21 @@ function fillResult(res, suffix) {
         </div>
         `;
     });
-    $('#res-items' + s).html(itemsHtml);
+    $('#res-items' + suffix).html(itemsHtml);
 }
 
 // ══════════════════════════════════════════════
-// LACAK PESANAN (shared logic)
+// LACAK PESANAN
 // ══════════════════════════════════════════════
 function doTrack(btn, isMobile) {
-    const orderCode = $('.input-order-code').first().val().trim() ||
-                      $('.input-order-code').last().val().trim();
-    const phone     = isMobile
-                        ? $('.wrapper .input-phone').val().trim()
-                        : $('.desktop-main .input-phone').val().trim();
 
     const orderCodeVal = isMobile
         ? $('.wrapper .input-order-code').val().trim()
         : $('.desktop-main .input-order-code').val().trim();
+
+    const phone = isMobile
+        ? $('.wrapper .input-phone').val().trim()
+        : $('.desktop-main .input-phone').val().trim();
 
     if (!orderCodeVal || !phone) {
         Swal.fire({
@@ -645,7 +679,9 @@ function doTrack(btn, isMobile) {
         return;
     }
 
-    btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Mencari...');
+    btn.prop('disabled', true)
+       .html('<i class="fas fa-spinner fa-spin mr-1"></i> Mencari...');
+
     $('#result-section').hide();
     $('#result-section-desktop').hide();
 
@@ -665,23 +701,30 @@ function doTrack(btn, isMobile) {
             if (isMobile) {
                 fillResult(res, '');
                 $('#result-section').show();
-                $('html, body').animate({ scrollTop: $('#result-section').offset().top - 80 }, 400);
+                $('html, body').animate({
+                    scrollTop: $('#result-section').offset().top - 80
+                }, 400);
             } else {
                 fillResult(res, '-d');
                 $('#result-section-desktop').show();
-                $('html, body').animate({ scrollTop: $('#result-section-desktop').offset().top - 100 }, 400);
+                $('html, body').animate({
+                    scrollTop: $('#result-section-desktop').offset().top - 100
+                }, 400);
             }
         },
         error: function (xhr) {
             let msg = 'Pesanan tidak ditemukan.';
-            if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+                msg = xhr.responseJSON.message;
+            }
             Swal.fire({
                 icon: 'error', title: 'Tidak Ditemukan',
                 text: msg, confirmButtonColor: '#007bff',
             });
         },
         complete: function () {
-            btn.prop('disabled', false).html('<i class="fas fa-search mr-1"></i> Lacak Pesanan');
+            btn.prop('disabled', false)
+               .html('<i class="fas fa-search mr-1"></i> Lacak Pesanan');
         }
     });
 }
