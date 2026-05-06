@@ -111,6 +111,10 @@ Route::middleware('authenticate')->group(function () {
       Route::get('get', [App\Http\Controllers\Admin\DashboardController::class, 'get']);
     });
 
+    Route::prefix('users')->group(function () {
+      Route::get('/', [App\Http\Controllers\Admin\BuyersController::class, 'index']);
+    });
+
     Route::prefix('Menu/setting')->group(function () {
       Route::get('courier', [App\Http\Controllers\Admin\CourierController::class, 'index']);
       Route::get('data', [App\Http\Controllers\Admin\CourierController::class, 'data']);
