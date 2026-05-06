@@ -64,6 +64,11 @@ Route::controller(Api_doc::class)->group(function() {
 });
 //Membuat dokumentasi API
 
+//Auth
+Route::prefix('sign')->group(function () {
+  Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'login']);
+  Route::get('register', [App\Http\Controllers\Buyer\AuthController::class, 'register']);
+});
 
 //Marketplace
 Route::prefix('marketplace')->group(function () {
