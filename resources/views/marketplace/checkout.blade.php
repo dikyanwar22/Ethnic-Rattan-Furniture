@@ -333,7 +333,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text" style="border-radius:8px 0 0 8px;"><i class="fas fa-phone"></i></span>
                             </div>
-                            <input type="tel" class="form-control" id="customer_phone" placeholder="08xxxxxxxxxx" style="border-radius:0 8px 8px 0;">
+                            <input type="tel" class="form-control" id="customer_phone" placeholder="08xxx" style="border-radius:0 8px 8px 0;">
                         </div>
                         <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
                     </div>
@@ -366,7 +366,7 @@
                         <div class="col-12 col-md-4">
                             <div class="form-group mb-3">
                                 <label>Kode Pos <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="postal_code" placeholder="40123">
+                                <input type="number" class="form-control" id="postal_code" placeholder="Kode Pos">
                             </div>
                         </div>
                         <div class="col-12 col-md-4">
