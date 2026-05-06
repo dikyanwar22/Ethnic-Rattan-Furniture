@@ -320,104 +320,99 @@
 
                             <div class="row">
 
-<!-- Provinsi -->
-<div class="col-12 col-md-4">
-    <div class="form-group mb-3">
-        <label>Provinsi <span class="text-danger">*</span></label>
-        <select class="form-control" id="province">
-            <option value="">Pilih Provinsi</option>
-            <option>Jawa Barat</option>
-            <option>DKI Jakarta</option>
-            <option>Jawa Tengah</option>
-        </select>
-    </div>
-</div>
+                            <!-- Provinsi -->
+                            <div class="col-12 col-md-4">
+                                <div class="form-group mb-3">
+                                    <label>Provinsi <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="province">
+                                        <option value="">Pilih Provinsi</option>
+                                    </select>
+                                </div>
+                            </div>
 
-<!-- Kota -->
-<div class="col-12 col-md-4">
-    <div class="form-group mb-3">
-        <label>Kota / Kabupaten <span class="text-danger">*</span></label>
-        <select class="form-control" id="city">
-            <option value="">Pilih Kota</option>
-            <option>Bandung</option>
-            <option>Bekasi</option>
-            <option>Jakarta Selatan</option>
-        </select>
-    </div>
-</div>
+                            <!-- Kota -->
+                            <div class="col-12 col-md-4">
+                                <div class="form-group mb-3">
+                                    <label>Kota / Kabupaten <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="city">
+                                        <option value="">Pilih Kota</option>
+                                    </select>
+                                </div>
+                            </div>
 
-<!-- Kecamatan -->
-<div class="col-12 col-md-4">
-    <div class="form-group mb-3">
-        <label>Kecamatan <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" id="district" placeholder="Masukkan kecamatan">
-    </div>
-</div>
+                            <!-- Kecamatan -->
+                            <div class="col-12 col-md-4">
+                                <div class="form-group mb-3">
+                                    <label>Kecamatan <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="district">
+                                        <option value="">Pilih Kecamatan</option>
+                                    </select>
+                                </div>
+                            </div>
 
-<!-- Kelurahan -->
-<div class="col-12 col-md-4">
-    <div class="form-group mb-3">
-        <label>Kelurahan / Desa <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" id="village" placeholder="Masukkan kelurahan">
-    </div>
-</div>
+                            <!-- Kelurahan -->
+                            <div class="col-12 col-md-4">
+                                <div class="form-group mb-3">
+                                    <label>Kelurahan / Desa <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="village">
+                                        <option value="">Pilih Kelurahan/Desa</option>
+                                    </select>
+                                </div>
+                            </div>
 
-<!-- Kode Pos -->
-<div class="col-12 col-md-4">
-    <div class="form-group mb-3">
-        <label>Kode Pos <span class="text-danger">*</span></label>
-        <input type="number" class="form-control" id="postal_code" placeholder="40123">
-    </div>
-</div>
+                            <!-- Kode Pos -->
+                            <div class="col-12 col-md-4">
+                                <div class="form-group mb-3">
+                                    <label>Kode Pos <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="postal_code" placeholder="40123">
+                                </div>
+                            </div>
 
-<!-- Kurir -->
-<div class="col-12 col-md-4">
-    <div class="form-group mb-3">
-    <label>Pilih Kurir <span class="text-danger">*</span></label>
-    <select class="form-control" id="courier">
-        <option value="">Pilih Kurir</option>
-        <option value="jne">JNE</option>
-        <option value="jnt">J&T</option>
-        <option value="sicepat">SiCepat</option>
-    </select>
-    </div>
-</div>
+                            <!-- Kurir -->
+                            <div class="col-12 col-md-4">
+                                <div class="form-group mb-3">
+                                <label>Pilih Kurir <span class="text-danger">*</span></label>
+                                <select class="form-control" id="courier">
+                                    <option value="">Pilih Kurir</option>
+                                </select>
+                                </div>
+                            </div>
 
-</div>
+                            </div>
 
-<!-- Alamat lengkap -->
-<div class="form-group mb-2">
-<label>Alamat Lengkap <span class="text-danger">*</span></label>
-<textarea class="form-control" id="customer_address" rows="3"
-            placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
-<small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
-</div>
+                            <!-- Alamat lengkap -->
+                            <div class="form-group mb-2">
+                            <label>Alamat Lengkap <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="customer_address" rows="3"
+                                        placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
+                            <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
+                            </div>
 
-<!-- Catatan -->
-<div class="form-group mb-0">
-    <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
-    <input type="text" class="form-control" id="notes"
-            placeholder="Contoh: Warna merah, ukuran L">
-</div>
+                            <!-- Catatan -->
+                            <div class="form-group mb-0">
+                                <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
+                                <input type="text" class="form-control" id="notes"
+                                        placeholder="Contoh: Warna merah, ukuran L">
+                            </div>
 
-<!-- Metode Pembayaran -->
-<div class="form-group mb-3 mt-2">
-    <label>Metode Pembayaran <span class="text-danger">*</span></label>
+                            <!-- Metode Pembayaran -->
+                            <div class="form-group mb-3 mt-2">
+                                <label>Metode Pembayaran <span class="text-danger">*</span></label>
 
-    <div class="custom-control custom-radio">
-        <input type="radio" id="cod" name="payment_method" class="custom-control-input" value="cod" checked>
-        <label class="custom-control-label" for="cod">
-            COD (Bayar di Tempat)
-        </label>
-    </div>
+                                <div class="custom-control custom-radio">
+                                    <input type="radio" id="cod" name="payment_method" class="custom-control-input" value="cod" checked>
+                                    <label class="custom-control-label" for="cod">
+                                        COD (Bayar di Tempat)
+                                    </label>
+                                </div>
 
-    <div class="custom-control custom-radio">
-        <input type="radio" id="transfer" name="payment_method" class="custom-control-input" value="transfer">
-        <label class="custom-control-label" for="transfer">
-            Transfer Bank
-        </label>
-    </div>
-</div>
+                                <div class="custom-control custom-radio">
+                                    <input type="radio" id="transfer" name="payment_method" class="custom-control-input" value="transfer">
+                                    <label class="custom-control-label" for="transfer">
+                                        Transfer Bank
+                                    </label>
+                                </div>
+                            </div>
 
                             
 
@@ -446,7 +441,7 @@
                             </div>
                             <div class="summary-row">
                                 <span>Ongkos Kirim</span>
-                                <span style="color:#28a745; font-weight:600;">Gratis</span>
+                                <span id="shipping-cost">Rp 0</span>
                             </div>
                             <div class="summary-row total">
                                 <span>Total Pembayaran</span>
@@ -508,7 +503,59 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script>
+<script type="text/javascript">
+
+// LOAD PROVINSI
+function loadProvinces() {
+    $.get('/api/provinces', function(data){
+        let html = '<option value="">Pilih Provinsi</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+        $('#province').html(html);
+    }).fail(function(){
+        alert('Gagal load provinsi');
+    });
+}
+
+// LOAD KOTA
+$('#province').on('change', function(){
+    let id = $(this).val();
+
+    $.get('/api/cities/' + id, function(data){
+        let html = '<option value="">Pilih Kota</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+        $('#city').html(html);
+    });
+});
+
+// LOAD KECAMATAN
+$('#city').on('change', function(){
+    let id = $(this).val();
+
+    $.get('/api/districts/' + id, function(data){
+        let html = '<option value="">Pilih Kecamatan</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+        $('#district').html(html);
+    });
+});
+
+// LOAD KELURAHAN
+$('#district').on('change', function(){
+    let id = $(this).val();
+
+    $.get('/api/villages/' + id, function(data){
+        let html = '<option value="">Pilih Kelurahan</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+        $('#village').html(html);
+    });
+});
 
 // ══════════════════════════════════════════════
 // GUEST TOKEN
@@ -569,6 +616,10 @@ function loadOrderSummary() {
             // Update summary
             $('#summary-subtotal').text('Rp ' + formatRupiah(res.total));
             $('#summary-total').text('Rp ' + formatRupiah(res.total));
+            
+            let ongkir = 15000;
+            $('#shipping-cost').text('Rp ' + formatRupiah(ongkir));
+            $('#summary-total').text('Rp ' + formatRupiah(res.total + ongkir));
 
             // Tampilkan semua section
             $('#summary-section').show();
@@ -583,9 +634,9 @@ function loadOrderSummary() {
 }
 
 $(document).ready(function () {
-
+    
     loadOrderSummary();
-
+    loadProvinces();
     // ══════════════════════════════════════════════
     // TOMBOL BUAT PESANAN
     // ══════════════════════════════════════════════
@@ -653,6 +704,12 @@ $(document).ready(function () {
                     customer_phone   : phone,
                     customer_address : address,
                     notes            : notes,
+                    province   : $('#province').val(),
+                    city       : $('#city').val(),
+                    district   : $('#district').val(),
+                    village    : $('#village').val(),
+                    postal_code: $('#postal_code').val(),
+                    courier    : $('#courier').val(),
                 },
                 success: function (res) {
                     if (res.success) {

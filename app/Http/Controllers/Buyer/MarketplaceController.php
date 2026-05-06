@@ -384,6 +384,14 @@ public function checkoutProcess(Request $request) {
         'customer_name'    => 'required|string|max:100',
         'customer_phone'   => 'required|string|max:20',
         'customer_address' => 'required|string',
+
+        'province'   => 'required',
+        'city'       => 'required',
+        'district'   => 'required',
+        'village'    => 'required',
+        'postal_code'=> 'required',
+        'courier'    => 'required',
+
     ]);
 
     if (!$token) {
@@ -416,12 +424,22 @@ public function checkoutProcess(Request $request) {
     $orderCode = 'ORD-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
 
     // Insert order
+    $shippingCost = 15000;
     $orderId = DB::table('orders')->insertGetId([
         'order_code'       => $orderCode,
         'guest_token'      => $token,
         'customer_name'    => $request->customer_name,
         'customer_phone'   => $request->customer_phone,
         'customer_address' => $request->customer_address,
+
+        'province'         => $request->province,
+        'city'             => $request->city,
+        'district'         => $request->district,
+        'village'          => $request->village,
+        'postal_code'      => $request->postal_code,
+        'courier'          => $request->courier,
+        'shipping_cost'    => $shippingCost,
+
         'notes'            => $request->notes ?? null,
         'total_price'      => $total,
         'status'           => 'pending',
@@ -538,6 +556,33 @@ public function trackOrderData(Request $request) {
         'all_steps'    => $allSteps,
         'status_order' => $statusOrder,
     ]);
+}
+
+// PROVINSI
+public function getProvinces() {
+    $data = file_get_contents('https://emsifa.github.io/api-wilayah-indonesia/api/provinces.json');
+    return response($data)->header('Content-Type', 'application/json');
+}
+
+// KOTA
+public function getCities($province_id) {
+    $url = "https://emsifa.github.io/api-wilayah-indonesia/api/regencies/{$province_id}.json";
+    $data = file_get_contents($url);
+    return response($data)->header('Content-Type', 'application/json');
+}
+
+// KECAMATAN
+public function getDistricts($city_id) {
+    $url = "https://emsifa.github.io/api-wilayah-indonesia/api/districts/{$city_id}.json";
+    $data = file_get_contents($url);
+    return response($data)->header('Content-Type', 'application/json');
+}
+
+// KELURAHAN
+public function getVillages($district_id) {
+    $url = "https://emsifa.github.io/api-wilayah-indonesia/api/villages/{$district_id}.json";
+    $data = file_get_contents($url);
+    return response($data)->header('Content-Type', 'application/json');
 }
 
 }
