@@ -591,7 +591,7 @@ $('#city').on('change', function(){
             res.forEach(item => {
                 item.costs.forEach(cost => {
                     html += `<option value="${item.code}|${cost.service}|${cost.cost[0].value}">
-                        ${item.name} - ${cost.service} (Rp ${formatRupiah(cost.cost[0].value)})
+                        ${item.name} - ${cost.service} (${cost.etd}) - Rp ${formatRupiah(cost.cost[0].value)}
                     </option>`;
                 });
             });
@@ -622,7 +622,6 @@ $('#courier').on('change', function(){
     $('#summary-total').text('Rp ' + formatRupiah(total));
     $('.summary-row:nth-child(2) span:last').text('Rp ' + formatRupiah(ongkir));
 
-    // 🔥 TAMBAHAN INI
     loadOrderSummary();
 });
 
@@ -643,7 +642,6 @@ function formatRupiah(angka) {
 function loadOrderSummary() {
     let ongkir = 0;
 
-    // 🔥 TAMBAHAN SAJA (tidak ubah yang lain)
     let courierVal = $('#courier').val();
     if (courierVal) {
         let parts = courierVal.split('|');
@@ -667,7 +665,6 @@ function loadOrderSummary() {
             $('#order-items').html(html);
             $('#summary-subtotal').text('Rp ' + formatRupiah(res.total));
 
-            // 🔥 sekarang ongkir ikut
             $('#shipping-cost').text('Rp ' + formatRupiah(ongkir));
             $('#summary-total').text('Rp ' + formatRupiah(res.total + ongkir));
 

@@ -603,32 +603,42 @@ public function getOngkir(Request $request)
 
     $kg = ceil($weight / 1000);
 
-    $rates = [
-        'jne' => 10000,
-        'jnt' => 9000,
-        'sicepat' => 9500,
-    ];
+    $couriers = DB::table('couriers')
+        ->where('is_active', 1)
+        ->get();
 
     $results = [];
 
-    foreach ($rates as $code => $pricePerKg) {
+    foreach ($couriers as $courier) {
 
-        $cost = max($pricePerKg * $kg, 8000);
+        $services = DB::table('courier_services')
+            ->where('courier_id', $courier->id)
+            ->get();
 
-        $results[] = [
-            'name' => strtoupper($code),
-            'code' => $code,
-            'costs' => [
-                [
-                    'service' => 'REG',
-                    'cost' => [
-                        [
-                            'value' => $cost
-                        ]
+        $costs = [];
+
+        foreach ($services as $service) {
+
+            $costValue = max($service->price_per_kg * $kg, $service->min_price);
+
+            $costs[] = [
+                'service' => $service->service,
+                'etd' => $service->estimated_days,
+                'cost' => [
+                    [
+                        'value' => $costValue
                     ]
                 ]
-            ]
-        ];
+            ];
+        }
+
+        if (!empty($costs)) {
+            $results[] = [
+                'name' => $courier->name,
+                'code' => $courier->code,
+                'costs' => $costs
+            ];
+        }
     }
 
     return response()->json($results);
