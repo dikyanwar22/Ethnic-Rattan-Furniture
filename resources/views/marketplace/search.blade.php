@@ -243,95 +243,236 @@
         /* ── Desktop overrides (≥992px) ── */
         @media (min-width: 992px) {
 
-            /* Sembunyikan bottom navbar */
             .navbar-custom { display: none !important; }
             body { padding-bottom: 0 !important; }
 
-            /* Layout wrapper */
-            .desktop-layout {
-                display: flex;
-                min-height: calc(100vh - 60px);
-            }
+            /* Sembunyikan sidebar & search-wrapper lama */
+            .desktop-sidebar { display: none !important; }
+            .search-wrapper  { display: none !important; }
 
-            /* Sidebar */
-            .desktop-sidebar {
-                width: 220px;
-                flex-shrink: 0;
-                background: #fff;
-                border-right: 1px solid #e9ecef;
-                padding: 20px 0;
-                position: fixed;
-                top: 60px; /* tinggi search-wrapper */
-                bottom: 0;
-                overflow-y: auto;
-            }
-            .desktop-sidebar .sidebar-title {
-                font-size: 11px;
-                font-weight: 700;
-                color: #aaa;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                padding: 0 20px 8px;
-            }
-            .desktop-sidebar .sidebar-link {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 10px 20px;
-                color: #444;
-                font-size: 14px;
-                text-decoration: none;
-                transition: background .15s, color .15s;
-            }
-            .desktop-sidebar .sidebar-link:hover,
-            .desktop-sidebar .sidebar-link.active {
-                background: #e8f0fe;
-                color: #007bff;
-            }
-            .desktop-sidebar .sidebar-link i {
-                width: 20px;
-                text-align: center;
-                font-size: 15px;
-            }
+            /* Layout */
+            .desktop-layout { display: block; }
+            .desktop-main { margin-left: 0; box-sizing: border-box; min-width: 0; }
 
-            /* Main content */
-            .desktop-main {
-                margin-left: 220px;
-                flex: 1;
-                box-sizing: border-box;
-                min-width: 0;
-            }
-
-            /* Grid 4 kolom di desktop */
+            /* Grid 4 kolom */
             .product-grid {
                 grid-template-columns: repeat(4, 1fr);
-                padding: 10px 20px;
+                padding: 10px 24px;
                 gap: 16px;
             }
 
-            /* Search bar lebih lebar tapi tetap rapi */
-            .search-wrapper {
-                padding: 12px 24px;
+            .filter-chips  { padding: 10px 24px; }
+            .result-info   { padding: 10px 24px 4px; }
+
+            /* ── Navbar horizontal ── */
+            .navbar-desktop {
+                display: flex; align-items: center;
+                background: #007bff; padding: 0 24px; height: 56px;
+                position: sticky; top: 0; z-index: 200; gap: 16px;
+            }
+            .navbar-desktop .nd-brand {
+                color: #fff; font-weight: 700; font-size: 17px;
+                white-space: nowrap; text-decoration: none !important;
+                display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+            }
+            .navbar-desktop .nd-menu {
+                display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+            }
+            .navbar-desktop .nd-link {
+                color: rgba(255,255,255,0.82); font-size: 13px; font-weight: 500;
+                padding: 6px 12px; border-radius: 6px;
+                text-decoration: none !important;
+                display: flex; align-items: center; gap: 6px;
+                transition: background .15s, color .15s; white-space: nowrap; cursor: pointer;
+            }
+            .navbar-desktop .nd-link:hover { background: rgba(255,255,255,0.15); color: #fff; }
+            .navbar-desktop .nd-link.active {
+                background: rgba(255,255,255,0.22); color: #fff; font-weight: 700;
+                border-bottom: 3px solid #fff; border-radius: 6px 6px 0 0;
+            }
+            .navbar-desktop .nd-search {
+                flex: 1; position: relative; max-width: 480px;
+            }
+            .navbar-desktop .nd-search input {
+                width: 100%; padding: 7px 14px 7px 36px; border-radius: 20px;
+                border: none; font-size: 13px; outline: none;
+                background: rgba(255,255,255,0.95);
+            }
+            .navbar-desktop .nd-search .fa-search {
+                position: absolute; left: 12px; top: 50%;
+                transform: translateY(-50%); color: #aaa; font-size: 13px;
+            }
+            .navbar-desktop .nd-cart {
+                position: relative; color: #fff; flex-shrink: 0;
+                text-decoration: none !important;
+            }
+            .navbar-desktop .nd-cart .notification-badge { position: absolute; top: -6px; right: -8px; }
+            .navbar-desktop .nd-divider {
+                width: 1px; height: 24px;
+                background: rgba(255,255,255,0.3); flex-shrink: 0;
             }
 
-            /* Filter chips padding sesuai */
-            .filter-chips {
-                padding: 10px 20px;
+            /* Dropdown */
+            .nd-dropdown { position: relative; }
+            .nd-dropdown-toggle { cursor: pointer; user-select: none; }
+            .nd-dropdown-toggle .nd-caret {
+                font-size: 10px; margin-left: 3px; opacity: .7; transition: transform .2s;
+            }
+            .nd-dropdown.open .nd-caret { transform: rotate(180deg); }
+            .nd-dropdown-menu {
+                display: none; position: absolute;
+                top: calc(100% + 8px); left: 0;
+                background: #fff; border-radius: 10px;
+                box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+                min-width: 220px; z-index: 500; padding: 6px 0;
+            }
+            .nd-dropdown.open .nd-dropdown-menu { display: block; animation: dropFade .15s ease; }
+            @keyframes dropFade {
+                from { opacity:0; transform:translateY(-6px); }
+                to   { opacity:1; transform:translateY(0); }
+            }
+            .nd-dropdown-menu .dd-item {
+                display: flex; align-items: center; gap: 10px;
+                padding: 9px 16px; font-size: 13px; color: #333;
+                text-decoration: none !important;
+                transition: background .12s, color .12s; position: relative; cursor: pointer;
+            }
+            .nd-dropdown-menu .dd-item:hover { background: #f0f5ff; color: #007bff; }
+            .nd-dropdown-menu .dd-item i.dd-icon { width: 16px; text-align: center; color: #888; font-size: 13px; }
+            .nd-dropdown-menu .dd-item:hover i.dd-icon { color: #007bff; }
+            .nd-dropdown-menu .dd-label {
+                font-size: 10px; font-weight: 700; color: #aaa;
+                text-transform: uppercase; letter-spacing: .8px; padding: 10px 16px 4px; display: block;
+            }
+            .nd-dropdown-menu .dd-divider { border-top: 1px solid #f0f0f0; margin: 4px 0; }
+            .nd-dropdown-menu .dd-item.has-sub::after {
+                content: '\f054'; font-family: 'Font Awesome 5 Free';
+                font-weight: 900; font-size: 10px; color: #ccc; margin-left: auto;
+            }
+            .nd-dropdown-menu .dd-submenu {
+                position: absolute; left: 100%; top: 0;
+                background: #fff; border-radius: 10px;
+                box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+                min-width: 180px; display: none; padding: 6px 0; z-index: 600;
+            }
+            .nd-dropdown-menu .dd-item.has-sub:hover .dd-submenu { display: block; animation: dropFade .15s ease; }
+
+            /* Footer */
+            .desktop-footer {
+                width: 100%; background: #fff;
+                padding: 32px 40px 0; border-top: 1px solid #e9ecef; margin-top: 40px;
+            }
+            .footer-grid {
+                display: grid; grid-template-columns: repeat(4, 1fr);
+                gap: 32px; max-width: 1200px; margin: 0 auto 28px;
+            }
+            .footer-heading { font-size: 11px; font-weight: 700; color: #444; letter-spacing: 1px; margin-bottom: 12px; }
+            .footer-links { list-style: none; padding: 0; margin: 0; }
+            .footer-links li { font-size: 13px; color: #666; margin-bottom: 8px; }
+            .footer-links a { font-size: 13px; color: #666 !important; text-decoration: none !important; transition: color .15s; }
+            .footer-links a:hover { color: #007bff !important; }
+            .footer-store-btn {
+                display: inline-flex; align-items: center; gap: 10px;
+                background: #111; color: #fff !important; border-radius: 8px;
+                padding: 8px 14px; font-size: 13px; text-decoration: none !important; transition: opacity .2s;
+            }
+            .footer-store-btn:hover { opacity: .85; }
+            .footer-store-btn i { font-size: 22px; color: #fff; }
+            .footer-socials { display: flex; gap: 14px; margin-top: 4px; }
+            .footer-socials a { font-size: 20px; color: #444 !important; text-decoration: none !important; transition: color .15s; }
+            .footer-socials a:hover { color: #007bff !important; }
+            .footer-bottom {
+                border-top: 1px solid #e9ecef; text-align: center; font-size: 12px; color: #aaa;
+                padding: 16px 0 8px; margin: 0 -40px; padding-left: 40px; padding-right: 40px;
             }
 
-            .result-info {
-                padding: 10px 20px 4px;
+            /* Chat float */
+            .chat-float {
+                position: fixed; bottom: 28px; right: 24px; z-index: 9999;
+                display: flex; align-items: center; gap: 8px;
+                background: #dc3545; color: #fff; border-radius: 50px;
+                padding: 12px 20px; font-size: 14px; font-weight: 700;
+                text-decoration: none !important; box-shadow: 0 4px 16px rgba(220,53,69,0.4);
+                transition: opacity .2s, transform .2s;
             }
+            .chat-float:hover { opacity: .9; transform: translateY(-2px); color: #fff; }
+            .chat-float i { font-size: 20px; }
+            .chat-float .close-chat { margin-left: 6px; font-size: 13px; opacity: .7; cursor: pointer; line-height: 1; }
+            .chat-float .close-chat:hover { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Search Bar (sticky, full width) -->
-    <div class="search-wrapper">
+    <!-- Navbar Desktop (hidden on mobile) -->
+    <nav class="navbar-desktop d-none d-lg-flex">
+        <a class="nd-brand" href="{{ url('marketplace') }}">
+            <i class="fas fa-shopping-bag"></i> Marketplace
+        </a>
+        <div class="nd-divider"></div>
+        <div class="nd-menu">
+            <a class="nd-link" href="{{ url('marketplace') }}"><i class="fas fa-home"></i> Beranda</a>
+            <a class="nd-link active" href="#"><i class="fas fa-search"></i> Pencarian</a>
+            <a class="nd-link" href="#"><i class="fas fa-tasks"></i> Aktivitas</a>
+            <div class="nd-dropdown" id="dd-laporan">
+                <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-laporan')">
+                    <i class="fas fa-file-alt"></i> Laporan
+                    <i class="fas fa-chevron-down nd-caret"></i>
+                </span>
+                <div class="nd-dropdown-menu">
+                    <span class="dd-label">Keuangan</span>
+                    <a class="dd-item" href="#"><i class="fas fa-chart-bar dd-icon"></i> Laporan Penjualan</a>
+                    <a class="dd-item" href="#"><i class="fas fa-wallet dd-icon"></i> Laporan Keuangan</a>
+                    <div class="dd-divider"></div>
+                    <span class="dd-label">Operasional</span>
+                    <a class="dd-item" href="#"><i class="fas fa-boxes dd-icon"></i> Laporan Stok</a>
+                    <div class="dd-item has-sub">
+                        <i class="fas fa-shopping-bag dd-icon"></i> Laporan Pesanan
+                        <div class="dd-submenu">
+                            <a class="dd-item" href="#"><i class="fas fa-clock dd-icon"></i> Pesanan Pending</a>
+                            <a class="dd-item" href="#"><i class="fas fa-check-circle dd-icon"></i> Pesanan Selesai</a>
+                            <a class="dd-item" href="#"><i class="fas fa-times-circle dd-icon"></i> Pesanan Dibatalkan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="flex:1;"></div>
+        <div class="nd-search">
+            <i class="fas fa-search"></i>
+            <input id="searchInputDesktop" type="search" placeholder="Cari produk..." autocomplete="off">
+        </div>
+        <div class="nd-divider"></div>
+        <div class="nd-dropdown" id="dd-profil">
+            <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-profil')" style="gap:8px;">
+                <span style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-user" style="font-size:13px;"></i>
+                </span>
+                <i class="fas fa-chevron-down nd-caret"></i>
+            </span>
+            <div class="nd-dropdown-menu" style="right:0;left:auto;min-width:180px;">
+                <div style="padding:12px 16px 10px; border-bottom:1px solid #f0f0f0;">
+                    <div style="font-weight:700;font-size:13px;color:#222;">Nama Pengguna</div>
+                    <div style="font-size:11px;color:#aaa;">user@email.com</div>
+                </div>
+                <a class="dd-item" href="#"><i class="fas fa-id-card dd-icon"></i> Data Diri</a>
+                <a class="dd-item" href="#"><i class="fas fa-lock dd-icon"></i> Ganti Password</a>
+                <a class="dd-item" href="#"><i class="fas fa-bell dd-icon"></i> Notifikasi</a>
+                <div class="dd-divider"></div>
+                <a class="dd-item" href="#" style="color:#dc3545;">
+                    <i class="fas fa-sign-out-alt dd-icon" style="color:#dc3545;"></i> Logout
+                </a>
+            </div>
+        </div>
+        <a class="nd-cart" href="{{ url('marketplace/cart') }}">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span class="notification-badge">0</span>
+        </a>
+    </nav>
+
+    <!-- Search Bar (mobile only) -->
+    <div class="search-wrapper d-lg-none">
         <div class="d-flex align-items-center gap-2">
-            <!-- Spacer sidebar di desktop -->
-            <div class="d-none d-lg-block" style="width:220px; flex-shrink:0;"></div>
             <div class="input-group flex-grow-1">
                 <input type="text" class="form-control" placeholder="Cari produk, merek, kategori..." id="searchInput" value="{{ $keyword ?? '' }}">
                 <button class="btn-search" type="button">
@@ -349,30 +490,6 @@
 
     <!-- Desktop Layout Wrapper -->
     <div class="desktop-layout">
-
-        <!-- Sidebar Desktop -->
-        <aside class="desktop-sidebar d-none d-lg-block">
-            <div class="sidebar-title">Menu</div>
-            <a class="sidebar-link" href="#">
-                <i class="fas fa-home"></i> Beranda
-            </a>
-            <a class="sidebar-link active" href="#">
-                <i class="fas fa-search"></i> Pencarian
-            </a>
-            <a class="sidebar-link" href="#">
-                <i class="fas fa-tasks"></i> Aktivitas
-            </a>
-            <a class="sidebar-link" href="#">
-                <i class="fas fa-file-alt"></i> Laporan
-            </a>
-            <a class="sidebar-link" href="#">
-                <i class="fas fa-user"></i> Profil
-            </a>
-            <hr class="mx-3">
-            <a class="sidebar-link text-danger" href="#">
-                <i class="fas fa-sign-out-alt"></i> Logout
-            </a>
-        </aside>
 
         <!-- Konten Utama -->
         <main class="desktop-main w-100">
@@ -738,5 +855,81 @@ $(document).ready(function () {
 
 });
 </script>
+
+    <!-- Footer (desktop only) -->
+    <footer class="desktop-footer d-none d-lg-block">
+        <div class="footer-grid">
+            <div>
+                <p class="footer-heading">APLIKASI</p>
+                <a href="#" class="footer-store-btn">
+                    <i class="fab fa-google-play"></i>
+                    <span><small>Temukan di</small><br><strong>Google Play</strong></span>
+                </a>
+                <p class="footer-heading mt-4">LET'S GET SOCIAL</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <p class="footer-heading">MARKETPLACE</p>
+                <ul class="footer-links">
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Berita</a></li>
+                    <li><a href="#">Akun</a></li>
+                    <li><a href="#">Hubungi Kami</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-heading">INFORMASI LAYANAN</p>
+                <ul class="footer-links">
+                    <li><a href="#">Pengembalian Barang</a></li>
+                    <li><a href="#">Syarat dan Ketentuan</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Lokasi Toko</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-heading">CONTACT CENTER</p>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone-alt"></i> (021) 2929-2828</li>
+                    <li><i class="fab fa-whatsapp"></i> 0821-1252-9122</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Marketplace. All rights reserved.</div>
+    </footer>
+
+    <!-- Chat Kami floating (desktop only) -->
+    <div class="chat-float d-none d-lg-flex" id="chatFloat">
+        <i class="fab fa-whatsapp"></i>
+        <span>Chat Kami</span>
+        <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
+    </div>
+
+    <script>
+    function toggleDropdown(id) {
+        var el = document.getElementById(id);
+        var isOpen = el.classList.contains('open');
+        document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
+        if (!isOpen) el.classList.add('open');
+    }
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.nd-dropdown')) {
+            document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
+        }
+    });
+    // Search desktop sync
+    var deskInput = document.getElementById('searchInputDesktop');
+    if (deskInput) {
+        deskInput.addEventListener('keypress', function(e) {
+            if (e.which === 13 && this.value.trim()) {
+                window.location.href = '{{ url("marketplace/search") }}?q=' + encodeURIComponent(this.value.trim());
+            }
+        });
+    }
+    </script>
 </body>
 </html>
