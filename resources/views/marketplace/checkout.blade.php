@@ -192,11 +192,42 @@
             .nd-dropdown-menu .dd-item.has-sub:hover .dd-submenu { display: block; animation: dropFade .15s ease; }
 
             /* Desktop main */
-            .desktop-main { padding: 24px; box-sizing: border-box; }
-            .checkout-grid {
-                display: grid; grid-template-columns: 1fr 340px;
-                gap: 24px; align-items: start; max-width: 1100px; margin: 0 auto;
-            }
+            .desktop-main { padding: 20px; box-sizing: border-box; }
+
+
+/* 📱 FIX AGAR TIDAK NEMPEL KE SAMPING */
+@media (max-width: 991.98px) {
+
+body {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.checkout-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* 🔥 ini kunci utama */
+        gap: 16px;
+    }
+
+}
+
+.section-card {
+    width: 100%;
+}
+main.desktop-main {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
             .order-item .item-name { white-space: normal; max-width: 100%; }
 
             /* Footer */
@@ -238,6 +269,19 @@
             .chat-float .close-chat { margin-left: 6px; font-size: 13px; opacity: .7; cursor: pointer; line-height: 1; }
             .chat-float .close-chat:hover { opacity: 1; }
         }
+
+        @media (max-width: 991.98px) {
+
+.checkout-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+}
+
+main.desktop-main {
+    padding: 10px !important;
+}
+
+}
     </style>
 </head>
 <body>
