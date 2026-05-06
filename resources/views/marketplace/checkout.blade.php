@@ -316,18 +316,112 @@
                                 <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
                             </div>
 
-                            <div class="form-group mb-3">
-                                <label>Alamat Lengkap <span class="text-danger">*</span></label>
-                                <textarea class="form-control" id="customer_address" rows="3"
-                                          placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
-                                <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
-                            </div>
 
-                            <div class="form-group mb-0">
-                                <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
-                                <input type="text" class="form-control" id="notes"
-                                       placeholder="Contoh: Warna merah, ukuran L">
-                            </div>
+
+                            <div class="row">
+
+<!-- Provinsi -->
+<div class="col-12 col-md-4">
+    <div class="form-group mb-3">
+        <label>Provinsi <span class="text-danger">*</span></label>
+        <select class="form-control" id="province">
+            <option value="">Pilih Provinsi</option>
+            <option>Jawa Barat</option>
+            <option>DKI Jakarta</option>
+            <option>Jawa Tengah</option>
+        </select>
+    </div>
+</div>
+
+<!-- Kota -->
+<div class="col-12 col-md-4">
+    <div class="form-group mb-3">
+        <label>Kota / Kabupaten <span class="text-danger">*</span></label>
+        <select class="form-control" id="city">
+            <option value="">Pilih Kota</option>
+            <option>Bandung</option>
+            <option>Bekasi</option>
+            <option>Jakarta Selatan</option>
+        </select>
+    </div>
+</div>
+
+<!-- Kecamatan -->
+<div class="col-12 col-md-4">
+    <div class="form-group mb-3">
+        <label>Kecamatan <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="district" placeholder="Masukkan kecamatan">
+    </div>
+</div>
+
+<!-- Kelurahan -->
+<div class="col-12 col-md-4">
+    <div class="form-group mb-3">
+        <label>Kelurahan / Desa <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="village" placeholder="Masukkan kelurahan">
+    </div>
+</div>
+
+<!-- Kode Pos -->
+<div class="col-12 col-md-4">
+    <div class="form-group mb-3">
+        <label>Kode Pos <span class="text-danger">*</span></label>
+        <input type="number" class="form-control" id="postal_code" placeholder="40123">
+    </div>
+</div>
+
+<!-- Kurir -->
+<div class="col-12 col-md-4">
+    <div class="form-group mb-3">
+    <label>Pilih Kurir <span class="text-danger">*</span></label>
+    <select class="form-control" id="courier">
+        <option value="">Pilih Kurir</option>
+        <option value="jne">JNE</option>
+        <option value="jnt">J&T</option>
+        <option value="sicepat">SiCepat</option>
+    </select>
+    </div>
+</div>
+
+</div>
+
+<!-- Alamat lengkap -->
+<div class="form-group mb-2">
+<label>Alamat Lengkap <span class="text-danger">*</span></label>
+<textarea class="form-control" id="customer_address" rows="3"
+            placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
+<small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
+</div>
+
+<!-- Catatan -->
+<div class="form-group mb-0">
+    <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
+    <input type="text" class="form-control" id="notes"
+            placeholder="Contoh: Warna merah, ukuran L">
+</div>
+
+<!-- Metode Pembayaran -->
+<div class="form-group mb-3 mt-2">
+    <label>Metode Pembayaran <span class="text-danger">*</span></label>
+
+    <div class="custom-control custom-radio">
+        <input type="radio" id="cod" name="payment_method" class="custom-control-input" value="cod" checked>
+        <label class="custom-control-label" for="cod">
+            COD (Bayar di Tempat)
+        </label>
+    </div>
+
+    <div class="custom-control custom-radio">
+        <input type="radio" id="transfer" name="payment_method" class="custom-control-input" value="transfer">
+        <label class="custom-control-label" for="transfer">
+            Transfer Bank
+        </label>
+    </div>
+</div>
+
+                            
+
+                            
                         </div>
                     </div>
 
