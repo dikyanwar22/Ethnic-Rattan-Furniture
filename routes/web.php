@@ -111,11 +111,26 @@ Route::middleware('authenticate')->group(function () {
       Route::get('get', [App\Http\Controllers\Admin\DashboardController::class, 'get']);
     });
 
+    Route::prefix('Menu/setting')->group(function () {
+      Route::get('courier', [App\Http\Controllers\Admin\CourierController::class, 'index']);
+      Route::get('data', [App\Http\Controllers\Admin\CourierController::class, 'data']);
+      Route::post('store', [App\Http\Controllers\Admin\CourierController::class, 'store']);
+      Route::post('update/{id}', [App\Http\Controllers\Admin\CourierController::class, 'update']);
+      Route::delete('delete/{id}', [App\Http\Controllers\Admin\CourierController::class, 'destroy']);
+      Route::post('toggle/{id}', [App\Http\Controllers\Admin\CourierController::class, 'toggle']);
+
+      // ── Layanan ──────────────────────────────────────────
+      Route::get('services/{courier_id}', [App\Http\Controllers\Admin\CourierController::class, 'services']);
+      Route::post('services/store', [App\Http\Controllers\Admin\CourierController::class, 'serviceStore']);
+      Route::post('services/update/{id}', [App\Http\Controllers\Admin\CourierController::class, 'serviceUpdate']);
+      Route::delete('services/delete/{id}', [App\Http\Controllers\Admin\CourierController::class, 'serviceDestroy']);
+    });
+
     Route::prefix('orders')->name('orders.')->group(function () {
-      Route::get('/',                 [App\Http\Controllers\Admin\OrdersController::class, 'index'])->name('index');
-      Route::get('/data',             [App\Http\Controllers\Admin\OrdersController::class, 'data'])->name('data');
-      Route::get('/{id}',             [App\Http\Controllers\Admin\OrdersController::class, 'show'])->name('show');
-      Route::patch('/{id}/status',    [App\Http\Controllers\Admin\OrdersController::class, 'updateStatus'])->name('updateStatus');
+        Route::get('/',                 [App\Http\Controllers\Admin\OrdersController::class, 'index'])->name('index');
+        Route::get('/data',             [App\Http\Controllers\Admin\OrdersController::class, 'data'])->name('data');
+        Route::get('/{id}',             [App\Http\Controllers\Admin\OrdersController::class, 'show'])->name('show');
+        Route::patch('/{id}/status',    [App\Http\Controllers\Admin\OrdersController::class, 'updateStatus'])->name('updateStatus');
     });  
 
     Route::prefix('Menu/product')->group(function () {
