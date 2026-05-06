@@ -51,13 +51,19 @@ class MarketplaceController extends Controller {
     
         // ── Flash Sale ───────────────────────────────────────────
         $flashSale = (clone $products)
-            ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
-            ->join('product_campaigns as pc', 'pc.id', '=', 'pci.campaign_id')
-            ->where('pc.type', 'flash_sale')
-            ->whereRaw('NOW() BETWEEN pc.start_date AND pc.end_date')
-            ->orderByDesc('p.id')
-            ->limit(10)
-            ->get();
+        ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
+        ->join('product_campaigns as pc', 'pc.id', '=', 'pci.campaign_id')
+        ->where('pc.type', 'flash_sale')
+        ->whereRaw('NOW() BETWEEN pc.start_date AND pc.end_date')
+        ->orderByDesc('p.id')
+        ->limit(10)
+        ->get();
+
+        // Ambil end_date dari campaign flash sale yang sedang aktif
+        $flashSaleEndDate = DB::table('product_campaigns')
+        ->where('type', 'flash_sale')
+        ->whereRaw('NOW() BETWEEN start_date AND end_date')
+        ->value('end_date');
     
         // ── Popular ──────────────────────────────────────────────
         $popular = (clone $products)
@@ -87,6 +93,7 @@ class MarketplaceController extends Controller {
             'carousel'    => $carousel,
             'categories'  => $categories,
             'flash_sale'  => $formatProducts($flashSale),
+            'flash_sale_end'   => $flashSaleEndDate,
             'popular'     => $formatProducts($popular),
         ]);
     }
