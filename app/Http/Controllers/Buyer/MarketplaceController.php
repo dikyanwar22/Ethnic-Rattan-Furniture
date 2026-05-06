@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Exports\TaskExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Http;
 
 class MarketplaceController extends Controller {
 
@@ -437,8 +438,10 @@ public function checkoutProcess(Request $request) {
         'district'         => $request->district,
         'village'          => $request->village,
         'postal_code'      => $request->postal_code,
-        'courier'          => $request->courier,
-        'shipping_cost'    => $shippingCost,
+        'courier'         => $request->courier,
+        'courier_service' => $request->courier_service,
+        'shipping_cost'   => $request->shipping_cost,
+        'total_price'     => $total + $request->shipping_cost,
 
         'notes'            => $request->notes ?? null,
         'total_price'      => $total,
@@ -583,6 +586,23 @@ public function getVillages($district_id) {
     $url = "https://emsifa.github.io/api-wilayah-indonesia/api/villages/{$district_id}.json";
     $data = file_get_contents($url);
     return response($data)->header('Content-Type', 'application/json');
+}
+
+//Pilihan Kurir
+public function getOngkir(Request $request)
+{
+    $apiKey = env('b9d5321478ba87a6db37dec95fbd9b28 ');
+
+    $response = Http::withHeaders([
+        'key' => $apiKey
+    ])->post('https://api.rajaongkir.com/starter/cost', [
+        'origin'      => 3209, // Cirebon
+        'destination' => $request->destination,
+        'weight'      => 1000,
+        'courier'     => 'jne:jnt:sicepat:pos'
+    ]);
+
+    return response()->json($response->json());
 }
 
 }

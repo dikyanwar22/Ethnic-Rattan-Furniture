@@ -75,6 +75,7 @@ Route::get('api/provinces', [App\Http\Controllers\Buyer\MarketplaceController::c
 Route::get('api/cities/{province_id}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'getCities']);
 Route::get('api/districts/{city_id}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'getDistricts']);
 Route::get('api/villages/{district_id}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'getVillages']);
+Route::post('api/ongkir', [App\Http\Controllers\Buyer\MarketplaceController::class, 'getOngkir']);
 
 //Marketplace
 Route::prefix('marketplace')->group(function () {
