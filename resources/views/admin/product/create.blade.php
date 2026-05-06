@@ -103,7 +103,7 @@
                                 </div>
 
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <div class="form-group">
                                             <label>Stok <span class="text-danger">*</span></label>
                                             <input type="number" name="stock" min="0"
@@ -114,7 +114,18 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Berat (Gram) <span class="text-danger">*</span></label>
+                                            <input type="number" name="weight" min="0"
+                                                class="form-control @error('weight') is-invalid @enderror"
+                                                value="{{ old('weight') }}" placeholder="0">
+                                            @error('weight')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
                                         <div class="form-group">
                                             <label>Status</label><br>
                                             <div class="custom-control custom-switch mt-2">

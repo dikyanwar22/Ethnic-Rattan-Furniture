@@ -158,6 +158,7 @@ class ProductController extends Controller
             'category_id' => 'required|integer',
             'price'       => 'required|numeric|min:0',
             'stock'       => 'required|integer|min:0',
+            'weight'      => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
@@ -170,6 +171,7 @@ class ProductController extends Controller
             'price'          => $request->price,
             'price_discount' => $request->price_discount ?: null,
             'stock'          => $request->stock,
+            'weight'          => $request->weight,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
             'created_at'     => now(),
             'updated_at'     => now(),
@@ -236,6 +238,7 @@ class ProductController extends Controller
             'category_id' => 'required|integer',
             'price'       => 'required|numeric|min:0',
             'stock'       => 'required|integer|min:0',
+            'weight'      => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
@@ -248,6 +251,7 @@ class ProductController extends Controller
             'price'          => $request->price,
             'price_discount' => $request->price_discount ?: null,
             'stock'          => $request->stock,
+            'weight'         => $request->weight,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
             'updated_at'     => now(),
         ]);
