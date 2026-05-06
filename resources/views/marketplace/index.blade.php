@@ -621,6 +621,44 @@
                 height: 70px;
             }
         }
+
+        .flash-sale-timer {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(238, 90, 111, 0.3);
+}
+.flash-sale-timer i {
+    font-size: 16px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+.timer-box {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    min-width: 35px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+.timer-label {
+    font-size: 9px;
+    opacity: 0.9;
+    font-weight: 500;
+    display: block;
+    margin-top: 2px;
+}
     </style>
 </head>
 <body>
@@ -805,7 +843,29 @@
 
             <!-- Flash Sale -->
             <div class="mb-5">
-                <h5 class="section-title">Flash Sale <i class="fas fa-bolt text-warning"></i></h5>
+                <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                    <h5 class="section-title mb-0">Flash Sale <i class="fas fa-bolt text-warning"></i></h5>
+                    <div class="flash-sale-timer" id="flashSaleTimer" style="display:none;">
+                        <i class="fas fa-clock"></i>
+                        <span>Berakhir dalam</span>
+                        <div class="timer-box">
+                            <span id="timerDays">00</span>
+                            <span class="timer-label">Hari</span>
+                        </div>
+                        <div class="timer-box">
+                            <span id="timerHours">00</span>
+                            <span class="timer-label">Jam</span>
+                        </div>
+                        <div class="timer-box">
+                            <span id="timerMinutes">00</span>
+                            <span class="timer-label">Menit</span>
+                        </div>
+                        <div class="timer-box">
+                            <span id="timerSeconds">00</span>
+                            <span class="timer-label">Detik</span>
+                        </div>
+                    </div>
+                </div>
                 <div class="row g-3" id="flash-sale-products">
                     <!-- diisi jQuery — col-6 col-md-3 -->
                 </div>
@@ -1022,10 +1082,15 @@ $(document).ready(function () {
                 res.flash_sale.forEach(function (item) {
                     flashHtml += renderProductCard(item, 'text-danger');
                 });
+                
+                // ← TAMBAHKAN INI: Start countdown timer
+                startCountdown(res.flash_sale_end);
             } else {
                 flashHtml = `<div class="col-12 text-center text-muted py-3">Belum ada flash sale</div>`;
+                $('#flashSaleTimer').hide();
             }
             $('#flash-sale-products').html(flashHtml);
+
         },
 
         error: function () {
@@ -1068,6 +1133,44 @@ function updateCartBadge() {
             }
         }
     });
+}
+
+// ── Countdown Timer Flash Sale ──────────────────────────
+let countdownInterval;
+
+function startCountdown(endDate) {
+    if (!endDate) {
+        $('#flashSaleTimer').hide();
+        return;
+    }
+
+    const endTime = new Date(endDate).getTime();
+    
+    function updateTimer() {
+        const now = new Date().getTime();
+        const distance = endTime - now;
+
+        if (distance < 0) {
+            clearInterval(countdownInterval);
+            $('#flashSaleTimer').html('<span style="color:#ffc107;"><i class="fas fa-info-circle"></i> Flash Sale telah berakhir</span>');
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        $('#timerDays').text(String(days).padStart(2, '0'));
+        $('#timerHours').text(String(hours).padStart(2, '0'));
+        $('#timerMinutes').text(String(minutes).padStart(2, '0'));
+        $('#timerSeconds').text(String(seconds).padStart(2, '0'));
+        
+        $('#flashSaleTimer').show();
+    }
+
+    updateTimer(); // Jalankan sekali langsung
+    countdownInterval = setInterval(updateTimer, 1000);
 }
 </script>
 
