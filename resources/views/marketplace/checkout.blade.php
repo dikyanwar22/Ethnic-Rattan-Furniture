@@ -519,21 +519,40 @@ $('#province').on('change', function(){
 $('#city').on('change', function(){
     let city_id = $(this).val();
     if (!city_id) return;
+
+    // 🔥 LOAD KECAMATAN
+    $.get('/api/districts/' + city_id, function(data){
+        let html = '<option value="">Pilih Kecamatan</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+        $('#district').html(html);
+    });
+
+    // reset kelurahan
+    $('#village').html('<option value="">Pilih Kelurahan</option>');
+
+    // tetap load ongkir
     $('#courier').html('<option>Loading ongkir...</option>');
     $.ajax({
-        url: '/api/ongkir', type: 'POST',
-        headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+        url: '/api/ongkir',
+        type: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'X-Guest-Token': getGuestToken()
+        },
         data: { destination: city_id },
         success: function(res){
             let html = '<option value="">Pilih Kurir</option>';
             res.forEach(item => {
                 item.costs.forEach(cost => {
-                    html += `<option value="${item.code}|${cost.service}|${cost.cost[0].value}">${item.name} - ${cost.service} (Rp ${formatRupiah(cost.cost[0].value)})</option>`;
+                    html += `<option value="${item.code}|${cost.service}|${cost.cost[0].value}">
+                        ${item.name} - ${cost.service} (Rp ${formatRupiah(cost.cost[0].value)})
+                    </option>`;
                 });
             });
             $('#courier').html(html);
-        },
-        error: function(){ alert('Gagal load ongkir'); }
+        }
     });
 });
 
@@ -549,12 +568,18 @@ $('#district').on('change', function(){
 $('#courier').on('change', function(){
     let val = $(this).val();
     if (!val) return;
+
     let parts = val.split('|');
     let ongkir = parseInt(parts[2]);
+
     let subtotal = parseInt($('#summary-subtotal').text().replace(/\D/g, ''));
     let total = subtotal + ongkir;
+
     $('#summary-total').text('Rp ' + formatRupiah(total));
     $('.summary-row:nth-child(2) span:last').text('Rp ' + formatRupiah(ongkir));
+
+    // 🔥 TAMBAHAN INI
+    loadOrderSummary();
 });
 
 function getGuestToken() {
@@ -572,6 +597,15 @@ function formatRupiah(angka) {
 }
 
 function loadOrderSummary() {
+    let ongkir = 0;
+
+    // 🔥 TAMBAHAN SAJA (tidak ubah yang lain)
+    let courierVal = $('#courier').val();
+    if (courierVal) {
+        let parts = courierVal.split('|');
+        ongkir = parseInt(parts[2]) || 0;
+    }
+
     $.ajax({
         url: "{{ url('endpoint/cart/list') }}", type: 'GET',
         headers: { 'X-Guest-Token': getGuestToken() },
@@ -580,19 +614,25 @@ function loadOrderSummary() {
                 $('#order-items').html(`<div class="empty-box"><img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" alt="empty"><p>Keranjang kosong</p><a href="{{ url('marketplace') }}" class="btn btn-primary btn-sm"><i class="fas fa-store"></i> Belanja Sekarang</a></div>`);
                 return;
             }
+
             let html = '';
             res.data.forEach(function (item) {
                 html += `<div class="order-item"><img src="${item.cover}" alt="${item.name}"><div style="flex:1;min-width:0;"><p class="item-name">${item.name}</p><p class="item-qty">${item.quantity} x Rp ${formatRupiah(item.final_price)}</p></div><span class="item-price">Rp ${formatRupiah(item.subtotal)}</span></div>`;
             });
+
             $('#order-items').html(html);
             $('#summary-subtotal').text('Rp ' + formatRupiah(res.total));
-            let ongkir = 15000;
+
+            // 🔥 sekarang ongkir ikut
             $('#shipping-cost').text('Rp ' + formatRupiah(ongkir));
             $('#summary-total').text('Rp ' + formatRupiah(res.total + ongkir));
+
             $('#summary-section').show();
             $('#checkout-btn-wrapper').show();
         },
-        error: function () { $('#order-items').html('<p class="text-danger text-center">Gagal memuat data.</p>'); }
+        error: function () {
+            $('#order-items').html('<p class="text-danger text-center">Gagal memuat data.</p>');
+        }
     });
 }
 

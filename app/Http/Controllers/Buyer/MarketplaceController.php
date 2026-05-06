@@ -440,11 +440,10 @@ public function checkoutProcess(Request $request) {
         'postal_code'      => $request->postal_code,
         'courier'         => $request->courier,
         'courier_service' => $request->courier_service,
-        'shipping_cost'   => $request->shipping_cost,
+        'shipping_cost'   => (int) $request->shipping_cost,
         'total_price'     => $total + $request->shipping_cost,
 
         'notes'            => $request->notes ?? null,
-        'total_price'      => $total,
         'status'           => 'pending',
         'created_at'       => now(),
     ]);
@@ -588,21 +587,87 @@ public function getVillages($district_id) {
     return response($data)->header('Content-Type', 'application/json');
 }
 
-//Pilihan Kurir
 public function getOngkir(Request $request)
 {
-    $apiKey = env('b9d5321478ba87a6db37dec95fbd9b28 ');
+    $token = $request->header('X-Guest-Token');
 
-    $response = Http::withHeaders([
-        'key' => $apiKey
-    ])->post('https://api.rajaongkir.com/starter/cost', [
-        'origin'      => 3209, // Cirebon
-        'destination' => $request->destination,
-        'weight'      => 1000,
-        'courier'     => 'jne:jnt:sicepat:pos'
-    ]);
+    if (!$token) {
+        return response()->json([]);
+    }
 
-    return response()->json($response->json());
+    $weight = $this->getTotalWeight($token);
+
+    if ($weight <= 0) {
+        return response()->json([]);
+    }
+
+    $kg = ceil($weight / 1000);
+
+    $rates = [
+        'jne' => 10000,
+        'jnt' => 9000,
+        'sicepat' => 9500,
+    ];
+
+    $results = [];
+
+    foreach ($rates as $code => $pricePerKg) {
+
+        $cost = max($pricePerKg * $kg, 8000);
+
+        $results[] = [
+            'name' => strtoupper($code),
+            'code' => $code,
+            'costs' => [
+                [
+                    'service' => 'REG',
+                    'cost' => [
+                        [
+                            'value' => $cost
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
+
+    return response()->json($results);
+}
+
+private function getTotalWeight($token)
+{
+    return DB::table('carts as c')
+        ->join('products as p', 'c.product_id', '=', 'p.id')
+        ->selectRaw('SUM(COALESCE(p.weight,0) * c.quantity) as total_weight')
+        ->where('c.guest_token', $token)
+        ->value('total_weight') ?? 0;
+}
+
+//Pilihan Kurir
+public function getOngkir_old(Request $request)
+{
+    $apiKey = env('RAJAONGKIR_API_KEY');
+
+    $couriers = ['jne', 'jnt', 'sicepat', 'pos'];
+    $results = [];
+
+    foreach ($couriers as $courier) {
+        $response = Http::withHeaders([
+            'key' => $apiKey
+        ])->post('https://api.rajaongkir.com/starter/cost', [
+            'origin'      => 3209, // Cirebon
+            'destination' => $request->destination,
+            'weight'      => 1000,
+            'courier'     => $courier
+        ]);
+
+        if ($response->successful()) {
+            $data = $response->json();
+            $results = array_merge($results, $data['rajaongkir']['results']);
+        }
+    }
+
+    return response()->json($results);
 }
 
 }
