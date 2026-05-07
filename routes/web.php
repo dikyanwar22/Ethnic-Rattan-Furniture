@@ -85,6 +85,8 @@ Route::prefix('marketplace')->group(function () {
   Route::get('checkout', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkout']);
   Route::get('order-success/{order_code}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'orderSuccess']);
   Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrder']);
+  
+  Route::get('status_product', [App\Http\Controllers\Buyer\ProductController::class, 'index']);
 });
 
 Route::prefix('endpoint')->group(function () {
@@ -102,11 +104,11 @@ Route::prefix('endpoint')->group(function () {
   // ── Checkout ──────────────────────────────────────────────── ← tambah
   Route::post('checkout/process', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkoutProcess']);
   Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrderData']);
-});
 
-//product buyer
-Route::prefix('marketplace')->group(function () {
-  Route::get('status_product', [App\Http\Controllers\Buyer\ProductController::class, 'index']);
+  // API: Daftar pesanan berdasarkan status (dikemas/dikirim/diterima/dibatalkan)
+  Route::get('my-orders', [App\Http\Controllers\Buyer\ProductController::class, 'myOrders']);
+  // API: Konfirmasi pesanan sudah diterima
+  Route::post('order/confirm-received', [App\Http\Controllers\Buyer\ProductController::class, 'confirmReceived']);
 });
 
 Route::middleware('authenticate')->group(function () {
