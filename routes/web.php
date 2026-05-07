@@ -104,6 +104,11 @@ Route::prefix('endpoint')->group(function () {
   Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrderData']);
 });
 
+//product buyer
+Route::prefix('marketplace')->group(function () {
+  Route::get('status_product', [App\Http\Controllers\Buyer\ProductController::class, 'index']);
+});
+
 Route::middleware('authenticate')->group(function () {
 
     Route::prefix('dashboard')->group(function () {
