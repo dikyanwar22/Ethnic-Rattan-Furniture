@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-
+use Barryvdh\DomPDF\Facade\Pdf;
 class OrdersController extends Controller
 {
     // ----------------------------------------------------------------
@@ -87,9 +87,14 @@ class OrdersController extends Controller
 
             // Tombol aksi
             $btnDetail = "<button class=\"btn btn-sm btn-info btn-detail mr-1\" 
-                            data-id=\"{$o->id}\" title=\"Detail\">
-                            <i class=\"fas fa-eye\"></i>
-                          </button>";
+                data-id=\"{$o->id}\" title=\"Detail\">
+                <i class=\"fas fa-eye\"></i>
+              </button>
+              <a href=\"" . route('orders.resi', $o->id) . "\" 
+                 target=\"_blank\"
+                 class=\"btn btn-sm btn-dark mr-1\" title=\"Cetak Resi\">
+                 <i class=\"fas fa-print\"></i>
+              </a>";
 
             // Tombol update status (hanya jika belum selesai/cancel)
             $btnStatus = '';
@@ -245,4 +250,34 @@ class OrdersController extends Controller
 
         return $map[$currentStatus] ?? [];
     }
+
+public function cetakResi($id)
+{
+    $order = DB::table('orders')->where('id', $id)->first();
+
+    if (!$order) {
+        abort(404, 'Order tidak ditemukan');
+    }
+
+    $items = DB::table('order_items')
+        ->where('order_id', $id)
+        ->get();
+
+    // Generate barcode string dari order_code
+    $data = [
+        'order'  => $order,
+        'items'  => $items,
+    ];
+
+    $pdf = Pdf::loadView('admin.orders.resi', $data)
+        ->setPaper([0, 0, 226.77, 340.16], 'portrait') // ukuran 8x12cm
+        ->setOptions([
+            'isHtml5ParserEnabled' => true,
+            'isRemoteEnabled'      => true,
+            'defaultFont'          => 'sans-serif',
+        ]);
+
+    return $pdf->stream('resi-' . $order->order_code . '.pdf');
+}
+    
 }

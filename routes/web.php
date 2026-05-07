@@ -142,6 +142,7 @@ Route::middleware('authenticate')->group(function () {
         Route::get('/data',             [App\Http\Controllers\Admin\OrdersController::class, 'data'])->name('data');
         Route::get('/{id}',             [App\Http\Controllers\Admin\OrdersController::class, 'show'])->name('show');
         Route::patch('/{id}/status',    [App\Http\Controllers\Admin\OrdersController::class, 'updateStatus'])->name('updateStatus');
+        Route::get('/{id}/resi',     [App\Http\Controllers\Admin\OrdersController::class, 'cetakResi'])->name('resi');
     });  
 
     Route::prefix('Menu/product')->group(function () {

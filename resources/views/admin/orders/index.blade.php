@@ -477,6 +477,9 @@ $(document).ready(function () {
     function renderModalActions(actions, order) {
         var footer = '<button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>';
 
+        footer += ' <a href="{{ url("orders") }}/' + order.id + '/resi" target="_blank" class="btn btn-dark">' +
+              '<i class="fas fa-print mr-1"></i> Cetak Resi</a>';
+
         if (actions && actions.length > 0) {
             $.each(actions, function (i, action) {
                 footer += ' <button type="button" class="btn btn-' + action.color + ' btn-action-from-detail" ' +
