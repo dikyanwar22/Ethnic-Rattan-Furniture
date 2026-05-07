@@ -65,7 +65,7 @@ class OrdersController extends Controller
         $orders = DB::table('orders')
             ->select(
                 'id', 'order_code', 'customer_name', 'customer_phone',
-                'customer_address', 'total_price', 'status', 'created_at'
+                'customer_address', 'total_price', 'shipping_cost', 'status', 'created_at'
             )
             ->orderByDesc('created_at')
             ->get();
@@ -108,6 +108,7 @@ class OrdersController extends Controller
                 'customer'     => "<div><strong>{$o->customer_name}</strong><br>
                                    <small class=\"text-muted\">{$o->customer_phone}</small></div>",
                 'total_price'  => 'Rp ' . number_format($o->total_price, 0, ',', '.'),
+                'shipping_cost'  => 'Rp ' . number_format($o->shipping_cost, 0, ',', '.'),
                 'status'       => $statusBadge,
                 'created_at'   => date('d M Y H:i', strtotime($o->created_at)),
                 'action'       => $btnDetail . $btnStatus,

@@ -216,7 +216,11 @@
                                     </tbody>
                                     <tfoot>
                                         <tr class="bg-light">
-                                            <td colspan="3" class="text-right font-weight-bold">Total</td>
+                                            <td colspan="3" class="text-right font-weight-bold">Ongkos Kirim</td>
+                                            <td class="text-right font-weight-bold text-success" id="detail-total-ongkir"></td>
+                                        </tr>
+                                        <tr class="bg-light">
+                                            <td colspan="3" class="text-right font-weight-bold">Total Pembayaran</td>
                                             <td class="text-right font-weight-bold text-success" id="detail-total-footer"></td>
                                         </tr>
                                     </tfoot>
@@ -412,6 +416,7 @@ $(document).ready(function () {
         $('#detail-notes').text(o.notes || '-');
         $('#detail-created-at').text(formatDate(o.created_at));
         $('#detail-total').text('Rp ' + formatNumber(o.total_price));
+        $('#detail-total-ongkir').text('Rp ' + formatNumber(o.shipping_cost));
         $('#detail-total-footer').text('Rp ' + formatNumber(o.total_price));
         $('#detail-status-badge').html('<span class="badge badge-' + badge + '">' + label + '</span>');
 
