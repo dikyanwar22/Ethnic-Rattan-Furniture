@@ -118,6 +118,8 @@ Route::middleware('authenticate')->group(function () {
 
     Route::prefix('users')->group(function () {
       Route::get('/', [App\Http\Controllers\Admin\BuyersController::class, 'index']);
+      Route::get('data', [App\Http\Controllers\Admin\BuyersController::class, 'data']);
+      Route::post('toggle/{id}', [App\Http\Controllers\Admin\BuyersController::class, 'toggle']);
     });
 
     Route::prefix('Menu/setting')->group(function () {
