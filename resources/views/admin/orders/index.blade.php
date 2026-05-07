@@ -257,7 +257,7 @@
      MODAL UPDATE STATUS
 ================================================================ --}}
 <div class="modal fade" id="modalUpdateStatus" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-sm" role="document">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header bg-primary">
                 <h5 class="modal-title text-white">
