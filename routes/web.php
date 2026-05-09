@@ -111,6 +111,12 @@ Route::prefix('endpoint')->group(function () {
   Route::post('order/confirm-received', [App\Http\Controllers\Buyer\ProductController::class, 'confirmReceived']);
 });
 
+//Account Buyer
+Route::prefix('buyer_account')->group(function () {
+  Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'index']);
+  Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
+});
+
 Route::middleware('authenticate')->group(function () {
 
     Route::prefix('dashboard')->group(function () {
