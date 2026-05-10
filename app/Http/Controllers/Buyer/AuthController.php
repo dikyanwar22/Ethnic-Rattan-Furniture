@@ -24,6 +24,11 @@ class AuthController extends Controller {
     public function notifikasi() {
         return view('marketplace.buyer.notification');
     }
+
+    public function about_us() {
+        return view('marketplace.buyer.about_us');
+    }
+
     public function login() {
         return view('marketplace.auth.login');
     }
