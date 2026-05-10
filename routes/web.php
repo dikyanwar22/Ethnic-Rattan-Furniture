@@ -115,6 +115,7 @@ Route::prefix('endpoint')->group(function () {
 Route::prefix('buyer_account')->group(function () {
   Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'index']);
   Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
+  Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
 });
 
 Route::middleware('authenticate')->group(function () {
