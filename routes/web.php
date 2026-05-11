@@ -119,6 +119,7 @@ Route::prefix('buyer_account')->group(function () {
   Route::get('about_us', [App\Http\Controllers\Buyer\AuthController::class, 'about_us']);
   Route::get('refund', [App\Http\Controllers\Buyer\AuthController::class, 'refund']);
   Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\AuthController::class, 'syarat_ketentuan']);
+  Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\AuthController::class, 'kebijakan_privasi']);
 });
 
 Route::middleware('authenticate')->group(function () {

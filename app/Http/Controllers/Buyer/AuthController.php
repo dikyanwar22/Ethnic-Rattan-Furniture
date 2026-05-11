@@ -36,6 +36,10 @@ class AuthController extends Controller {
     public function syarat_ketentuan() {
         return view('marketplace.buyer.syarat_ketentuan');
     }
+    
+    public function kebijakan_privasi() {
+        return view('marketplace.buyer.kebijakan_privasi');
+    }
 
     public function login() {
         return view('marketplace.auth.login');
