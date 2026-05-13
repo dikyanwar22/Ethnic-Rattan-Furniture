@@ -119,7 +119,7 @@
 
             <div class="login-footer">
                 Belum punya akun?
-                <a href="#">Daftar</a>
+                <a href="{{ url('sign/register') }}">Daftar</a>
             </div>
         </div>
 

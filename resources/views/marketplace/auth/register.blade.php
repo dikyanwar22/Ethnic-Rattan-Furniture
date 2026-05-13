@@ -126,7 +126,7 @@
                         </span>
                     </div>
                 </div>
-                <small class="text-danger d-none" id="err_password">Minimal 6 karakter</small>
+                <small class="text-danger d-none" id="err_password">Minimal 3 karakter</small>
             </div>
 
             <!-- Confirm Password -->
@@ -188,9 +188,6 @@ $('#btn-register').click(function() {
     if (!email) { $('#err_email').removeClass('d-none'); valid=false; }
     else $('#err_email').addClass('d-none');
 
-    if (!phone) { $('#err_phone').removeClass('d-none'); valid=false; }
-    else $('#err_phone').addClass('d-none');
-
     if (!password || password.length < 6) {
         $('#err_password').removeClass('d-none'); valid=false;
     } else $('#err_password').addClass('d-none');
@@ -198,15 +195,6 @@ $('#btn-register').click(function() {
     if (password !== confirm) {
         $('#err_confirm').removeClass('d-none'); valid=false;
     } else $('#err_confirm').addClass('d-none');
-
-    if (!valid) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'Lengkapi Data',
-            text: 'Periksa kembali form kamu'
-        });
-        return;
-    }
 
     let btn = $('#btn-register');
     btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Loading...');

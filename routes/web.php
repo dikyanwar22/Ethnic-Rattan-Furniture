@@ -64,10 +64,16 @@ Route::controller(Api_doc::class)->group(function() {
 });
 //Membuat dokumentasi API
 
-//Auth
 Route::prefix('sign')->group(function () {
   Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'login']);
   Route::get('register', [App\Http\Controllers\Buyer\AuthController::class, 'register']);
+});
+
+// Endpoint AJAX
+Route::prefix('endpoint')->group(function () {
+  Route::post('login',    [App\Http\Controllers\Buyer\AuthController::class, 'doLogin']);
+  Route::post('register', [App\Http\Controllers\Buyer\AuthController::class, 'doRegister']);
+  Route::post('logout',   [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
 });
 
 //API untuk get Provinsi
