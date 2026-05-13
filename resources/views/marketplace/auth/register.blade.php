@@ -149,7 +149,7 @@
 
             <div class="login-footer">
                 Sudah punya akun?
-                <a href="{{ url('login') }}">Login</a>
+                <a href="{{ url('sign') }}">Login</a>
             </div>
         </div>
 

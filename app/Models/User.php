@@ -18,6 +18,13 @@ class User extends Authenticatable
         'phone',
         'password',
         'level_id',
+        'avatar',
+        'province',
+        'city',
+        'district',
+        'village',
+        'postal_code',
+        'is_active',
     ];
 
     protected $hidden = [

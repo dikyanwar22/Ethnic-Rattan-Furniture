@@ -407,6 +407,18 @@
                 </div>
             </div>
 
+<!-- Setelah form Nama Lengkap -->
+<div class="form-group mb-3">
+    <label>Nomor HP</label>
+    <input type="tel" class="form-control" id="phone" placeholder="08xxxxxxxxxx">
+</div>
+
+<!-- Setelah field Village -->
+<div class="form-group mb-3">
+    <label>Kode Pos</label>
+    <input type="text" class="form-control" id="postal_code" placeholder="Contoh: 45155" maxlength="10">
+</div>
+
             <!-- Alamat Lengkap -->
             <div class="form-group mb-3">
                 <label>Alamat Lengkap <span class="text-danger">*</span></label>
@@ -490,6 +502,99 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script type="text/javascript">
+
+$(document).ready(function() {
+    // Load provinsi dulu, setelah selesai baru load profile
+    loadProvincesFirst();
+});
+
+function loadProvincesFirst() {
+    $.get('/api/provinces', function(data) {
+        let html = '<option value="">Pilih Provinsi</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+        $('#province').html(html);
+
+        // Setelah provinsi selesai dimuat, baru load profil
+        loadProfileData();
+
+    }).fail(function() {
+        console.log('Gagal load provinsi');
+    });
+}
+
+function loadProfileData() {
+    $.ajax({
+        url: '{{ url("endpoint/profile") }}',
+        type: 'GET',
+        success: function(response) {
+            if (!response.success) return;
+
+            const data = response.data;
+
+            console.log('Data profil:', data); // debug
+
+            // Field teks langsung
+            $('#full_name').val(data.name         || '');
+            $('#phone').val(data.phone            || '');
+            $('#postal_code').val(data.postal_code || '');
+
+            // Avatar
+            if (data.avatar) {
+                $('#avatarPreview').html(`
+                    <img src="${data.avatar}" alt="Avatar">
+                    <label for="avatar_input" class="avatar-upload-btn">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                `);
+            }
+
+            // Wilayah — chain: province → city → district → village
+            if (data.province) {
+
+                // Set province (sudah ada options-nya)
+                $('#province').val(data.province);
+
+                // Load kota
+                $.get('/api/cities/' + data.province, function(cities) {
+                    let html = '<option value="">Pilih Kota</option>';
+                    cities.forEach(c => html += `<option value="${c.id}">${c.name}</option>`);
+                    $('#city').html(html);
+
+                    if (data.city) {
+                        $('#city').val(data.city);
+
+                        // Load kecamatan
+                        $.get('/api/districts/' + data.city, function(districts) {
+                            let html = '<option value="">Pilih Kecamatan</option>';
+                            districts.forEach(d => html += `<option value="${d.id}">${d.name}</option>`);
+                            $('#district').html(html);
+
+                            if (data.district) {
+                                $('#district').val(data.district);
+
+                                // Load kelurahan
+                                $.get('/api/villages/' + data.district, function(villages) {
+                                    let html = '<option value="">Pilih Kelurahan/Desa</option>';
+                                    villages.forEach(v => html += `<option value="${v.id}">${v.name}</option>`);
+                                    $('#village').html(html);
+
+                                    if (data.village) {
+                                        $('#village').val(data.village);
+                                    }
+                                });
+                            }
+                        });
+                    }
+                });
+            }
+        },
+        error: function(xhr) {
+            console.log('Gagal load profil', xhr);
+        }
+    });
+}
 
 // ── Avatar Preview ──
 $('#avatar_input').on('change', function(e) {
@@ -700,6 +805,8 @@ $('#btn-save').on('click', function() {
         formData.append('district', district);
         formData.append('village', village);
         formData.append('address', address);
+        formData.append('phone', $('#phone').val());
+        formData.append('postal_code', $('#postal_code').val());
 
         // Avatar (jika ada)
         const avatarFile = $('#avatar_input')[0].files[0];
@@ -709,7 +816,7 @@ $('#btn-save').on('click', function() {
 
         // Ajax request
         $.ajax({
-            url: '/api/profile/update',
+            url: '{{ url("endpoint/profile/update") }}',
             type: 'POST',
             data: formData,
             processData: false,
@@ -765,75 +872,6 @@ document.addEventListener('click', function(e) {
         });
     }
 });
-
-// ── Load Data on Ready ──
-$(document).ready(function() {
-    loadProvinces();
-    
-    // Load existing profile data (jika ada)
-    loadProfileData();
-});
-
-// ── Load Profile Data (untuk edit) ──
-function loadProfileData() {
-    $.ajax({
-        url: '/api/profile/show',
-        type: 'GET',
-        success: function(response) {
-            if (response.data) {
-                const data = response.data;
-                
-                // Set avatar
-                if (data.avatar) {
-                    $('#avatarPreview').html(`
-                        <img src="${data.avatar}" alt="Avatar">
-                        <label for="avatar_input" class="avatar-upload-btn">
-                            <i class="fas fa-camera"></i>
-                        </label>
-                    `);
-                }
-                
-                // Set form fields
-                $('#full_name').val(data.full_name || '');
-                
-                if (data.gender) {
-                    $(`input[name="gender"][value="${data.gender}"]`).prop('checked', true);
-                }
-                
-                // Set address - akan trigger chain loading
-                if (data.province_id) {
-                    setTimeout(() => {
-                        $('#province').val(data.province_id).trigger('change');
-                        
-                        if (data.city_id) {
-                            setTimeout(() => {
-                                $('#city').val(data.city_id).trigger('change');
-                                
-                                if (data.district_id) {
-                                    setTimeout(() => {
-                                        $('#district').val(data.district_id).trigger('change');
-                                        
-                                        if (data.village_id) {
-                                            setTimeout(() => {
-                                                $('#village').val(data.village_id);
-                                            }, 500);
-                                        }
-                                    }, 500);
-                                }
-                            }, 500);
-                        }
-                    }, 500);
-                }
-                
-                $('#address').val(data.address || '');
-            }
-        },
-        error: function() {
-            console.log('Profil belum ada, mode create');
-        }
-    });
-}
-
 </script>
 </body>
 </html>

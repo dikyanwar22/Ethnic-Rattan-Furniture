@@ -64,18 +64,6 @@ Route::controller(Api_doc::class)->group(function() {
 });
 //Membuat dokumentasi API
 
-Route::prefix('sign')->group(function () {
-  Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'login']);
-  Route::get('register', [App\Http\Controllers\Buyer\AuthController::class, 'register']);
-});
-
-// Endpoint AJAX
-Route::prefix('endpoint')->group(function () {
-  Route::post('login',    [App\Http\Controllers\Buyer\AuthController::class, 'doLogin']);
-  Route::post('register', [App\Http\Controllers\Buyer\AuthController::class, 'doRegister']);
-  Route::post('logout',   [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
-});
-
 //API untuk get Provinsi
 Route::get('api/provinces', [App\Http\Controllers\Buyer\MarketplaceController::class, 'getProvinces']);
 Route::get('api/cities/{province_id}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'getCities']);
@@ -90,8 +78,7 @@ Route::prefix('marketplace')->group(function () {
   Route::get('cart', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cart']);
   Route::get('checkout', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkout']);
   Route::get('order-success/{order_code}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'orderSuccess']);
-  Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrder']);
-  
+  Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrder']);  
   Route::get('status_product', [App\Http\Controllers\Buyer\ProductController::class, 'index']);
 });
 
@@ -117,18 +104,54 @@ Route::prefix('endpoint')->group(function () {
   Route::post('order/confirm-received', [App\Http\Controllers\Buyer\ProductController::class, 'confirmReceived']);
 });
 
+
+Route::prefix('sign')->group(function () {
+  Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'login']);
+  Route::get('register', [App\Http\Controllers\Buyer\AuthController::class, 'register']);
+});
+
+// Endpoint AJAX
+Route::prefix('endpoint')->group(function () {
+  Route::post('login',    [App\Http\Controllers\Buyer\AuthController::class, 'doLogin']);
+  Route::post('register', [App\Http\Controllers\Buyer\AuthController::class, 'doRegister']);
+  Route::post('logout',   [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
+});
+
 //Account Buyer
 Route::prefix('buyer_account')->group(function () {
   Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'index']);
   Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
   Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
-  Route::get('about_us', [App\Http\Controllers\Buyer\AuthController::class, 'about_us']);
-  Route::get('refund', [App\Http\Controllers\Buyer\AuthController::class, 'refund']);
-  Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\AuthController::class, 'syarat_ketentuan']);
-  Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\AuthController::class, 'kebijakan_privasi']);
 });
 
+Route::get('about_us', [App\Http\Controllers\Buyer\AuthController::class, 'about_us']);
+Route::get('refund', [App\Http\Controllers\Buyer\AuthController::class, 'refund']);
+Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\AuthController::class, 'syarat_ketentuan']);
+Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\AuthController::class, 'kebijakan_privasi']);
+
+
+
+
+
 Route::middleware('authenticate')->group(function () {
+
+  Route::prefix('buyer_account')->group(function () {
+    Route::get('/',           [App\Http\Controllers\Buyer\AuthController::class, 'index']);
+    Route::get('akun',        [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
+    Route::get('notifikasi',  [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
+  });
+
+  Route::prefix('endpoint')->group(function () {
+    Route::get('profile',           [App\Http\Controllers\Buyer\AuthController::class, 'showProfile']);
+    Route::post('profile/update',   [App\Http\Controllers\Buyer\AuthController::class, 'updateProfile']);
+    Route::post('password/update',  [App\Http\Controllers\Buyer\AuthController::class, 'updatePassword']);
+  });
+
+
+
+
+
+
 
     Route::prefix('dashboard')->group(function () {
       Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
