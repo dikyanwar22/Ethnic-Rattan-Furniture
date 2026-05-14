@@ -636,7 +636,7 @@ const loaded = { dikemas: false, dikirim: false, diterima: false, dibatalkan: fa
 const statusMap = {
     dikemas  : 'confirmed',
     dikirim  : 'shipping',
-    diterima : 'done',
+    diterima : 'delivered',
     dibatalkan:'cancelled',
 };
 

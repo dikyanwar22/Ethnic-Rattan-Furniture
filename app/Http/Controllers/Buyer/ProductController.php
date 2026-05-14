@@ -21,27 +21,23 @@ class ProductController extends Controller
     // ══════════════════════════════════════════════
     // API: Ambil daftar pesanan berdasarkan status
     //
-    // GET /endpoint/my-orders?status=confirmed|shipping|done|cancelled
+    // GET /endpoint/my-orders?status=confirmed|shipping|delivered|cancelled
     // Header: X-Guest-Token
     // ══════════════════════════════════════════════
     public function myOrders(Request $request)
     {
-        $guestToken = $request->header('X-Guest-Token');
-        $status     = $request->input('status'); // confirmed | shipping | done | cancelled
-
-        if (!$guestToken) {
-            return response()->json(['success' => false, 'message' => 'Token tidak valid'], 401);
-        }
+        $status     = $request->input('status'); // confirmed | shipping | delivered | cancelled
+        $user_id = auth()->check() ? auth()->id() : null;
 
         // Map status tab → status di database
-        $allowedStatuses = ['pending', 'confirmed', 'shipping', 'done', 'cancelled'];
+        $allowedStatuses = ['pending', 'confirmed', 'shipping', 'delivered', 'cancelled'];
         if (!in_array($status, $allowedStatuses)) {
             return response()->json(['success' => false, 'message' => 'Status tidak valid'], 422);
         }
 
         // Ambil pesanan milik guest berdasarkan token & status
         $orders = DB::table('orders')
-            ->where('guest_token', $guestToken)
+            ->where('user_id', $user_id)
             ->where('status', $status)
             ->orderBy('id', 'desc')
             ->get();
@@ -110,15 +106,11 @@ class ProductController extends Controller
             'order_code' => 'required|string',
         ]);
 
-        $guestToken = $request->header('X-Guest-Token');
-
-        if (!$guestToken) {
-            return response()->json(['success' => false, 'message' => 'Token tidak valid'], 401);
-        }
+        $user_id = auth()->check() ? auth()->id() : null;
 
         $order = DB::table('orders')
             ->where('order_code', $request->order_code)
-            ->where('guest_token', $guestToken)
+            ->where('user_id', $user_id)
             ->first();
 
         if (!$order) {
@@ -132,11 +124,11 @@ class ProductController extends Controller
             ], 422);
         }
 
-        // Update status ke done
+        // Update status ke delivered
         DB::table('orders')
             ->where('id', $order->id)
             ->update([
-                'status'     => 'done',
+                'status'     => 'delivered',
                 'updated_at' => now(),
             ]);
 
@@ -144,7 +136,7 @@ class ProductController extends Controller
         try {
             DB::table('order_trackings')->insert([
                 'order_id'    => $order->id,
-                'status'      => 'done',
+                'status'      => 'delivered',
                 'description' => 'Pembeli mengkonfirmasi pesanan telah diterima',
                 'actor'       => 'Pembeli',
                 'created_at'  => now(),
