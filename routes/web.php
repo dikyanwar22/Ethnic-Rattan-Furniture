@@ -117,13 +117,6 @@ Route::prefix('endpoint')->group(function () {
   Route::post('logout',   [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
 });
 
-//Account Buyer
-Route::prefix('buyer_account')->group(function () {
-  Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'index']);
-  Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
-  Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
-});
-
 Route::get('about_us', [App\Http\Controllers\Buyer\AuthController::class, 'about_us']);
 Route::get('refund', [App\Http\Controllers\Buyer\AuthController::class, 'refund']);
 Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\AuthController::class, 'syarat_ketentuan']);
@@ -136,16 +129,20 @@ Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\AuthController::clas
 Route::middleware('authenticate')->group(function () {
 
   Route::prefix('buyer_account')->group(function () {
+    Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'index']);
+    Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
+    Route::get('current', [App\Http\Controllers\Buyer\AuthController::class, 'getCurrentUser']);
+    Route::post('update', [App\Http\Controllers\Buyer\AuthController::class, 'updateAccount']);
+    
+    
+    Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
+
     Route::get('/',           [App\Http\Controllers\Buyer\AuthController::class, 'index']);
     Route::get('akun',        [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
     Route::get('notifikasi',  [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
   });
 
-  Route::prefix('endpoint')->group(function () {
-    Route::get('profile',           [App\Http\Controllers\Buyer\AuthController::class, 'showProfile']);
-    Route::post('profile/update',   [App\Http\Controllers\Buyer\AuthController::class, 'updateProfile']);
-    Route::post('password/update',  [App\Http\Controllers\Buyer\AuthController::class, 'updatePassword']);
-  });
+ 
 
 
 

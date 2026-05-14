@@ -360,46 +360,42 @@
         </div>
 
         <!-- Form Password -->
-        <div class="section-card">
-            <div class="section-title"><i class="fas fa-lock mr-1"></i> Update Password</div>
+<div class="section-card">
+    <div class="section-title">
+        <i class="fas fa-lock mr-1"></i> Update Password
+    </div>
 
-            <div class="form-group mb-3">
-                <label>Password Baru <span class="text-danger">*</span></label>
-                <div class="password-wrapper">
-                    <input type="password" class="form-control" id="new_password" placeholder="Minimal 8 karakter">
-                    <i class="fas fa-eye password-toggle" onclick="togglePassword('new_password')"></i>
-                </div>
-                <div class="password-strength" id="password_strength">
-                    <div class="password-strength-bar" id="password_strength_bar"></div>
-                </div>
-                <small class="password-strength-text" id="password_strength_text"></small>
-                <small class="text-danger d-none" id="err_password">Password minimal 8 karakter</small>
-                <small class="text-muted d-block mt-1"><i class="fas fa-info-circle"></i> Kosongkan jika tidak ingin mengubah password</small>
-            </div>
-
-            <div class="form-group mb-0">
-                <label>Konfirmasi Password Baru <span class="text-danger">*</span></label>
-                <div class="password-wrapper">
-                    <input type="password" class="form-control" id="confirm_password" placeholder="Ulangi password baru">
-                    <i class="fas fa-eye password-toggle" onclick="togglePassword('confirm_password')"></i>
-                </div>
-                <small class="text-danger d-none" id="err_confirm">Password tidak cocok</small>
-            </div>
-
-            <!-- Security Tips -->
-            <div class="security-tips">
-                <div class="security-tips-title">
-                    <i class="fas fa-shield-alt"></i>
-                    Tips Password Aman
-                </div>
-                <ul>
-                    <li>Gunakan minimal 8 karakter</li>
-                    <li>Kombinasikan huruf besar, kecil, angka, dan simbol</li>
-                    <li>Jangan gunakan informasi pribadi (nama, tanggal lahir)</li>
-                    <li>Gunakan password yang unik untuk setiap akun</li>
-                </ul>
-            </div>
+    <div class="form-group mb-3">
+        <label>Password Baru</label>
+        <div class="password-wrapper">
+            <input type="password"
+                   class="form-control"
+                   id="new_password"
+                   placeholder="Masukkan password baru">
+            <i class="fas fa-eye password-toggle"
+               onclick="togglePassword('new_password')"></i>
         </div>
+        <small class="text-muted d-block mt-1">
+            <i class="fas fa-info-circle"></i>
+            Kosongkan jika tidak ingin mengubah password
+        </small>
+    </div>
+
+    <div class="form-group mb-0">
+        <label>Konfirmasi Password Baru</label>
+        <div class="password-wrapper">
+            <input type="password"
+                   class="form-control"
+                   id="confirm_password"
+                   placeholder="Ulangi password baru">
+            <i class="fas fa-eye password-toggle"
+               onclick="togglePassword('confirm_password')"></i>
+        </div>
+        <small class="text-danger d-none" id="err_confirm">
+            Password tidak cocok
+        </small>
+    </div>
+</div>
 
         <!-- Button Simpan -->
         <div class="section-card">
@@ -475,15 +471,15 @@
         <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
     </div>
 
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script type="text/javascript">
-
 // ── Toggle Password Visibility ──
 function togglePassword(fieldId) {
     const field = $('#' + fieldId);
     const icon = field.siblings('.password-toggle');
-    
+
     if (field.attr('type') === 'password') {
         field.attr('type', 'text');
         icon.removeClass('fa-eye').addClass('fa-eye-slash');
@@ -492,62 +488,6 @@ function togglePassword(fieldId) {
         icon.removeClass('fa-eye-slash').addClass('fa-eye');
     }
 }
-
-// ── Password Strength Checker ──
-$('#new_password').on('input', function() {
-    const password = $(this).val();
-    
-    if (password.length === 0) {
-        $('#password_strength').hide();
-        $('#password_strength_text').hide();
-        return;
-    }
-    
-    let strength = 0;
-    let strengthText = '';
-    let strengthColor = '';
-    
-    // Check length
-    if (password.length >= 8) strength += 25;
-    if (password.length >= 12) strength += 25;
-    
-    // Check for lowercase
-    if (/[a-z]/.test(password)) strength += 12;
-    
-    // Check for uppercase
-    if (/[A-Z]/.test(password)) strength += 12;
-    
-    // Check for numbers
-    if (/[0-9]/.test(password)) strength += 13;
-    
-    // Check for special characters
-    if (/[^a-zA-Z0-9]/.test(password)) strength += 13;
-    
-    // Set strength level
-    if (strength <= 30) {
-        strengthText = 'Lemah';
-        strengthColor = '#dc3545';
-    } else if (strength <= 60) {
-        strengthText = 'Sedang';
-        strengthColor = '#ffc107';
-    } else if (strength <= 85) {
-        strengthText = 'Kuat';
-        strengthColor = '#28a745';
-    } else {
-        strengthText = 'Sangat Kuat';
-        strengthColor = '#007bff';
-    }
-    
-    $('#password_strength').show();
-    $('#password_strength_bar').css({
-        'width': strength + '%',
-        'background': strengthColor
-    });
-    
-    $('#password_strength_text').show().html(
-        `<span style="color:${strengthColor};font-weight:600;">${strengthText}</span>`
-    );
-});
 
 // ── Email Validation ──
 function isValidEmail(email) {
@@ -558,15 +498,31 @@ function isValidEmail(email) {
 // ── Load Current Email ──
 function loadCurrentEmail() {
     $.ajax({
-        url: '/api/account/current',
+        url: '{{ url("buyer_account/current") }}',
         type: 'GET',
         success: function(response) {
-            if (response.data && response.data.email) {
+            if (response.success && response.data) {
                 $('#current_email').val(response.data.email);
+
+                // Update navbar dropdown juga
+                $('.nd-dropdown-menu')
+                    .find('div:first-child > div:first-child')
+                    .text(response.data.name);
+
+                $('.nd-dropdown-menu')
+                    .find('div:first-child > div:last-child')
+                    .text(response.data.email);
             }
         },
-        error: function() {
-            $('#current_email').val('email@example.com');
+        error: function(xhr) {
+            console.log('Gagal load email:', xhr);
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal',
+                text: 'Tidak dapat memuat data akun',
+                confirmButtonColor: '#007bff'
+            });
         }
     });
 }
@@ -575,39 +531,41 @@ function loadCurrentEmail() {
 $('#btn-save').on('click', function() {
     let valid = true;
     let hasChanges = false;
-    
+
     // Reset error messages
     $('small[id^="err_"]').addClass('d-none');
-    
+
     const newEmail = $('#new_email').val().trim();
     const newPassword = $('#new_password').val();
     const confirmPassword = $('#confirm_password').val();
-    
-    // Validasi Email (jika diisi)
+
+    // ── Validasi Email (jika diisi) ──
     if (newEmail) {
         hasChanges = true;
+
         if (!isValidEmail(newEmail)) {
-            $('#err_email').removeClass('d-none');
+            $('#err_email')
+                .removeClass('d-none')
+                .text('Format email tidak valid');
             valid = false;
         }
     }
-    
-    // Validasi Password (jika diisi)
+
+    // ── Validasi Password (jika diisi) ──
+    // Tidak ada batas minimal karakter.
+    // Password boleh apa saja, selama password dan konfirmasi sama.
     if (newPassword || confirmPassword) {
         hasChanges = true;
-        
-        if (newPassword.length > 0 && newPassword.length < 8) {
-            $('#err_password').removeClass('d-none');
-            valid = false;
-        }
-        
+
         if (newPassword !== confirmPassword) {
-            $('#err_confirm').removeClass('d-none');
+            $('#err_confirm')
+                .removeClass('d-none')
+                .text('Konfirmasi password tidak cocok');
             valid = false;
         }
     }
-    
-    // Cek apakah ada perubahan
+
+    // ── Cek apakah ada perubahan ──
     if (!hasChanges) {
         Swal.fire({
             icon: 'info',
@@ -617,7 +575,8 @@ $('#btn-save').on('click', function() {
         });
         return;
     }
-    
+
+    // ── Jika validasi gagal ──
     if (!valid) {
         Swal.fire({
             icon: 'warning',
@@ -627,12 +586,12 @@ $('#btn-save').on('click', function() {
         });
         return;
     }
-    
-    // Konfirmasi simpan
+
+    // ── Konfirmasi Simpan ──
     Swal.fire({
         icon: 'question',
         title: 'Konfirmasi Perubahan',
-        html: 'Apakah Anda yakin ingin menyimpan perubahan ini?<br><small class="text-muted">Pastikan email dan password yang Anda masukkan sudah benar</small>',
+        html: 'Apakah Anda yakin ingin menyimpan perubahan ini?<br><small class="text-muted">Pastikan data yang Anda masukkan sudah benar</small>',
         showCancelButton: true,
         confirmButtonText: 'Ya, Simpan',
         cancelButtonText: 'Batal',
@@ -640,76 +599,91 @@ $('#btn-save').on('click', function() {
         cancelButtonColor: '#6c757d'
     }).then((result) => {
         if (!result.isConfirmed) return;
-        
+
         // Disable button & loading
         const btn = $('#btn-save');
-        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
-        
+        btn.prop('disabled', true)
+           .html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
+
         // Prepare data
         const updateData = {};
-        
+
         if (newEmail) {
             updateData.email = newEmail;
         }
-        
+
         if (newPassword) {
             updateData.password = newPassword;
             updateData.password_confirmation = confirmPassword;
         }
-        
+
         // Ajax request
         $.ajax({
-            url: '/api/account/update',
+            url: '{{ url("buyer_account/update") }}',
             type: 'POST',
             headers: {
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
             data: updateData,
             success: function(response) {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Berhasil!',
-                    html: 'Akun Anda berhasil diperbarui<br><small class="text-muted">Perubahan akan berlaku saat login berikutnya</small>',
-                    confirmButtonColor: '#007bff'
-                }).then(() => {
-                    // Clear form
-                    $('#new_email').val('');
-                    $('#new_password').val('');
-                    $('#confirm_password').val('');
-                    $('#password_strength').hide();
-                    $('#password_strength_text').hide();
-                    
-                    // Reload current email
-                    loadCurrentEmail();
-                    
-                    // Jika email berubah, redirect ke login
-                    if (newEmail) {
-                        setTimeout(() => {
-                            window.location.href = '{{ url("login") }}';
-                        }, 1500);
-                    }
-                });
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        html: 'Akun Anda berhasil diperbarui<br><small class="text-muted">Perubahan sudah disimpan</small>',
+                        confirmButtonColor: '#007bff'
+                    }).then(() => {
+                        // Clear form
+                        $('#new_email').val('');
+                        $('#new_password').val('');
+                        $('#confirm_password').val('');
+
+                        // Jika email berubah, redirect ke login
+                        if (response.email_changed) {
+                            Swal.fire({
+                                icon: 'info',
+                                title: 'Email Berubah',
+                                text: 'Email Anda telah diubah. Silakan login kembali dengan email baru.',
+                                confirmButtonColor: '#007bff',
+                                allowOutsideClick: false
+                            }).then(() => {
+                                window.location.href = '{{ url("login") }}';
+                            });
+                        } else {
+                            // Reload current email
+                            loadCurrentEmail();
+                        }
+                    });
+                }
             },
             error: function(xhr) {
                 let errorMsg = 'Terjadi kesalahan, silakan coba lagi';
-                
+
                 if (xhr.responseJSON) {
                     if (xhr.responseJSON.message) {
                         errorMsg = xhr.responseJSON.message;
                     }
-                    
+
                     // Handle validation errors
                     if (xhr.responseJSON.errors) {
                         const errors = xhr.responseJSON.errors;
+
                         if (errors.email) {
-                            $('#err_email').removeClass('d-none').text(errors.email[0]);
+                            $('#err_email')
+                                .removeClass('d-none')
+                                .text(errors.email[0]);
                         }
+
                         if (errors.password) {
-                            $('#err_password').removeClass('d-none').text(errors.password[0]);
+                            // Jika backend masih mengirim error password,
+                            // tampilkan di area konfirmasi.
+                            $('#err_confirm')
+                                .removeClass('d-none')
+                                .text(errors.password[0]);
                         }
                     }
                 }
-                
+
                 Swal.fire({
                     icon: 'error',
                     title: 'Gagal!',
@@ -718,7 +692,8 @@ $('#btn-save').on('click', function() {
                 });
             },
             complete: function() {
-                btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan Perubahan');
+                btn.prop('disabled', false)
+                   .html('<i class="fas fa-save mr-1"></i> Simpan Perubahan');
             }
         });
     });
@@ -728,12 +703,17 @@ $('#btn-save').on('click', function() {
 function toggleDropdown(id) {
     var el = document.getElementById(id);
     var isOpen = el.classList.contains('open');
+
     document.querySelectorAll('.nd-dropdown').forEach(function(d) {
         d.classList.remove('open');
     });
-    if (!isOpen) el.classList.add('open');
+
+    if (!isOpen) {
+        el.classList.add('open');
+    }
 }
 
+// ── Close Dropdown saat klik di luar ──
 document.addEventListener('click', function(e) {
     if (!e.target.closest('.nd-dropdown')) {
         document.querySelectorAll('.nd-dropdown').forEach(function(d) {
@@ -746,7 +726,6 @@ document.addEventListener('click', function(e) {
 $(document).ready(function() {
     loadCurrentEmail();
 });
-
 </script>
 </body>
 </html>

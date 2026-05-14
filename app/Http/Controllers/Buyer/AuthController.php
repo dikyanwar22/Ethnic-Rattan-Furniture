@@ -42,7 +42,7 @@ class AuthController extends Controller
          ]);
      }
  
-     public function updateProfile(Request $request) {
+public function updateProfile(Request $request) {
     $user = Auth::user();
 
     $validator = Validator::make($request->all(), [
@@ -121,43 +121,95 @@ class AuthController extends Controller
 }
  
      // POST: ganti password
-     public function updatePassword(Request $request)
-     {
-         $validator = Validator::make($request->all(), [
-             'current_password' => 'required',
-             'new_password'     => 'required|min:6|confirmed',
-         ], [
-             'current_password.required' => 'Password lama wajib diisi',
-             'new_password.required'     => 'Password baru wajib diisi',
-             'new_password.min'          => 'Password minimal 6 karakter',
-             'new_password.confirmed'    => 'Konfirmasi password tidak sama',
-         ]);
- 
-         if ($validator->fails()) {
-             return response()->json([
-                 'success' => false,
-                 'message' => $validator->errors()->first()
-             ], 422);
-         }
- 
-         $user = Auth::user();
- 
-         if (!Hash::check($request->current_password, $user->password)) {
-             return response()->json([
-                 'success' => false,
-                 'message' => 'Password lama tidak sesuai'
-             ], 422);
-         }
- 
-         User::where('id', $user->id)->update([
-             'password' => Hash::make($request->new_password)
-         ]);
- 
-         return response()->json([
-             'success' => true,
-             'message' => 'Password berhasil diubah'
-         ]);
-     }
+     // Method untuk mendapatkan data user saat ini
+public function getCurrentUser()
+{
+    $user = Auth::user();
+    
+    return response()->json([
+        'success' => true,
+        'data' => [
+            'name'  => $user->name,
+            'email' => $user->email
+        ]
+    ]);
+}
+
+// Method untuk update email dan password
+public function updateAccount(Request $request)
+{
+    $user = Auth::user();
+    
+    $rules = [];
+    $messages = [];
+    
+    // Validasi email jika diisi
+    if ($request->filled('email')) {
+        $rules['email'] = 'required|email|unique:users,email,' . $user->id;
+        $messages['email.required'] = 'Email wajib diisi';
+        $messages['email.email'] = 'Format email tidak valid';
+        $messages['email.unique'] = 'Email sudah digunakan';
+    }
+    
+    // Validasi password jika diisi
+    if ($request->filled('password')) {
+        $rules['password'] = 'required|min:5|confirmed';
+        $messages['password.required'] = 'Password baru wajib diisi';
+        $messages['password.min'] = 'Password minimal 5 karakter';
+        $messages['password.confirmed'] = 'Konfirmasi password tidak cocok';
+    }
+    
+    // Jika tidak ada yang diisi
+    if (empty($rules)) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Tidak ada data yang diubah'
+        ], 422);
+    }
+    
+    $validator = Validator::make($request->all(), $rules, $messages);
+    
+    if ($validator->fails()) {
+        return response()->json([
+            'success' => false,
+            'message' => $validator->errors()->first(),
+            'errors' => $validator->errors()
+        ], 422);
+    }
+    
+    try {
+        DB::beginTransaction();
+        
+        $updateData = [];
+        
+        // Update email jika diisi
+        if ($request->filled('email')) {
+            $updateData['email'] = $request->email;
+        }
+        
+        // Update password jika diisi
+        if ($request->filled('password')) {
+            $updateData['password'] = Hash::make($request->password);
+        }
+        
+        User::where('id', $user->id)->update($updateData);
+        
+        DB::commit();
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Akun berhasil diperbarui',
+            'email_changed' => $request->filled('email')
+        ]);
+        
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return response()->json([
+            'success' => false,
+            'message' => 'Gagal memperbarui akun: ' . $e->getMessage()
+        ], 500);
+    }
+}
 
      public function login()
      {
