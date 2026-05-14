@@ -312,18 +312,18 @@ public function updateAccount(Request $request)
      }
  }
  
-     public function logout(Request $request)
-     {
-         Auth::logout();
-         $request->session()->invalidate();
-         $request->session()->regenerateToken();
+ public function logout(Request $request)
+ {
+     Auth::logout();
  
-         return response()->json([
-             'success' => true,
-             'message' => 'Logout berhasil'
-         ], 200);
-     }
+     $request->session()->invalidate();
+     $request->session()->regenerateToken();
  
+     return response()->json([
+         'success' => true,
+         'message' => 'Logout berhasil'
+     ], 200);
+ }
  
      public function akun() {
          return view('marketplace.buyer.akun');

@@ -311,7 +311,7 @@
                 <a class="dd-item" href="#"><i class="fas fa-lock dd-icon"></i> Ganti Password</a>
                 <a class="dd-item" href="#"><i class="fas fa-bell dd-icon"></i> Notifikasi</a>
                 <div class="dd-divider"></div>
-                <a class="dd-item" href="#" style="color:#dc3545;"><i class="fas fa-sign-out-alt dd-icon" style="color:#dc3545;"></i> Logout</a>
+                <a class="dd-item btn-logout" href="javascript:void(0);" class="dd-item" href="#" style="color:#dc3545;"><i class="fas fa-sign-out-alt dd-icon" style="color:#dc3545;"></i> Logout</a>
             </div>
         </div>
         <a class="nd-cart" href="{{ url('marketplace/cart') }}">
@@ -488,7 +488,7 @@
             <li class="nav-item"><a class="nav-link-custom" href="#"><i class="fas fa-tasks fa-lg"></i><br><span>ACTIVITY</span></a></li>
             <li class="nav-item"><a class="nav-link-custom report-button" href="#"><i class="fas fa-file-alt fa-2x"></i></a></li>
             <li class="nav-item"><a class="nav-link-custom" href="#"><i class="fas fa-user fa-lg"></i><br><span>PROFILE</span></a></li>
-            <li class="nav-item"><a class="nav-link-custom" href="#"><i class="fas fa-sign-out-alt fa-lg"></i><br><span>LOGOUT</span></a></li>
+            <li class="nav-item"><a class="nav-link-custom btn-logout" href="javascript:void(0);"></a><i class="fas fa-sign-out-alt fa-lg"></i><br><span>LOGOUT</span></a></li>
         </ul>
     </nav>
 
@@ -877,6 +877,68 @@ document.addEventListener('click', function(e) {
             d.classList.remove('open');
         });
     }
+});
+
+// ── Logout dengan SweetAlert2 ──
+$(document).on('click', '.btn-logout', function(e) {
+    e.preventDefault();
+
+    Swal.fire({
+        icon: 'question',
+        title: 'Konfirmasi Logout',
+        html: 'Apakah Anda yakin ingin keluar dari akun Anda?',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Logout',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#dc3545',
+        cancelButtonColor: '#6c757d',
+        reverseButtons: true
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+
+        Swal.fire({
+            title: 'Memproses...',
+            text: 'Sedang logout dari sistem',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url: '{{ url("buyer_account/logout") }}',
+            type: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            success: function(response) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil Logout',
+                    text: response.message || 'Anda telah keluar dari akun',
+                    confirmButtonColor: '#007bff',
+                    allowOutsideClick: false
+                }).then(() => {
+                    window.location.href = '{{ url("login") }}';
+                });
+            },
+            error: function(xhr) {
+                let errorMsg = 'Terjadi kesalahan saat logout';
+
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Logout Gagal',
+                    text: errorMsg,
+                    confirmButtonColor: '#dc3545'
+                });
+            }
+        });
+    });
 });
 </script>
 </body>

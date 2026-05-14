@@ -133,7 +133,7 @@ Route::middleware('authenticate')->group(function () {
     Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
     Route::get('current', [App\Http\Controllers\Buyer\AuthController::class, 'getCurrentUser']);
     Route::post('update', [App\Http\Controllers\Buyer\AuthController::class, 'updateAccount']);
-    
+    Route::post('logout', [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
     
     Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
 
@@ -142,7 +142,11 @@ Route::middleware('authenticate')->group(function () {
     Route::get('notifikasi',  [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
   });
 
- 
+  Route::prefix('endpoint')->group(function () {
+    Route::get('profile',           [App\Http\Controllers\Buyer\AuthController::class, 'showProfile']);
+    Route::post('profile/update',   [App\Http\Controllers\Buyer\AuthController::class, 'updateProfile']);
+    Route::post('password/update',  [App\Http\Controllers\Buyer\AuthController::class, 'updatePassword']);
+  });
 
 
 
