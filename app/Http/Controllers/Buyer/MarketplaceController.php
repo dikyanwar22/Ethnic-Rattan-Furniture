@@ -235,6 +235,7 @@ public function cartAdd(Request $request) {
     $token      = $this->getGuestToken($request);
     $product_id = $request->product_id;
     $quantity   = max(1, (int) $request->get('quantity', 1));
+    $user_id = auth()->check() ? auth()->id() : null;
 
     if (!$token || !$product_id) {
         return response()->json(['success' => false, 'message' => 'Data tidak valid'], 422);
@@ -256,6 +257,7 @@ public function cartAdd(Request $request) {
         // Tambah quantity
         DB::table('carts')
             ->where('id', $existing->id)
+            ->where('user_id', $user_id)
             ->update([
                 'quantity'   => $existing->quantity + $quantity,
                 'updated_at' => now(),
@@ -263,6 +265,7 @@ public function cartAdd(Request $request) {
     } else {
         // Insert baru
         DB::table('carts')->insert([
+            'user_id'     => $user_id,
             'guest_token' => $token,
             'product_id'  => $product_id,
             'quantity'    => $quantity,
