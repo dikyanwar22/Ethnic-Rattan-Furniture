@@ -804,7 +804,7 @@ $('#btn-save').on('click', function() {
 
         // Prepare FormData
         const formData = new FormData();
-        formData.append('full_name', fullName);
+        formData.append('name', fullName); 
         formData.append('gender', gender);
         formData.append('province', province);
         formData.append('city', city);
@@ -838,7 +838,7 @@ $('#btn-save').on('click', function() {
                     confirmButtonColor: '#007bff'
                 }).then(() => {
                     // Redirect atau reload
-                    window.location.href = '{{ url("marketplace/profile") }}';
+                    window.location.href = '{{ url("buyer_account") }}';
                 });
             },
             error: function(xhr) {

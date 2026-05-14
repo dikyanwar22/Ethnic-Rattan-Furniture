@@ -42,80 +42,83 @@ class AuthController extends Controller
          ]);
      }
  
-     // POST: update profil
-     public function updateProfile(Request $request)
-     {
-         $user = Auth::user();
- 
-         $validator = Validator::make($request->all(), [
-             'name'        => 'required|string|max:255',
-             'phone'       => 'nullable|string|max:20',
-             'province'    => 'nullable|string|max:50',
-             'city'        => 'nullable|string|max:50',
-             'district'    => 'nullable|string|max:50',
-             'village'     => 'nullable|string|max:50',
-             'postal_code' => 'nullable|string|max:10',
-             'avatar'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-         ], [
-             'name.required' => 'Nama wajib diisi',
-             'avatar.image'  => 'File harus berupa gambar',
-             'avatar.max'    => 'Ukuran gambar maksimal 2MB',
-         ]);
- 
-         if ($validator->fails()) {
-             return response()->json([
-                 'success' => false,
-                 'message' => $validator->errors()->first()
-             ], 422);
-         }
- 
-         try {
-             DB::beginTransaction();
- 
-             $updateData = [
-                 'name'        => $request->name,
-                 'phone'       => $request->phone,
-                 'province'    => $request->province,
-                 'city'        => $request->city,
-                 'district'    => $request->district,
-                 'village'     => $request->village,
-                 'postal_code' => $request->postal_code,
-             ];
- 
-             // Upload avatar baru
-             if ($request->hasFile('avatar')) {
-                 // Hapus avatar lama
-                 if ($user->avatar) {
-                     $oldPath = public_path('uploads/avatars/' . $user->avatar);
-                     if (file_exists($oldPath)) unlink($oldPath);
-                 }
- 
-                 $file     = $request->file('avatar');
-                 $filename = time() . '_' . $user->id . '.' . $file->getClientOriginalExtension();
-                 $file->move(public_path('uploads/avatars'), $filename);
-                 $updateData['avatar'] = $filename;
-             }
- 
-             User::where('id', $user->id)->update($updateData);
- 
-             DB::commit();
- 
-             return response()->json([
-                 'success' => true,
-                 'message' => 'Profil berhasil diperbarui',
-                 'avatar'  => isset($updateData['avatar'])
-                     ? asset('uploads/avatars/' . $updateData['avatar'])
-                     : ($user->avatar ? asset('uploads/avatars/' . $user->avatar) : null)
-             ]);
- 
-         } catch (\Exception $e) {
-             DB::rollBack();
-             return response()->json([
-                 'success' => false,
-                 'message' => 'Gagal: ' . $e->getMessage()
-             ], 500);
-         }
-     }
+     public function updateProfile(Request $request) {
+    $user = Auth::user();
+
+    $validator = Validator::make($request->all(), [
+        'name'        => 'required|string|max:255',
+        'gender'      => 'nullable|in:1,2',
+        'phone'       => 'nullable|string|max:20',
+        'province'    => 'nullable|string|max:50',
+        'city'        => 'nullable|string|max:50',
+        'district'    => 'nullable|string|max:50',
+        'village'     => 'nullable|string|max:50',
+        'postal_code' => 'nullable|string|max:10',
+        'address'     => 'nullable|string',
+        'avatar'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+    ], [
+        'name.required' => 'Nama wajib diisi',
+        'gender.in'     => 'Jenis kelamin tidak valid',
+        'avatar.image'  => 'File harus berupa gambar',
+        'avatar.max'    => 'Ukuran gambar maksimal 2MB',
+    ]);
+
+    if ($validator->fails()) {
+        return response()->json([
+            'success' => false,
+            'message' => $validator->errors()->first()
+        ], 422);
+    }
+
+    try {
+        DB::beginTransaction();
+
+        $updateData = [
+            'name'        => $request->name,
+            'gender'      => $request->gender,
+            'phone'       => $request->phone,
+            'province'    => $request->province,
+            'city'        => $request->city,
+            'district'    => $request->district,
+            'village'     => $request->village,
+            'postal_code' => $request->postal_code,
+            'address'     => $request->address,
+        ];
+
+        // Upload avatar baru
+        if ($request->hasFile('avatar')) {
+            // Hapus avatar lama
+            if ($user->avatar) {
+                $oldPath = public_path('uploads/avatars/' . $user->avatar);
+                if (file_exists($oldPath)) unlink($oldPath);
+            }
+
+            $file     = $request->file('avatar');
+            $filename = time() . '_' . $user->id . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/avatars'), $filename);
+            $updateData['avatar'] = $filename;
+        }
+
+        User::where('id', $user->id)->update($updateData);
+
+        DB::commit();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Profil berhasil diperbarui',
+            'avatar'  => isset($updateData['avatar'])
+                ? asset('uploads/avatars/' . $updateData['avatar'])
+                : ($user->avatar ? asset('uploads/avatars/' . $user->avatar) : null)
+        ]);
+
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return response()->json([
+            'success' => false,
+            'message' => 'Gagal: ' . $e->getMessage()
+        ], 500);
+    }
+}
  
      // POST: ganti password
      public function updatePassword(Request $request)
