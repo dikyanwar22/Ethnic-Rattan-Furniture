@@ -10,7 +10,7 @@ use App\Exports\TaskExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Http;
-
+use App\Models\Order;
 class MarketplaceController extends Controller {
 
     public function index() {
@@ -518,26 +518,22 @@ public function trackOrder() {
 
 public function trackOrderData(Request $request) {
 
-    $order_code = trim($request->get('order_code', ''));
-    $phone      = trim($request->get('phone', ''));
+    $request->validate([
+        'order_code' => 'required|string',
+        'phone'      => 'nullable|string',   // ← jadikan nullable
+    ]);
 
-    if (!$order_code || !$phone) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Kode pesanan dan nomor HP wajib diisi'
-        ], 422);
+    $query = Order::with(['items.product', 'trackings'])
+        ->where('order_code', $request->order_code);
+
+    if ($request->filled('phone')) {
+        $query->where('customer_phone', $request->phone);
     }
 
-    $order = DB::table('orders')
-        ->where('order_code', $order_code)
-        ->where('customer_phone', $phone)
-        ->first();
+    $order = $query->first();
 
     if (!$order) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Pesanan tidak ditemukan. Cek kembali kode pesanan dan nomor HP.'
-        ], 404);
+        return response()->json(['success' => false, 'message' => 'Pesanan tidak ditemukan.'], 404);
     }
 
     $items = DB::table('order_items')

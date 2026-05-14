@@ -570,17 +570,17 @@ function renderOrderCard(order, tab) {
     // Tombol aksi sesuai tab
     let actionHtml = '';
     if (tab === 'dikemas') {
-        actionHtml = `<button class="btn-detail" onclick="window.location.href='{{ url('marketplace/track') }}?code=${order.order_code}'">Lacak Pesanan</button>`;
+        actionHtml = `<button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Lacak Pesanan</button>`;
     } else if (tab === 'dikirim') {
         actionHtml = `
             <button class="btn-beli-lagi" onclick="konfirmasiTerima('${order.order_code}')">Konfirmasi Terima</button>
-            <button class="btn-detail" onclick="window.location.href='{{ url('marketplace/track') }}?code=${order.order_code}'">Lacak</button>`;
+            <button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Lacak</button>`;
     } else if (tab === 'diterima') {
         actionHtml = `
             <button class="btn-beli-lagi">Beli Lagi</button>
-            <button class="btn-detail" onclick="window.location.href='{{ url('marketplace/track') }}?code=${order.order_code}'">Detail</button>`;
+            <button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Detail</button>`;
     } else if (tab === 'dibatalkan') {
-        actionHtml = `<button class="btn-detail" onclick="window.location.href='{{ url('marketplace/track') }}?code=${order.order_code}'">Lihat Detail</button>`;
+        actionHtml = `<button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Lihat Detail</button>`;
     }
 
     return `
@@ -602,6 +602,10 @@ function renderOrderCard(order, tab) {
             <div>${actionHtml}</div>
         </div>
     </div>`;
+}
+
+function bukaDetail(orderCode) {
+    window.location.href = '{{ url("marketplace/track-order") }}?code=' + encodeURIComponent(orderCode);
 }
 
 // ══════════════════════════════════════════════
@@ -730,6 +734,46 @@ $(document).ready(function () {
     if (tabParam && ['dikemas','dikirim','diterima','dibatalkan'].includes(tabParam)) {
         $('.tab-btn[data-tab="' + tabParam + '"]').trigger('click');
     }
+
+// Auto-fetch jika ada ?code= di URL (tanpa perlu input no HP)
+const urlCode = new URLSearchParams(window.location.search).get('code');
+if (urlCode) {
+    // Isi input order code
+    $('.input-order-code').val(urlCode.toUpperCase());
+
+    // Langsung hit endpoint tanpa phone
+    const isMobile = $(window).width() < 992;
+    const btn = isMobile ? $('.btn-track-mobile') : $('.btn-track-desktop');
+    btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Memuat...');
+
+    $.ajax({
+        url : "{{ url('endpoint/track-order') }}",
+        type: 'GET',
+        data: { order_code: urlCode },   // ← tanpa phone
+        success: function (res) {
+            if (!res.success) {
+                Swal.fire({ icon:'error', title:'Tidak Ditemukan', text: res.message, confirmButtonColor:'#007bff' });
+                return;
+            }
+            if (isMobile) {
+                fillResult(res, '');
+                $('#result-section').show();
+                $('html,body').animate({ scrollTop: $('#result-section').offset().top - 80 }, 400);
+            } else {
+                fillResult(res, '-d');
+                $('#result-section-desktop').show();
+                $('html,body').animate({ scrollTop: $('#result-section-desktop').offset().top - 100 }, 400);
+            }
+        },
+        error: function () {
+            Swal.fire({ icon:'error', title:'Gagal', text:'Data pesanan tidak ditemukan.', confirmButtonColor:'#007bff' });
+        },
+        complete: function () {
+            btn.prop('disabled', false).html('<i class="fas fa-search mr-1"></i> Lacak Pesanan');
+        }
+    });
+}
+
 });
 
 // ── Dropdown navbar desktop ──────────────────

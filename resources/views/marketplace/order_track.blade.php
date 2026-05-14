@@ -610,8 +610,8 @@ function fillResult(res, suffix) {
 function doTrack(btn, isMobile) {
     const orderCodeVal = isMobile ? $('.wrapper .input-order-code').val().trim() : $('.desktop-main .input-order-code').val().trim();
     const phone        = isMobile ? $('.wrapper .input-phone').val().trim()      : $('.desktop-main .input-phone').val().trim();
-    if (!orderCodeVal || !phone) {
-        Swal.fire({ icon:'warning', title:'Lengkapi Data', text:'Kode pesanan dan nomor HP wajib diisi.', confirmButtonColor:'#007bff' });
+    if (!orderCodeVal) {
+        Swal.fire({ icon:'warning', title:'Lengkapi Data', text:'Kode pesanan', confirmButtonColor:'#007bff' });
         return;
     }
     btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Mencari...');
@@ -654,6 +654,21 @@ $(document).ready(function () {
         }
     });
     $(document).on('input', '.input-order-code', function () { $(this).val($(this).val().toUpperCase()); });
+
+
+    // ── AUTO FILL & FETCH jika ada ?code= di URL ──────────────────────
+    const urlCode = new URLSearchParams(window.location.search).get('code');
+    if (urlCode) {
+        // Isi semua input order code (mobile & desktop sekaligus)
+        $('.input-order-code').val(urlCode.toUpperCase());
+
+        // Tentukan mobile/desktop lalu trigger fetch
+        const isMobile = $(window).width() < 992;
+        const btn = isMobile ? $('.btn-track-mobile') : $('.btn-track-desktop');
+        doTrack(btn, isMobile);
+    }
+    // ──────────────────────────────────────────────────────────────────
+
 });
 
 function toggleDropdown(id) {
