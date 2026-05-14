@@ -1174,13 +1174,16 @@ function startCountdown(endDate) {
 }
 </script>
 
-    <!-- Chat Kami floating (desktop only) -->
-    <div class="chat-float d-none d-lg-flex" id="chatFloat">
+<!-- Chat Kami floating (desktop only) -->
+<div class="chat-float d-none d-lg-flex" id="chatFloat">
+    <a href="https://wa.me/6289514760700?text=Hay%20kak%20saya%20mau%20order%20sesuatu"
+       target="_blank"
+       style="color:#fff; text-decoration:none; display:flex; align-items:center; gap:8px;">
         <i class="fab fa-whatsapp"></i>
         <span>Chat Kami</span>
-        <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
-    </div>
-
+    </a>
+    <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
+</div>
 
     <script>
     // ── Dropdown toggle (click-based, tutup klik di luar) ──
