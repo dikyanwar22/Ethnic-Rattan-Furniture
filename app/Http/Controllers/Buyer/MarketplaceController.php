@@ -388,7 +388,7 @@ public function cartCount(Request $request) {
 // CHECKOUT — Proses order
 // ══════════════════════════════════════════════
 public function checkoutProcess(Request $request) {
-
+    $user_id = auth()->check() ? auth()->id() : null;
     $token = $this->getGuestToken($request);
 
     $request->validate([
@@ -437,6 +437,7 @@ public function checkoutProcess(Request $request) {
     // Insert order
     $shippingCost = 15000;
     $orderId = DB::table('orders')->insertGetId([
+        'user_id'          => $user_id,
         'order_code'       => $orderCode,
         'guest_token'      => $token,
         'customer_name'    => $request->customer_name,
