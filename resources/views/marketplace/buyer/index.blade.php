@@ -352,13 +352,13 @@
                 <label>Jenis Kelamin <span class="text-danger">*</span></label>
                 <div class="gender-options">
                     <div class="custom-control custom-radio">
-                        <input type="radio" id="male" name="gender" class="custom-control-input" value="L">
+                        <input type="radio" id="male" name="gender" class="custom-control-input" value="1">
                         <label class="custom-control-label" for="male">
                             <i class="fas fa-mars text-primary"></i> Laki-laki
                         </label>
                     </div>
                     <div class="custom-control custom-radio">
-                        <input type="radio" id="female" name="gender" class="custom-control-input" value="P">
+                        <input type="radio" id="female" name="gender" class="custom-control-input" value="2">
                         <label class="custom-control-label" for="female">
                             <i class="fas fa-venus text-danger"></i> Perempuan
                         </label>
@@ -407,17 +407,17 @@
                 </div>
             </div>
 
-<!-- Setelah form Nama Lengkap -->
-<div class="form-group mb-3">
-    <label>Nomor HP</label>
-    <input type="tel" class="form-control" id="phone" placeholder="08xxxxxxxxxx">
-</div>
+            <!-- Setelah form Nama Lengkap -->
+            <div class="form-group mb-3">
+                <label>Nomor HP</label>
+                <input type="tel" class="form-control" id="phone" placeholder="08xxxxxxxxxx">
+            </div>
 
-<!-- Setelah field Village -->
-<div class="form-group mb-3">
-    <label>Kode Pos</label>
-    <input type="text" class="form-control" id="postal_code" placeholder="Contoh: 45155" maxlength="10">
-</div>
+            <!-- Setelah field Village -->
+            <div class="form-group mb-3">
+                <label>Kode Pos</label>
+                <input type="text" class="form-control" id="postal_code" placeholder="Contoh: 45155" maxlength="10">
+            </div>
 
             <!-- Alamat Lengkap -->
             <div class="form-group mb-3">
@@ -539,6 +539,12 @@ function loadProfileData() {
             $('#full_name').val(data.name         || '');
             $('#phone').val(data.phone            || '');
             $('#postal_code').val(data.postal_code || '');
+            $('#address').val(data.address || '');
+
+            //Gender
+            if (data.gender) {
+                $('input[name="gender"][value="' + data.gender + '"]').prop('checked', true);
+            }
 
             // Avatar
             if (data.avatar) {
