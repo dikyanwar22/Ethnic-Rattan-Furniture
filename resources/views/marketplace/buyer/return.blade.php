@@ -482,17 +482,17 @@
             <button class="filter-tab" data-filter="pending">
                 Menunggu <span class="badge badge-warning" id="count-pending">0</span>
             </button>
-            <button class="filter-tab" data-filter="diproses">
-                Diproses <span class="badge badge-info" id="count-diproses">0</span>
-            </button>
             <button class="filter-tab" data-filter="disetujui">
                 Disetujui <span class="badge badge-success" id="count-disetujui">0</span>
             </button>
-            <button class="filter-tab" data-filter="ditolak">
-                Ditolak <span class="badge badge-danger" id="count-ditolak">0</span>
+            <button class="filter-tab" data-filter="diproses">
+                Diproses <span class="badge badge-info" id="count-diproses">0</span>
             </button>
             <button class="filter-tab" data-filter="selesai">
                 Selesai <span class="badge badge-secondary" id="count-selesai">0</span>
+            </button>
+            <button class="filter-tab" data-filter="ditolak">
+                Ditolak <span class="badge badge-danger" id="count-ditolak">0</span>
             </button>
         </div>
 

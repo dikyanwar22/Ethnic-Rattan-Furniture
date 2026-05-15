@@ -128,35 +128,58 @@ $statusText = [
             | Tombol Action
             |--------------------------------------------------------------------------
             */
-            // Tombol aksi
-$return->action = '
-<button class="btn btn-sm btn-info btn-detail-return" 
-    data-id="' . $return->id . '" title="Detail">
-    <i class="fas fa-eye"></i>
-</button>';
+            $return->action = '
+                <button class="btn btn-sm btn-info btn-detail-return"
+                    data-id="' . $return->id . '"
+                    title="Detail">
+                    <i class="fas fa-eye"></i>
+                </button>';
 
-if ($return->status == 'pending') {
-$return->action .= '
-    <button class="btn btn-sm btn-success btn-approve-return" 
-        data-id="' . $return->id . '" 
-        data-code="' . $return->return_code . '" title="Setujui">
-        <i class="fas fa-check"></i>
-    </button>
-    <button class="btn btn-sm btn-danger btn-reject-return" 
-        data-id="' . $return->id . '" 
-        data-code="' . $return->return_code . '" title="Tolak">
-        <i class="fas fa-times"></i>
-    </button>';
-} elseif ($return->status == 'disetujui') {
-$return->action .= '
-    <button class="btn btn-sm btn-primary btn-process-return" 
-        data-id="' . $return->id . '" 
-        data-code="' . $return->return_code . '"
-        data-jenis="' . $return->jenis_kembali . '" title="Proses">
-        <i class="fas fa-cog"></i>
-    </button>';
-}
+            if ($return->status === 'pending') {
+                $return->action .= '
+                    <button class="btn btn-sm btn-success btn-approve-return"
+                        data-id="' . $return->id . '"
+                        data-code="' . $return->return_code . '"
+                        title="Setujui">
+                        <i class="fas fa-check"></i>
+                    </button>
 
+                    <button class="btn btn-sm btn-danger btn-reject-return"
+                        data-id="' . $return->id . '"
+                        data-code="' . $return->return_code . '"
+                        title="Tolak">
+                        <i class="fas fa-times"></i>
+                    </button>';
+            }
+
+            elseif ($return->status === 'diproses') {
+                $return->action .= '
+                    <button class="btn btn-sm btn-success btn-approve-return"
+                        data-id="' . $return->id . '"
+                        data-code="' . $return->return_code . '"
+                        title="Setujui">
+                        <i class="fas fa-check"></i>
+                    </button>
+
+                    <button class="btn btn-sm btn-danger btn-reject-return"
+                        data-id="' . $return->id . '"
+                        data-code="' . $return->return_code . '"
+                        title="Tolak">
+                        <i class="fas fa-times"></i>
+                    </button>';
+            }
+
+            // Status disetujui dapat diproses menjadi selesai
+            elseif ($return->status === 'disetujui') {
+                $return->action .= '
+                    <button class="btn btn-sm btn-primary btn-process-return"
+                        data-id="' . $return->id . '"
+                        data-code="' . $return->return_code . '"
+                        data-jenis="' . $return->jenis_kembali . '"
+                        title="Proses">
+                        <i class="fas fa-cog"></i>
+                    </button>';
+            }
         }
 
         return response()->json([
@@ -211,11 +234,11 @@ $return->action .= '
                 throw new \Exception('Data return tidak ditemukan');
             }
 
-            if ($return->status !== 'pending') {
-                throw new \Exception(
-                    'Return dengan status ' . $return->status . ' tidak dapat disetujui'
-                );
-            }
+            // if ($return->status !== 'pending') {
+            //     throw new \Exception(
+            //         'Return dengan status ' . $return->status . ' tidak dapat disetujui'
+            //     );
+            // }
 
             // pending -> disetujui
             DB::table('returns')
