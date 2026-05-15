@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Pengembalian Barang</title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
@@ -570,86 +571,23 @@
         <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
     </div>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
+// ── CSRF setup ──
+$.ajaxSetup({
+    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
+});
 
-// ── Sample Data ──
-let returnData = [
-    {
-        id: 'RTN-20260510-001',
-        orderId: 'ORD-20260508-021',
-        productName: 'Headphone Bluetooth Sony WH-1000XM5',
-        productIcon: 'fas fa-headphones',
-        qty: 1,
-        price: 3500000,
-        alasan: 'Produk tidak berfungsi',
-        keterangan: 'Headphone tidak bisa menyala sama sekali sejak pertama kali diterima. Sudah dicoba charge tapi tidak ada respons.',
-        status: 'pending',
-        tanggal: '2026-05-10 10:22:00',
-        jenisKembali: 'refund',
-        buktiCount: 2
-    },
-    {
-        id: 'RTN-20260509-003',
-        orderId: 'ORD-20260505-088',
-        productName: 'Sepatu Running Nike Air Max',
-        productIcon: 'fas fa-shoe-prints',
-        qty: 1,
-        price: 1200000,
-        alasan: 'Ukuran tidak sesuai',
-        keterangan: 'Ukuran yang diterima adalah 42 namun saya memesan ukuran 41. Terdapat ketidaksesuaian pada label.',
-        status: 'diproses',
-        tanggal: '2026-05-09 14:05:30',
-        jenisKembali: 'tukar_barang',
-        buktiCount: 3
-    },
-    {
-        id: 'RTN-20260507-002',
-        orderId: 'ORD-20260502-055',
-        productName: 'Tas Ransel Laptop Thule 30L',
-        productIcon: 'fas fa-briefcase',
-        qty: 1,
-        price: 890000,
-        alasan: 'Produk rusak/cacat',
-        keterangan: 'Terdapat robekan pada bagian jahitan samping tas. Produk tidak layak digunakan.',
-        status: 'disetujui',
-        tanggal: '2026-05-07 09:14:15',
-        jenisKembali: 'refund',
-        buktiCount: 4
-    },
-    {
-        id: 'RTN-20260506-004',
-        orderId: 'ORD-20260501-034',
-        productName: 'Smart Watch Xiaomi Mi Band 8',
-        productIcon: 'fas fa-stopwatch',
-        qty: 2,
-        price: 560000,
-        alasan: 'Produk tidak sesuai deskripsi',
-        keterangan: 'Fitur GPS yang tertera di deskripsi produk tidak tersedia pada unit yang diterima.',
-        status: 'ditolak',
-        tanggal: '2026-05-06 16:40:22',
-        jenisKembali: 'refund',
-        buktiCount: 1,
-        alasanTolak: 'Bukti foto kurang jelas dan tidak memenuhi syarat pengembalian. Silakan ajukan ulang dengan bukti yang lebih lengkap.'
-    },
-    {
-        id: 'RTN-20260504-005',
-        orderId: 'ORD-20260428-011',
-        productName: 'Blender Philips HR2041',
-        productIcon: 'fas fa-blender',
-        qty: 1,
-        price: 450000,
-        alasan: 'Produk tidak berfungsi',
-        keterangan: 'Motor blender mengeluarkan suara berisik dan berhenti bekerja setelah 5 menit digunakan.',
-        status: 'selesai',
-        tanggal: '2026-05-04 11:28:44',
-        jenisKembali: 'refund',
-        buktiCount: 3,
-        danaKembali: 450000
-    }
-];
+// ── Routes dari Laravel (agar tidak hardcode URL) ──
+const ROUTES = {
+    list   : '{{ route("buyer.return.list") }}',
+    store  : '{{ route("buyer.return.store") }}',
+    cancel : '{{ route("buyer.return.cancel") }}',
+    resi   : '{{ route("buyer.return.resi") }}',
+};
 
+let returnData   = [];   // data yang sudah di-fetch dari server
 let currentFilter = 'semua';
 
 const statusMap = {
@@ -673,16 +611,45 @@ const stepsByStatus = {
     ditolak:   [true,  false, false, false]
 };
 
-// ── Render ──
-function renderList() {
-    let list = returnData;
-    if (currentFilter !== 'semua') {
-        list = returnData.filter(r => r.status === currentFilter);
-    }
+/* ════════════════════════════════════
+   FETCH DATA DARI SERVER
+════════════════════════════════════ */
+function fetchData(status) {
+    $('#return-list').html('<div class="text-center py-4"><i class="fas fa-spinner fa-spin fa-2x text-primary"></i></div>');
 
+    $.get(ROUTES.list, { status: status || 'semua' })
+        .done(function(res) {
+            if (res.success) {
+                returnData = res.data;
+                updateSummary(res.summary);
+                renderList();
+            }
+        })
+        .fail(function() {
+            $('#return-list').html('<div class="alert alert-danger">Gagal memuat data. Silakan refresh halaman.</div>');
+        });
+}
+
+function updateSummary(s) {
+    if (!s) return;
+    $('#sum-pending').text(s.pending   || 0);
+    $('#sum-proses') .text(s.diproses  || 0);
+    $('#sum-selesai').text(s.selesai   || 0);
+    $('#count-semua')   .text(s.total     || 0);
+    $('#count-pending') .text(s.pending   || 0);
+    $('#count-diproses').text(s.diproses  || 0);
+    $('#count-disetujui').text(s.disetujui || 0);
+    $('#count-ditolak') .text(s.ditolak   || 0);
+    $('#count-selesai') .text(s.selesai   || 0);
+}
+
+/* ════════════════════════════════════
+   RENDER KARTU
+════════════════════════════════════ */
+function renderList() {
     const container = $('#return-list');
 
-    if (list.length === 0) {
+    if (!returnData || returnData.length === 0) {
         container.html(`
             <div class="empty-state">
                 <i class="fas fa-box-open"></i>
@@ -694,13 +661,14 @@ function renderList() {
     }
 
     let html = '';
-    list.forEach(function(r) {
-        const st = statusMap[r.status];
-        const steps = stepsByStatus[r.status] || [true, false, false, false];
-        const stepLabels = ['Ajukan', 'Review', 'Disetujui', 'Selesai'];
+    returnData.forEach(function(r) {
+        const st     = statusMap[r.status] || statusMap['pending'];
+        const steps  = stepsByStatus[r.status] || [true, false, false, false];
+        const labels = ['Ajukan', 'Review', 'Disetujui', 'Selesai'];
 
+        // Step tracker
         let stepHtml = '<div class="step-tracker">';
-        stepLabels.forEach(function(lbl, i) {
+        labels.forEach(function(lbl, i) {
             let cls = '';
             if (steps[i]) {
                 cls = (i === steps.lastIndexOf(true) && r.status !== 'selesai') ? 'active' : 'done';
@@ -709,128 +677,112 @@ function renderList() {
                 <div class="step-item ${cls}">
                     <div class="step-dot"><i class="fas fa-check" style="font-size:8px;"></i></div>
                     <div class="step-label">${lbl}</div>
-                </div>
-            `;
+                </div>`;
         });
         stepHtml += '</div>';
 
+        // Extra info
         let extraInfo = '';
-        if (r.status === 'ditolak' && r.alasanTolak) {
+        if (r.status === 'ditolak' && r.alasan_tolak) {
             extraInfo = `<div class="return-reason" style="border-left-color:#dc3545;background:#fff5f5;">
-                <strong><i class="fas fa-info-circle text-danger"></i> Alasan Penolakan:</strong> ${r.alasanTolak}
+                <strong><i class="fas fa-info-circle text-danger"></i> Alasan Penolakan:</strong> ${r.alasan_tolak}
             </div>`;
         }
-        if (r.status === 'selesai' && r.danaKembali) {
+        if (r.status === 'selesai' && r.dana_kembali) {
             extraInfo = `<div class="return-reason" style="border-left-color:#28a745;background:#f0fff4;">
-                <strong><i class="fas fa-check-circle text-success"></i> Dana dikembalikan:</strong> Rp ${r.danaKembali.toLocaleString('id-ID')} telah masuk ke rekening Anda.
+                <strong><i class="fas fa-check-circle text-success"></i> Dana dikembalikan:</strong>
+                Rp ${parseInt(r.dana_kembali).toLocaleString('id-ID')} telah masuk ke rekening Anda.
             </div>`;
         }
 
-        let actionBtns = `<button class="btn-action btn-detail" onclick="viewDetail('${r.id}')">
+        // Action buttons
+        let actionBtns = `<button class="btn-action btn-detail" onclick="viewDetail(${r.id})">
             <i class="fas fa-eye"></i> Detail
         </button>`;
         if (r.status === 'pending') {
-            actionBtns += `<button class="btn-action btn-cancel" onclick="batalPengajuan('${r.id}')">
+            actionBtns += `<button class="btn-action btn-cancel" onclick="batalPengajuan(${r.id})">
                 <i class="fas fa-times"></i> Batalkan
             </button>`;
         }
         if (r.status === 'disetujui') {
-            actionBtns += `<button class="btn-action btn-track" onclick="trackPengiriman('${r.id}')">
+            actionBtns += `<button class="btn-action btn-track" onclick="trackPengiriman(${r.id})">
                 <i class="fas fa-shipping-fast"></i> Kirim Barang
             </button>`;
         }
         if (r.status === 'ditolak') {
-            actionBtns += `<button class="btn-action btn-chat" onclick="openAjukanForm(null, '${r.id}')">
+            actionBtns += `<button class="btn-action btn-chat" onclick="openAjukanForm(null, ${r.id})">
                 <i class="fas fa-redo"></i> Ajukan Ulang
             </button>`;
         }
+
+        const buktiCount = r.images ? r.images.length : 0;
+        const price      = r.price ? parseInt(r.price).toLocaleString('id-ID') : '0';
 
         html += `
             <div class="return-card status-${r.status}">
                 <div class="return-card-header">
                     <div>
-                        <div class="return-id"><i class="fas fa-undo-alt mr-1"></i>${r.id}</div>
-                        <div style="font-size:11px;color:#bbb;">Pesanan: ${r.orderId}</div>
+                        <div class="return-id"><i class="fas fa-undo-alt mr-1"></i>${r.return_code}</div>
+                        <div style="font-size:11px;color:#bbb;">Pesanan: ${r.order_id}</div>
                     </div>
                     <div style="text-align:right;">
                         <span class="status-badge ${st.cls}"><i class="${st.icon}"></i> ${st.label}</span>
-                        <div class="return-date"><i class="fas fa-calendar-alt mr-1"></i>${formatDate(r.tanggal)}</div>
+                        <div class="return-date"><i class="fas fa-calendar-alt mr-1"></i>${formatDate(r.created_at)}</div>
                     </div>
                 </div>
 
-                <!-- Step Tracker -->
                 ${r.status !== 'ditolak' ? stepHtml : ''}
 
-                <!-- Product -->
                 <div class="return-product">
-                    <div class="product-thumb"><i class="${r.productIcon}"></i></div>
+                    <div class="product-thumb"><i class="fas fa-box"></i></div>
                     <div class="product-info">
-                        <p class="product-name">${r.productName}</p>
-                        <p class="product-qty">Qty: ${r.qty} &bull; ${jenisMap[r.jenisKembali]}</p>
-                        <p class="product-price">Rp ${r.price.toLocaleString('id-ID')}</p>
+                        <p class="product-name">${r.product_name}</p>
+                        <p class="product-qty">Qty: ${r.qty} &bull; ${jenisMap[r.jenis_kembali] || '-'}</p>
+                        <p class="product-price">Rp ${price}</p>
                     </div>
                 </div>
 
-                <!-- Reason -->
                 <div class="return-reason">
                     <strong>Alasan:</strong> ${r.alasan}<br>
                     <span style="color:#888;">${r.keterangan}</span>
                 </div>
 
-                <!-- Extra Info (rejection reason / refund success) -->
                 ${extraInfo}
 
-                <!-- Bukti Foto -->
                 <div style="font-size:11px;color:#aaa;margin-bottom:10px;">
-                    <i class="fas fa-image"></i> ${r.buktiCount} foto bukti dilampirkan
+                    <i class="fas fa-image"></i> ${buktiCount} foto bukti dilampirkan
                 </div>
 
-                <!-- Actions -->
-                <div class="return-actions">
-                    ${actionBtns}
-                </div>
-            </div>
-        `;
+                <div class="return-actions">${actionBtns}</div>
+            </div>`;
     });
 
     container.html(html);
-    updateCounters();
 }
 
-function updateCounters() {
-    const statuses = ['pending','diproses','disetujui','ditolak','selesai'];
-    let sumPending = 0, sumProses = 0, sumSelesai = 0;
-    statuses.forEach(function(s) {
-        const cnt = returnData.filter(r => r.status === s).length;
-        $(`#count-${s}`).text(cnt);
-        if (s === 'pending') sumPending += cnt;
-        if (s === 'diproses') sumProses += cnt;
-        if (s === 'selesai') sumSelesai += cnt;
-    });
-    $('#count-semua').text(returnData.length);
-    $('#sum-pending').text(sumPending);
-    $('#sum-proses').text(sumProses);
-    $('#sum-selesai').text(sumSelesai);
-}
-
-function formatDate(ts) {
-    const d = new Date(ts);
-    const day = String(d.getDate()).padStart(2,'0');
-    const month = String(d.getMonth()+1).padStart(2,'0');
-    const year = d.getFullYear();
-    const hh = String(d.getHours()).padStart(2,'0');
-    const mm = String(d.getMinutes()).padStart(2,'0');
-    return `${day}/${month}/${year} ${hh}:${mm}`;
-}
-
-// ── View Detail ──
+/* ════════════════════════════════════
+   DETAIL MODAL
+════════════════════════════════════ */
 function viewDetail(id) {
-    const r = returnData.find(x => x.id === id);
+    const r = returnData.find(x => x.id == id);
     if (!r) return;
-    const st = statusMap[r.status];
+    const st    = statusMap[r.status] || statusMap['pending'];
+    const price = r.price ? parseInt(r.price).toLocaleString('id-ID') : '0';
+
+    // Buat galeri foto
+    let fotoHtml = '';
+    if (r.images && r.images.length > 0) {
+        fotoHtml = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">';
+        r.images.forEach(function(path) {
+            fotoHtml += `<img src="/${path}" style="width:60px;height:60px;border-radius:6px;object-fit:cover;border:1px solid #ddd;" onerror="this.style.display='none'">`;
+        });
+        fotoHtml += '</div>';
+    } else {
+        fotoHtml = `<span style="color:#999;">${r.images ? r.images.length : 0} foto dilampirkan</span>`;
+    }
 
     Swal.fire({
-        title: `<span style="font-size:16px;font-weight:800;">${r.id}</span>`,
+        title: `<span style="font-size:16px;font-weight:800;">${r.return_code}</span>`,
         html: `
             <div style="text-align:left;font-size:13px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -840,26 +792,27 @@ function viewDetail(id) {
                     </span>
                 </div>
                 <hr style="margin:8px 0;">
-                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Produk</span><strong>${r.productName}</strong></div>
-                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">No. Pesanan</span>${r.orderId}</div>
-                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Qty &amp; Nilai</span>${r.qty} pcs — Rp ${r.price.toLocaleString('id-ID')}</div>
-                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Jenis Pengembalian</span>${jenisMap[r.jenisKembali]}</div>
+                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Produk</span><strong>${r.product_name}</strong></div>
+                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">No. Pesanan</span>${r.order_id}</div>
+                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Qty &amp; Nilai</span>${r.qty} pcs — Rp ${price}</div>
+                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Jenis Pengembalian</span>${jenisMap[r.jenis_kembali] || '-'}</div>
                 <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Alasan</span>${r.alasan}</div>
                 <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Keterangan</span>${r.keterangan}</div>
-                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Bukti Foto</span>${r.buktiCount} foto dilampirkan</div>
-                <div><span style="color:#999;display:block;font-size:11px;">Tanggal Pengajuan</span>${formatDate(r.tanggal)}</div>
-                ${r.alasanTolak ? `<hr style="margin:10px 0;"><div style="background:#fff5f5;border-radius:8px;padding:10px;color:#721c24;font-size:12px;"><i class="fas fa-exclamation-triangle"></i> <strong>Alasan Ditolak:</strong> ${r.alasanTolak}</div>` : ''}
-                ${r.danaKembali ? `<hr style="margin:10px 0;"><div style="background:#f0fff4;border-radius:8px;padding:10px;color:#155724;font-size:12px;"><i class="fas fa-check-circle"></i> Dana Rp ${r.danaKembali.toLocaleString('id-ID')} telah dikembalikan.</div>` : ''}
-            </div>
-        `,
+                <div style="margin-bottom:8px;"><span style="color:#999;display:block;font-size:11px;">Foto Bukti</span>${fotoHtml}</div>
+                <div><span style="color:#999;display:block;font-size:11px;">Tanggal Pengajuan</span>${formatDate(r.created_at)}</div>
+                ${r.nomor_resi ? `<div style="margin-top:8px;"><span style="color:#999;display:block;font-size:11px;">Nomor Resi</span>${r.nomor_resi}</div>` : ''}
+                ${r.alasan_tolak ? `<hr style="margin:10px 0;"><div style="background:#fff5f5;border-radius:8px;padding:10px;color:#721c24;font-size:12px;"><i class="fas fa-exclamation-triangle"></i> <strong>Alasan Ditolak:</strong> ${r.alasan_tolak}</div>` : ''}
+                ${r.dana_kembali ? `<hr style="margin:10px 0;"><div style="background:#f0fff4;border-radius:8px;padding:10px;color:#155724;font-size:12px;"><i class="fas fa-check-circle"></i> Dana Rp ${parseInt(r.dana_kembali).toLocaleString('id-ID')} telah dikembalikan.</div>` : ''}
+            </div>`,
         confirmButtonText: 'Tutup',
         confirmButtonColor: '#007bff',
         width: '90%',
-        customClass: { popup: 'text-left' }
     });
 }
 
-// ── Batalkan ──
+/* ════════════════════════════════════
+   BATALKAN
+════════════════════════════════════ */
 function batalPengajuan(id) {
     Swal.fire({
         icon: 'warning',
@@ -870,16 +823,27 @@ function batalPengajuan(id) {
         cancelButtonText: 'Tidak',
         confirmButtonColor: '#dc3545',
         cancelButtonColor: '#6c757d'
-    }).then(res => {
-        if (res.isConfirmed) {
-            returnData = returnData.filter(r => r.id !== id);
-            renderList();
-            Swal.fire({ icon: 'success', title: 'Dibatalkan!', text: 'Pengajuan pengembalian berhasil dibatalkan.', timer: 1500, showConfirmButton: false });
-        }
+    }).then(function(res) {
+        if (!res.isConfirmed) return;
+
+        $.post(ROUTES.cancel, { id: id })
+            .done(function(r) {
+                if (r.success) {
+                    fetchData(currentFilter);
+                    Swal.fire({ icon: 'success', title: 'Dibatalkan!', text: r.message, timer: 1500, showConfirmButton: false });
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Gagal', text: r.message });
+                }
+            })
+            .fail(function() {
+                Swal.fire({ icon: 'error', title: 'Error', text: 'Terjadi kesalahan. Coba lagi.' });
+            });
     });
 }
 
-// ── Track Pengiriman ──
+/* ════════════════════════════════════
+   KIRIM BARANG / RESI
+════════════════════════════════════ */
 function trackPengiriman(id) {
     Swal.fire({
         icon: 'info',
@@ -892,34 +856,43 @@ function trackPengiriman(id) {
                     <div style="color:#666;">Jl. Industri Raya No. 88, Kawasan Industri Pulogadung, Jakarta Timur 13920</div>
                     <div style="margin-top:8px;font-size:12px;color:#007bff;"><i class="fas fa-phone-alt"></i> (021) 2929-2828</div>
                 </div>
-                <p style="color:#888;font-size:12px;">Cantumkan ID pengembalian <strong>${id}</strong> pada paket Anda. Setelah mengirim, masukkan nomor resi di bawah ini.</p>
-                <input id="resi-input" type="text" placeholder="Masukkan nomor resi pengiriman" style="width:100%;padding:10px 12px;border:1.5px solid #dee2e6;border-radius:8px;font-size:13px;outline:none;">
-            </div>
-        `,
+                <p style="color:#888;font-size:12px;">Cantumkan ID pengembalian pada paket Anda, lalu masukkan nomor resi di bawah ini.</p>
+                <input id="resi-input" type="text" placeholder="Masukkan nomor resi pengiriman"
+                    style="width:100%;padding:10px 12px;border:1.5px solid #dee2e6;border-radius:8px;font-size:13px;outline:none;">
+            </div>`,
         showCancelButton: true,
         confirmButtonText: 'Simpan Resi',
         cancelButtonText: 'Nanti',
         confirmButtonColor: '#007bff',
-        preConfirm: () => {
+        preConfirm: function() {
             const resi = document.getElementById('resi-input').value.trim();
             if (!resi) { Swal.showValidationMessage('Nomor resi wajib diisi'); return false; }
             return resi;
         }
-    }).then(res => {
-        if (res.isConfirmed) {
-            const r = returnData.find(x => x.id === id);
-            if (r) r.status = 'diproses';
-            renderList();
-            Swal.fire({ icon: 'success', title: 'Resi Disimpan!', text: `Nomor resi ${res.value} berhasil disimpan. Tim kami akan memproses pengembalian Anda.`, timer: 2000, showConfirmButton: false });
-        }
+    }).then(function(res) {
+        if (!res.isConfirmed) return;
+
+        $.post(ROUTES.resi, { id: id, resi: res.value })
+            .done(function(r) {
+                if (r.success) {
+                    fetchData(currentFilter);
+                    Swal.fire({ icon: 'success', title: 'Resi Disimpan!', text: r.message, timer: 2000, showConfirmButton: false });
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Gagal', text: r.message });
+                }
+            })
+            .fail(function() {
+                Swal.fire({ icon: 'error', title: 'Error', text: 'Terjadi kesalahan. Coba lagi.' });
+            });
     });
 }
 
-// ── Form Pengajuan ──
+/* ════════════════════════════════════
+   FORM AJUKAN RETURN
+════════════════════════════════════ */
 function openAjukanForm(event, prefillId) {
     if (event) event.preventDefault();
-
-    let prefill = prefillId ? returnData.find(r => r.id === prefillId) : null;
+    const prefill = prefillId ? returnData.find(r => r.id == prefillId) : null;
 
     Swal.fire({
         title: '<span style="font-size:17px;font-weight:800;">Ajukan Pengembalian</span>',
@@ -927,11 +900,11 @@ function openAjukanForm(event, prefillId) {
             <div style="text-align:left;">
                 <div class="modal-form-group">
                     <label><i class="fas fa-shopping-bag" style="color:#007bff;"></i> Nomor Pesanan <span style="color:#dc3545;">*</span></label>
-                    <input id="f-order" type="text" placeholder="Contoh: ORD-20260510-001" value="${prefill ? prefill.orderId : ''}">
+                    <input id="f-order" type="text" placeholder="Contoh: ORD-20260510-001" value="${prefill ? prefill.order_id : ''}">
                 </div>
                 <div class="modal-form-group">
                     <label><i class="fas fa-box" style="color:#007bff;"></i> Nama Produk <span style="color:#dc3545;">*</span></label>
-                    <input id="f-product" type="text" placeholder="Nama produk yang ingin dikembalikan" value="${prefill ? prefill.productName : ''}">
+                    <input id="f-product" type="text" placeholder="Nama produk yang ingin dikembalikan" value="${prefill ? prefill.product_name : ''}">
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                     <div class="modal-form-group">
@@ -941,8 +914,8 @@ function openAjukanForm(event, prefillId) {
                     <div class="modal-form-group">
                         <label><i class="fas fa-exchange-alt" style="color:#007bff;"></i> Jenis Kembali <span style="color:#dc3545;">*</span></label>
                         <select id="f-jenis">
-                            <option value="refund" ${prefill && prefill.jenisKembali==='refund' ? 'selected' : ''}>Pengembalian Dana</option>
-                            <option value="tukar_barang" ${prefill && prefill.jenisKembali==='tukar_barang' ? 'selected' : ''}>Tukar Barang</option>
+                            <option value="refund"       ${prefill && prefill.jenis_kembali === 'refund'       ? 'selected' : ''}>Pengembalian Dana</option>
+                            <option value="tukar_barang" ${prefill && prefill.jenis_kembali === 'tukar_barang' ? 'selected' : ''}>Tukar Barang</option>
                         </select>
                     </div>
                 </div>
@@ -950,21 +923,21 @@ function openAjukanForm(event, prefillId) {
                     <label><i class="fas fa-list" style="color:#007bff;"></i> Alasan Pengembalian <span style="color:#dc3545;">*</span></label>
                     <select id="f-alasan">
                         <option value="">-- Pilih Alasan --</option>
-                        <option value="Produk tidak berfungsi" ${prefill && prefill.alasan==='Produk tidak berfungsi' ? 'selected' : ''}>Produk tidak berfungsi</option>
-                        <option value="Produk rusak/cacat" ${prefill && prefill.alasan==='Produk rusak/cacat' ? 'selected' : ''}>Produk rusak/cacat</option>
-                        <option value="Ukuran tidak sesuai" ${prefill && prefill.alasan==='Ukuran tidak sesuai' ? 'selected' : ''}>Ukuran tidak sesuai</option>
-                        <option value="Produk tidak sesuai deskripsi" ${prefill && prefill.alasan==='Produk tidak sesuai deskripsi' ? 'selected' : ''}>Produk tidak sesuai deskripsi</option>
-                        <option value="Produk tidak lengkap" ${prefill && prefill.alasan==='Produk tidak lengkap' ? 'selected' : ''}>Produk tidak lengkap/aksesori kurang</option>
-                        <option value="Salah kirim" ${prefill && prefill.alasan==='Salah kirim' ? 'selected' : ''}>Salah kirim produk</option>
+                        <option value="Produk tidak berfungsi"      ${prefill && prefill.alasan === 'Produk tidak berfungsi'      ? 'selected' : ''}>Produk tidak berfungsi</option>
+                        <option value="Produk rusak/cacat"          ${prefill && prefill.alasan === 'Produk rusak/cacat'          ? 'selected' : ''}>Produk rusak/cacat</option>
+                        <option value="Ukuran tidak sesuai"         ${prefill && prefill.alasan === 'Ukuran tidak sesuai'         ? 'selected' : ''}>Ukuran tidak sesuai</option>
+                        <option value="Produk tidak sesuai deskripsi" ${prefill && prefill.alasan === 'Produk tidak sesuai deskripsi' ? 'selected' : ''}>Produk tidak sesuai deskripsi</option>
+                        <option value="Produk tidak lengkap"        ${prefill && prefill.alasan === 'Produk tidak lengkap'        ? 'selected' : ''}>Produk tidak lengkap/aksesori kurang</option>
+                        <option value="Salah kirim"                 ${prefill && prefill.alasan === 'Salah kirim'                 ? 'selected' : ''}>Salah kirim produk</option>
                         <option value="Lainnya">Lainnya</option>
                     </select>
                 </div>
                 <div class="modal-form-group">
                     <label><i class="fas fa-align-left" style="color:#007bff;"></i> Keterangan Detail <span style="color:#dc3545;">*</span></label>
-                    <textarea id="f-keterangan" rows="3" placeholder="Jelaskan masalah secara detail agar pengajuan lebih mudah diproses...">${prefill ? prefill.keterangan : ''}</textarea>
+                    <textarea id="f-keterangan" rows="3" placeholder="Jelaskan masalah secara detail...">${prefill ? prefill.keterangan : ''}</textarea>
                 </div>
                 <div class="modal-form-group">
-                    <label><i class="fas fa-camera" style="color:#007bff;"></i> Foto Bukti <span style="color:#dc3545;">*</span></label>
+                    <label><i class="fas fa-camera" style="color:#007bff;"></i> Foto Bukti</label>
                     <div class="upload-area" onclick="document.getElementById('f-foto').click()">
                         <i class="fas fa-cloud-upload-alt"></i>
                         <p>Klik untuk unggah foto bukti</p>
@@ -976,82 +949,82 @@ function openAjukanForm(event, prefillId) {
                 <div style="background:#fff3cd;border-radius:8px;padding:10px 12px;font-size:12px;color:#856404;">
                     <i class="fas fa-info-circle"></i> Pengajuan akan diproses dalam 1-3 hari kerja. Pastikan foto bukti jelas dan lengkap.
                 </div>
-            </div>
-        `,
+            </div>`,
         showCancelButton: true,
         confirmButtonText: '<i class="fas fa-paper-plane"></i> Ajukan Sekarang',
         cancelButtonText: 'Batal',
         confirmButtonColor: '#007bff',
         cancelButtonColor: '#6c757d',
         width: '95%',
-        didOpen: () => {
-            // Style the SweetAlert inputs
-            document.querySelectorAll('.swal2-popup input, .swal2-popup select, .swal2-popup textarea').forEach(el => {
-                el.style.fontFamily = "'Segoe UI', sans-serif";
-            });
-        },
-        preConfirm: () => {
-            const order = document.getElementById('f-order').value.trim();
-            const product = document.getElementById('f-product').value.trim();
-            const alasan = document.getElementById('f-alasan').value;
-            const keterangan = document.getElementById('f-keterangan').value.trim();
+        preConfirm: function() {
+            const order      = $('#f-order').val().trim();
+            const product    = $('#f-product').val().trim();
+            const alasan     = $('#f-alasan').val();
+            const keterangan = $('#f-keterangan').val().trim();
 
             if (!order)      { Swal.showValidationMessage('Nomor pesanan wajib diisi'); return false; }
             if (!product)    { Swal.showValidationMessage('Nama produk wajib diisi'); return false; }
             if (!alasan)     { Swal.showValidationMessage('Pilih alasan pengembalian'); return false; }
             if (!keterangan) { Swal.showValidationMessage('Keterangan detail wajib diisi'); return false; }
-
-            return {
-                orderId: order,
-                productName: product,
-                qty: parseInt(document.getElementById('f-qty').value) || 1,
-                jenisKembali: document.getElementById('f-jenis').value,
-                alasan,
-                keterangan
-            };
+            return true; // validasi OK, submit via AJAX di .then()
         }
-    }).then(res => {
-        if (res.isConfirmed) {
-            const now = new Date();
-            const pad = n => String(n).padStart(2,'0');
-            const newId = `RTN-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${String(Math.floor(Math.random()*900)+100)}`;
+    }).then(function(res) {
+        if (!res.isConfirmed) return;
 
-            returnData.unshift({
-                id: newId,
-                orderId: res.value.orderId,
-                productName: res.value.productName,
-                productIcon: 'fas fa-box',
-                qty: res.value.qty,
-                price: 0,
-                alasan: res.value.alasan,
-                keterangan: res.value.keterangan,
-                status: 'pending',
-                tanggal: now.toISOString().slice(0,19).replace('T',' '),
-                jenisKembali: res.value.jenisKembali,
-                buktiCount: 0
-            });
+        // Gunakan FormData agar foto bisa dikirim
+        const formData = new FormData();
+        formData.append('order_id',     $('#f-order').val().trim());
+        formData.append('product_name', $('#f-product').val().trim());
+        formData.append('qty',          $('#f-qty').val() || 1);
+        formData.append('jenis_kembali', $('#f-jenis').val());
+        formData.append('alasan',       $('#f-alasan').val());
+        formData.append('keterangan',   $('#f-keterangan').val().trim());
+        formData.append('_token',       $('meta[name="csrf-token"]').attr('content'));
 
-            currentFilter = 'semua';
-            $('.filter-tab').removeClass('active');
-            $('.filter-tab[data-filter="semua"]').addClass('active');
-            renderList();
+        const fotoFiles = document.getElementById('f-foto') ? document.getElementById('f-foto').files : [];
+        Array.from(fotoFiles).slice(0, 5).forEach(function(file) {
+            formData.append('foto[]', file);
+        });
 
-            Swal.fire({
-                icon: 'success',
-                title: 'Pengajuan Berhasil!',
-                html: `ID Pengajuan Anda: <strong>${newId}</strong><br><span style="font-size:12px;color:#999;">Kami akan meninjau dalam 1-3 hari kerja.</span>`,
-                confirmButtonColor: '#007bff'
-            });
-        }
+        Swal.fire({ title: 'Mengirim...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+        $.ajax({
+            url        : ROUTES.store,
+            method     : 'POST',
+            data       : formData,
+            processData: false,
+            contentType: false,
+        })
+        .done(function(r) {
+            if (r.success) {
+                currentFilter = 'semua';
+                $('.filter-tab').removeClass('active');
+                $('.filter-tab[data-filter="semua"]').addClass('active');
+                fetchData('semua');
+
+                Swal.fire({
+                    icon  : 'success',
+                    title : 'Pengajuan Berhasil!',
+                    html  : `ID Pengajuan Anda: <strong>${r.return_code}</strong><br><span style="font-size:12px;color:#999;">Kami akan meninjau dalam 1-3 hari kerja.</span>`,
+                    confirmButtonColor: '#007bff'
+                });
+            } else {
+                Swal.fire({ icon: 'error', title: 'Gagal', text: r.message });
+            }
+        })
+        .fail(function(xhr) {
+            const msg = xhr.responseJSON ? xhr.responseJSON.message : 'Terjadi kesalahan. Coba lagi.';
+            Swal.fire({ icon: 'error', title: 'Error', text: msg });
+        });
     });
 }
 
 function previewFotos(input) {
     const container = document.getElementById('preview-container');
     container.innerHTML = '';
-    Array.from(input.files).slice(0,5).forEach(file => {
+    Array.from(input.files).slice(0, 5).forEach(function(file) {
         const reader = new FileReader();
-        reader.onload = e => {
+        reader.onload = function(e) {
             const wrap = document.createElement('div');
             wrap.className = 'preview-img-wrap';
             wrap.innerHTML = `<img src="${e.target.result}" class="preview-img"><button class="remove-img" onclick="this.parentNode.remove()">✕</button>`;
@@ -1061,18 +1034,22 @@ function previewFotos(input) {
     });
 }
 
-// ── Filters ──
+/* ════════════════════════════════════
+   FILTER TABS
+════════════════════════════════════ */
 $('.filter-tab').on('click', function() {
     $('.filter-tab').removeClass('active');
     $(this).addClass('active');
     currentFilter = $(this).data('filter');
-    renderList();
+    fetchData(currentFilter);
 });
 
-// ── Dropdown ──
+/* ════════════════════════════════════
+   DROPDOWN DESKTOP
+════════════════════════════════════ */
 function toggleDropdown(id) {
-    var el = document.getElementById(id);
-    var isOpen = el.classList.contains('open');
+    const el     = document.getElementById(id);
+    const isOpen = el.classList.contains('open');
     document.querySelectorAll('.nd-dropdown').forEach(d => d.classList.remove('open'));
     if (!isOpen) el.classList.add('open');
 }
@@ -1082,9 +1059,21 @@ document.addEventListener('click', function(e) {
     }
 });
 
-// ── Init ──
+/* ════════════════════════════════════
+   HELPERS
+════════════════════════════════════ */
+function formatDate(ts) {
+    if (!ts) return '-';
+    const d = new Date(ts.replace(' ', 'T'));
+    const p = n => String(n).padStart(2, '0');
+    return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* ════════════════════════════════════
+   INIT
+════════════════════════════════════ */
 $(document).ready(function() {
-    renderList();
+    fetchData('semua');
 });
 </script>
 </body>

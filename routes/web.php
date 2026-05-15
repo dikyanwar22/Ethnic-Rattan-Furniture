@@ -117,8 +117,15 @@ Route::prefix('endpoint')->group(function () {
   Route::post('logout',   [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
 });
 
+Route::get('return', [App\Http\Controllers\Buyer\ReturnController::class, 'index']);
+Route::get ('return/list',  [App\Http\Controllers\Buyer\ReturnController::class, 'list'])->name('buyer.return.list');
+Route::post('return/store', [App\Http\Controllers\Buyer\ReturnController::class, 'store'])->name('buyer.return.store');
+Route::post('return/cancel',[App\Http\Controllers\Buyer\ReturnController::class, 'cancel'])->name('buyer.return.cancel');
+Route::post('return/resi',  [App\Http\Controllers\Buyer\ReturnController::class, 'simpanResi'])->name('buyer.return.resi');
+
+
+
 Route::get('about_us', [App\Http\Controllers\Buyer\AuthController::class, 'about_us']);
-Route::get('refund', [App\Http\Controllers\Buyer\AuthController::class, 'refund']);
 Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\AuthController::class, 'syarat_ketentuan']);
 Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\AuthController::class, 'kebijakan_privasi']);
 

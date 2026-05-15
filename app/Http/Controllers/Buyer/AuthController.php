@@ -337,10 +337,6 @@ public function updateAccount(Request $request)
          return view('marketplace.buyer.about_us');
      }
  
-     public function refund() {
-         return view('marketplace.buyer.refund');
-     }
- 
      public function syarat_ketentuan() {
          return view('marketplace.buyer.syarat_ketentuan');
      }
