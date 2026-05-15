@@ -94,7 +94,7 @@ class ReturnController extends Controller
             'user_id'      => $userId,
             'product_name' => $request->product_name,
             'qty'          => $request->qty,
-            'price'        => 0,   // bisa diambil dari tabel orders jika tersedia
+            'price'        => $request->price_item,
             'jenis_kembali'=> $request->jenis_kembali,
             'alasan'       => $request->alasan,
             'keterangan'   => $request->keterangan,
@@ -103,18 +103,26 @@ class ReturnController extends Controller
             'updated_at'   => now(),
         ]);
 
-        // Simpan foto bukti ke public/uploads/return/{return_id}/
+        // (tanpa membuat subfolder berdasarkan return_id)
         if ($request->hasFile('foto')) {
-            $uploadDir = public_path("uploads/return/{$returnId}");
-            if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+            $uploadDir = public_path('uploads/return');
+
+            // Pastikan folder uploads/return ada
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
 
             foreach ($request->file('foto') as $file) {
-                $filename  = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                // Nama file dibuat unik dan ditambahkan return code agar mudah dilacak
+                $filename = $code . '_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+
+                // Simpan langsung ke folder uploads/return
                 $file->move($uploadDir, $filename);
 
+                // Simpan path ke database
                 DB::table('return_images')->insert([
                     'return_id'  => $returnId,
-                    'file_path'  => "uploads/return/{$returnId}/{$filename}",
+                    'file_path'  => 'uploads/return/' . $filename,
                     'created_at' => now(),
                 ]);
             }

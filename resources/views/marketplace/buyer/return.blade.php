@@ -734,7 +734,16 @@ function renderList() {
                 ${r.status !== 'ditolak' ? stepHtml : ''}
 
                 <div class="return-product">
-                    <div class="product-thumb"><i class="fas fa-box"></i></div>
+                    <div class="product-thumb">
+                        ${
+                            r.images && r.images.length > 0
+                                ? `<img src="/${r.images[0]}"
+                                        alt="${r.product_name}"
+                                        style="width:100%;height:100%;object-fit:cover;border-radius:8px;"
+                                        onerror="this.parentElement.innerHTML='<i class=\'fas fa-box\'></i>'">`
+                                : `<i class="fas fa-box"></i>`
+                        }
+                    </div>
                     <div class="product-info">
                         <p class="product-name">${r.product_name}</p>
                         <p class="product-qty">Qty: ${r.qty} &bull; ${jenisMap[r.jenis_kembali] || '-'}</p>
@@ -906,19 +915,62 @@ function openAjukanForm(event, prefillId) {
                     <label><i class="fas fa-box" style="color:#007bff;"></i> Nama Produk <span style="color:#dc3545;">*</span></label>
                     <input id="f-product" type="text" placeholder="Nama produk yang ingin dikembalikan" value="${prefill ? prefill.product_name : ''}">
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                    <div class="modal-form-group">
-                        <label><i class="fas fa-sort-numeric-up" style="color:#007bff;"></i> Jumlah</label>
-                        <input id="f-qty" type="number" min="1" placeholder="1" value="${prefill ? prefill.qty : '1'}">
+                
+                <div class="row">
+    
+                <div class="col-md-2 mb-3">
+                        <div class="modal-form-group">
+                            <label>
+                                <i class="fas fa-sort-numeric-up" style="color:#007bff;"></i>
+                                QTY Barang
+                            </label>
+                            <input
+                                id="f-qty"
+                                type="number"
+                                min="1"
+                                placeholder="1"
+                                value="${prefill ? prefill.qty : '1'}"
+                            >
+                        </div>
                     </div>
-                    <div class="modal-form-group">
-                        <label><i class="fas fa-exchange-alt" style="color:#007bff;"></i> Jenis Kembali <span style="color:#dc3545;">*</span></label>
-                        <select id="f-jenis">
-                            <option value="refund"       ${prefill && prefill.jenis_kembali === 'refund'       ? 'selected' : ''}>Pengembalian Dana</option>
-                            <option value="tukar_barang" ${prefill && prefill.jenis_kembali === 'tukar_barang' ? 'selected' : ''}>Tukar Barang</option>
-                        </select>
+
+                    <div class="col-md-5 mb-3">
+                        <div class="modal-form-group">
+                            <label>
+                                <i class="fas fa-money-bill-wave" style="color:#007bff;"></i>
+                                Harga
+                            </label>
+                            <input
+                                id="f_price_item"
+                                name="f_price_item"
+                                type="number"
+                                placeholder="Ex: 30000"
+                                value="${prefill ? prefill.price : '0'}"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 mb-3">
+                        <div class="modal-form-group">
+                            <label>
+                                <i class="fas fa-exchange-alt" style="color:#007bff;"></i>
+                                Jenis Kembali
+                                <span style="color:#dc3545;">*</span>
+                            </label>
+                            <select id="f-jenis">
+                                <option value="refund"
+                                    ${prefill && prefill.jenis_kembali === 'refund' ? 'selected' : ''}>
+                                    Pengembalian Dana
+                                </option>
+                                <option value="tukar_barang"
+                                    ${prefill && prefill.jenis_kembali === 'tukar_barang' ? 'selected' : ''}>
+                                    Tukar Barang
+                                </option>
+                            </select>
+                        </div>
                     </div>
                 </div>
+
                 <div class="modal-form-group">
                     <label><i class="fas fa-list" style="color:#007bff;"></i> Alasan Pengembalian <span style="color:#dc3545;">*</span></label>
                     <select id="f-alasan">
@@ -976,6 +1028,7 @@ function openAjukanForm(event, prefillId) {
         formData.append('order_id',     $('#f-order').val().trim());
         formData.append('product_name', $('#f-product').val().trim());
         formData.append('qty',          $('#f-qty').val() || 1);
+        formData.append('price_item', $('#f_price_item').val() || 1);
         formData.append('jenis_kembali', $('#f-jenis').val());
         formData.append('alasan',       $('#f-alasan').val());
         formData.append('keterangan',   $('#f-keterangan').val().trim());

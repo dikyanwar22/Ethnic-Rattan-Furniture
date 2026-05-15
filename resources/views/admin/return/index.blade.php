@@ -301,18 +301,37 @@ $(document).ready(function () {
                     
                     // Images
                     var imagesHtml = '';
-                    if (data.images && data.images.length > 0) {
-                        imagesHtml = '<div class="row">';
-                        data.images.forEach(function(img) {
-                            imagesHtml += '<div class="col-md-4 mb-2">';
-                            imagesHtml += '<a href="{{ url("/") }}/' + img + '" target="_blank">';
-                            imagesHtml += '<img src="{{ url("/") }}/' + img + '" class="img-fluid img-thumbnail">';
-                            imagesHtml += '</a>';
-                            imagesHtml += '</div>';
-                        });
-                        imagesHtml += '</div>';
+
+                    if (data.images && Array.isArray(data.images) && data.images.length > 0) {
+                        const baseUrl = '{{ url("/") }}';
+
+                        imagesHtml = `
+                            <div class="row">
+                                ${data.images.map(function (img) {
+                                    const imageUrl = `${baseUrl}/${img}`;
+
+                                    return `
+                                        <div class="col-md-4 col-sm-6 mb-3">
+                                            <a href="${imageUrl}" target="_blank" class="d-block">
+                                                <img 
+                                                    src="${imageUrl}" 
+                                                    alt="Bukti Return"
+                                                    class="img-fluid img-thumbnail w-100"
+                                                    style="height: 220px; object-fit: cover;"
+                                                >
+                                            </a>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `;
                     } else {
-                        imagesHtml = '<p class="text-muted">Tidak ada gambar</p>';
+                        imagesHtml = `
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-image fa-2x mb-2"></i>
+                                <p class="mb-0">Tidak ada gambar</p>
+                            </div>
+                        `;
                     }
                     
                     var html = `
