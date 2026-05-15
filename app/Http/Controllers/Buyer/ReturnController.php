@@ -14,7 +14,7 @@ class ReturnController extends Controller
     /* ── Halaman utama ── */
     public function index()
     {
-        return view('marketplace.buyer.refund');
+        return view('marketplace.buyer.return');
     }
 
     /* ── AJAX: ambil daftar return milik user ── */
