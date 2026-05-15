@@ -5,391 +5,384 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Resi {{ $order->order_code }}</title>
     <style>
-        * {
+        /*
+         * ── DomPDF page setup ──
+         * Ukuran kertas disesuaikan dengan lebar struk (80mm ≈ 226px).
+         * Tinggi 'auto' tidak didukung DomPDF; gunakan ukuran besar lalu
+         * konten akan berhenti sendiri. Margin 0 agar tidak ada whitespace.
+         * Untuk center: wrapper pakai margin: auto dengan lebar tetap.
+         */
+        @page {
+            /* 80mm x 200mm — cukup untuk 1 struk, tidak meluber ke hal.2 */
+            size: 80mm 200mm;
             margin: 0;
-            padding: 0;
-            box-sizing: border-box;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: Arial, sans-serif;
             font-size: 10px;
             color: #000;
             background: #fff;
-            width: 226px;
+            width: 80mm;          /* sama dengan @page size width */
         }
 
-        /* ── Header ── */
+        /* Wrapper utama di-center dalam page */
+        .page-center {
+            width: 72mm;          /* 80mm dikurangi margin kiri-kanan 4mm */
+            margin: 0 auto;
+        }
+
+        /* ══ HEADER ══ */
         .header {
             background: #e8360a;
             color: #fff;
             text-align: center;
-            padding: 6px 0;
+            padding: 7px 0;
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 1px;
         }
 
-        .sub-header {
+        /* ══ WRAPPER UTAMA ══ */
+        .body-wrap {
             border: 1px solid #ccc;
-            margin: 4px;
-            border-radius: 4px;
+            border-radius: 3px;
             overflow: hidden;
         }
 
+        /* ══ ROW TOKO ══ */
         .shop-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px 6px;
+            padding: 5px 7px;
             border-bottom: 1px dashed #ccc;
+            overflow: hidden;
         }
-
+        .shop-label {
+            float: left;
+            background: #e8360a;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: bold;
+        }
         .shop-name {
+            float: left;
+            margin-left: 5px;
             font-size: 12px;
             font-weight: bold;
             color: #e8360a;
+            line-height: 18px;
+        }
+        .shop-sub {
+            float: right;
+            font-size: 8px;
+            color: #888;
+            line-height: 18px;
         }
 
-        /* ── Order Code ── */
+        /* ══ KODE PESANAN ══ */
         .order-code-box {
             text-align: center;
-            padding: 4px;
+            padding: 5px 4px;
             border-bottom: 1px dashed #ccc;
             font-weight: bold;
             font-size: 11px;
         }
 
-        /* ── Barcode simulasi ── */
+        /* ══ BARCODE ══ */
         .barcode-wrap {
             text-align: center;
-            padding: 6px 4px 2px;
+            padding: 7px 6px 4px;
             border-bottom: 1px dashed #ccc;
+            background: #fff;
         }
-
-        .barcode {
-            font-family: 'Libre Barcode 128', monospace;
-            font-size: 36px;
-            letter-spacing: 0;
-            line-height: 1;
+        .bar-container {
             display: block;
+            text-align: center;
+            height: 44px;
+            overflow: hidden;
+            margin-bottom: 3px;
         }
-
+        .bar {
+            display: inline-block;
+            background: #000;
+            vertical-align: bottom;
+            margin-right: 1px;
+        }
         .barcode-text {
             font-size: 8px;
-            color: #555;
-            margin-top: 1px;
+            color: #444;
+            letter-spacing: 1px;
         }
 
-        /* ── Info Pengirim & Penerima ── */
+        /* ══ INFO PENERIMA / PENGIRIM ══
+           Pakai width% + float agar DomPDF tidak overlap
+        ══ */
         .info-section {
-            padding: 5px 6px;
+            padding: 6px 7px;
             border-bottom: 1px dashed #ccc;
+            overflow: hidden;
         }
-
-        .info-row {
-            display: table;
-            width: 100%;
-            margin-bottom: 4px;
-        }
-
-        .info-col {
-            display: table-cell;
+        .info-col-left {
+            float: left;
             width: 50%;
-            vertical-align: top;
-            padding-right: 4px;
+            padding-right: 5px;
         }
-
-        .info-col:last-child {
-            padding-right: 0;
-            padding-left: 4px;
-            border-left: 1px solid #eee;
+        .info-col-right {
+            float: left;
+            width: 50%;
+            padding-left: 5px;
+            border-left: 1px solid #ddd;
         }
-
         .info-label {
-            font-size: 8px;
-            color: #666;
-            margin-bottom: 1px;
+            font-size: 7px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
         }
-
-        .info-value {
-            font-size: 9px;
+        .info-name {
+            font-size: 10px;
             font-weight: bold;
             word-break: break-word;
         }
-
         .info-sub {
             font-size: 8px;
             color: #444;
-            margin-top: 1px;
+            margin-top: 2px;
+            word-break: break-word;
         }
+        .clearfix { clear: both; }
 
-        /* ── Kota ── */
-        .city-row {
-            display: table;
-            width: 100%;
+        /* ══ KOTA ══ */
+        .city-wrap {
+            margin: 5px 6px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            overflow: hidden;
         }
-
-        .city-cell {
-            display: table-cell;
+        .city-left {
+            float: left;
             width: 50%;
             text-align: center;
-            padding: 4px;
+            padding: 5px 3px;
             font-size: 9px;
             font-weight: bold;
-            border: 1px solid #ccc;
+            border-right: 1px solid #ccc;
+        }
+        .city-right {
+            float: left;
+            width: 50%;
+            text-align: center;
+            padding: 5px 3px;
+            font-size: 9px;
+            font-weight: bold;
         }
 
-        .city-cell:first-child {
-            border-right: none;
-        }
-
-        .city-wrapper {
-            margin: 4px;
-        }
-
-        /* ── Detail paket ── */
+        /* ══ DETAIL SECTION ══ */
         .detail-section {
-            padding: 5px 6px;
+            padding: 6px 7px;
             border-top: 1px dashed #ccc;
         }
-
         .detail-row {
             margin-bottom: 3px;
             font-size: 9px;
+            overflow: hidden;
+        }
+        .detail-row .dlabel {
+            float: left;
+            width: 38%;
+            font-weight: bold;
+            color: #333;
+        }
+        .detail-row .dvalue {
+            float: left;
+            width: 62%;
+            word-break: break-word;
         }
 
-        .detail-row b {
-            display: inline-block;
-            width: 70px;
-        }
-
-        /* ── Barcode bawah ── */
-        .barcode-bottom {
-            display: table;
-            width: 100%;
-            padding: 4px 6px;
-            border-top: 1px dashed #ccc;
-        }
-
-        .barcode-bottom-left {
-            display: table-cell;
-            vertical-align: middle;
-            width: 60%;
-        }
-
-        .barcode-bottom-right {
-            display: table-cell;
-            vertical-align: middle;
-            text-align: right;
-            width: 40%;
-        }
-
-        .barcode-sm {
-            font-size: 9px;
-            color: #555;
-        }
-
-        /* ── Produk ── */
+        /* ══ TABEL PRODUK ══ */
         .products-section {
-            margin: 4px;
+            margin: 4px 4px 0;
             border: 1px solid #ccc;
             border-radius: 2px;
         }
-
         .products-section table {
             width: 100%;
             border-collapse: collapse;
             font-size: 8px;
         }
-
         .products-section thead tr {
-            background: #f0f0f0;
+            background: #f2f2f2;
             border-bottom: 1px solid #ccc;
         }
-
         .products-section thead th {
             padding: 3px 4px;
             text-align: left;
         }
-
         .products-section tbody td {
-            padding: 2px 4px;
+            padding: 3px 4px;
             border-bottom: 1px solid #eee;
             vertical-align: top;
         }
-
         .products-section tbody tr:last-child td {
             border-bottom: none;
         }
 
-        /* ── Footer ── */
-        .footer-note {
-            padding: 3px 6px;
-            font-size: 8px;
-            color: #555;
-            border-top: 1px dashed #ccc;
-        }
-
-        /* ── Total ── */
+        /* ══ TOTAL ══ */
         .total-box {
-            margin: 0 4px 4px;
-            background: #f9f9f9;
+            margin: 4px 4px;
+            background: #fafafa;
             border: 1px solid #ddd;
             border-radius: 2px;
-            padding: 4px 6px;
+            padding: 5px 6px;
         }
-
-        .total-row-item {
-            display: table;
-            width: 100%;
+        .total-row {
+            overflow: hidden;
+            margin-bottom: 2px;
             font-size: 9px;
-            margin-bottom: 1px;
         }
-
-        .total-row-item .tlabel {
-            display: table-cell;
-            width: 60%;
-            color: #555;
-        }
-
-        .total-row-item .tvalue {
-            display: table-cell;
-            text-align: right;
-            font-weight: bold;
-        }
-
-        .total-row-item.grand {
+        .total-row .tl { float: left;  color: #555; }
+        .total-row .tv { float: right; font-weight: bold; }
+        .total-row.grand {
             border-top: 1px solid #ccc;
             padding-top: 3px;
             margin-top: 3px;
-            font-weight: bold;
-            color: #000;
         }
+        .total-row.grand .tl { font-weight: bold; color: #000; }
+        .total-row.grand .tv { color: #e8360a; }
 
-        /* ── Divider ── */
-        .divider {
-            border: none;
+        /* ══ BARCODE BAWAH ══ */
+        .barcode-bottom-wrap {
             border-top: 1px dashed #ccc;
-            margin: 0 4px;
+            padding: 4px 6px;
+            overflow: hidden;
         }
-
-        /* ── Simulasi barcode dengan CSS ── */
-        .bar-container {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            height: 40px;
-            gap: 1px;
-            padding: 0 6px;
+        .barcode-bottom-left {
+            float: left;
+            width: 55%;
         }
-
-        .bar {
-            background: #000;
+        .barcode-bottom-right {
+            float: right;
+            width: 42%;
+            text-align: right;
+            padding-top: 3px;
+        }
+        .bar-sm {
             display: inline-block;
+            background: #000;
+            vertical-align: bottom;
+            margin-right: 1px;
+        }
+
+        /* ══ FOOTER ══ */
+        .footer-note {
+            padding: 4px 7px;
+            font-size: 7.5px;
+            color: #777;
+            border-top: 1px dashed #ccc;
         }
     </style>
 </head>
 <body>
 
-    {{-- ── Header ── --}}
-    <div class="header">RESI PENGIRIMAN</div>
+{{-- ── Wrapper Center ── --}}
+<div class="page-center">
 
-    {{-- ── Sub Header ── --}}
-    <div class="sub-header">
+{{-- ── Header ── --}}
+<div class="header">RESI PENGIRIMAN</div>
 
-        {{-- Logo & Nama Toko --}}
-        <div class="shop-row">
-            <div>
-                <span style="background:#e8360a; color:#fff; padding:2px 6px; border-radius:3px; font-size:10px; font-weight:bold;">
-                    🛍 Toko
-                </span>
-                <span class="shop-name" style="margin-left:4px;">Online Shop</span>
-            </div>
-            <div style="font-size:8px; color:#888;">Marketplace</div>
-        </div>
+<div class="body-wrap">
 
-        {{-- Kode Pesanan ── --}}
-        <div class="order-code-box">
-            No. Pesanan: {{ $order->order_code }}
-        </div>
-
-        {{-- Simulasi Barcode CSS ── --}}
-        <div class="barcode-wrap">
-            @php
-                // Generate pola bar acak tapi konsisten dari order_code
-                $bars = [];
-                $seed = crc32($order->order_code);
-                srand($seed);
-                for ($i = 0; $i < 60; $i++) {
-                    $width = rand(1, 3);
-                    $height = rand(25, 40);
-                    $gap = rand(0, 1);
-                    $bars[] = ['w' => $width, 'h' => $height, 'g' => $gap];
-                }
-            @endphp
-            <div class="bar-container">
-                @foreach($bars as $bar)
-                    <span class="bar" style="width:{{ $bar['w'] }}px; height:{{ $bar['h'] }}px; margin-right:{{ $bar['g'] }}px;"></span>
-                @endforeach
-            </div>
-            <div class="barcode-text">{{ $order->order_code }}</div>
-        </div>
-
-        {{-- Info Penerima & Pengirim ── --}}
-        <div class="info-section">
-            <div class="info-row">
-                <div class="info-col">
-                    <div class="info-label">Penerima:</div>
-                    <div class="info-value">{{ $order->customer_name }}</div>
-                    <div class="info-sub">{{ $order->customer_phone }}</div>
-                    <div class="info-sub" style="margin-top:3px;">{{ $order->customer_address }}</div>
-                </div>
-                <div class="info-col">
-                    <div class="info-label">Pengirim:</div>
-                    <div class="info-value">Online Shop</div>
-                    <div class="info-sub">Marketplace</div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Kota ── --}}
-        <div class="city-wrapper">
-            <div class="city-row">
-                <div class="city-cell">TUJUAN</div>
-                <div class="city-cell">PENGIRIM</div>
-            </div>
-        </div>
-
+    {{-- ── Nama Toko ── --}}
+    <div class="shop-row">
+        <span class="shop-label">&#128717; Toko</span>
+        <span class="shop-name">Online Shop</span>
+        <span class="shop-sub">Marketplace</span>
+        <div class="clearfix"></div>
     </div>
 
-    {{-- Detail Paket ── --}}
+    {{-- ── Kode Pesanan ── --}}
+    <div class="order-code-box">
+        No. Pesanan: {{ $order->order_code }}
+    </div>
+
+    {{-- ── Barcode ── --}}
+    <div class="barcode-wrap">
+        @php
+            $bars = [];
+            $seed = crc32($order->order_code);
+            srand($seed);
+            for ($i = 0; $i < 55; $i++) {
+                $bars[] = [
+                    'w' => rand(1, 3),
+                    'h' => rand(24, 42),
+                ];
+            }
+        @endphp
+        <div class="bar-container">
+            @foreach($bars as $bar)
+                <span class="bar" style="width:{{ $bar['w'] }}px; height:{{ $bar['h'] }}px;"></span>
+            @endforeach
+        </div>
+        <div class="barcode-text">{{ $order->order_code }}</div>
+    </div>
+
+    {{-- ── Info Penerima & Pengirim ── --}}
+    <div class="info-section">
+        <div class="info-col-left">
+            <div class="info-label">&#128205; Penerima</div>
+            <div class="info-name">{{ $order->customer_name }}</div>
+            <div class="info-sub">{{ $order->customer_phone }}</div>
+            <div class="info-sub">{{ $order->customer_address }}</div>
+        </div>
+        <div class="info-col-right">
+            <div class="info-label">&#128230; Pengirim</div>
+            <div class="info-name">Online Shop</div>
+            <div class="info-sub">Marketplace</div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+    {{-- ── Kota ── --}}
+    <div class="city-wrap">
+        <div class="city-left">TUJUAN</div>
+        <div class="city-right">PENGIRIM</div>
+        <div class="clearfix"></div>
+    </div>
+
+    {{-- ── Detail Paket ── --}}
     <div class="detail-section">
         <div class="detail-row">
-            <b>Tgl. Order :</b>
-            {{ date('d-m-Y', strtotime($order->created_at)) }}
+            <span class="dlabel">Tgl. Order :</span>
+            <span class="dvalue">{{ date('d-m-Y', strtotime($order->created_at)) }}</span>
+            <div class="clearfix"></div>
         </div>
         <div class="detail-row">
-            <b>Status :</b>
-            {{ ucfirst($order->status) }}
+            <span class="dlabel">Status :</span>
+            <span class="dvalue">{{ ucfirst($order->status) }}</span>
+            <div class="clearfix"></div>
         </div>
         @if($order->notes)
         <div class="detail-row">
-            <b>Catatan :</b>
-            {{ $order->notes }}
+            <span class="dlabel">Catatan :</span>
+            <span class="dvalue">{{ $order->notes }}</span>
+            <div class="clearfix"></div>
         </div>
         @endif
     </div>
 
-    {{-- Produk ── --}}
+    {{-- ── Produk ── --}}
     <div class="products-section">
         <table>
             <thead>
                 <tr>
-                    <th width="6%">#</th>
+                    <th width="7%">#</th>
                     <th>Nama Produk</th>
-                    <th width="18%" style="text-align:center;">Qty</th>
-                    <th width="28%" style="text-align:right;">Harga</th>
+                    <th width="16%" style="text-align:center;">Qty</th>
+                    <th width="30%" style="text-align:right;">Harga</th>
                 </tr>
             </thead>
             <tbody>
@@ -407,49 +400,54 @@
         </table>
     </div>
 
-    {{-- Total ── --}}
+    {{-- ── Total ── --}}
+    @php
+        $subtotal = $items->sum(fn($i) => $i->price * $i->quantity);
+        $ongkir   = $order->shipping_cost ?? 0;
+        $total    = $order->total_price;
+    @endphp
     <div class="total-box">
-        @php
-            $subtotal = $items->sum(fn($i) => $i->price * $i->quantity);
-            $ongkir   = $order->shipping_cost ?? 0;
-            $total    = $order->total_price;
-        @endphp
-        <div class="total-row-item">
-            <span class="tlabel">Subtotal Produk</span>
-            <span class="tvalue">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+        <div class="total-row">
+            <span class="tl">Subtotal Produk</span>
+            <span class="tv">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+            <div class="clearfix"></div>
         </div>
-        <div class="total-row-item">
-            <span class="tlabel">Ongkos Kirim</span>
-            <span class="tvalue">Rp {{ number_format($ongkir, 0, ',', '.') }}</span>
+        <div class="total-row">
+            <span class="tl">Ongkos Kirim</span>
+            <span class="tv">Rp {{ number_format($ongkir, 0, ',', '.') }}</span>
+            <div class="clearfix"></div>
         </div>
-        <div class="total-row-item grand">
-            <span class="tlabel">Total Bayar</span>
-            <span class="tvalue" style="color:#e8360a;">
-                Rp {{ number_format($total, 0, ',', '.') }}
-            </span>
+        <div class="total-row grand">
+            <span class="tl">Total Bayar</span>
+            <span class="tv">Rp {{ number_format($total, 0, ',', '.') }}</span>
+            <div class="clearfix"></div>
         </div>
     </div>
 
-    {{-- Barcode bawah ── --}}
-    <div class="barcode-bottom">
+    {{-- ── Barcode Bawah ── --}}
+    <div class="barcode-bottom-wrap">
         <div class="barcode-bottom-left">
-            <div class="bar-container" style="height:25px; justify-content:flex-start; padding:0;">
+            <div style="height:22px; overflow:hidden;">
                 @foreach(array_slice($bars, 0, 30) as $bar)
-                    <span class="bar" style="width:{{ $bar['w'] }}px; height:{{ $bar['h'] * 0.6 }}px;"></span>
+                    <span class="bar-sm" style="width:{{ $bar['w'] }}px; height:{{ round($bar['h'] * 0.5) }}px;"></span>
                 @endforeach
             </div>
         </div>
         <div class="barcode-bottom-right">
-            <div class="barcode-sm">No. Pesanan:</div>
+            <div style="font-size:7px; color:#777;">No. Pesanan:</div>
             <div style="font-size:7px; font-weight:bold;">{{ $order->order_code }}</div>
         </div>
+        <div class="clearfix"></div>
     </div>
 
-    {{-- Footer ── --}}
+    {{-- ── Footer ── --}}
     <div class="footer-note">
-        Pesan: ({{ $order->order_code }}) &mdash;
-        Dicetak: {{ date('d/m/Y H:i') }}
+        ID: {{ $order->order_code }} &nbsp;&mdash;&nbsp; Dicetak: {{ date('d/m/Y H:i') }}
     </div>
+
+</div>{{-- end body-wrap --}}
+
+</div>{{-- end page-center --}}
 
 </body>
 </html>
