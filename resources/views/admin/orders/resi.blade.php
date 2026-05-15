@@ -312,7 +312,7 @@
 
     {{-- ── Nama Toko ── --}}
     <div class="shop-row">
-        <span class="shop-label">&#128717; Toko</span>
+        <span class="shop-label">Toko</span>
         <span class="shop-name">Online Shop</span>
         <span class="shop-sub">Marketplace</span>
         <div class="clearfix"></div>
