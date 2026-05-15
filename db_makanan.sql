@@ -55,6 +55,60 @@ CREATE TABLE IF NOT EXISTS `api_list` (
 
 -- Dumping data for table makanan.api_list: ~0 rows (approximately)
 
+-- Dumping structure for table makanan.buyer_returns
+CREATE TABLE IF NOT EXISTS `buyer_returns` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `return_no` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `order_no` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `product_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `qty` int NOT NULL DEFAULT '1',
+  `price` decimal(15,2) NOT NULL DEFAULT '0.00',
+  `return_type` enum('refund','tukar_barang') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'refund',
+  `reason` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` enum('pending','diproses','disetujui','ditolak','selesai','dibatalkan') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `admin_notes` text COLLATE utf8mb4_unicode_ci,
+  `reject_reason` text COLLATE utf8mb4_unicode_ci,
+  `tracking_no` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `refund_amount` decimal(15,2) DEFAULT NULL,
+  `user_id` bigint unsigned NOT NULL,
+  `submitted_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `approved_at` datetime DEFAULT NULL,
+  `rejected_at` datetime DEFAULT NULL,
+  `completed_at` datetime DEFAULT NULL,
+  `cancelled_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_return_no` (`return_no`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_order_no` (`order_no`),
+  KEY `idx_status` (`status`),
+  KEY `idx_submitted_at` (`submitted_at`),
+  CONSTRAINT `fk_buyer_returns_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Dumping data for table makanan.buyer_returns: ~0 rows (approximately)
+
+-- Dumping structure for table makanan.buyer_return_photos
+CREATE TABLE IF NOT EXISTS `buyer_return_photos` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `return_id` bigint unsigned NOT NULL,
+  `file_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `original_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `file_path` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `file_size` bigint unsigned DEFAULT NULL,
+  `mime_type` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `sort_order` int NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_return_id` (`return_id`),
+  CONSTRAINT `fk_buyer_return_photos_return` FOREIGN KEY (`return_id`) REFERENCES `buyer_returns` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Dumping data for table makanan.buyer_return_photos: ~0 rows (approximately)
+
 -- Dumping structure for table makanan.carousel
 CREATE TABLE IF NOT EXISTS `carousel` (
   `id` bigint NOT NULL AUTO_INCREMENT,
@@ -75,6 +129,7 @@ INSERT INTO `carousel` (`id`, `image`, `created_by`, `created_at`, `updated_at`,
 -- Dumping structure for table makanan.carts
 CREATE TABLE IF NOT EXISTS `carts` (
   `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
   `guest_token` varchar(100) NOT NULL,
   `product_id` bigint NOT NULL,
   `quantity` int DEFAULT '1',
@@ -82,9 +137,9 @@ CREATE TABLE IF NOT EXISTS `carts` (
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_guest_token` (`guest_token`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dumping data for table makanan.carts: ~0 rows (approximately)
+-- Dumping data for table makanan.carts: ~3 rows (approximately)
 
 -- Dumping structure for table makanan.categories
 CREATE TABLE IF NOT EXISTS `categories` (
@@ -106,6 +161,79 @@ INSERT INTO `categories` (`id`, `name`, `icon`, `slug`, `created_at`) VALUES
 	(8, 'Makanan', 'fa fa-globe', 'makanan', '2026-04-30 04:13:35'),
 	(9, 'Celana', 'fa fa-envelope', 'celana', '2026-04-30 04:15:03'),
 	(10, 'Mainan', 'fa fa-envelope', 'mainan', '2026-04-30 04:16:34');
+
+-- Dumping structure for table makanan.couriers
+CREATE TABLE IF NOT EXISTS `couriers` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `code` varchar(50) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `is_active` tinyint(1) DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `code` (`code`),
+  KEY `idx_is_active` (`is_active`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table makanan.couriers: ~3 rows (approximately)
+INSERT INTO `couriers` (`id`, `code`, `name`, `is_active`, `created_at`, `updated_at`) VALUES
+	(1, 'jne', 'JNE', 1, '2026-05-06 07:43:23', '2026-05-06 07:43:23'),
+	(2, 'jnt', 'J&T', 1, '2026-05-06 07:43:23', '2026-05-06 07:43:23'),
+	(3, 'sicepat', 'SiCepat', 1, '2026-05-06 07:43:23', '2026-05-06 01:19:24');
+
+-- Dumping structure for table makanan.courier_services
+CREATE TABLE IF NOT EXISTS `courier_services` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `courier_id` bigint unsigned NOT NULL,
+  `service` varchar(50) NOT NULL,
+  `price_per_kg` int NOT NULL,
+  `min_price` int DEFAULT '8000',
+  `estimated_days` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_courier_id` (`courier_id`),
+  CONSTRAINT `fk_courier` FOREIGN KEY (`courier_id`) REFERENCES `couriers` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table makanan.courier_services: ~36 rows (approximately)
+INSERT INTO `courier_services` (`id`, `courier_id`, `service`, `price_per_kg`, `min_price`, `estimated_days`, `created_at`, `updated_at`) VALUES
+	(1, 1, 'REG', 10000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(2, 1, 'YES', 15000, 10000, '1 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(3, 1, 'OKE', 8000, 8000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(4, 2, 'REG', 9000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(5, 3, 'REG', 9500, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(6, 3, 'BEST', 12000, 9000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 01:18:22'),
+	(7, 1, 'REG', 10000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(8, 1, 'YES', 15000, 10000, '1 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(9, 1, 'OKE', 8000, 8000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(10, 2, 'REG', 9000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(11, 3, 'REG', 9500, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(12, 3, 'BEST', 12000, 9000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 01:18:32'),
+	(13, 1, 'REG', 10000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(14, 1, 'YES', 15000, 10000, '1 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(15, 1, 'OKE', 8000, 8000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(16, 2, 'REG', 9000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(17, 3, 'REG', 9500, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(18, 3, 'BEST', 12000, 9000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 01:18:39'),
+	(19, 1, 'REG', 10000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(20, 1, 'YES', 15000, 10000, '1 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(21, 1, 'OKE', 8000, 8000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(22, 2, 'REG', 9000, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(23, 3, 'REG', 9500, 8000, '2-3 hari', '2026-05-06 07:43:28', '2026-05-06 07:47:25'),
+	(24, 3, 'BEST', 12000, 9000, '3-5 hari', '2026-05-06 07:43:28', '2026-05-06 01:18:50'),
+	(25, 1, 'REG', 10000, 8000, '2-3 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(26, 1, 'YES', 15000, 10000, '1 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(27, 1, 'OKE', 8000, 8000, '3-5 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(28, 2, 'REG', 9000, 8000, '2-3 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(29, 3, 'REG', 9500, 8000, '2-3 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(30, 3, 'BEST', 12000, 9000, '3-5 hari', '2026-05-06 07:43:29', '2026-05-06 01:18:58'),
+	(31, 1, 'REG', 10000, 8000, '2-3 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(32, 1, 'YES', 15000, 10000, '1 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(33, 1, 'OKE', 8000, 8000, '3-5 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(34, 2, 'REG', 9000, 8000, '2-3 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(35, 3, 'REG', 9500, 8000, '2-3 hari', '2026-05-06 07:43:29', '2026-05-06 07:47:25'),
+	(36, 3, 'BEST', 12000, 9000, '3-5hari', '2026-05-06 07:43:29', '2026-05-06 01:19:12');
 
 -- Dumping structure for table makanan.failed_jobs
 CREATE TABLE IF NOT EXISTS `failed_jobs` (
@@ -157,14 +285,16 @@ CREATE TABLE IF NOT EXISTS `menu` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `menu_uri_unique` (`uri`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table makanan.menu: ~2 rows (approximately)
 INSERT INTO `menu` (`id`, `nama`, `icon`, `uri`, `tipe`, `level_id`, `deleted`, `created_by`, `created_username`, `updated_by`, `updated_username`, `created_at`, `updated_at`) VALUES
 	(1, 'Product', 'fa fa-box', 'product', 'dropdown', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-27 20:35:16', '2026-04-28 02:28:51'),
 	(2, 'Setting', 'fas fa-gears', 'setting', 'dropdown', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-28 02:28:34', '2026-04-29 21:24:25'),
 	(3, 'Dashboard', 'fa fa-dashboard', 'dashboard', 'menu', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-30 00:24:25', '2026-04-30 00:24:45'),
-	(4, 'Orders', 'fa fa-money', 'orders', 'menu', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-05-04 06:23:11', '2026-05-04 06:23:20');
+	(4, 'Orders', 'fa fa-dollar', 'orders', 'menu', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-05-04 06:23:11', '2026-05-06 09:07:11'),
+	(5, 'Users', 'fa fa-user', 'users', 'menu', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-05-06 08:57:34', '2026-05-06 08:57:42'),
+	(6, 'Return', 'fa fa-list', 'return_goods', 'menu', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-05-14 18:07:27', '2026-05-14 18:07:39');
 
 -- Dumping structure for table makanan.migrations
 CREATE TABLE IF NOT EXISTS `migrations` (
@@ -268,25 +398,37 @@ CREATE TABLE IF NOT EXISTS `oauth_refresh_tokens` (
 -- Dumping structure for table makanan.orders
 CREATE TABLE IF NOT EXISTS `orders` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `order_code` varchar(50) NOT NULL,
+  `user_id` int DEFAULT NULL,
+  `order_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `guest_token` varchar(100) DEFAULT NULL,
-  `customer_name` varchar(100) NOT NULL,
-  `customer_phone` varchar(20) NOT NULL,
-  `customer_address` text NOT NULL,
-  `notes` text,
-  `total_price` bigint NOT NULL,
+  `customer_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `customer_phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `notes` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  `total_price` bigint DEFAULT NULL,
+  `customer_address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  `province` varchar(100) DEFAULT NULL,
+  `city` varchar(100) DEFAULT NULL,
+  `district` varchar(100) DEFAULT NULL,
+  `village` varchar(100) DEFAULT NULL,
+  `postal_code` varchar(10) DEFAULT NULL,
+  `courier` varchar(50) DEFAULT NULL,
+  `courier_service` varchar(50) DEFAULT NULL,
+  `shipping_cost` bigint DEFAULT '0',
   `status` enum('pending','confirmed','shipping','delivered','cancelled') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'pending',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `order_code` (`order_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dumping data for table makanan.orders: ~2 rows (approximately)
-INSERT INTO `orders` (`id`, `order_code`, `guest_token`, `customer_name`, `customer_phone`, `customer_address`, `notes`, `total_price`, `status`, `created_at`, `updated_at`) VALUES
-	(1, 'ORD-20260504-013FE', 'guest_1777878255250_xztq2tijx', 'Diky Anwar', '0893023278', 'Ds Plumbon Kec Plumbon Kab Cirebon', 'Gapura BTN GKBI', 300000, 'delivered', '2026-05-04 00:17:51', '2026-05-04 07:01:49'),
-	(2, 'ORD-20260505-1A8BD', 'guest_1777878255250_xztq2tijx', 'Hadi Anwar', '089302327823', 'Plumbon Cirebon', 'GKBI Plumbon', 100000, 'delivered', '2026-05-04 19:29:41', '2026-05-04 19:59:58'),
-	(3, 'ORD-20260505-DEB77', 'guest_1777878255250_xztq2tijx', 'Epak', '0873523723823', 'Gempol Cirebon', 'warna merah uk L', 400000, 'delivered', '2026-05-04 20:01:48', '2026-05-04 20:02:37');
+-- Dumping data for table makanan.orders: ~6 rows (approximately)
+INSERT INTO `orders` (`id`, `user_id`, `order_code`, `guest_token`, `customer_name`, `customer_phone`, `notes`, `total_price`, `customer_address`, `province`, `city`, `district`, `village`, `postal_code`, `courier`, `courier_service`, `shipping_cost`, `status`, `created_at`, `updated_at`) VALUES
+	(1, NULL, 'ORD-20260504-013FE', 'guest_1777878255250_xztq2tijx', 'Diky Anwar', '0893023278', 'Gapura BTN GKBI', 300000, 'Ds Plumbon Kec Plumbon Kab Cirebon', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 'delivered', '2026-05-04 00:17:51', '2026-05-04 07:01:49'),
+	(2, NULL, 'ORD-20260505-1A8BD', 'guest_1777878255250_xztq2tijx', 'Hadi Anwar', '089302327823', 'GKBI Plumbon', 100000, 'Plumbon Cirebon', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 'delivered', '2026-05-04 19:29:41', '2026-05-04 19:59:58'),
+	(3, NULL, 'ORD-20260505-DEB77', 'guest_1777878255250_xztq2tijx', 'Epak', '0873523723823', 'warna merah uk L', 400000, 'Gempol Cirebon', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 'delivered', '2026-05-04 20:01:48', '2026-05-04 20:02:37'),
+	(4, NULL, 'ORD-20260506-08AAA', 'guest_1777878255250_xztq2tijx', 'Diky Anwar', '0893023278323', 'warna kuning', 100000, 'plumbon', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 'pending', '2026-05-05 18:13:17', '2026-05-06 01:13:17'),
+	(5, NULL, 'ORD-20260506-61EA8', 'guest_1777878255250_xztq2tijx', 'Arif Budiman', '0893023278434', NULL, 576000, 'ciwaru kuningan', '32', '3208', '3208060', '3208060014', '45155', 'sicepat', 'REG', 76000, 'pending', '2026-05-06 00:03:47', '2026-05-06 07:03:47'),
+	(6, 1, 'ORD-20260514-CA4CD', 'guest_1777878255250_xztq2tijx', 'hesda pranto', '08930233637989', 'ukuran L', 448000, 'kongsijaya Indramayu', '32', '3212', '3212070', '3212070012', '45155', 'jne', 'OKE', 48000, 'delivered', '2026-05-14 07:47:43', '2026-05-14 08:03:24');
 
 -- Dumping structure for table makanan.order_items
 CREATE TABLE IF NOT EXISTS `order_items` (
@@ -298,13 +440,17 @@ CREATE TABLE IF NOT EXISTS `order_items` (
   `price` bigint NOT NULL,
   `quantity` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dumping data for table makanan.order_items: ~0 rows (approximately)
+-- Dumping data for table makanan.order_items: ~5 rows (approximately)
 INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `product_cover`, `price`, `quantity`) VALUES
 	(1, 1, 6, 'Sepatu bagus', 'http://127.0.0.1:8000/uploads/product/1777364048_0.jpeg', 150000, 2),
 	(2, 2, 5, 'Baju Claudy black sweet', 'http://127.0.0.1:8000/uploads/product/1777359696_0.jpeg', 100000, 1),
-	(3, 3, 5, 'Baju Claudy black sweet', 'http://127.0.0.1:8000/uploads/product/1777359696_0.jpeg', 100000, 4);
+	(3, 3, 5, 'Baju Claudy black sweet', 'http://127.0.0.1:8000/uploads/product/1777359696_0.jpeg', 100000, 4),
+	(4, 4, 5, 'Baju Claudy black sweet', 'http://127.0.0.1:8000/uploads/product/1777359696_0.jpeg', 100000, 1),
+	(5, 5, 5, 'Baju Claudy black sweet', 'http://127.0.0.1:8000/uploads/product/1777359696_0.jpeg', 100000, 2),
+	(6, 5, 6, 'Sepatu bagus', 'http://127.0.0.1:8000/uploads/product/1777364048_0.jpeg', 150000, 2),
+	(7, 6, 5, 'Baju Claudy black sweet', 'http://127.0.0.1:8000/uploads/product/1777359696_0.jpeg', 100000, 4);
 
 -- Dumping structure for table makanan.order_trackings
 CREATE TABLE IF NOT EXISTS `order_trackings` (
@@ -317,9 +463,9 @@ CREATE TABLE IF NOT EXISTS `order_trackings` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table makanan.order_trackings: ~3 rows (approximately)
+-- Dumping data for table makanan.order_trackings: ~9 rows (approximately)
 INSERT INTO `order_trackings` (`id`, `order_id`, `status`, `title`, `description`, `actor`, `created_at`, `updated_at`) VALUES
 	(1, 1, 'confirmed', 'Pesanan Dikonfirmasi', 'Pesanan telah dikonfirmasi oleh admin dan sedang diproses.', 'Admin', '2026-05-04 06:57:08', '2026-05-04 06:57:08'),
 	(2, 1, 'shipping', 'Barang Dikirim', 'Barang telah dikemas dan sedang dalam perjalanan ke alamat pembeli.', 'Admin', '2026-05-04 07:00:57', '2026-05-04 07:00:57'),
@@ -330,7 +476,9 @@ INSERT INTO `order_trackings` (`id`, `order_id`, `status`, `title`, `description
 	(7, 2, 'delivered', 'Barang Diterima', 'Barang telah diterima oleh pembeli. Transaksi selesai.', 'Admin', '2026-05-04 19:59:58', '2026-05-04 19:59:58'),
 	(8, 3, 'confirmed', 'Pesanan Dikonfirmasi', 'barang dikirim dengan JNT', 'Admin', '2026-05-04 20:02:18', '2026-05-04 20:02:18'),
 	(9, 3, 'shipping', 'Barang Dikirim', 'Barang telah dikemas dan sedang dalam perjalanan ke alamat pembeli.', 'Admin', '2026-05-04 20:02:31', '2026-05-04 20:02:31'),
-	(10, 3, 'delivered', 'Barang Diterima', 'Barang telah diterima oleh pembeli. Transaksi selesai.', 'Admin', '2026-05-04 20:02:37', '2026-05-04 20:02:37');
+	(10, 3, 'delivered', 'Barang Diterima', 'Barang telah diterima oleh pembeli. Transaksi selesai.', 'Admin', '2026-05-04 20:02:37', '2026-05-04 20:02:37'),
+	(11, 6, 'confirmed', 'Pesanan Dikonfirmasi', 'JNE', 'Admin', '2026-05-14 07:56:46', '2026-05-14 07:56:46'),
+	(12, 6, 'shipping', 'Barang Dikirim', 'Barang telah dikemas dan sedang dalam perjalanan ke alamat pembeli.', 'Admin', '2026-05-14 07:58:08', '2026-05-14 07:58:08');
 
 -- Dumping structure for table makanan.password_resets
 CREATE TABLE IF NOT EXISTS `password_resets` (
@@ -372,6 +520,7 @@ CREATE TABLE IF NOT EXISTS `products` (
   `price_discount` decimal(12,2) DEFAULT NULL,
   `stock` int DEFAULT '0',
   `is_preorder` tinyint(1) DEFAULT '0',
+  `weight` int DEFAULT '0' COMMENT 'gram',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -381,9 +530,9 @@ CREATE TABLE IF NOT EXISTS `products` (
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Dumping data for table makanan.products: ~2 rows (approximately)
-INSERT INTO `products` (`id`, `category_id`, `name`, `slug`, `description`, `price`, `price_discount`, `stock`, `is_preorder`, `created_at`, `updated_at`) VALUES
-	(5, 2, 'Baju Claudy black sweet', 'baju-claudy-black-sweet', '<p>pre order</p>', 150000.00, 100000.00, 25, 0, '2026-04-28 00:01:36', '2026-04-29 20:36:43'),
-	(6, 2, 'Sepatu bagus', 'sepatu-bagus', '<p>sepatu ini bagus dan keren yo</p>', 200000.00, 150000.00, 28, 0, '2026-04-28 01:14:08', '2026-04-29 20:41:57');
+INSERT INTO `products` (`id`, `category_id`, `name`, `slug`, `description`, `price`, `price_discount`, `stock`, `is_preorder`, `weight`, `created_at`, `updated_at`) VALUES
+	(5, 2, 'Baju Claudy black sweet', 'baju-claudy-black-sweet', '<p>pre order</p>', 150000.00, 100000.00, 21, 0, 1300, '2026-04-28 00:01:36', '2026-04-29 20:36:43'),
+	(6, 2, 'Sepatu bagus', 'sepatu-bagus', '<p>sepatu ini bagus dan keren yo</p>', 200000.00, 150000.00, 28, 0, 2600, '2026-04-28 01:14:08', '2026-05-06 03:02:08');
 
 -- Dumping structure for table makanan.product_campaigns
 CREATE TABLE IF NOT EXISTS `product_campaigns` (
@@ -412,12 +561,12 @@ CREATE TABLE IF NOT EXISTS `product_campaign_items` (
   KEY `fk_campaign` (`campaign_id`),
   CONSTRAINT `fk_campaign` FOREIGN KEY (`campaign_id`) REFERENCES `product_campaigns` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_campaign_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Dumping data for table makanan.product_campaign_items: ~2 rows (approximately)
 INSERT INTO `product_campaign_items` (`id`, `product_id`, `campaign_id`) VALUES
 	(11, 5, 2),
-	(13, 6, 1);
+	(16, 6, 1);
 
 -- Dumping structure for table makanan.product_images
 CREATE TABLE IF NOT EXISTS `product_images` (
@@ -441,6 +590,64 @@ INSERT INTO `product_images` (`id`, `product_id`, `image_url`, `is_primary`, `cr
 	(24, 6, 'uploads/product/1777520508_0.png', 0, '2026-04-29 20:41:48'),
 	(25, 6, 'uploads/product/1777520517_0.jpg', 0, '2026-04-29 20:41:57');
 
+-- Dumping structure for table makanan.returns
+CREATE TABLE IF NOT EXISTS `returns` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `return_code` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'RTN-YYYYMMDD-XXX',
+  `order_id` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Nomor pesanan referensi',
+  `user_id` bigint unsigned NOT NULL COMMENT 'FK ke tabel users',
+  `product_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `qty` smallint NOT NULL DEFAULT '1',
+  `price` decimal(15,2) NOT NULL DEFAULT '0.00',
+  `jenis_kembali` enum('refund','tukar_barang') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'refund',
+  `alasan` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `keterangan` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` enum('pending','diproses','disetujui','ditolak','selesai') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `alasan_tolak` text COLLATE utf8mb4_unicode_ci COMMENT 'Diisi admin jika ditolak',
+  `dana_kembali` decimal(15,2) DEFAULT NULL COMMENT 'Nominal dana yang dikembalikan',
+  `nomor_resi` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Resi pengiriman barang balik',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `return_code` (`return_code`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_status` (`status`),
+  KEY `idx_order_id` (`order_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Dumping data for table makanan.returns: ~6 rows (approximately)
+INSERT INTO `returns` (`id`, `return_code`, `order_id`, `user_id`, `product_name`, `qty`, `price`, `jenis_kembali`, `alasan`, `keterangan`, `status`, `alasan_tolak`, `dana_kembali`, `nomor_resi`, `created_at`, `updated_at`) VALUES
+	(1, 'RTN-20260515-89325', 'ORD-20260514-CA4CD', 1, 'barang abang', 1, 5000.00, 'tukar_barang', 'Produk rusak/cacat', 'kirimkan barang', 'selesai', NULL, NULL, '743984934839', '2026-05-14 18:01:29', '2026-05-15 01:48:52'),
+	(2, 'RTN-20260515-06174', 'ORD-20260514-CA4CD44', 1, 'barang emas', 1, 5000.00, 'tukar_barang', 'Produk rusak/cacat', 'saya minta return', 'ditolak', 'barang ini normal tidak ada kerusakan apapun', NULL, NULL, '2026-05-14 18:44:07', '2026-05-15 01:49:00'),
+	(3, 'RTN-20260515-DB715', 'ORD-20260514-CA4CD4343', 1, 'berlian permata', 1, 5000.00, 'tukar_barang', 'Produk rusak/cacat', 'saya ingin tukar barang', 'diproses', NULL, NULL, '792392832', '2026-05-14 18:46:01', '2026-05-14 18:50:17'),
+	(4, 'RTN-20260515-83F19', 'ORD-20260514-CA4CDw', 1, 'celana', 1, 5000.00, 'tukar_barang', 'Lainnya', 'saya mau tukar', 'pending', NULL, NULL, NULL, '2026-05-14 18:47:08', '2026-05-15 01:49:01'),
+	(5, 'RTN-20260515-4E29B', 'ORD-20260514-CA4CDddd', 1, 'celana dalam', 1, 0.00, 'tukar_barang', 'Produk rusak/cacat', 'barang bagus', 'pending', NULL, NULL, NULL, '2026-05-14 18:55:34', '2026-05-14 18:55:34'),
+	(6, 'RTN-20260515-ACCAD', 'ORD-20260514-CA4CD44d', 1, 'mutiara dari timu', 1, 35000.00, 'tukar_barang', 'Ukuran tidak sesuai', 'saya ingin tukar barang', 'disetujui', NULL, NULL, '434343', '2026-05-14 19:11:51', '2026-05-14 19:21:28'),
+	(7, 'RTN-20260515-4BBEE', 'ORD-20260514-CAxxx', 1, 'sayur mayur', 1, 45000.00, 'tukar_barang', 'Produk tidak berfungsi', 'saya ingin tukar', 'selesai', NULL, NULL, NULL, '2026-05-14 19:24:10', '2026-05-14 19:24:27'),
+	(8, 'RTN-20260515-88DFD', 'HTG9834390', 1, 'Barang Kemarin', 1, 75000.00, 'refund', 'Produk rusak/cacat', 'balikin', 'selesai', NULL, NULL, '797949850803', '2026-05-14 19:25:14', '2026-05-14 19:26:57');
+
+-- Dumping structure for table makanan.return_images
+CREATE TABLE IF NOT EXISTS `return_images` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `return_id` bigint unsigned NOT NULL,
+  `file_path` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Relatif dari public/',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `fk_return_images_return` (`return_id`),
+  CONSTRAINT `fk_return_images_return` FOREIGN KEY (`return_id`) REFERENCES `returns` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Dumping data for table makanan.return_images: ~8 rows (approximately)
+INSERT INTO `return_images` (`id`, `return_id`, `file_path`, `created_at`) VALUES
+	(1, 1, 'uploads/return/1/1778806889_6a0670699e011.png', '2026-05-14 18:01:29'),
+	(2, 2, 'uploads/return/2/1778809447_6a067a67088d9.jpeg', '2026-05-14 18:44:07'),
+	(3, 3, 'uploads/return/3/1778809561_6a067ad9de9fa.jpg', '2026-05-14 18:46:01'),
+	(4, 4, 'uploads/return/4/1778809628_6a067b1c86d77.jpeg', '2026-05-14 18:47:08'),
+	(5, 5, 'uploads/return/RTN-20260515-4E29B_1778810134_6a067d165043c.png', '2026-05-14 18:55:34'),
+	(6, 6, 'uploads/return/RTN-20260515-ACCAD_1778811111_6a0680e7af718.jpeg', '2026-05-14 19:11:51'),
+	(7, 7, 'uploads/return/RTN-20260515-4BBEE_1778811850_6a0683ca4ec7a.png', '2026-05-14 19:24:10'),
+	(8, 8, 'uploads/return/RTN-20260515-88DFD_1778811914_6a06840a8b542.jpg', '2026-05-14 19:25:14');
+
 -- Dumping structure for table makanan.sub_menu
 CREATE TABLE IF NOT EXISTS `sub_menu` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -458,42 +665,53 @@ CREATE TABLE IF NOT EXISTS `sub_menu` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `sub_menu_uri_unique` (`uri`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table makanan.sub_menu: ~2 rows (approximately)
 INSERT INTO `sub_menu` (`id`, `menu_id`, `nama`, `icon`, `uri`, `level_id`, `deleted`, `created_by`, `created_username`, `updated_by`, `updated_username`, `created_at`, `updated_at`) VALUES
 	(1, '1', 'Kategori', 'fa fa-envelope', 'category', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-27 20:35:49', '2026-04-27 20:36:03'),
 	(2, '1', 'Item', 'fa fa-folder-open', 'items', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-27 20:36:49', '2026-04-27 20:37:03'),
 	(3, '2', 'Carousel', 'fa fa-image', 'carousel', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-28 02:29:14', '2026-04-28 02:29:21'),
-	(4, '2', 'Flash Sale', 'fa fa-globe', 'flash_sale', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-29 21:23:16', '2026-04-29 21:23:40');
+	(4, '2', 'Flash Sale', 'fa fa-globe', 'flash_sale', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-04-29 21:23:16', '2026-04-29 21:23:40'),
+	(5, '2', 'Couriers', 'fa fa-globe', 'courier', '1', 0, 1, 'dikyanwar22@gmail.com', 1, 'dikyanwar22@gmail.com', '2026-05-06 01:13:17', '2026-05-06 01:13:22');
 
 -- Dumping structure for table makanan.users
 CREATE TABLE IF NOT EXISTS `users` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `gender` enum('1','2') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '2' COMMENT '1=Laki-laki, 2=Perempuan',
   `email_verified_at` timestamp NULL DEFAULT NULL,
+  `phone` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `level_id` int DEFAULT NULL,
   `avatar` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `province` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `district` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `village` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `postal_code` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` text COLLATE utf8mb4_unicode_ci,
   `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `is_active` enum('0','1') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '1',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table makanan.users: ~9 rows (approximately)
-INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `level_id`, `avatar`, `remember_token`, `created_at`, `updated_at`) VALUES
-	(1, 'Diky Anwar', 'dikyanwar22@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 1, '1771578998_1.png', NULL, '2026-01-10 16:39:16', '2026-02-20 02:16:38'),
-	(2, 'Hesda', 'hesda@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 2, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
-	(3, 'Samari', 'samari@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 3, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
-	(4, 'Indra', 'indra@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 4, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
-	(5, 'Lila', 'lila@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
-	(11, 'Dina', 'dina@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
-	(12, 'Dini', 'dini@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, '1771629454_bunga_kertas.png', NULL, '2026-01-10 16:39:16', '2026-02-20 16:17:34'),
-	(13, 'Duni', 'duni@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
-	(14, 'Dono', 'dono@gmail.com', NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16');
+-- Dumping data for table makanan.users: ~10 rows (approximately)
+INSERT INTO `users` (`id`, `name`, `email`, `gender`, `email_verified_at`, `phone`, `password`, `level_id`, `avatar`, `province`, `city`, `district`, `village`, `postal_code`, `address`, `remember_token`, `is_active`, `created_at`, `updated_at`) VALUES
+	(1, 'Diky Anwar', 'dikyanwar22@gmail.com', '1', NULL, '08932932932', '$2y$10$ifLfJG9lCDXA9oNI.CugkeiSl8gxgu61iArAeqBf1Qu6f5N/mopdm', 1, '1778724360_1.png', '32', '3208', '3208060', '3208060014', '45155', 'plumbon cirebon jawa barat', NULL, '1', '2026-01-10 16:39:16', '2026-05-14 07:07:16'),
+	(2, 'Hesda', 'hesda@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 2, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '2026-01-10 16:39:16', '2026-05-06 18:27:47'),
+	(3, 'Samari', 'samari@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '2026-01-10 16:39:16', '2026-05-06 18:27:52'),
+	(4, 'Indra', 'indra@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
+	(5, 'Lila', 'lila@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
+	(11, 'Dina', 'dina@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
+	(12, 'Dini', 'dini@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, '1771629454_bunga_kertas.png', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-01-10 16:39:16', '2026-02-20 16:17:34'),
+	(13, 'Duni', 'duni@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
+	(14, 'Dono', 'dono@gmail.com', '1', NULL, NULL, '$2y$10$jcAF34Z4y/X04.wRAvK.Lu0udqGik3JfxOj8zg.I30UKNxIGL/EHC', 5, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-01-10 16:39:16', '2026-01-10 16:39:16'),
+	(15, 'tester', 'tester@gmail.com', '1', NULL, NULL, '$2y$10$IXBze5eOouosrYN1RlzBCuaApP5KAtYMi8wyDtXoXgKgO7W8LqGXy', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1', '2026-05-13 06:33:58', '2026-05-13 06:33:58');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
