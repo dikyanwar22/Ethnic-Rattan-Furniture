@@ -154,6 +154,20 @@
             margin-top: 2px;
             word-break: break-word;
         }
+        /* ══ TAG PENANDA LOKASI ══ */
+        .location-tag {
+            display: inline-block;
+            background: #fff;
+            border: 1.5px solid #e8360a;
+            color: #e8360a;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 7px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 3px;
+        }
         .clearfix { clear: both; }
 
         /* ══ KOTA ══ */
@@ -333,13 +347,15 @@
     {{-- ── Info Penerima & Pengirim ── --}}
     <div class="info-section">
         <div class="info-col-left">
-            <div class="info-label">&#128205; Penerima</div>
-            <div class="info-name">{{ $order->customer_name }}</div>
-            <div class="info-sub">{{ $order->customer_phone }}</div>
+            <div class="info-label">Penerima : {{ $order->customer_name }}</div>
+            @if(isset($order->location_type) && $order->location_type)
+                <div class="location-tag">{{ $order->location_type }}</div>
+            @endif
+            <div class="info-sub">No HP : {{ $order->customer_phone }}</div>
             <div class="info-sub">{{ $order->customer_address }}</div>
         </div>
         <div class="info-col-right">
-            <div class="info-label">&#128230; Pengirim</div>
+            <div class="info-label">Pengirim</div>
             <div class="info-name">Online Shop</div>
             <div class="info-sub">Marketplace</div>
         </div>
@@ -356,13 +372,13 @@
     {{-- ── Detail Paket ── --}}
     <div class="detail-section">
         <div class="detail-row">
-            <span class="dlabel">Tgl. Order :</span>
-            <span class="dvalue">{{ date('d-m-Y', strtotime($order->created_at)) }}</span>
+            <span class="dlabel">Pembayaran :</span>
+            <span class="dvalue"><b>Lunas</b></span>
             <div class="clearfix"></div>
         </div>
         <div class="detail-row">
-            <span class="dlabel">Status :</span>
-            <span class="dvalue">{{ ucfirst($order->status) }}</span>
+            <span class="dlabel">Tgl. Order :</span>
+            <span class="dvalue">{{ date('d-m-Y', strtotime($order->created_at)) }}</span>
             <div class="clearfix"></div>
         </div>
         @if($order->notes)
