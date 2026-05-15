@@ -166,6 +166,15 @@ Route::middleware('authenticate')->group(function () {
       Route::get('get', [App\Http\Controllers\Admin\DashboardController::class, 'get']);
     });
 
+    Route::prefix('return_goods')->group(function () {
+      Route::get('/', [App\Http\Controllers\Admin\ReturnController::class, 'index']);
+      Route::get('/data', [App\Http\Controllers\Admin\ReturnController::class, 'data']);
+      Route::get('/detail/{id}', [App\Http\Controllers\Admin\ReturnController::class, 'detail']);
+      Route::post('/approve/{id}', [App\Http\Controllers\Admin\ReturnController::class, 'approve']);
+      Route::post('/reject/{id}', [App\Http\Controllers\Admin\ReturnController::class, 'reject']);
+      Route::post('/process/{id}', [App\Http\Controllers\Admin\ReturnController::class, 'process']);
+  });
+
     Route::prefix('users')->group(function () {
       Route::get('/', [App\Http\Controllers\Admin\BuyersController::class, 'index']);
       Route::get('data', [App\Http\Controllers\Admin\BuyersController::class, 'data']);
