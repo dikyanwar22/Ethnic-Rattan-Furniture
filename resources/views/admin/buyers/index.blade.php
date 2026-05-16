@@ -149,22 +149,25 @@ $(document).ready(function () {
     }
 
     // ══════════════════════════════════════════════
-    // FILTER STATUS
+    // FILTER STATUS - DIPERBAIKI
     // ══════════════════════════════════════════════
-    $(document).on('click', '#filter-status button', function () {
+    $('#filter-status button').on('click', function () {
         $('#filter-status button').removeClass('active');
         $(this).addClass('active');
 
         var filter = $(this).data('filter');
 
-        $.fn.dataTable.ext.search = [];
+        // Clear existing search functions
+        $.fn.dataTable.ext.search.pop();
 
         if (filter === 'active') {
-            $.fn.dataTable.ext.search.push(function (settings, data) {
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                // data[4] adalah kolom status (index 4)
                 return data[4].indexOf('badge-success') !== -1;
             });
         } else if (filter === 'inactive') {
-            $.fn.dataTable.ext.search.push(function (settings, data) {
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                // data[4] adalah kolom status (index 4)
                 return data[4].indexOf('badge-secondary') !== -1;
             });
         }
