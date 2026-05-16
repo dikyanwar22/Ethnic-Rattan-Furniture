@@ -395,7 +395,7 @@ public function checkoutProcess(Request $request) {
         'customer_name'    => 'required|string|max:100',
         'customer_phone'   => 'required|string|max:20',
         'customer_address' => 'required|string',
-
+        'location_type' => 'required|string',
         'province'   => 'required',
         'city'       => 'required',
         'district'   => 'required',
@@ -443,7 +443,7 @@ public function checkoutProcess(Request $request) {
         'customer_name'    => $request->customer_name,
         'customer_phone'   => $request->customer_phone,
         'customer_address' => $request->customer_address,
-
+        'location_type'    => $request->location_type,
         'province'         => $request->province,
         'city'             => $request->city,
         'district'         => $request->district,
@@ -453,7 +453,6 @@ public function checkoutProcess(Request $request) {
         'courier_service' => $request->courier_service,
         'shipping_cost'   => (int) $request->shipping_cost,
         'total_price'     => $total + $request->shipping_cost,
-
         'notes'            => $request->notes ?? null,
         'status'           => 'pending',
         'created_at'       => now(),

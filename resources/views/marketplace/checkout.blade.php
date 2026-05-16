@@ -421,6 +421,82 @@ main.desktop-main {
                         </div>
                     </div>
 
+                    <div class="row">
+                        <div class="col-12 col-md-4">
+<div class="form-group mb-3">
+    <label>Tipe Lokasi <span class="text-danger">*</span></label>
+    <select class="form-control" id="location_type" name="location_type" required>
+        <option value="">Pilih Tipe Lokasi</option>
+
+        <!-- Hunian -->
+        <option value="Rumah">Rumah</option>
+        <option value="Kost">Kost</option>
+        <option value="Kontrakan">Kontrakan</option>
+        <option value="Apartemen">Apartemen</option>
+        <option value="Rusun">Rusun</option>
+        <option value="Villa">Villa</option>
+        <option value="Perumahan">Perumahan</option>
+        <option value="Asrama">Asrama</option>
+        <option value="Guest House">Guest House</option>
+        <option value="Homestay">Homestay</option>
+
+        <!-- Usaha -->
+        <option value="Warung">Warung</option>
+        <option value="Toko">Toko</option>
+        <option value="Ruko">Ruko</option>
+        <option value="Kios">Kios</option>
+        <option value="Gudang">Gudang</option>
+        <option value="Pabrik">Pabrik</option>
+        <option value="Bengkel">Bengkel</option>
+        <option value="Salon">Salon</option>
+        <option value="Laundry">Laundry</option>
+        <option value="Apotek">Apotek</option>
+
+        <!-- Perkantoran -->
+        <option value="Kantor">Kantor</option>
+        <option value="Gedung">Gedung</option>
+        <option value="Rukan">Rukan</option>
+        <option value="Co-Working Space">Co-Working Space</option>
+
+        <!-- Pendidikan -->
+        <option value="Sekolah">Sekolah</option>
+        <option value="Kampus">Kampus</option>
+        <option value="Pesantren">Pesantren</option>
+
+        <!-- Kesehatan -->
+        <option value="Rumah Sakit">Rumah Sakit</option>
+        <option value="Klinik">Klinik</option>
+        <option value="Puskesmas">Puskesmas</option>
+
+        <!-- Pariwisata -->
+        <option value="Hotel">Hotel</option>
+        <option value="Resort">Resort</option>
+        <option value="Villa">Villa</option>
+        <option value="Cottage">Cottage</option>
+
+        <!-- Pemerintahan -->
+        <option value="Instansi Pemerintah">Instansi Pemerintah</option>
+        <option value="Kelurahan">Kelurahan</option>
+        <option value="Kecamatan">Kecamatan</option>
+
+        <!-- Keagamaan -->
+        <option value="Masjid">Masjid</option>
+        <option value="Gereja">Gereja</option>
+        <option value="Pura">Pura</option>
+        <option value="Vihara">Vihara</option>
+
+        <!-- Lainnya -->
+        <option value="Pos Security">Pos Security</option>
+        <option value="Mess">Mess</option>
+        <option value="Barak">Barak</option>
+        <option value="Tempat Usaha">Tempat Usaha</option>
+        <option value="Lainnya">Lainnya</option>
+    </select>
+    <small class="text-danger d-none" id="err_location_type">Tipe Lokasi wajib diisi</small>
+</div>
+                        </div>
+                    </div>
+
                     <div class="form-group mb-3">
                         <label>Alamat Lengkap <span class="text-danger">*</span></label>
                         <textarea class="form-control" id="customer_address" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
@@ -685,12 +761,14 @@ $(document).ready(function () {
         const name    = $('#customer_name').val().trim();
         const phone   = $('#customer_phone').val().trim();
         const address = $('#customer_address').val().trim();
+        const location_type = $('#location_type').val().trim();
         const notes   = $('#notes').val().trim();
         let valid = true;
 
         if (!name) { $('#err_name').removeClass('d-none'); valid = false; } else { $('#err_name').addClass('d-none'); }
         if (!phone) { $('#err_phone').removeClass('d-none'); valid = false; } else { $('#err_phone').addClass('d-none'); }
         if (!address) { $('#err_address').removeClass('d-none'); valid = false; } else { $('#err_address').addClass('d-none'); }
+        if (!location_type) { $('#err_location_type').removeClass('d-none'); valid = false; } else { $('#err_location_type').addClass('d-none'); }
 
         if (!valid) {
             Swal.fire({ icon:'warning', title:'Lengkapi Data', text:'Mohon isi semua field yang wajib diisi.', confirmButtonColor:'#007bff' });
@@ -710,7 +788,7 @@ $(document).ready(function () {
                 url: "{{ url('endpoint/checkout/process') }}", type: 'POST',
                 headers: { 'X-Guest-Token': getGuestToken(), 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
                 data: {
-                    customer_name: name, customer_phone: phone, customer_address: address, notes: notes,
+                    customer_name: name, customer_phone: phone, location_type: location_type, customer_address: address, notes: notes,
                     province: $('#province').val(), city: $('#city').val(), district: $('#district').val(),
                     village: $('#village').val(), postal_code: $('#postal_code').val(),
                     courier: courierVal[0], courier_service: courierVal[1], shipping_cost: courierVal[2],
