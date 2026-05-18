@@ -119,9 +119,47 @@ class MarketplaceController extends Controller {
             ->where('product_id', $id)
             ->get();
     
+        // ── TAMBAHAN: Mungkin Kamu Suka (20 produk random, exclude produk ini) ──
+        $youMayLike = DB::table('products as p')
+        ->leftJoin('product_images as pi', function ($join) {
+            $join->on('p.id', '=', 'pi.product_id')
+                ->where('pi.is_primary', true);
+        })
+        ->select(
+            'p.id',
+            'p.slug',
+            'p.name',
+            'p.price',
+            'p.price_discount',
+            'p.rating',  // ← tambahkan rating
+            'pi.image_url as cover'
+        )
+        ->where('p.id', '!=', $id)
+        ->inRandomOrder()
+        ->limit(20)
+        ->get();
+
+        // Format produk rekomendasi
+        $youMayLike->transform(function ($item) {
+        $item->cover = ($item->cover && trim($item->cover) !== '')
+            ? asset('uploads/product/' . basename($item->cover))
+            : asset('uploads/product/no-image.png');
+
+        $item->discount_percent = 0;
+        if (!empty($item->price_discount) && $item->price_discount < $item->price) {
+            $item->discount_percent = round((1 - $item->price_discount / $item->price) * 100);
+        }
+
+        // Format rating (default 0 jika null)
+        $item->rating = $item->rating ? (float) $item->rating : 0;
+
+        return $item;
+        });
+    
         return response()->json([
             'product' => $product,
-            'images' => $images
+            'images' => $images,
+            'you_may_like' => $youMayLike // ← tambahan
         ]);
     }
 

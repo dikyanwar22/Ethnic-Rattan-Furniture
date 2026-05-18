@@ -588,6 +588,159 @@
                 animation: dropFade .15s ease;
             }
         }
+
+       
+        /* ══════════════════════════════════════
+           SECTION: MUNGKIN KAMU SUKA
+        ══════════════════════════════════════ */
+        .you-may-like-section {
+            margin-top: 40px;
+            padding: 20px 15px; /* ← tambah padding kanan kiri */
+        }
+        .you-may-like-section .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #222;
+            border-left: 4px solid #dc3545;
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .you-may-like-section .section-title i {
+            color: #dc3545;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .product-card-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* aspect ratio 1:1 */
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+        .product-card-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-card-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #e53935;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            z-index: 10;
+        }
+        .product-card-body {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 6px; /* ← kurangi margin */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+            min-height: 36px;
+        }
+        
+        /* ── Rating Stars ── */
+        .product-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+        .product-card-stars {
+            display: flex;
+            gap: 2px;
+            color: #ffc107;
+        }
+        .product-card-stars i {
+            font-size: 12px;
+        }
+        .product-card-stars .star-empty {
+            color: #ddd;
+        }
+        .product-card-rating-text {
+            font-size: 11px;
+            color: #666;
+            margin-left: 2px;
+        }
+
+        .product-card-price {
+            margin-top: auto;
+        }
+        .product-card-price-discount {
+            font-size: 15px;
+            font-weight: 700;
+            color: #007bff;
+        }
+        .product-card-price-original {
+            font-size: 12px;
+            color: #aaa;
+            text-decoration: line-through;
+            margin-left: 4px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 575.98px) {
+            .you-may-like-section {
+                padding: 20px 12px; /* ← padding lebih kecil di mobile */
+            }
+            .product-card-title {
+                font-size: 12px;
+                min-height: 32px;
+            }
+            .product-card-price-discount {
+                font-size: 13px;
+            }
+            .product-card-rating {
+                font-size: 11px;
+            }
+            .product-card-stars i {
+                font-size: 11px;
+            }
+        }
+
+        /* Desktop: tambah padding lebih besar */
+        @media (min-width: 992px) {
+            .you-may-like-section {
+                padding: 20px 0;
+            }
+        }
     </style>
 </head>
 
@@ -799,6 +952,18 @@
                     </div>
 
                 </div><!-- /detail-grid -->
+
+                <!-- ══════════════════════════════════════════════ -->
+                <!-- SECTION: MUNGKIN KAMU SUKA -->
+                <!-- ══════════════════════════════════════════════ -->
+                <section class="you-may-like-section mt-5">
+                    <h5 class="section-title">
+                        <i class="fas fa-heart"></i> Mungkin Kamu Suka
+                    </h5>
+                    <div class="row g-3" id="youMayLikeContainer">
+                        <!-- Produk akan dimuat via AJAX -->
+                    </div>
+                </section>
 
                 <!-- Spacer mobile -->
                 <div class="page-bottom-spacer"></div>
@@ -1072,6 +1237,58 @@ $(document).ready(function () {
                 `;
             });
             $('.carousel-images').html(thumbHtml);
+
+        // ══════════════════════════════════════════════
+            // RENDER: MUNGKIN KAMU SUKA
+            // ══════════════════════════════════════════════
+            let youMayLike = res.you_may_like || [];
+            let ymlHtml = '';
+            
+            youMayLike.forEach(function (item) {
+                let discountBadge = '';
+                if (item.discount_percent > 0) {
+                    discountBadge = `<span class="product-card-badge">${item.discount_percent}% OFF</span>`;
+                }
+
+                let priceOriginal = '';
+                if (item.price_discount && item.price_discount < item.price) {
+                    priceOriginal = `<span class="product-card-price-original">Rp ${formatRupiah(item.price)}</span>`;
+                }
+
+                // Render rating stars
+                let rating = parseFloat(item.rating) || 0;
+                let starsHtml = renderStars(rating);
+                let ratingText = rating > 0 ? rating.toFixed(1) : '0.0';
+
+                ymlHtml += `
+                    <div class="col-6 col-lg-3">
+                        <div class="product-card" onclick="window.location.href='{{ url('marketplace/detail') }}/${item.id}'">
+                            <div class="product-card-img-wrapper">
+                                ${discountBadge}
+                                <img src="${item.cover}" alt="${item.name}" class="product-card-img">
+                            </div>
+                            <div class="product-card-body">
+                                <div class="product-card-title">${item.name}</div>
+                                <div class="product-card-rating">
+                                    <div class="product-card-stars">
+                                        ${starsHtml}
+                                    </div>
+                                    <span class="product-card-rating-text">${ratingText}</span>
+                                </div>
+                                <div class="product-card-price">
+                                    <span class="product-card-price-discount">Rp ${formatRupiah(item.price_discount || item.price)}</span>
+                                    ${priceOriginal}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            $('#youMayLikeContainer').html(ymlHtml);
+
+
+
         }
     });
 
@@ -1189,6 +1406,29 @@ $(document).ready(function () {
     });
 
 });
+
+// ══════════════════════════════════════════════
+// HELPER: RENDER RATING STARS
+// ══════════════════════════════════════════════
+function renderStars(rating) {
+    let starsHtml = '';
+    rating = parseFloat(rating) || 0;
+    
+    for (let i = 1; i <= 5; i++) {
+        if (rating >= i) {
+            // Bintang penuh
+            starsHtml += '<i class="fas fa-star"></i>';
+        } else if (rating >= i - 0.5) {
+            // Bintang setengah
+            starsHtml += '<i class="fas fa-star-half-alt"></i>';
+        } else {
+            // Bintang kosong
+            starsHtml += '<i class="far fa-star star-empty"></i>';
+        }
+    }
+    
+    return starsHtml;
+}
 </script>
 
     <script>
