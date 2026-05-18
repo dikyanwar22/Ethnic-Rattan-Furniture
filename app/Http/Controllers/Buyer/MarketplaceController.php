@@ -46,6 +46,7 @@ class MarketplaceController extends Controller {
                 'p.name',
                 'p.price',
                 'p.price_discount',
+                'p.rating',
                 'pi.image_url as cover'
             );
     

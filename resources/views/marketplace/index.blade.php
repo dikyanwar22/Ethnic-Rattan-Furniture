@@ -986,6 +986,11 @@ $(document).ready(function () {
             ? `<p class="product-original-price">Rp ${formatRupiah(item.price)}</p>`
             : '';
 
+        // ← TAMBAHAN: Render rating dari database
+        const rating = parseFloat(item.rating) || 0;
+        const starsHtml = renderStars(rating);
+        const ratingText = rating > 0 ? rating.toFixed(1) : '0.0';
+
         return `
         <div class="col-6 col-md-3">
             <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
@@ -1015,7 +1020,9 @@ $(document).ready(function () {
                         <p class="card-text mb-0">${item.name}</p>
                         ${originalPrice}
                         <p class="${priceClass} fw-bold mb-0">Rp ${formatRupiah(item.price_discount || item.price)}</p>
-                        <div class="product-rating">★★★★★ <span>(0)</span></div>
+                        <div class="product-rating" style="color:#ffc107;">
+                            ${starsHtml} <span style="color:#999;">${ratingText}</span>
+                        </div>
                     </div>
                 </div>
             </a>
@@ -1098,6 +1105,27 @@ $(document).ready(function () {
             $('#flash-sale-products').html(`<div class="col-12 text-center text-danger py-3">Gagal memuat produk</div>`);
         }
     });
+
+    // ── Render bintang rating ────────────────────────────────
+    function renderStars(rating) {
+        rating = parseFloat(rating) || 0;
+        let starsHtml = '';
+        
+        for (let i = 1; i <= 5; i++) {
+            if (rating >= i) {
+                // Bintang penuh
+                starsHtml += '<i class="fas fa-star"></i>';
+            } else if (rating >= i - 0.5) {
+                // Bintang setengah
+                starsHtml += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                // Bintang kosong
+                starsHtml += '<i class="far fa-star"></i>';
+            }
+        }
+        
+        return starsHtml;
+    }
 
     // ── Search dari home ke halaman search ───────────────────
     $(document).on('keypress', '#homeSearch, #homeSearchDesktop', function (e) {
