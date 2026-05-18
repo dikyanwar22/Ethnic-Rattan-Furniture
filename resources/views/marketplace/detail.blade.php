@@ -741,6 +741,14 @@
                 padding: 20px 0;
             }
         }
+
+        /* Rating dengan value 0 */
+        #product-rating-container.no-rating {
+            opacity: 0.5;
+        }
+        #product-rating-container.no-rating .product-rating-stars {
+            color: #ddd !important;
+        }
     </style>
 </head>
 
@@ -903,16 +911,14 @@
                             <span class="product-price-original" style="font-size:0.95rem; color:#aaa; text-decoration:line-through; margin-left:8px;"></span>
                         </div>
 
-                        <!-- Rating -->
-                        <div class="mb-2">
-                            <span style="color:#ffc107; font-size:1.1rem;">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
+                        <!-- Rating (akan diisi via JavaScript) -->
+                        <div class="mb-2" id="product-rating-container">
+                            <span class="product-rating-stars" style="color:#ffc107; font-size:1.1rem;">
+                                <!-- Stars akan dirender via JS -->
                             </span>
-                            <span style="font-size:0.85rem; color:#888; margin-left:4px;">4.5 / 5</span>
+                            <span class="product-rating-text" style="font-size:0.85rem; color:#888; margin-left:4px;">
+                                <!-- Rating text akan diisi via JS -->
+                            </span>
                         </div>
 
                         <!-- Detail -->
@@ -1182,9 +1188,6 @@ $(document).ready(function () {
     const path = window.location.pathname.split('/');
     const id   = path[3];
 
-    // ══════════════════════════════════════════════
-    // LOAD DATA PRODUK
-    // ══════════════════════════════════════════════
     $.ajax({
         url: "{{ url('endpoint/detail_product') }}",
         type: 'GET',
@@ -1217,6 +1220,21 @@ $(document).ready(function () {
             $('li:contains("Category")').html('<strong>Category:</strong> ' + (product.category_name || '-'));
             $('li:contains("Qty")').html('<strong>Qty:</strong> ' + Qty);
 
+            // ══════════════════════════════════════════════
+            // RENDER RATING PRODUK UTAMA
+            // ══════════════════════════════════════════════
+            let rating = parseFloat(product.rating) || 0;
+            let starsHtml = renderStars(rating);
+            let ratingText = rating > 0 ? rating.toFixed(1) : '0.0';
+            
+            $('.product-rating-stars').html(starsHtml);
+            $('.product-rating-text').text(ratingText + ' / 5');
+
+            // Jika rating 0, bisa sembunyikan atau beri style berbeda
+            if (rating === 0) {
+                $('#product-rating-container').addClass('no-rating');
+            }
+
             // Gambar utama
             let primary = images.find(img => img.is_primary == 1);
             if (primary) {
@@ -1238,7 +1256,7 @@ $(document).ready(function () {
             });
             $('.carousel-images').html(thumbHtml);
 
-        // ══════════════════════════════════════════════
+            // ══════════════════════════════════════════════
             // RENDER: MUNGKIN KAMU SUKA
             // ══════════════════════════════════════════════
             let youMayLike = res.you_may_like || [];
@@ -1256,13 +1274,13 @@ $(document).ready(function () {
                 }
 
                 // Render rating stars
-                let rating = parseFloat(item.rating) || 0;
-                let starsHtml = renderStars(rating);
-                let ratingText = rating > 0 ? rating.toFixed(1) : '0.0';
+                let itemRating = parseFloat(item.rating) || 0;
+                let itemStarsHtml = renderStars(itemRating);
+                let itemRatingText = itemRating > 0 ? itemRating.toFixed(1) : '0.0';
 
                 ymlHtml += `
                     <div class="col-6 col-lg-3">
-                        <div class="product-card" onclick="window.location.href='{{ url('marketplace/detail') }}/${item.id}'">
+                        <div class="product-card" onclick="window.location.href='{{ url('marketplace/detail') }}/${item.id}/${item.slug}'">
                             <div class="product-card-img-wrapper">
                                 ${discountBadge}
                                 <img src="${item.cover}" alt="${item.name}" class="product-card-img">
@@ -1271,9 +1289,9 @@ $(document).ready(function () {
                                 <div class="product-card-title">${item.name}</div>
                                 <div class="product-card-rating">
                                     <div class="product-card-stars">
-                                        ${starsHtml}
+                                        ${itemStarsHtml}
                                     </div>
-                                    <span class="product-card-rating-text">${ratingText}</span>
+                                    <span class="product-card-rating-text">${itemRatingText}</span>
                                 </div>
                                 <div class="product-card-price">
                                     <span class="product-card-price-discount">Rp ${formatRupiah(item.price_discount || item.price)}</span>
@@ -1286,9 +1304,6 @@ $(document).ready(function () {
             });
 
             $('#youMayLikeContainer').html(ymlHtml);
-
-
-
         }
     });
 
@@ -1416,13 +1431,10 @@ function renderStars(rating) {
     
     for (let i = 1; i <= 5; i++) {
         if (rating >= i) {
-            // Bintang penuh
             starsHtml += '<i class="fas fa-star"></i>';
         } else if (rating >= i - 0.5) {
-            // Bintang setengah
             starsHtml += '<i class="fas fa-star-half-alt"></i>';
         } else {
-            // Bintang kosong
             starsHtml += '<i class="far fa-star star-empty"></i>';
         }
     }
