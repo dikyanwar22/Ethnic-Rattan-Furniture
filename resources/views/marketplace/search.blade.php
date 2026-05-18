@@ -618,11 +618,22 @@ $(document).ready(function () {
     // ── Fungsi render bintang rating ────────────────────────────
     function renderStars(rating) {
         rating = parseFloat(rating) || 0;
-        let stars = '';
+        let starsHtml = '';
+        
         for (let i = 1; i <= 5; i++) {
-            stars += i <= Math.round(rating) ? '★' : '☆';
+            if (rating >= i) {
+                // Bintang penuh
+                starsHtml += '<i class="fas fa-star"></i>';
+            } else if (rating >= i - 0.5) {
+                // Bintang setengah
+                starsHtml += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                // Bintang kosong
+                starsHtml += '<i class="far fa-star"></i>';
+            }
         }
-        return stars;
+        
+        return starsHtml;
     }
 
     // ── Fungsi utama: fetch & render produk ─────────────────────
@@ -687,7 +698,12 @@ $(document).ready(function () {
             const originalPrice = item.price_discount
                 ? `<p class="product-original-price">Rp ${formatRupiah(item.price)}</p>`
                 : '';
-            const stars         = renderStars(item.rating);
+            
+            // ← UBAH BAGIAN INI: ambil rating dari database
+            const rating        = parseFloat(item.rating) || 0;
+            const starsHtml     = renderStars(rating);
+            const ratingText    = rating > 0 ? rating.toFixed(1) : '0.0';
+            
             const cover         = item.cover || 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg';
 
             let badge = '';
@@ -705,7 +721,9 @@ $(document).ready(function () {
                     <p class="product-name">${item.name}</p>
                     <p class="product-price">Rp ${price}</p>
                     ${originalPrice}
-                    <div class="product-rating">${stars} <span>(${item.sold_count ?? 0})</span></div>
+                    <div class="product-rating" style="color:#ffc107;">
+                        ${starsHtml} <span style="color:#999;">${ratingText}</span>
+                    </div>
                 </div>
             </div>
             `;

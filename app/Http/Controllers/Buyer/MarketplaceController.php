@@ -190,8 +190,9 @@ class MarketplaceController extends Controller {
                 'p.name',
                 'p.price',
                 'p.price_discount',
+                'p.rating', 
                 'p.created_at',
-                'pi.image_url as cover',   // ← sama persis dengan method home()
+                'pi.image_url as cover',
                 'c.name as category_name'
             );
     
