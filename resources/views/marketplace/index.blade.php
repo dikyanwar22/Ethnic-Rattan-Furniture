@@ -659,6 +659,75 @@
     display: block;
     margin-top: 2px;
 }
+
+/* ── Kategori Desktop: chip/pill style ── */
+@media (min-width: 992px) {
+    .category-scroll {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 10px !important;
+        padding-bottom: 8px;
+    }
+    .category-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 50px;
+        border: 1.5px solid #e0e0e0;
+        background: #fff;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 500;
+        color: #333;
+        cursor: pointer;
+        transition: border-color .15s, background .15s, color .15s;
+        text-decoration: none !important;
+        flex-shrink: 0;
+    }
+    .category-chip:hover {
+        border-color: #007bff;
+        color: #007bff;
+        background: #f0f5ff;
+    }
+    .category-chip i {
+        font-size: 16px;
+    }
+    /* Sembunyikan tampilan lingkaran di desktop */
+    .category-scroll .category-circle {
+        display: none;
+    }
+}
+
+/* ── Kategori Mobile: tetap lingkaran seperti semula ── */
+@media (max-width: 991.98px) {
+    .category-chip {
+        display: none;
+    }
+    .category-scroll .category-circle {
+        display: block;
+    }
+}
+
+/* ── Prevent horizontal scroll di mobile ── */
+@media (max-width: 991.98px) {
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100%;
+    }
+    .desktop-main {
+        overflow-x: hidden !important;
+        max-width: 100%;
+    }
+    .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    /* Label diskon absolute tidak boleh keluar dari card */
+    .product-card {
+        overflow: hidden;
+    }
+}
     </style>
 </head>
 <body>
@@ -745,6 +814,46 @@
 
         <div class="nd-divider"></div>
 
+        @guest
+    {{-- Belum login: tampilkan tombol Masuk & Daftar --}}
+    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+        <a href="{{ url('login') }}"
+           style="
+               color:#fff;
+               font-size:13px;
+               font-weight:600;
+               padding:6px 16px;
+               border-radius:20px;
+               border:2px solid rgba(255,255,255,0.7);
+               text-decoration:none !important;
+               transition:background .15s, border-color .15s;
+               white-space:nowrap;
+           "
+           onmouseover="this.style.background='rgba(255,255,255,0.15)'"
+           onmouseout="this.style.background='transparent'">
+            Masuk
+        </a>
+        <a href="{{ url('register') }}"
+           style="
+               color:#007bff;
+               background:#fff;
+               font-size:13px;
+               font-weight:700;
+               padding:6px 16px;
+               border-radius:20px;
+               border:2px solid #fff;
+               text-decoration:none !important;
+               transition:opacity .15s;
+               white-space:nowrap;
+           "
+           onmouseover="this.style.opacity='0.85'"
+           onmouseout="this.style.opacity='1'">
+            Daftar
+        </a>
+    </div>
+@endguest
+
+@auth
         <!-- Profil dropdown (kanan, sebelah cart) -->
         <div class="nd-dropdown nd-dropdown-right" id="dd-profil">
             <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-profil')" style="gap:8px;">
@@ -773,6 +882,7 @@
                 </a>
             </div>
         </div>
+        @endauth
 
         <!-- Cart -->
         <a class="nd-cart" href="{{ url('marketplace/cart') }}">
@@ -1022,20 +1132,29 @@ $(document).ready(function () {
             $('#carousel-items').html(carouselHtml);
 
             // ── Kategori ──────────────────────────────────────
-            let catHtml = '';
-            res.categories.forEach(function (cat) {
-                catHtml += `
-                <a href="{{ url('marketplace/search') }}?category=${encodeURIComponent(cat.name)}"
-                   style="text-decoration:none; color:inherit;">
-                    <div class="text-center">
-                        <div class="category-icon">
-                            <i class="${cat.icon} fa-2x"></i>
-                        </div>
-                        <small>${cat.name}</small>
-                    </div>
-                </a>`;
-            });
-            $('#category-list').html(catHtml);
+let catHtml = '';
+res.categories.forEach(function (cat) {
+    const url = "{{ url('marketplace/search') }}?category=" + encodeURIComponent(cat.name);
+
+    // Desktop: chip/pill
+    catHtml += `
+    <a href="${url}" class="category-chip">
+        <i class="${cat.icon}"></i>
+        ${cat.name}
+    </a>`;
+
+    // Mobile: lingkaran (seperti semula)
+    catHtml += `
+    <a href="${url}" class="category-circle" style="text-decoration:none; color:inherit;">
+        <div class="text-center">
+            <div class="category-icon">
+                <i class="${cat.icon} fa-2x"></i>
+            </div>
+            <small>${cat.name}</small>
+        </div>
+    </a>`;
+});
+$('#category-list').html(catHtml);
 
             // ── Render semua campaign secara dinamis ──────────────────
 let sectionsHtml = '';
