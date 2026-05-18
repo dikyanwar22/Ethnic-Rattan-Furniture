@@ -59,7 +59,7 @@
                                 <div class="form-group">
                                     <label>Campaign <small class="text-muted">(opsional)</small></label>
                                     <select name="campaign_id" class="form-control">
-                                        <option value="">-- Tidak ikut campaign --</option>
+                                    <option value="" disabled selected>-- Silakan Pilih --</option>
                                         @foreach($campaigns as $campaign)
                                             <option value="{{ $campaign->id }}" {{ old('campaign_id') == $campaign->id ? 'selected' : '' }}>
                                                 {{ $campaign->name }}
