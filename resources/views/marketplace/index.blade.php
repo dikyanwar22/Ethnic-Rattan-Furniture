@@ -833,43 +833,8 @@
                 </div>
             </div>
 
-            <!-- Produk Populer -->
-            <div class="mb-4">
-                <h5 class="section-title">Produk Populer</h5>
-                <div class="row g-3" id="popular-products">
-                    <!-- diisi jQuery — col-6 col-md-3 -->
-                </div>
-            </div>
-
-            <!-- Flash Sale -->
-            <div class="mb-5">
-                <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
-                    <h5 class="section-title mb-0">Flash Sale <i class="fas fa-bolt text-warning"></i></h5>
-                    <div class="flash-sale-timer" id="flashSaleTimer" style="display:none;">
-                        <i class="fas fa-clock"></i>
-                        <span>Berakhir dalam</span>
-                        <div class="timer-box">
-                            <span id="timerDays">00</span>
-                            <span class="timer-label">Hari</span>
-                        </div>
-                        <div class="timer-box">
-                            <span id="timerHours">00</span>
-                            <span class="timer-label">Jam</span>
-                        </div>
-                        <div class="timer-box">
-                            <span id="timerMinutes">00</span>
-                            <span class="timer-label">Menit</span>
-                        </div>
-                        <div class="timer-box">
-                            <span id="timerSeconds">00</span>
-                            <span class="timer-label">Detik</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="row g-3" id="flash-sale-products">
-                    <!-- diisi jQuery — col-6 col-md-3 -->
-                </div>
-            </div>
+            <!-- Campaigns (dirender dinamis dari database) -->
+            <div id="campaign-sections"></div>
 
             <!-- Spacer untuk bottom nav (mobile) -->
             <div class="page-bottom-spacer"></div>
@@ -1072,31 +1037,86 @@ $(document).ready(function () {
             });
             $('#category-list').html(catHtml);
 
-            // ── Popular ───────────────────────────────────────
-            let popularHtml = '';
-            if (res.popular.length > 0) {
-                res.popular.forEach(function (item) {
-                    popularHtml += renderProductCard(item, 'text-primary');
-                });
-            } else {
-                popularHtml = `<div class="col-12 text-center text-muted py-3">Belum ada produk populer</div>`;
-            }
-            $('#popular-products').html(popularHtml);
+            // ── Render semua campaign secara dinamis ──────────────────
+let sectionsHtml = '';
 
-            // ── Flash Sale ────────────────────────────────────
-            let flashHtml = '';
-            if (res.flash_sale.length > 0) {
-                res.flash_sale.forEach(function (item) {
-                    flashHtml += renderProductCard(item, 'text-danger');
-                });
-                
-                // ← TAMBAHKAN INI: Start countdown timer
-                startCountdown(res.flash_sale_end);
-            } else {
-                flashHtml = `<div class="col-12 text-center text-muted py-3">Belum ada flash sale</div>`;
-                $('#flashSaleTimer').hide();
-            }
-            $('#flash-sale-products').html(flashHtml);
+res.campaigns.forEach(function (campaign) {
+    let products = [];
+    let priceClass = 'text-primary';
+    let icon = '';
+    let extraHeader = '';
+
+    if (campaign.type === 'flash_sale') {
+        products = res.flash_sale;
+        priceClass = 'text-danger';
+        icon = '<i class="fas fa-bolt text-warning"></i>';
+
+        // Timer HTML
+        extraHeader = `
+            <div class="flash-sale-timer" id="flashSaleTimer" style="display:none;">
+                <i class="fas fa-clock"></i>
+                <span>Berakhir dalam</span>
+                <div class="timer-box">
+                    <span id="timerDays">00</span>
+                    <span class="timer-label">Hari</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timerHours">00</span>
+                    <span class="timer-label">Jam</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timerMinutes">00</span>
+                    <span class="timer-label">Menit</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timerSeconds">00</span>
+                    <span class="timer-label">Detik</span>
+                </div>
+            </div>`;
+
+    } else if (campaign.type === 'popular') {
+        products = res.popular;
+        priceClass = 'text-primary';
+        icon = '<i class="fas fa-fire text-orange" style="color:#ff6b35;"></i>';
+
+    } else if (campaign.type === 'terlaris') {
+        products = res.terlaris;
+        priceClass = 'text-success';
+        icon = '<i class="fas fa-trophy text-warning"></i>';
+    }
+
+    // Buat produk cards
+    let productCards = '';
+    if (products && products.length > 0) {
+        products.forEach(function (item) {
+            productCards += renderProductCard(item, priceClass);
+        });
+    } else {
+        productCards = `<div class="col-12 text-center text-muted py-3">Belum ada produk di campaign ini</div>`;
+    }
+
+    sectionsHtml += `
+        <div class="mb-5">
+            <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                <h5 class="section-title mb-0">${campaign.name} ${icon}</h5>
+                ${extraHeader}
+            </div>
+            <div class="row g-3">
+                ${productCards}
+            </div>
+        </div>`;
+});
+
+$('#campaign-sections').html(sectionsHtml);
+
+// Start timer flash sale jika ada
+if (res.flash_sale && res.flash_sale.length > 0) {
+    startCountdown(res.flash_sale_end);
+} else {
+    $('#flashSaleTimer').hide();
+}
+
+
 
         },
 
