@@ -47,6 +47,7 @@
                                 <th width="5%">No</th>
                                 <th width="7%">Foto</th>
                                 <th>Nama Produk</th>
+                                <th>Campaign</th>
                                 <th>Kategori</th>
                                 <th>Harga</th>
                                 <th>Diskon</th>
@@ -101,6 +102,7 @@ $(document).ready(function () {
             { data: 'no',        width: '5%' },
             { data: 'image',     orderable: false, searchable: false },
             { data: 'name' },
+            { data: 'campaign' },
             { data: 'category' },
             { data: 'price' },
             { data: 'price_disc' },

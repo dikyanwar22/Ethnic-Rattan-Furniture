@@ -98,11 +98,14 @@ class ProductController extends Controller
                 $join->on('pi.product_id', '=', 'p.id')
                      ->where('pi.is_primary', '=', 1);
             })
+            ->leftJoin('product_campaign_items as pc', 'p.id', '=', 'pc.product_id')
+            ->leftJoin('product_campaigns AS pcs', 'pc.campaign_id', '=', 'pcs.id')
             ->select(
                 'p.id', 'p.name', 'p.price', 'p.price_discount',
                 'p.stock', 'p.is_preorder',
                 'c.name as category_name',
-                'pi.image_url'
+                'pi.image_url',
+                'pcs.name as campaign'
             )
             ->orderBy('p.id', 'desc')
             ->get();
@@ -120,6 +123,7 @@ class ProductController extends Controller
                 'no'         => $index + 1,
                 'image'      => $imgTag,
                 'name'       => $item->name,
+                'campaign'   => $item->campaign,
                 'category'   => $item->category_name ?? '-',
                 'price'      => 'Rp ' . number_format($item->price, 0, ',', '.'),
                 'price_disc' => $item->price_discount
