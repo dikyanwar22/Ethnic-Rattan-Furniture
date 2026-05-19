@@ -59,21 +59,18 @@
         </div>
             <a class="nd-link" href="{{ url('about_us') }}"><i class="fas fa-info-circle"></i> Tentang Kami</a>
         </div>
-        <!-- Spacer -->
-        <div style="flex:0 0 10px;"></div>
 
-        <!-- Search -->
+        <div style="flex:0 0 10px;"></div>
+        
         <div class="nd-search">
             <i class="fas fa-search"></i>
             <input id="homeSearchDesktop" type="search" placeholder="Cari produk..." autocomplete="off">
         </div>
 
         <div class="nd-divider"></div>
-
-        @guest
-    {{-- Belum login: tampilkan tombol Masuk & Daftar --}}
+@guest
     <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-        <a href="{{ url('login') }}"
+        <a href="{{ url('sign') }}"
            style="
                color:#fff;
                font-size:13px;

@@ -337,7 +337,7 @@
       </div>
 
       <h1>Daftar Sekarang</h1>
-      <p class="subtitle">Sudah punya akun? <a href="{{ url('login') }}">Masuk di sini</a></p>
+      <p class="subtitle">Sudah punya akun? <a href="{{ url('sign') }}">Masuk di sini</a></p>
 
       <form action="{{ url('register_action') }}" method="POST" enctype="multipart/form-data">
         @csrf
