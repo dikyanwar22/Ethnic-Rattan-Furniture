@@ -48,7 +48,7 @@
 </aside>
 
 <!-- Chatbox -->
-<div class="chat_box" style="position: fixed; bottom: 0; right: 20px; z-index: 1000; width: 300px;">
+<!-- <div class="chat_box" style="position: fixed; bottom: 0; right: 20px; z-index: 1000; width: 300px;">
   <div class="chat_head" style="background: #007bff; padding: 10px; cursor: pointer; color: white; border-radius: 5px 5px 0 0;">
     <span style="font-weight: bold;">Support</span>
     <img src="{{ asset('assets/icon/bell.png') }}" align="right" style="width:25px; height:25px; margin-top: -5px;" border="0">
@@ -64,5 +64,5 @@
       <span id="tampil_helpdesk"></span>
     </div>
   </div>
-</div>
+</div> -->
 <!-- chatbox -->
