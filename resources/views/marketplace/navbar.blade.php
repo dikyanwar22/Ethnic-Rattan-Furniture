@@ -57,7 +57,7 @@
                 @endforelse
             </div>
         </div>
-            <a class="nd-link" href="#"><i class="fas fa-tasks"></i> Tentang Kami</a>
+            <a class="nd-link" href="#"><i class="fas fa-info-circle"></i> Tentang Kami</a>
         </div>
         <!-- Spacer -->
         <div style="flex:0 0 10px;"></div>
@@ -124,7 +124,7 @@
                     <div style="font-size:11px;color:#aaa;">user@email.com</div>
                 </div>
                 <a class="dd-item" href="#">
-                    <i class="fas fa-id-card dd-icon"></i> Pesanan Saya
+                    <i class="fas fa-shopping-bag dd-icon"></i> Pesanan Saya
                 </a>
                 <a class="dd-item" href="#">
                     <i class="fas fa-id-card dd-icon"></i> Data Diri
@@ -136,7 +136,7 @@
                     <i class="fas fa-bell dd-icon"></i> Notifikasi
                 </a>
                 <div class="dd-divider"></div>
-                <a class="dd-item" href="#" style="color:#dc3545;">
+                <a class="dd-item" href="javascript:void(0);" id="btn-logout" style="color:#dc3545; cursor:pointer;">
                     <i class="fas fa-sign-out-alt dd-icon" style="color:#dc3545;"></i> Logout
                 </a>
             </div>
@@ -156,3 +156,109 @@
             @endif
         </a>
     </nav>
+
+@auth
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    function handleLogout(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        if (typeof Swal === 'undefined') {
+            console.error('SweetAlert2 belum loaded!');
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                doLogout();
+            }
+            return false;
+        }
+        
+        Swal.fire({
+            title: 'Konfirmasi Logout',
+            html: '<p style="font-size:14px; color:#666; margin:10px 0;">Apakah Anda yakin ingin keluar dari akun Anda?</p>',
+            icon: 'question',
+            iconColor: '#ffc107',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '<i class="fas fa-sign-out-alt"></i> Ya, Logout',
+            cancelButtonText: '<i class="fas fa-times"></i> Batal',
+            reverseButtons: true,
+            focusCancel: true,
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Logging out...',
+                    html: '<div style="padding:20px;"><i class="fas fa-spinner fa-spin fa-2x text-primary"></i></div>',
+                    showConfirmButton: false,
+                    allowOutsideClick: false,
+                    allowEscapeKey: false
+                });
+                setTimeout(doLogout, 500);
+            }
+        });
+        
+        return false;
+    }
+    
+    function doLogout() {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{{ url("logout") }}';
+        
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = '_token';
+        csrfInput.value = '{{ csrf_token() }}';
+        
+        form.appendChild(csrfInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+    
+    const logoutBtnDesktop = document.getElementById('btn-logout');
+    const logoutBtnMobile = document.getElementById('btn-logout-mobile');
+    
+    if (logoutBtnDesktop) {
+        logoutBtnDesktop.addEventListener('click', handleLogout);
+    }
+    
+    if (logoutBtnMobile) {
+        logoutBtnMobile.addEventListener('click', handleLogout);
+    }
+    
+});
+</script>
+
+<style>
+.swal2-popup {
+    border-radius: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.swal2-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #222;
+    padding: 10px 0;
+}
+.swal2-html-container {
+    margin: 0;
+    padding: 10px 20px;
+}
+.swal2-icon.swal2-question {
+    border-color: #ffc107;
+    color: #ffc107;
+}
+.swal2-confirm, .swal2-cancel {
+    font-weight: 600 !important;
+    padding: 10px 28px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+}
+</style>
+@endauth
