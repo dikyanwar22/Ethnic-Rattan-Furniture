@@ -1162,9 +1162,8 @@ res.categories.forEach(function (cat) {
 });
 $('#category-list').html(catHtml);
 
-            // ── Render semua campaign secara dinamis ──────────────────
+// ── Render semua campaign secara dinamis ──────────────────
 let sectionsHtml = '';
-
 res.campaigns.forEach(function (campaign) {
     let products = [];
     let priceClass = 'text-primary';
@@ -1175,8 +1174,6 @@ res.campaigns.forEach(function (campaign) {
         products = res.flash_sale;
         priceClass = 'text-danger';
         icon = '<i class="fas fa-bolt text-warning"></i>';
-
-        // Timer HTML
         extraHeader = `
             <div class="flash-sale-timer" id="flashSaleTimer" style="display:none;">
                 <i class="fas fa-clock"></i>
@@ -1198,27 +1195,23 @@ res.campaigns.forEach(function (campaign) {
                     <span class="timer-label">Detik</span>
                 </div>
             </div>`;
-
     } else if (campaign.type === 'popular') {
         products = res.popular;
         priceClass = 'text-primary';
         icon = '<i class="fas fa-fire text-orange" style="color:#ff6b35;"></i>';
-
     } else if (campaign.type === 'terlaris') {
         products = res.terlaris;
         priceClass = 'text-success';
         icon = '<i class="fas fa-trophy text-warning"></i>';
     }
 
-    // Buat produk cards
+    // ← Hanya render jika ada produk
+    if (!products || products.length === 0) return;
+
     let productCards = '';
-    if (products && products.length > 0) {
-        products.forEach(function (item) {
-            productCards += renderProductCard(item, priceClass);
-        });
-    } else {
-        productCards = `<div class="col-12 text-center text-muted py-3">Belum ada produk di campaign ini</div>`;
-    }
+    products.forEach(function (item) {
+        productCards += renderProductCard(item, priceClass);
+    });
 
     sectionsHtml += `
         <div class="mb-5">

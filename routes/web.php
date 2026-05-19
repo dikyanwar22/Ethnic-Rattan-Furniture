@@ -239,6 +239,7 @@ Route::middleware('authenticate')->group(function () {
       Route::get('campaign/data', [App\Http\Controllers\Admin\SettingController::class, 'campaignData']);
       Route::post('campaign/store', [App\Http\Controllers\Admin\SettingController::class, 'campaignStore']);
       Route::post('campaign/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignUpdate']);
+      Route::post('campaign/toggle/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignToggle']);
       Route::delete('campaign/delete/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignDelete']);
     });
 

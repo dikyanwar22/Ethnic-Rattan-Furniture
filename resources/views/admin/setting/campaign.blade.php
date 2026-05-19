@@ -31,22 +31,24 @@
                 </div>
 
                 <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="table-campaign" class="table table-bordered table-striped">
-                            <thead>
-                                <tr>
-                                    <th width="5%">No</th>
-                                    <th>Nama Campaign</th>
-                                    <th width="12%">Tipe</th>
-                                    <th width="15%">Mulai</th>
-                                    <th width="15%">Selesai</th>
-                                    <th width="10%">Status</th>
-                                    <th width="12%">Aksi</th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
+                <div class="table-responsive">
+                    <table id="table-campaign" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th width="5%">No</th>
+                                <th>Nama Campaign</th>
+                                <th width="12%">Tipe</th>
+                                <th width="15%">Mulai</th>
+                                <th width="15%">Selesai</th>
+                                <th width="10%">Status</th>
+                                <th width="8%">Aktif</th>
+                                <th width="12%">Aksi</th>
+                            </tr>
+                        </thead>
+                    </table>
                 </div>
+            </div>
+
             </div>
         </div>
     </section>
@@ -133,12 +135,34 @@ $(document).ready(function () {
             { data: 'start_date' },
             { data: 'end_date' },
             { data: 'status', orderable: false, searchable: false },
+            { data: 'is_active', orderable: false, searchable: false }, // ← TAMBAH
             { data: 'action', orderable: false, searchable: false },
         ],
         responsive: true,
         language: {
             url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json'
         }
+    });
+
+    // ── TOGGLE ACTIVE/INACTIVE ─────────────────────────────
+    $(document).on('change', '.toggle-active', function () {
+        let id = $(this).data('id');
+        let isChecked = $(this).is(':checked');
+        let toggle = $(this);
+
+        $.ajax({
+            url: '{{ url("Menu/setting/campaign/toggle") }}/' + id,
+            type: 'POST',
+            data: { _token: '{{ csrf_token() }}' },
+            success: function (res) {
+                toastr.success(res.message);
+            },
+            error: function (xhr) {
+                // Kembalikan toggle jika gagal
+                toggle.prop('checked', !isChecked);
+                toastr.error('Gagal mengubah status campaign');
+            }
+        });
     });
 
     // ── BUKA MODAL TAMBAH ──────────────────────────────────

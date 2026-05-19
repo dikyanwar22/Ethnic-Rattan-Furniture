@@ -35,7 +35,7 @@ class MarketplaceController extends Controller {
             ->get();
     
         // ── Ambil semua campaign dari DB ──────────────────────────
-        $campaigns = DB::table('product_campaigns')->orderBy('id')->get();
+        $campaigns = DB::table('product_campaigns')->where('is_active', 1)->orderBy('id')->get();
     
         // ── Base query produk ─────────────────────────────────────
         $products = DB::table('products as p')
@@ -54,6 +54,7 @@ class MarketplaceController extends Controller {
             ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
             ->join('product_campaigns as pc', 'pc.id', '=', 'pci.campaign_id')
             ->where('pc.type', 'flash_sale')
+            ->where('pc.is_active', 1)
             ->whereRaw('NOW() BETWEEN pc.start_date AND pc.end_date')
             ->orderByDesc('p.id')->limit(10)->get();
     
@@ -67,6 +68,7 @@ class MarketplaceController extends Controller {
             ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
             ->join('product_campaigns as pc', 'pc.id', '=', 'pci.campaign_id')
             ->where('pc.type', 'popular')
+            ->where('pc.is_active', 1)
             ->orderByDesc('p.id')->limit(10)->get();
     
         // ── Terlaris ──────────────────────────────────────────────
@@ -74,6 +76,7 @@ class MarketplaceController extends Controller {
             ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
             ->join('product_campaigns as pc', 'pc.id', '=', 'pci.campaign_id')
             ->where('pc.type', 'terlaris')
+            ->where('pc.is_active', 1)
             ->orderByDesc('p.id')->limit(10)->get();
     
         // ── Format cover & diskon ─────────────────────────────────
