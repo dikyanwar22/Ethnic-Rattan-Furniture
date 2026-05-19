@@ -117,8 +117,8 @@
             </span>
             <div class="nd-dropdown-menu" style="right:0;left:auto;min-width:180px;">
                 <div style="padding:12px 16px 10px; border-bottom:1px solid #f0f0f0;">
-                    <div style="font-weight:700;font-size:13px;color:#222;">Nama Pengguna</div>
-                    <div style="font-size:11px;color:#aaa;">user@email.com</div>
+                    <div style="font-weight:700;font-size:13px;color:#222;"><?= auth()->user()->name; ?></div>
+                    <div style="font-size:11px;color:#aaa;"><?= auth()->user()->email; ?></div>
                 </div>
                 <a class="dd-item" href="#">
                     <i class="fas fa-shopping-bag dd-icon"></i> Pesanan Saya
