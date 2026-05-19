@@ -21,15 +21,15 @@
 
     <!-- Navbar Desktop (horizontal, hidden on mobile) -->
     <nav class="navbar-desktop d-none d-lg-flex">
-        <a class="nd-brand" href="#">
+        <a class="nd-brand" href="{{ url('/') }}">
             <i class="fas fa-shopping-bag"></i> Marketplace
         </a>
         <div class="nd-divider"></div>
 
         <!-- Menu kiri -->
         <div class="nd-menu">
-            <a class="nd-link active" href="#"><i class="fas fa-home"></i> Beranda</a>
-            <!-- Dropdown: Kategori-->
+            <a class="nd-link active" href="{{ url('/') }}"><i class="fas fa-home"></i> Beranda</a>
+            <!-- Kategori-->
             <div class="nd-dropdown" id="dd-kategori">
             <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-kategori')">
                 <i class="fas fa-th-large"></i> Kategori
@@ -57,7 +57,7 @@
                 @endforelse
             </div>
         </div>
-            <a class="nd-link" href="#"><i class="fas fa-info-circle"></i> Tentang Kami</a>
+            <a class="nd-link" href="{{ url('about_us') }}"><i class="fas fa-info-circle"></i> Tentang Kami</a>
         </div>
         <!-- Spacer -->
         <div style="flex:0 0 10px;"></div>
