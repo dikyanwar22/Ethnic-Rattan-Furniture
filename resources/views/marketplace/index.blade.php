@@ -1002,7 +1002,32 @@
                             <li><i class="fas fa-phone-alt"></i> (021) 2929-2828</li>
                             <li><i class="fab fa-whatsapp"></i> 0821-1252-9122</li>
                         </ul>
+
+                        <p class="footer-heading mt-4">TEMUKAN KAMI DI</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                            <a href="#" title="Blibli">
+                                <img src="{{ asset('assets/icon/Blibli_Footer.png') }}"
+                                    style="height:32px; border-radius:6px; border:1px solid #eee; padding:3px 6px; background:#fff;">
+                            </a>
+                            <a href="#" title="Tokopedia">
+                                <img src="{{ asset('assets/icon/Tokopedia_Footer.png') }}"
+                                    style="height:32px; border-radius:6px; border:1px solid #eee; padding:3px 6px; background:#fff;">
+                            </a>
+                            <a href="#" title="Shopee">
+                                <img src="{{ asset('assets/icon/Shopee_Footer.png') }}"
+                                    style="height:32px; border-radius:6px; border:1px solid #eee; padding:3px 6px; background:#fff;">
+                            </a>
+                            <a href="#" title="Lazada">
+                                <img src="{{ asset('assets/icon/Lazada_Footer.png') }}"
+                                    style="height:32px; border-radius:6px; border:1px solid #eee; padding:3px 6px; background:#fff;">
+                            </a>
+                            <a href="#" title="TikTok Shop">
+                                <img src="{{ asset('assets/icon/TikTok_Shop_Footer.png') }}"
+                                    style="height:32px; border-radius:6px; border:1px solid #eee; padding:3px 6px; background:#fff;">
+                            </a>
+                        </div>
                     </div>
+
                 </div>
                 <div class="footer-bottom">
                     &copy; 2026 Marketplace. All rights reserved.
