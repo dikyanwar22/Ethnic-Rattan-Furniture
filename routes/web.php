@@ -260,6 +260,9 @@ Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'index']
 Route::post('/login_action', [App\Http\Controllers\Auth\LoginController::class, 'authenticate']);
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout']);
 
+Route::post('/sign_action', [App\Http\Controllers\Auth\SignController::class, 'sign_action']);
+Route::post('/sign_out', [App\Http\Controllers\Auth\SignController::class, 'sign_out']);
+
 //ex PDF
 Route::get('/pdf', [App\Http\Controllers\PdfController::class, 'generatePDF']);
 

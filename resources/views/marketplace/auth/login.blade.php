@@ -471,7 +471,7 @@
       </div>
       @endif
 
-      <form action="{{ url('login_action') }}" method="POST" enctype="multipart/form-data">
+      <form action="{{ url('sign_action') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <!-- Email -->

@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function doLogout() {
         const form = document.createElement('form');
         form.method = 'POST';
-        form.action = '{{ url("logout") }}';
+        form.action = '{{ url("sign_out") }}';
         
         const csrfInput = document.createElement('input');
         csrfInput.type = 'hidden';
