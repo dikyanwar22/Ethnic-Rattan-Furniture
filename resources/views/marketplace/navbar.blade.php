@@ -29,46 +29,34 @@
         <!-- Menu kiri -->
         <div class="nd-menu">
             <a class="nd-link active" href="#"><i class="fas fa-home"></i> Beranda</a>
-            <!-- Dropdown: Laporan -->
-            <div class="nd-dropdown" id="dd-laporan">
-                <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-laporan')">
-                    <i class="fas fa-file-alt"></i> Kategori
-                    <i class="fas fa-chevron-down nd-caret"></i>
-                </span>
-                <div class="nd-dropdown-menu">
-                    <span class="dd-label">Keuangan</span>
-                    <a class="dd-item" href="#">
-                        <i class="fas fa-chart-bar dd-icon"></i> Laporan Penjualan
-                    </a>
-                    <a class="dd-item" href="#">
-                        <i class="fas fa-wallet dd-icon"></i> Laporan Keuangan
-                    </a>
-                    <a class="dd-item" href="#">
-                        <i class="fas fa-boxes dd-icon"></i> Laporan Stok
-                    </a>
-                    <!-- <div class="dd-divider"></div>
-                    <span class="dd-label">Operasional</span>
-                    <a class="dd-item" href="#">
-                        <i class="fas fa-boxes dd-icon"></i> Laporan Stok
-                    </a> -->
-                    <!-- Sub-menu -->
-                    <!-- <div class="dd-item has-sub">
-                        <i class="fas fa-shopping-bag dd-icon"></i> Laporan Pesanan
-                        <div class="dd-submenu">
-                            <a class="dd-item" href="#">
-                                <i class="fas fa-clock dd-icon"></i> Pesanan Pending
-                            </a>
-                            <a class="dd-item" href="#">
-                                <i class="fas fa-check-circle dd-icon"></i> Pesanan Selesai
-                            </a>
-                            <a class="dd-item" href="#">
-                                <i class="fas fa-times-circle dd-icon"></i> Pesanan Dibatalkan
-                            </a>
-                        </div>
-                    </div> -->
+            <!-- Dropdown: Kategori-->
+            <div class="nd-dropdown" id="dd-kategori">
+            <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-kategori')">
+                <i class="fas fa-th-large"></i> Kategori
+                <i class="fas fa-chevron-down nd-caret"></i>
+            </span>
 
-                </div>
+            <div class="nd-dropdown-menu">
+                <span class="dd-label">Semua Kategori</span>
+
+                @forelse (getMarketplaceCategories() as $category)
+                    <a
+                        class="dd-item"
+                        href="{{ url('/marketplace/search?category=' . urlencode($category->slug)) }}"
+                        title="{{ $category->name }}"
+                    >
+                        <i class="{{ $category->icon ?: 'fas fa-folder' }} dd-icon"></i>
+
+                        {{ $category->name }}
+                    </a>
+                @empty
+                    <div class="dd-item text-muted">
+                        <i class="fas fa-info-circle dd-icon"></i>
+                        Belum ada kategori
+                    </div>
+                @endforelse
             </div>
+        </div>
             <a class="nd-link" href="#"><i class="fas fa-tasks"></i> Tentang Kami</a>
         </div>
         <!-- Spacer -->
