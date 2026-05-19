@@ -235,9 +235,11 @@ Route::middleware('authenticate')->group(function () {
       Route::post('carousel/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'carouselUpdate']);
       Route::delete('carousel/delete/{id}', [App\Http\Controllers\Admin\SettingController::class, 'carouselDestroy']);
 
-      Route::get('flash_sale', [App\Http\Controllers\Admin\SettingController::class, 'flash_sale']);
-      Route::get('flash_sale/data', [App\Http\Controllers\Admin\SettingController::class, 'flashSaleData']);
-      Route::post('flash_sale/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'flashSaleUpdate']);
+      Route::get('campaign', [App\Http\Controllers\Admin\SettingController::class, 'campaign']);
+      Route::get('campaign/data', [App\Http\Controllers\Admin\SettingController::class, 'campaignData']);
+      Route::post('campaign/store', [App\Http\Controllers\Admin\SettingController::class, 'campaignStore']);
+      Route::post('campaign/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignUpdate']);
+      Route::delete('campaign/delete/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignDelete']);
     });
 
     Route::prefix('Profile')->group(function () {
