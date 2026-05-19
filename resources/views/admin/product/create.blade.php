@@ -41,34 +41,63 @@
                                     @enderror
                                 </div>
 
-                                <div class="form-group">
-                                    <label>Kategori <span class="text-danger">*</span></label>
-                                    <select name="category_id" class="form-control @error('category_id') is-invalid @enderror">
-                                        <option value="">-- Pilih Kategori --</option>
-                                        @foreach($categories as $cat)
-                                            <option value="{{ $cat->id }}" {{ old('category_id') == $cat->id ? 'selected' : '' }}>
-                                                {{ $cat->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    @error('category_id')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                            <div class="row">
+                                {{-- Kategori --}}
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Kategori <span class="text-danger">*</span></label>
+                                        <select name="category_id"
+                                                class="form-control @error('category_id') is-invalid @enderror">
+                                            <option value="">-- Pilih Kategori --</option>
+                                            @foreach($categories as $cat)
+                                                <option value="{{ $cat->id }}"
+                                                    {{ old('category_id') == $cat->id ? 'selected' : '' }}>
+                                                    {{ $cat->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+
+                                        @error('category_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 </div>
 
-                                <div class="form-group">
-                                    <label>Campaign <small class="text-muted">(opsional)</small></label>
-                                    <select name="campaign_id" class="form-control">
-                                    <option value="" disabled selected>-- Silakan Pilih --</option>
-                                        @foreach($campaigns as $campaign)
-                                            <option value="{{ $campaign->id }}" {{ old('campaign_id') == $campaign->id ? 'selected' : '' }}>
-                                                {{ $campaign->name }}
-                                                ({{ ucfirst(str_replace('_', ' ', $campaign->type)) }})
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    <small class="text-muted">Produk akan muncul di section campaign yang dipilih.</small>
+                                {{-- Campaign --}}
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Campaign <small class="text-muted">(opsional)</small></label>
+                                        <select name="campaign_id" class="form-control">
+                                            <option value="">-- Silakan Pilih --</option>
+                                            @foreach($campaigns as $campaign)
+                                                <option value="{{ $campaign->id }}"
+                                                    {{ old('campaign_id') == $campaign->id ? 'selected' : '' }}>
+                                                    {{ $campaign->name }}
+                                                    ({{ ucfirst(str_replace('_', ' ', $campaign->type)) }})
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
+
+                                {{-- Rating --}}
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Rating <small class="text-muted">(Star)</small></label>
+                                        <select name="rating" class="form-control">
+                                            <option value="">-- Silakan Pilih --</option>
+
+                                            @foreach([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as $rating)
+                                                <option value="{{ $rating }}"
+                                                    {{ old('rating') == $rating ? 'selected' : '' }}>
+                                                    {{ $rating }} Star
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </div> 
 
                                 <div class="row">
                                     <div class="col-md-6">

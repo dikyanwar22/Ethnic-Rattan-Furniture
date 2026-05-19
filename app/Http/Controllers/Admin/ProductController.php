@@ -162,6 +162,7 @@ class ProductController extends Controller
             'category_id' => 'required|integer',
             'price'       => 'required|numeric|min:0',
             'stock'       => 'required|integer|min:0',
+            'rating'      => 'required',
             'weight'      => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -175,14 +176,14 @@ class ProductController extends Controller
             'price'          => $request->price,
             'price_discount' => $request->price_discount ?: null,
             'stock'          => $request->stock,
-            'weight'          => $request->weight,
+            'weight'         => $request->weight,
+            'rating'         => $request->rating,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
             'created_at'     => now(),
             'updated_at'     => now(),
         ]);
 
         if ($request->hasFile('images')) {
-            // Buat folder jika belum ada
             if (!file_exists(public_path('uploads/product'))) {
                 mkdir(public_path('uploads/product'), 0755, true);
             }
@@ -199,7 +200,6 @@ class ProductController extends Controller
             }
         }
 
-        // Simpan campaign jika dipilih
         if ($request->campaign_id) {
             DB::table('product_campaign_items')->insert([
                 'product_id'  => $productId,
@@ -242,6 +242,7 @@ class ProductController extends Controller
             'category_id' => 'required|integer',
             'price'       => 'required|numeric|min:0',
             'stock'       => 'required|integer|min:0',
+            'rating'      => 'required',
             'weight'      => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -256,16 +257,16 @@ class ProductController extends Controller
             'price_discount' => $request->price_discount ?: null,
             'stock'          => $request->stock,
             'weight'         => $request->weight,
+            'rating'         => $request->rating,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
             'updated_at'     => now(),
         ]);
 
         if ($request->hasFile('images')) {
-            // Buat folder jika belum ada
             if (!file_exists(public_path('uploads/product'))) {
                 mkdir(public_path('uploads/product'), 0755, true);
             }
-            // Cek apakah sudah ada gambar primary, kalau belum jadikan yang pertama baru sebagai primary
+
             $hasPrimary = DB::table('product_images')->where('product_id', $id)->where('is_primary', 1)->exists();
 
             foreach ($request->file('images') as $index => $file) {
@@ -281,7 +282,6 @@ class ProductController extends Controller
             }
         }
 
-        // Update campaign
         DB::table('product_campaign_items')->where('product_id', $id)->delete();
         if ($request->campaign_id) {
             DB::table('product_campaign_items')->insert([
