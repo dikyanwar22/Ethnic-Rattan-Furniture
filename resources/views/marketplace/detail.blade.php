@@ -804,8 +804,7 @@
             </div>
         </div>
 
-        <!-- Spacer -->
-        <div style="flex:1;"></div>
+        <div style="flex:0 0 10px;"></div>
 
         <!-- Search -->
         <div class="nd-search">

@@ -762,12 +762,10 @@
         <!-- Menu kiri -->
         <div class="nd-menu">
             <a class="nd-link active" href="#"><i class="fas fa-home"></i> Beranda</a>
-            <a class="nd-link" href="#"><i class="fas fa-tasks"></i> Aktivitas</a>
-
             <!-- Dropdown: Laporan -->
             <div class="nd-dropdown" id="dd-laporan">
                 <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-laporan')">
-                    <i class="fas fa-file-alt"></i> Laporan
+                    <i class="fas fa-file-alt"></i> Kategori
                     <i class="fas fa-chevron-down nd-caret"></i>
                 </span>
                 <div class="nd-dropdown-menu">
@@ -778,13 +776,16 @@
                     <a class="dd-item" href="#">
                         <i class="fas fa-wallet dd-icon"></i> Laporan Keuangan
                     </a>
-                    <div class="dd-divider"></div>
-                    <span class="dd-label">Operasional</span>
                     <a class="dd-item" href="#">
                         <i class="fas fa-boxes dd-icon"></i> Laporan Stok
                     </a>
+                    <!-- <div class="dd-divider"></div>
+                    <span class="dd-label">Operasional</span>
+                    <a class="dd-item" href="#">
+                        <i class="fas fa-boxes dd-icon"></i> Laporan Stok
+                    </a> -->
                     <!-- Sub-menu -->
-                    <div class="dd-item has-sub">
+                    <!-- <div class="dd-item has-sub">
                         <i class="fas fa-shopping-bag dd-icon"></i> Laporan Pesanan
                         <div class="dd-submenu">
                             <a class="dd-item" href="#">
@@ -797,13 +798,14 @@
                                 <i class="fas fa-times-circle dd-icon"></i> Pesanan Dibatalkan
                             </a>
                         </div>
-                    </div>
+                    </div> -->
+
                 </div>
             </div>
+            <a class="nd-link" href="#"><i class="fas fa-tasks"></i> Tentang Kami</a>
         </div>
-
         <!-- Spacer -->
-        <div style="flex:1;"></div>
+        <div style="flex:0 0 10px;"></div>
 
         <!-- Search -->
         <div class="nd-search">

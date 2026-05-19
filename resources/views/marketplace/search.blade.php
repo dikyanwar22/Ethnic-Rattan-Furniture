@@ -439,7 +439,8 @@
                 </div>
             </div>
         </div>
-        <div style="flex:1;"></div>
+        <div style="flex:0 0 10px;"></div>
+
         <div class="nd-search">
             <i class="fas fa-search"></i>
             <input id="searchInputDesktop" type="search" placeholder="Cari produk..." autocomplete="off">
