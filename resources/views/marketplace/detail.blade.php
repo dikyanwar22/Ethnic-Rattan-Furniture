@@ -468,8 +468,7 @@
                 background: rgba(255,255,255,0.22);
                 color: #fff;
                 font-weight: 700;
-                border-bottom: 3px solid #fff;
-                border-radius: 6px 6px 0 0;
+                border-radius: 6px;
             }
             .navbar-desktop .nd-search {
                 flex: 1;

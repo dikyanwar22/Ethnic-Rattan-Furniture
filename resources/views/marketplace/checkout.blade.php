@@ -137,8 +137,10 @@
             }
             .navbar-desktop .nd-link:hover { background: rgba(255,255,255,0.15); color: #fff; }
             .navbar-desktop .nd-link.active {
-                background: rgba(255,255,255,0.22); color: #fff; font-weight: 700;
-                border-bottom: 3px solid #fff; border-radius: 6px 6px 0 0;
+                background: rgba(255,255,255,0.22);
+                color: #fff;
+                font-weight: 700;
+                border-radius: 6px;
             }
             .navbar-desktop .nd-search { flex: 1; position: relative; max-width: 480px; }
             .navbar-desktop .nd-search input {
