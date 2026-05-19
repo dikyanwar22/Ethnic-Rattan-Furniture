@@ -442,9 +442,13 @@
   <div class="right-panel">
     <div class="form-box">
 
+      <a href="{{ url('/') }}" class="btn btn-primary btn-xs mb-4">
+          <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+      </a>
+
       <div class="logo">
         <i class="fas fa-shopping-bag"></i> Marketplace
-      </div>
+      </div>    
 
       <h1>Masuk</h1>
       <p class="subtitle">Belum punya akun? <a href="{{ url('register') }}">Daftar gratis</a></p>
