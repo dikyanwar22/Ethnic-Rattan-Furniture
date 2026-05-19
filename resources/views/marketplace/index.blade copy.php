@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style type="text/css">
+        a {
+            text-decoration: none !important;
+            color: inherit;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .product-card img {
+            border-radius: 10px;
+        }
+        @media (min-width: 768px) {
+            .product-card img {
+                height: 200px;
+                object-fit: cover;
+            }
+        }
+        .banner img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .category-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+            max-width: 85%;
+        }
+        .search-container input {
+            padding-left: 40px;
+            padding-right: 10px;
+            width: 100%;
+        }
+        .search-container .fa-search {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .icon-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+        .product-rating {
+            font-size: 11px;
+            color: #f5a623;
+            margin: 2px 0 0;
+        }
+        .product-rating span {
+            color: #999;
+            font-size: 10px;
+        }
+        .product-original-price {
+            font-size: 11px;
+            color: #aaa;
+            text-decoration: line-through;
+            margin: 0;
+        }
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Bottom Navbar (mobile only) ── */
+        .navbar-custom {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #007bff;
+            padding: 0.2rem 0;
+            z-index: 1000;
+        }
+        .nav-link-custom {
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            text-decoration: none;
+        }
+        .nav-link-custom span {
+            display: block;
+            font-size: 10px;
+        }
+        .report-button {
+            position: relative;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #32CD32;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+        }
+        .report-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 70px;
+            height: 70px;
+            background-color: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+        }
+        .report-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 58px;
+            height: 58px;
+            background-color: #32CD32;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        /* ── Mobile: pastikan konten punya padding ── */
+        .desktop-main {
+            padding: 12px;
+        }
+
+        /* ── Desktop-specific overrides ── */
+        @media (min-width: 992px) {
+
+            /* Sembunyikan bottom navbar di desktop */
+            .navbar-custom {
+                display: none !important;
+            }
+
+            /* Tidak perlu padding bawah untuk bottom navbar */
+            body {
+                padding-bottom: 0 !important;
+            }
+
+            /* Tambah sidebar navigasi kiri di desktop */
+            .desktop-layout {
+                display: flex;
+                min-height: 100vh;
+            }
+
+            .desktop-sidebar {
+                width: 220px;
+                flex-shrink: 0;
+                background: #fff;
+                border-right: 1px solid #e9ecef;
+                padding: 20px 0;
+                position: fixed;
+                top: 56px; /* tinggi navbar atas */
+                bottom: 0;
+                overflow-y: auto;
+            }
+
+            .desktop-sidebar .sidebar-title {
+                font-size: 11px;
+                font-weight: 700;
+                color: #aaa;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 0 20px 8px;
+            }
+
+            .desktop-sidebar .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 20px;
+                color: #444;
+                font-size: 14px;
+                transition: background .15s, color .15s;
+                border-radius: 0;
+            }
+            .desktop-sidebar .sidebar-link:hover,
+            .desktop-sidebar .sidebar-link.active {
+                background: #e8f0fe;
+                color: #007bff;
+            }
+            .desktop-sidebar .sidebar-link i {
+                width: 20px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            .desktop-main {
+                margin-left: 220px;
+                flex: 1;
+                padding: 24px;
+                max-width: 1200px;
+                box-sizing: border-box;
+            }
+
+            /* Search bar di desktop lebih besar */
+            .search-container {
+                max-width: 500px;
+            }
+
+            /* Kartu produk lebih rapi di desktop */
+            .product-card {
+                transition: box-shadow .2s, transform .2s;
+                border: 1px solid #eee;
+            }
+            .product-card:hover {
+                box-shadow: 0 6px 20px rgba(0,0,0,.12);
+                transform: translateY(-3px);
+            }
+
+            /* Carousel lebih tinggi di desktop */
+            #promoCarousel .carousel-inner img {
+                max-height: 340px !important;
+            }
+
+            /* Kategori: tampilkan grid rapi di desktop (tidak scroll) */
+            .category-scroll {
+                flex-wrap: wrap;
+                overflow-x: visible;
+                gap: 20px;
+            }
+            .category-scroll .text-center {
+                min-width: 70px;
+            }
+
+            /* Section heading desktop */
+            h5.section-title {
+                font-size: 18px;
+                font-weight: 700;
+                margin-bottom: 16px;
+                color: #222;
+                border-left: 4px solid #007bff;
+                padding-left: 10px;
+            }
+        }
+
+
+
+    /* ── Footer full width di desktop ── */
+    .desktop-footer {
+        margin-left: 0 !important;
+        width: 100%;
+        background: #fff;
+        padding: 32px 40px 0;
+        border-top: 1px solid #e9ecef;
+        margin-top: 0;
+    }
+    .desktop-footer .footer-grid {
+        max-width: 1200px;
+        margin: 0 auto 28px;
+    }
+    .desktop-footer .footer-bottom {
+        max-width: 100%;
+        margin: 0 -40px;
+        padding: 16px 40px;
+    }
+            /* ── Desktop footer (override) ── */
+            .desktop-footer-x {
+                margin-top: 40px;
+                border-top: 1px solid #e9ecef;
+                padding-top: 32px;
+            }
+            .footer-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 32px;
+                margin-bottom: 28px;
+            }
+            .footer-heading {
+                font-size: 11px;
+                font-weight: 700;
+                color: #444;
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+            }
+            .footer-links {
+                list-style: none;
+                padding: 0; margin: 0;
+            }
+            .footer-links li {
+                font-size: 13px;
+                color: #666;
+                margin-bottom: 8px;
+            }
+            .footer-links a {
+                font-size: 13px;
+                color: #666 !important;
+                text-decoration: none !important;
+                transition: color .15s;
+            }
+            .footer-links a:hover { color: #007bff !important; }
+            .footer-store-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                background: #111;
+                color: #fff !important;
+                border-radius: 8px;
+                padding: 8px 14px;
+                font-size: 13px;
+                text-decoration: none !important;
+                transition: opacity .2s;
+            }
+            .footer-store-btn:hover { opacity: .85; }
+            .footer-store-btn i { font-size: 22px; color: #fff; }
+            .footer-socials {
+                display: flex;
+                gap: 14px;
+                margin-top: 4px;
+            }
+            .footer-socials a {
+                font-size: 20px;
+                color: #444 !important;
+                text-decoration: none !important;
+                transition: color .15s;
+            }
+            .footer-socials a:hover { color: #007bff !important; }
+            .footer-bottom {
+                border-top: 1px solid #e9ecef;
+                padding-top: 16px;
+                text-align: center;
+                font-size: 12px;
+                color: #aaa;
+                padding-bottom: 8px;
+            }
+
+
+            /* ── Chat Kami floating button (desktop only) ── */
+            .chat-float {
+                position: fixed;
+                bottom: 28px;
+                right: 24px;
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: #dc3545;
+                color: #fff;
+                border-radius: 50px;
+                padding: 12px 20px;
+                font-size: 14px;
+                font-weight: 700;
+                text-decoration: none !important;
+                box-shadow: 0 4px 16px rgba(220,53,69,0.4);
+                transition: opacity .2s, transform .2s;
+            }
+            .chat-float:hover {
+                opacity: .9;
+                transform: translateY(-2px);
+                color: #fff;
+            }
+            .chat-float i { font-size: 20px; }
+            .chat-float .close-chat {
+                margin-left: 6px;
+                font-size: 13px;
+                opacity: .7;
+                cursor: pointer;
+                line-height: 1;
+            }
+            .chat-float .close-chat:hover { opacity: 1; }
+
+
+
+            /* ── Dropdown menu ── */
+            .nd-dropdown {
+                position: relative;
+            }
+            .nd-dropdown-toggle {
+                cursor: pointer;
+                user-select: none;
+            }
+            .nd-dropdown-toggle .nd-caret {
+                font-size: 10px;
+                margin-left: 3px;
+                opacity: .7;
+                transition: transform .2s;
+            }
+            .nd-dropdown.open .nd-caret {
+                transform: rotate(180deg);
+            }
+            .nd-dropdown-menu {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 0;
+                background: #fff;
+                border-radius: 10px;
+                box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+                min-width: 220px;
+                z-index: 500;
+                padding: 6px 0;
+            }
+            .nd-dropdown.open .nd-dropdown-menu {
+                display: block;
+                animation: dropFade .15s ease;
+            }
+            @keyframes dropFade {
+                from { opacity:0; transform:translateY(-6px); }
+                to   { opacity:1; transform:translateY(0); }
+            }
+            .nd-dropdown-menu .dd-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 9px 16px;
+                font-size: 13px;
+                color: #333;
+                text-decoration: none !important;
+                transition: background .12s, color .12s;
+                position: relative;
+                cursor: pointer;
+            }
+            .nd-dropdown-menu .dd-item:hover {
+                background: #f0f5ff;
+                color: #007bff;
+            }
+            .nd-dropdown-menu .dd-item i.dd-icon {
+                width: 16px;
+                text-align: center;
+                color: #888;
+                font-size: 13px;
+            }
+            .nd-dropdown-menu .dd-item:hover i.dd-icon {
+                color: #007bff;
+            }
+            /* Label grup */
+            .nd-dropdown-menu .dd-label {
+                font-size: 10px;
+                font-weight: 700;
+                color: #aaa;
+                text-transform: uppercase;
+                letter-spacing: .8px;
+                padding: 10px 16px 4px;
+                display: block;
+            }
+            .nd-dropdown-menu .dd-divider {
+                border-top: 1px solid #f0f0f0;
+                margin: 4px 0;
+            }
+            /* Has sub-menu arrow */
+            .nd-dropdown-menu .dd-item.has-sub::after {
+                content: '\f054';
+                font-family: 'Font Awesome 6 Free';
+                font-weight: 900;
+                font-size: 10px;
+                color: #ccc;
+                margin-left: auto;
+            }
+            /* Sub-menu */
+            .nd-dropdown-menu .dd-submenu {
+                position: absolute;
+                left: 100%;
+                top: 0;
+                background: #fff;
+                border-radius: 10px;
+                box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+                min-width: 180px;
+                display: none;
+                padding: 6px 0;
+                z-index: 600;
+            }
+            .nd-dropdown-menu .dd-item.has-sub:hover .dd-submenu {
+                display: block;
+                animation: dropFade .15s ease;
+            }
+
+            /* ── Desktop: sembunyikan sidebar, pakai top navbar ── */
+            .desktop-sidebar { display: none !important; }
+
+            .desktop-main {
+                margin-left: 0 !important;
+                padding: 24px !important;
+                max-width: 100% !important;
+                box-sizing: border-box;
+            }
+
+            /* Top navbar desktop: brand + menu + search + cart */
+            .navbar-desktop {
+                display: flex;
+                align-items: center;
+                background: #007bff;
+                padding: 0 24px;
+                height: 56px;
+                position: sticky;
+                top: 0;
+                z-index: 200;
+                gap: 20px;
+            }
+            .navbar-desktop .nd-brand {
+                color: #fff;
+                font-weight: 700;
+                font-size: 17px;
+                white-space: nowrap;
+                text-decoration: none !important;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-shrink: 0;
+            }
+            /* Menu links */
+            .navbar-desktop .nd-menu {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .navbar-desktop .nd-link {
+                color: rgba(255,255,255,0.82);
+                font-size: 13px;
+                font-weight: 500;
+                padding: 6px 12px;
+                border-radius: 6px;
+                text-decoration: none !important;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                transition: background .15s, color .15s;
+                white-space: nowrap;
+            }
+            .navbar-desktop .nd-link:hover {
+                background: rgba(255,255,255,0.15);
+                color: #fff;
+            }
+            .navbar-desktop .nd-link.active {
+                background: rgba(255,255,255,0.22);
+                color: #fff;
+                font-weight: 700;
+                border-radius: 6px;
+            }
+            /* Search */
+            .navbar-desktop .nd-search {
+                flex: 1;
+                position: relative;
+                max-width: 480px;
+            }
+            .navbar-desktop .nd-search input {
+                width: 100%;
+                padding: 7px 14px 7px 36px;
+                border-radius: 20px;
+                border: none;
+                font-size: 13px;
+                outline: none;
+                background: rgba(255,255,255,0.95);
+            }
+            .navbar-desktop .nd-search .fa-search {
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #aaa;
+                font-size: 13px;
+            }
+            /* Cart */
+            .navbar-desktop .nd-cart {
+                position: relative;
+                color: #fff;
+                flex-shrink: 0;
+                text-decoration: none !important;
+            }
+            .navbar-desktop .nd-cart .notification-badge {
+                position: absolute;
+                top: -6px;
+                right: -8px;
+            }
+            /* Divider */
+            .navbar-desktop .nd-divider {
+                width: 1px;
+                height: 24px;
+                background: rgba(255,255,255,0.3);
+                flex-shrink: 0;
+            }
+
+        /* Spacing bawah agar konten tidak tertutup bottom nav (mobile) */
+        @media (max-width: 991.98px) {
+            .page-bottom-spacer {
+                height: 70px;
+            }
+        }
+
+        .flash-sale-timer {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(238, 90, 111, 0.3);
+}
+.flash-sale-timer i {
+    font-size: 16px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+.timer-box {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    min-width: 35px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+.timer-label {
+    font-size: 9px;
+    opacity: 0.9;
+    font-weight: 500;
+    display: block;
+    margin-top: 2px;
+}
+
+/* ── Kategori Desktop: chip/pill style ── */
+@media (min-width: 992px) {
+    .category-scroll {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 10px !important;
+        padding-bottom: 8px;
+    }
+    .category-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 50px;
+        border: 1.5px solid #e0e0e0;
+        background: #fff;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 500;
+        color: #333;
+        cursor: pointer;
+        transition: border-color .15s, background .15s, color .15s;
+        text-decoration: none !important;
+        flex-shrink: 0;
+    }
+    .category-chip:hover {
+        border-color: #007bff;
+        color: #007bff;
+        background: #f0f5ff;
+    }
+    .category-chip i {
+        font-size: 16px;
+    }
+    /* Sembunyikan tampilan lingkaran di desktop */
+    .category-scroll .category-circle {
+        display: none;
+    }
+}
+
+/* ── Kategori Mobile: tetap lingkaran seperti semula ── */
+@media (max-width: 991.98px) {
+    .category-chip {
+        display: none;
+    }
+    .category-scroll .category-circle {
+        display: block;
+    }
+}
+
+/* ── Prevent horizontal scroll di mobile ── */
+@media (max-width: 991.98px) {
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100%;
+    }
+    .desktop-main {
+        overflow-x: hidden !important;
+        max-width: 100%;
+    }
+    .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    /* Label diskon absolute tidak boleh keluar dari card */
+    .product-card {
+        overflow: hidden;
+    }
+}
+    </style>
+</head>
+<body>
+
+    @include('marketplace.navbar')
+
+    <!-- Desktop Layout Wrapper -->
+    <div class="desktop-layout">
+
+        <!-- Konten Utama -->
+        <main class="desktop-main w-100">
+
+            <!-- Banner Promo -->
+            <div class="mb-4">
+                <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner" id="carousel-items">
+                        <!-- diisi jQuery -->
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="mb-4">
+                <h5 class="section-title">Kategori</h5>
+                <div class="category-scroll" id="category-list">
+                    <!-- diisi jQuery -->
+                </div>
+            </div>
+
+            <!-- Campaigns (dirender dinamis dari database) -->
+            <div id="campaign-sections"></div>
+
+            <!-- Spacer untuk bottom nav (mobile) -->
+            <div class="page-bottom-spacer"></div>
+
+        </main>
+    </div>
+    <!-- Footer (desktop only) -->
+
+@include('marketplace.footer')
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+    updateCartBadge();
+    // ── Format Rupiah ────────────────────────────────────────
+    function formatRupiah(angka) {
+        if (!angka) return '0';
+        return parseInt(angka).toLocaleString('id-ID');
+    }
+
+    // ── Render kartu produk ──────────────────────────────────
+    function renderProductCard(item, priceClass) {
+        const discount = item.discount_percent >= 5
+            ? `<span style="
+                background:#e53935; color:#fff; font-size:10px; font-weight:700;
+                padding:2px 8px; border-radius:4px; margin-left:4px;
+               ">-${item.discount_percent}%</span>`
+            : '';
+
+        const originalPrice = item.discount_percent >= 5
+            ? `<p class="product-original-price">Rp ${formatRupiah(item.price)}</p>`
+            : '';
+
+        // ← TAMBAHAN: Render rating dari database
+        const rating = parseFloat(item.rating) || 0;
+        const starsHtml = renderStars(rating);
+        const ratingText = rating > 0 ? rating.toFixed(1) : '0.0';
+
+        return `
+        <div class="col-6 col-md-3">
+            <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}">
+                <div class="card product-card h-100">
+                    <div style="position:relative;">
+                        <img src="${item.cover}" class="card-img-top">
+                        ${item.discount_percent >= 5 ? `
+                        <div style="
+                            position:absolute; top:10px; left:-4px;
+                            background:#e53935; color:#fff;
+                            font-size:11px; font-weight:700;
+                            padding:4px 10px 4px 8px;
+                            border-radius:0 4px 4px 0;
+                            box-shadow:2px 2px 4px rgba(229,57,53,0.4);
+                            line-height:1.2;
+                        ">
+                            DISKON<br>${item.discount_percent}%
+                            <span style="
+                                position:absolute; left:0; bottom:-4px;
+                                border-width:4px 4px 0 0;
+                                border-style:solid;
+                                border-color:#b71c1c transparent transparent transparent;
+                            "></span>
+                        </div>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text mb-0">${item.name}</p>
+                        ${originalPrice}
+                        <p class="${priceClass} fw-bold mb-0">Rp ${formatRupiah(item.price_discount || item.price)}</p>
+                        <div class="product-rating" style="color:#ffc107;">
+                            ${starsHtml} <span style="color:#999;">${ratingText}</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        `;
+    }
+
+    // ── AJAX load semua data ─────────────────────────────────
+    $.ajax({
+        url: "{{ url('endpoint') }}",
+        type: 'GET',
+        success: function (res) {
+
+            // ── Carousel ─────────────────────────────────────
+            let carouselHtml = '';
+            if (res.carousel.length > 0) {
+                res.carousel.forEach(function (item, index) {
+                    carouselHtml += `
+                    <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                        <img src="${item.image_url}" class="d-block w-100" alt="Promo ${index + 1}"
+                             style="border-radius:10px; max-height:200px; object-fit:cover;">
+                    </div>`;
+                });
+            } else {
+                carouselHtml = `<div class="carousel-item active">
+                    <div style="height:150px;background:#e9ecef;border-radius:10px;
+                                display:flex;align-items:center;justify-content:center;color:#aaa;">
+                        Belum ada banner
+                    </div>
+                </div>`;
+            }
+            $('#carousel-items').html(carouselHtml);
+
+            // ── Kategori ──────────────────────────────────────
+let catHtml = '';
+res.categories.forEach(function (cat) {
+    const url = "{{ url('marketplace/search') }}?category=" + encodeURIComponent(cat.name);
+
+    // Desktop: chip/pill
+    catHtml += `
+    <a href="${url}" class="category-chip">
+        <i class="${cat.icon}"></i>
+        ${cat.name}
+    </a>`;
+
+    // Mobile: lingkaran (seperti semula)
+    catHtml += `
+    <a href="${url}" class="category-circle" style="text-decoration:none; color:inherit;">
+        <div class="text-center">
+            <div class="category-icon">
+                <i class="${cat.icon} fa-2x"></i>
+            </div>
+            <small>${cat.name}</small>
+        </div>
+    </a>`;
+});
+$('#category-list').html(catHtml);
+
+// ── Render semua campaign secara dinamis ──────────────────
+let sectionsHtml = '';
+res.campaigns.forEach(function (campaign) {
+    let products = [];
+    let priceClass = 'text-primary';
+    let icon = '';
+    let extraHeader = '';
+
+    if (campaign.type === 'flash_sale') {
+        products = res.flash_sale;
+        priceClass = 'text-danger';
+        icon = '<i class="fas fa-bolt text-warning"></i>';
+        extraHeader = `
+            <div class="flash-sale-timer" id="flashSaleTimer" style="display:none;">
+                <i class="fas fa-clock"></i>
+                <span>Berakhir dalam</span>
+                <div class="timer-box">
+                    <span id="timerDays">00</span>
+                    <span class="timer-label">Hari</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timerHours">00</span>
+                    <span class="timer-label">Jam</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timerMinutes">00</span>
+                    <span class="timer-label">Menit</span>
+                </div>
+                <div class="timer-box">
+                    <span id="timerSeconds">00</span>
+                    <span class="timer-label">Detik</span>
+                </div>
+            </div>`;
+    } else if (campaign.type === 'popular') {
+        products = res.popular;
+        priceClass = 'text-primary';
+        icon = '<i class="fas fa-fire text-orange" style="color:#ff6b35;"></i>';
+    } else if (campaign.type === 'terlaris') {
+        products = res.terlaris;
+        priceClass = 'text-success';
+        icon = '<i class="fas fa-trophy text-warning"></i>';
+    }
+
+    // ← Hanya render jika ada produk
+    if (!products || products.length === 0) return;
+
+    let productCards = '';
+    products.forEach(function (item) {
+        productCards += renderProductCard(item, priceClass);
+    });
+
+    sectionsHtml += `
+        <div class="mb-5">
+            <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                <h5 class="section-title mb-0">${campaign.name} ${icon}</h5>
+                ${extraHeader}
+            </div>
+            <div class="row g-3">
+                ${productCards}
+            </div>
+        </div>`;
+});
+
+$('#campaign-sections').html(sectionsHtml);
+
+// Start timer flash sale jika ada
+if (res.flash_sale && res.flash_sale.length > 0) {
+    startCountdown(res.flash_sale_end);
+} else {
+    $('#flashSaleTimer').hide();
+}
+
+
+
+        },
+
+        error: function () {
+            $('#popular-products').html(`<div class="col-12 text-center text-danger py-3">Gagal memuat produk</div>`);
+            $('#flash-sale-products').html(`<div class="col-12 text-center text-danger py-3">Gagal memuat produk</div>`);
+        }
+    });
+
+    // ── Render bintang rating ────────────────────────────────
+    function renderStars(rating) {
+        rating = parseFloat(rating) || 0;
+        let starsHtml = '';
+        
+        for (let i = 1; i <= 5; i++) {
+            if (rating >= i) {
+                // Bintang penuh
+                starsHtml += '<i class="fas fa-star"></i>';
+            } else if (rating >= i - 0.5) {
+                // Bintang setengah
+                starsHtml += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                // Bintang kosong
+                starsHtml += '<i class="far fa-star"></i>';
+            }
+        }
+        
+        return starsHtml;
+    }
+
+    // ── Search dari home ke halaman search ───────────────────
+    $(document).on('keypress', '#homeSearch, #homeSearchDesktop', function (e) {
+        if (e.which === 13) {
+            const keyword = $(this).val().trim();
+            if (keyword !== '') {
+                window.location.href = "{{ url('marketplace/search') }}?q=" + encodeURIComponent(keyword);
+            }
+        }
+    });
+
+});
+
+function getGuestToken() {
+    let token = localStorage.getItem('guest_token');
+    if (!token) {
+        token = 'guest_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('guest_token', token);
+    }
+    return token;
+}
+
+function updateCartBadge() {
+    $.ajax({
+        url: "{{ url('endpoint/cart/count') }}",
+        type: 'GET',
+        headers: { 'X-Guest-Token': getGuestToken() },
+        success: function (res) {
+            if (res.count > 0) {
+                $('.notification-badge').text(res.count).show();
+            } else {
+                $('.notification-badge').text('0');
+            }
+        }
+    });
+}
+
+// ── Countdown Timer Flash Sale ──────────────────────────
+let countdownInterval;
+
+function startCountdown(endDate) {
+    if (!endDate) {
+        $('#flashSaleTimer').hide();
+        return;
+    }
+
+    const endTime = new Date(endDate).getTime();
+    
+    function updateTimer() {
+        const now = new Date().getTime();
+        const distance = endTime - now;
+
+        if (distance < 0) {
+            clearInterval(countdownInterval);
+            $('#flashSaleTimer').html('<span style="color:#ffc107;"><i class="fas fa-info-circle"></i> Flash Sale telah berakhir</span>');
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        $('#timerDays').text(String(days).padStart(2, '0'));
+        $('#timerHours').text(String(hours).padStart(2, '0'));
+        $('#timerMinutes').text(String(minutes).padStart(2, '0'));
+        $('#timerSeconds').text(String(seconds).padStart(2, '0'));
+        
+        $('#flashSaleTimer').show();
+    }
+
+    updateTimer(); // Jalankan sekali langsung
+    countdownInterval = setInterval(updateTimer, 1000);
+}
+</script>
+
+    <script>
+    // ── Dropdown toggle (click-based, tutup klik di luar) ──
+    function toggleDropdown(id) {
+        var el = document.getElementById(id);
+        var isOpen = el.classList.contains('open');
+        // Tutup semua dropdown dulu
+        document.querySelectorAll('.nd-dropdown').forEach(function(d) {
+            d.classList.remove('open');
+        });
+        // Buka yang diklik kalau sebelumnya tertutup
+        if (!isOpen) el.classList.add('open');
+    }
+    // Klik di luar = tutup semua
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.nd-dropdown')) {
+            document.querySelectorAll('.nd-dropdown').forEach(function(d) {
+                d.classList.remove('open');
+            });
+        }
+    });
+    </script>
+</body>
+</html>

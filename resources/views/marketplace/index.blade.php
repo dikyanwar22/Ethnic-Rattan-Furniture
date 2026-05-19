@@ -767,6 +767,124 @@
             <!-- Campaigns (dirender dinamis dari database) -->
             <div id="campaign-sections"></div>
 
+            <!-- ── Keunggulan Toko ── -->
+            <div class="mb-4 mt-2 d-none d-lg-block">
+                <h5 class="section-title mb-4">Keunggulan Toko Kami</h5>
+                <div style="
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 16px;
+                ">
+                    <!-- Kartu 1 -->
+                    <div style="
+                        background: linear-gradient(135deg, #e7f3ff 0%, #f0f8ff 100%);
+                        border: 1.5px solid #cce0ff;
+                        border-radius: 14px;
+                        padding: 22px 18px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                        transition: transform .2s, box-shadow .2s;
+                    " onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,123,255,0.12)'"
+                    onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+                        <div style="
+                            width: 54px; height: 54px;
+                            background: #007bff;
+                            border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center;
+                            margin-bottom: 14px;
+                            box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+                        ">
+                            <i class="fas fa-shipping-fast" style="font-size:22px; color:#fff;"></i>
+                        </div>
+                        <div style="font-size:14px; font-weight:700; color:#222; margin-bottom:6px;">Pengiriman Cepat</div>
+                        <div style="font-size:12px; color:#666; line-height:1.6;">Produk sampai dengan aman dan tepat waktu ke seluruh Indonesia</div>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div style="
+                        background: linear-gradient(135deg, #d4edda 0%, #f0fff5 100%);
+                        border: 1.5px solid #b2dfcc;
+                        border-radius: 14px;
+                        padding: 22px 18px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                        transition: transform .2s, box-shadow .2s;
+                    " onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(40,167,69,0.12)'"
+                    onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+                        <div style="
+                            width: 54px; height: 54px;
+                            background: #28a745;
+                            border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center;
+                            margin-bottom: 14px;
+                            box-shadow: 0 4px 12px rgba(40,167,69,0.3);
+                        ">
+                            <i class="fas fa-shield-alt" style="font-size:22px; color:#fff;"></i>
+                        </div>
+                        <div style="font-size:14px; font-weight:700; color:#222; margin-bottom:6px;">Produk Original</div>
+                        <div style="font-size:12px; color:#666; line-height:1.6;">Semua produk 100% original dan bergaransi resmi dari produsen</div>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div style="
+                        background: linear-gradient(135deg, #fff3cd 0%, #fffdf0 100%);
+                        border: 1.5px solid #fde68a;
+                        border-radius: 14px;
+                        padding: 22px 18px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                        transition: transform .2s, box-shadow .2s;
+                    " onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(255,193,7,0.15)'"
+                    onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+                        <div style="
+                            width: 54px; height: 54px;
+                            background: #ffc107;
+                            border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center;
+                            margin-bottom: 14px;
+                            box-shadow: 0 4px 12px rgba(255,193,7,0.35);
+                        ">
+                            <i class="fas fa-undo-alt" style="font-size:22px; color:#fff;"></i>
+                        </div>
+                        <div style="font-size:14px; font-weight:700; color:#222; margin-bottom:6px;">Garansi Return Barang</div>
+                        <div style="font-size:12px; color:#666; line-height:1.6;">Barang rusak atau tidak sesuai? Kami terima return dan proses penggantian segera</div>
+                    </div>
+
+                    <!-- Kartu 4 -->
+                    <div style="
+                        background: linear-gradient(135deg, #f8d7da 0%, #fff5f5 100%);
+                        border: 1.5px solid #f5c2c7;
+                        border-radius: 14px;
+                        padding: 22px 18px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                        transition: transform .2s, box-shadow .2s;
+                    " onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(220,53,69,0.1)'"
+                    onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+                        <div style="
+                            width: 54px; height: 54px;
+                            background: #dc3545;
+                            border-radius: 50%;
+                            display: flex; align-items: center; justify-content: center;
+                            margin-bottom: 14px;
+                            box-shadow: 0 4px 12px rgba(220,53,69,0.3);
+                        ">
+                            <i class="fas fa-headset" style="font-size:22px; color:#fff;"></i>
+                        </div>
+                        <div style="font-size:14px; font-weight:700; color:#222; margin-bottom:6px;">Admin Siap 24 Jam</div>
+                        <div style="font-size:12px; color:#666; line-height:1.6;">Tim customer service kami siap membantu Anda kapan saja via chat atau telepon</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Spacer untuk bottom nav (mobile) -->
             <div class="page-bottom-spacer"></div>
 
