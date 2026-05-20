@@ -42,7 +42,6 @@
                                 </div>
 
                             <div class="row">
-                                {{-- Kategori --}}
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Kategori <span class="text-danger">*</span></label>
@@ -56,14 +55,12 @@
                                                 </option>
                                             @endforeach
                                         </select>
-
                                         @error('category_id')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
                                 </div>
 
-                                {{-- Campaign --}}
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Campaign <small class="text-muted">(opsional)</small></label>
@@ -80,13 +77,11 @@
                                     </div>
                                 </div>
 
-                                {{-- Rating --}}
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Rating <small class="text-muted">(Star)</small></label>
                                         <select name="rating" class="form-control">
                                             <option value="">-- Silakan Pilih --</option>
-
                                             @foreach([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as $rating)
                                                 <option value="{{ $rating }}"
                                                     {{ old('rating') == $rating ? 'selected' : '' }}>
