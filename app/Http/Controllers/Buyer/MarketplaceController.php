@@ -261,12 +261,12 @@ class MarketplaceController extends Controller {
         return view('marketplace.cart', $data);
     }
 
-    public function checkout() {
-        $data['title'] = 'Checkout';
-        return view('marketplace.checkout', $data);
-    }
+public function checkout() {
+    $data['title'] = 'Checkout';
+    return view('marketplace.checkout', $data);
+}
 
-    // ══════════════════════════════════════════════
+// ══════════════════════════════════════════════
 // HELPER — Guest Token
 // ══════════════════════════════════════════════
 private function getGuestToken(Request $request) {
@@ -639,7 +639,7 @@ public function getVillages($district_id) {
     return response($data)->header('Content-Type', 'application/json');
 }
 
-public function getOngkir(Request $request)
+public function getOngkir_terakhir(Request $request)
 {
     $token = $request->header('X-Guest-Token');
 
@@ -696,40 +696,62 @@ public function getOngkir(Request $request)
     return response()->json($results);
 }
 
-private function getTotalWeight($token)
-{
-    return DB::table('carts as c')
-        ->join('products as p', 'c.product_id', '=', 'p.id')
-        ->selectRaw('SUM(COALESCE(p.weight,0) * c.quantity) as total_weight')
-        ->where('c.guest_token', $token)
-        ->value('total_weight') ?? 0;
-}
-
 //Pilihan Kurir
-public function getOngkir_old(Request $request)
-{
-    $apiKey = env('RAJAONGKIR_API_KEY');
+public function getOngkir(Request $request) {
+    $token = $request->header('X-Guest-Token');
+    $destination = $request->destination;
 
-    $couriers = ['jne', 'jnt', 'sicepat', 'pos'];
+    if (!$token || !$destination) {
+        return response()->json([]);
+    }
+
+    $weight = $this->getTotalWeight($token);
+
+    if ($weight <= 0) {
+        return response()->json([]);
+    }
+
+    // Minimal 1000 gram (1 kg)
+    $weight = max($weight, 1000);
+
+    $apiKey = env('Y9rN1PCe5cfa68e82e64b032Vkthd8d9');
+    $origin = env('RAJAONGKIR_ORIGIN_CITY', 101);
+
+    $couriers = ['jne', 'jnt', 'sicepat', 'pos', 'anteraja', 'ninja'];
     $results = [];
 
     foreach ($couriers as $courier) {
-        $response = Http::withHeaders([
-            'key' => $apiKey
-        ])->post('https://api.rajaongkir.com/starter/cost', [
-            'origin'      => 3209, // Cirebon
-            'destination' => $request->destination,
-            'weight'      => 1000,
-            'courier'     => $courier
-        ]);
+        try {
+            $response = Http::timeout(10)->withHeaders([
+                'key' => $apiKey
+            ])->post('https://api.rajaongkir.com/starter/cost', [
+                'origin'      => $origin,
+                'destination' => $destination,
+                'weight'      => $weight,
+                'courier'     => $courier
+            ]);
 
-        if ($response->successful()) {
-            $data = $response->json();
-            $results = array_merge($results, $data['rajaongkir']['results']);
+            if ($response->successful()) {
+                $data = $response->json();
+                
+                if (isset($data['rajaongkir']['results'][0])) {
+                    $results[] = $data['rajaongkir']['results'][0];
+                }
+            }
+        } catch (\Exception $e) {
+            continue;
         }
     }
 
     return response()->json($results);
+}
+
+private function getTotalWeight($token) {
+    return DB::table('carts as c')
+        ->join('products as p', 'c.product_id', '=', 'p.id')
+        ->selectRaw('SUM(COALESCE(p.weight, 500) * c.quantity) as total_weight')
+        ->where('c.guest_token', $token)
+        ->value('total_weight') ?? 1000;
 }
 
 }

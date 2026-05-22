@@ -367,12 +367,16 @@ main.desktop-main {
                 <div class="section-card" id="form-section">
                     <div class="section-title"><i class="fas fa-map-marker-alt mr-1"></i> Data Pengiriman</div>
 
+            <div class="row">
+                <div class="col-12 col-md-8">
                     <div class="form-group mb-3">
                         <label>Nama Lengkap <span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="customer_name" placeholder="Masukkan nama lengkap">
                         <small class="text-danger d-none" id="err_name">Nama wajib diisi</small>
                     </div>
+                </div>
 
+                <div class="col-12 col-md-4">
                     <div class="form-group mb-3">
                         <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
                         <div class="input-group">
@@ -383,6 +387,8 @@ main.desktop-main {
                         </div>
                         <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
                     </div>
+                </div>
+            </div>
 
                     <div class="row">
                         <div class="col-12 col-md-4">
@@ -423,93 +429,99 @@ main.desktop-main {
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-12 col-md-4">
-<div class="form-group mb-3">
-    <label>Tipe Lokasi <span class="text-danger">*</span></label>
-    <select class="form-control" id="location_type" name="location_type" required>
-        <option value="">Pilih Tipe Lokasi</option>
+            <div class="row">
+                <div class="col-12 col-md-4">
+                <div class="form-group mb-3">
+                                <label>Tipe Lokasi <span class="text-danger">*</span></label>
+                                <select class="form-control" id="location_type" name="location_type" required>
+                                    <option value="">Pilih Tipe Lokasi</option>
 
-        <!-- Hunian -->
-        <option value="Rumah">Rumah</option>
-        <option value="Kost">Kost</option>
-        <option value="Kontrakan">Kontrakan</option>
-        <option value="Apartemen">Apartemen</option>
-        <option value="Rusun">Rusun</option>
-        <option value="Villa">Villa</option>
-        <option value="Perumahan">Perumahan</option>
-        <option value="Asrama">Asrama</option>
-        <option value="Guest House">Guest House</option>
-        <option value="Homestay">Homestay</option>
+                                    <!-- Hunian -->
+                                    <option value="Rumah">Rumah</option>
+                                    <option value="Kost">Kost</option>
+                                    <option value="Kontrakan">Kontrakan</option>
+                                    <option value="Apartemen">Apartemen</option>
+                                    <option value="Rusun">Rusun</option>
+                                    <option value="Villa">Villa</option>
+                                    <option value="Perumahan">Perumahan</option>
+                                    <option value="Asrama">Asrama</option>
+                                    <option value="Guest House">Guest House</option>
+                                    <option value="Homestay">Homestay</option>
 
-        <!-- Usaha -->
-        <option value="Warung">Warung</option>
-        <option value="Toko">Toko</option>
-        <option value="Ruko">Ruko</option>
-        <option value="Kios">Kios</option>
-        <option value="Gudang">Gudang</option>
-        <option value="Pabrik">Pabrik</option>
-        <option value="Bengkel">Bengkel</option>
-        <option value="Salon">Salon</option>
-        <option value="Laundry">Laundry</option>
-        <option value="Apotek">Apotek</option>
+                                    <!-- Usaha -->
+                                    <option value="Warung">Warung</option>
+                                    <option value="Toko">Toko</option>
+                                    <option value="Ruko">Ruko</option>
+                                    <option value="Kios">Kios</option>
+                                    <option value="Gudang">Gudang</option>
+                                    <option value="Pabrik">Pabrik</option>
+                                    <option value="Bengkel">Bengkel</option>
+                                    <option value="Salon">Salon</option>
+                                    <option value="Laundry">Laundry</option>
+                                    <option value="Apotek">Apotek</option>
 
-        <!-- Perkantoran -->
-        <option value="Kantor">Kantor</option>
-        <option value="Gedung">Gedung</option>
-        <option value="Rukan">Rukan</option>
-        <option value="Co-Working Space">Co-Working Space</option>
+                                    <!-- Perkantoran -->
+                                    <option value="Kantor">Kantor</option>
+                                    <option value="Gedung">Gedung</option>
+                                    <option value="Rukan">Rukan</option>
+                                    <option value="Co-Working Space">Co-Working Space</option>
 
-        <!-- Pendidikan -->
-        <option value="Sekolah">Sekolah</option>
-        <option value="Kampus">Kampus</option>
-        <option value="Pesantren">Pesantren</option>
+                                    <!-- Pendidikan -->
+                                    <option value="Sekolah">Sekolah</option>
+                                    <option value="Kampus">Kampus</option>
+                                    <option value="Pesantren">Pesantren</option>
 
-        <!-- Kesehatan -->
-        <option value="Rumah Sakit">Rumah Sakit</option>
-        <option value="Klinik">Klinik</option>
-        <option value="Puskesmas">Puskesmas</option>
+                                    <!-- Kesehatan -->
+                                    <option value="Rumah Sakit">Rumah Sakit</option>
+                                    <option value="Klinik">Klinik</option>
+                                    <option value="Puskesmas">Puskesmas</option>
 
-        <!-- Pariwisata -->
-        <option value="Hotel">Hotel</option>
-        <option value="Resort">Resort</option>
-        <option value="Villa">Villa</option>
-        <option value="Cottage">Cottage</option>
+                                    <!-- Pariwisata -->
+                                    <option value="Hotel">Hotel</option>
+                                    <option value="Resort">Resort</option>
+                                    <option value="Villa">Villa</option>
+                                    <option value="Cottage">Cottage</option>
 
-        <!-- Pemerintahan -->
-        <option value="Instansi Pemerintah">Instansi Pemerintah</option>
-        <option value="Kelurahan">Kelurahan</option>
-        <option value="Kecamatan">Kecamatan</option>
+                                    <!-- Pemerintahan -->
+                                    <option value="Instansi Pemerintah">Instansi Pemerintah</option>
+                                    <option value="Kelurahan">Kelurahan</option>
+                                    <option value="Kecamatan">Kecamatan</option>
 
-        <!-- Keagamaan -->
-        <option value="Masjid">Masjid</option>
-        <option value="Gereja">Gereja</option>
-        <option value="Pura">Pura</option>
-        <option value="Vihara">Vihara</option>
+                                    <!-- Keagamaan -->
+                                    <option value="Masjid">Masjid</option>
+                                    <option value="Gereja">Gereja</option>
+                                    <option value="Pura">Pura</option>
+                                    <option value="Vihara">Vihara</option>
 
-        <!-- Lainnya -->
-        <option value="Pos Security">Pos Security</option>
-        <option value="Mess">Mess</option>
-        <option value="Barak">Barak</option>
-        <option value="Tempat Usaha">Tempat Usaha</option>
-        <option value="Lainnya">Lainnya</option>
-    </select>
-    <small class="text-danger d-none" id="err_location_type">Tipe Lokasi wajib diisi</small>
-</div>
-                        </div>
-                    </div>
+                                    <!-- Lainnya -->
+                                    <option value="Pos Security">Pos Security</option>
+                                    <option value="Mess">Mess</option>
+                                    <option value="Barak">Barak</option>
+                                    <option value="Tempat Usaha">Tempat Usaha</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                                <small class="text-danger d-none" id="err_location_type">Tipe Lokasi wajib diisi</small>
+                            </div>
+                </div>
 
-                    <div class="form-group mb-3">
+                <div class="col-12 col-md-8">
+                <div class="form-group mb-3">
                         <label>Alamat Lengkap <span class="text-danger">*</span></label>
                         <textarea class="form-control" id="customer_address" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
                         <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
                     </div>
+                </div>
+            </div>
 
-                    <div class="form-group mb-3">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                     <div class="form-group mb-3">
                         <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
                         <input type="text" class="form-control" id="notes" placeholder="Contoh: Warna merah, ukuran L">
                     </div>
+                </div>
 
+                <div class="col-12 col-md-4">
                     <div class="form-group mb-0">
                         <label>Metode Pembayaran <span class="text-danger">*</span></label>
                         <div class="custom-control custom-radio mt-1">
@@ -521,6 +533,9 @@ main.desktop-main {
                             <label class="custom-control-label" for="transfer">Transfer Bank</label>
                         </div>
                     </div>
+                </div>
+            </div>
+
                 </div>
             </div>
 
@@ -654,8 +669,9 @@ $('#city').on('change', function(){
     // reset kelurahan
     $('#village').html('<option value="">Pilih Kelurahan</option>');
 
-    // tetap load ongkir
-    $('#courier').html('<option>Loading ongkir...</option>');
+    // 🔥 LOAD ONGKIR DARI API RAJAONGKIR
+    $('#courier').html('<option>⏳ Mengecek ongkir...</option>');
+    
     $.ajax({
         url: '/api/ongkir',
         type: 'POST',
@@ -663,17 +679,42 @@ $('#city').on('change', function(){
             'X-CSRF-TOKEN': '{{ csrf_token() }}',
             'X-Guest-Token': getGuestToken()
         },
-        data: { destination: city_id },
+        data: { 
+            destination: city_id 
+        },
         success: function(res){
+            if (!res || res.length === 0) {
+                $('#courier').html('<option value="">Tidak ada layanan kurir tersedia</option>');
+                return;
+            }
+
             let html = '<option value="">Pilih Kurir</option>';
-            res.forEach(item => {
-                item.costs.forEach(cost => {
-                    html += `<option value="${item.code}|${cost.service}|${cost.cost[0].value}">
-                        ${item.name} - ${cost.service} (${cost.etd}) - Rp ${formatRupiah(cost.cost[0].value)}
-                    </option>`;
-                });
+            
+            res.forEach(courier => {
+                if (courier.costs && courier.costs.length > 0) {
+                    courier.costs.forEach(service => {
+                        let cost = service.cost[0].value;
+                        let etd = service.cost[0].etd || 'N/A';
+                        
+                        html += `<option value="${courier.code}|${service.service}|${cost}">
+                            ${courier.name.toUpperCase()} - ${service.service} (${etd} hari) - Rp ${formatRupiah(cost)}
+                        </option>`;
+                    });
+                }
             });
+            
             $('#courier').html(html);
+        },
+        error: function(xhr, status, error) {
+            console.error('Error loading ongkir:', error);
+            $('#courier').html('<option value="">❌ Gagal memuat ongkir, coba lagi</option>');
+            
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal Memuat Ongkir',
+                text: 'Terjadi kesalahan saat mengecek ongkos kirim. Silakan refresh halaman.',
+                confirmButtonColor: '#007bff'
+            });
         }
     });
 });
