@@ -11,6 +11,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Http;
 use App\Models\Order;
+use Illuminate\Support\Facades\Log;
 class MarketplaceController extends Controller {
 
     public function index() {
@@ -697,61 +698,99 @@ public function getOngkir_terakhir(Request $request)
 }
 
 //Pilihan Kurir
-public function getOngkir(Request $request) {
+public function getOngkir(Request $request)
+{
     $token = $request->header('X-Guest-Token');
     $destination = $request->destination;
 
+    // Validasi token & destination
     if (!$token || !$destination) {
-        return response()->json([]);
+        return response()->json([
+            'success' => false,
+            'message' => 'Token atau destination kosong'
+        ], 400);
     }
 
+    // Ambil total berat cart
     $weight = $this->getTotalWeight($token);
 
     if ($weight <= 0) {
-        return response()->json([]);
+        return response()->json([
+            'success' => false,
+            'message' => 'Berat produk tidak valid'
+        ], 400);
     }
 
-    // Minimal 1000 gram (1 kg)
+    // Minimal 1000 gram
     $weight = max($weight, 1000);
 
-    $apiKey = env('Y9rN1PCe5cfa68e82e64b032Vkthd8d9');
+    // Ambil API Key dari .env
+    $apiKey = env('RAJAONGKIR_API_KEY');
+
+    // Origin City RajaOngkir
     $origin = env('RAJAONGKIR_ORIGIN_CITY', 101);
 
-    $couriers = ['jne', 'jnt', 'sicepat', 'pos', 'anteraja', 'ninja'];
+    // Courier Starter Package
+    $couriers = ['jne', 'pos', 'tiki'];
+
     $results = [];
 
     foreach ($couriers as $courier) {
-        try {
-            $response = Http::timeout(10)->withHeaders([
-                'key' => $apiKey
-            ])->post('https://api.rajaongkir.com/starter/cost', [
-                'origin'      => $origin,
-                'destination' => $destination,
-                'weight'      => $weight,
-                'courier'     => $courier
-            ]);
 
+        try {
+
+            $response = Http::timeout(15)
+                ->withHeaders([
+                    'key' => $apiKey
+                ])
+                ->post('https://api.rajaongkir.com/starter/cost', [
+                    'origin'      => $origin,
+                    'destination' => $destination,
+                    'weight'      => $weight,
+                    'courier'     => $courier
+                ]);
+
+            // Jika request sukses
             if ($response->successful()) {
+
                 $data = $response->json();
-                
+
                 if (isset($data['rajaongkir']['results'][0])) {
                     $results[] = $data['rajaongkir']['results'][0];
                 }
+
+            } else {
+
+                // Simpan error response
+                Log::error('RajaOngkir Error: ' . $response->body());
+
             }
+
         } catch (\Exception $e) {
-            continue;
+
+            // Simpan exception
+            Log::error('RajaOngkir Exception: ' . $e->getMessage());
+
         }
+
     }
 
-    return response()->json($results);
+    return response()->json([
+        'success' => true,
+        'weight'  => $weight,
+        'results' => $results
+    ]);
 }
 
-private function getTotalWeight($token) {
-    return DB::table('carts as c')
+private function getTotalWeight($token)
+{
+    $totalWeight = DB::table('carts as c')
         ->join('products as p', 'c.product_id', '=', 'p.id')
         ->selectRaw('SUM(COALESCE(p.weight, 500) * c.quantity) as total_weight')
         ->where('c.guest_token', $token)
-        ->value('total_weight') ?? 1000;
+        ->value('total_weight');
+
+    return $totalWeight ?? 1000;
 }
 
 }
