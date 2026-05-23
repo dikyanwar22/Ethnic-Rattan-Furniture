@@ -19,20 +19,18 @@
                     <div>
                         <p class="footer-heading">MARKETPLACE</p>
                         <ul class="footer-links">
-                            <li><a href="#">Tentang Kami</a></li>
-                            <li><a href="#">Berita</a></li>
-                            <li><a href="#">Akun</a></li>
-                            <li><a href="#">Hubungi Kami</a></li>
+                            <li><a href="{{ url('about_us') }}">Tentang Kami</a></li>
+                            <li><a href="{{ url('buyer_account') }}">Akun</a></li>
+                            <li><a href="">Hubungi Kami</a></li>
                         </ul>
                     </div>
                     <!-- Kolom 3: Layanan -->
                     <div>
                         <p class="footer-heading">INFORMASI LAYANAN</p>
                         <ul class="footer-links">
-                            <li><a href="#">Pengembalian Barang</a></li>
-                            <li><a href="#">Syarat dan Ketentuan</a></li>
-                            <li><a href="#">Kebijakan Privasi</a></li>
-                            <li><a href="#">Lokasi Toko</a></li>
+                            <li><a href="{{ url('return') }}">Pengembalian Barang</a></li>
+                            <li><a href="{{ url('syarat_ketentuan') }}">Syarat dan Ketentuan</a></li>
+                            <li><a href="{{ url('kebijakan_privasi') }}">Kebijakan Privasi</a></li>
                         </ul>
                     </div>
                     <!-- Kolom 4: Kontak -->
@@ -109,7 +107,7 @@
         </ul>
     </nav>
 
-<!-- Chat Kami floating (desktop only) -->
+<!-- Chat Kami floating -->
 <div class="chat-float d-none d-lg-flex" id="chatFloat">
     <a href="https://wa.me/6289514760700?text=Hay%20kak%20saya%20mau%20order%20sesuatu"
        target="_blank"

@@ -87,14 +87,14 @@ Route::prefix('endpoint')->group(function () {
   Route::get('detail_product', [App\Http\Controllers\Buyer\MarketplaceController::class, 'detail_product']);
   Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'search']);
 
-  // ── Cart ─────────────────────────────────────────────────── ← tambah semua ini
+  // ── Cart ───────────────────────────────────────────────────
   Route::post('cart/add', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartAdd']);
   Route::get('cart/list', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartList']);
   Route::post('cart/update', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartUpdate']);
   Route::delete('cart/remove/{id}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartRemove']);
   Route::get('cart/count', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cartCount']);
 
-  // ── Checkout ──────────────────────────────────────────────── ← tambah
+  // ── Checkout ────────────────────────────────────────────────
   Route::post('checkout/process', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkoutProcess']);
   Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrderData']);
 
@@ -103,7 +103,6 @@ Route::prefix('endpoint')->group(function () {
   // API: Konfirmasi pesanan sudah diterima
   Route::post('order/confirm-received', [App\Http\Controllers\Buyer\ProductController::class, 'confirmReceived']);
 });
-
 
 Route::prefix('sign')->group(function () {
   Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'login']);
@@ -117,21 +116,15 @@ Route::prefix('endpoint')->group(function () {
   Route::post('logout',   [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
 });
 
+Route::get('about_us', [App\Http\Controllers\Buyer\StoreController::class, 'about_us']);
+Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\StoreController::class, 'syarat_ketentuan']);
+Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\StoreController::class, 'kebijakan_privasi']);
+
 Route::get('return', [App\Http\Controllers\Buyer\ReturnController::class, 'index']);
 Route::get ('return/list',  [App\Http\Controllers\Buyer\ReturnController::class, 'list'])->name('buyer.return.list');
 Route::post('return/store', [App\Http\Controllers\Buyer\ReturnController::class, 'store'])->name('buyer.return.store');
 Route::post('return/cancel',[App\Http\Controllers\Buyer\ReturnController::class, 'cancel'])->name('buyer.return.cancel');
 Route::post('return/resi',  [App\Http\Controllers\Buyer\ReturnController::class, 'simpanResi'])->name('buyer.return.resi');
-
-
-
-Route::get('about_us', [App\Http\Controllers\Buyer\AuthController::class, 'about_us']);
-Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\AuthController::class, 'syarat_ketentuan']);
-Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\AuthController::class, 'kebijakan_privasi']);
-
-
-
-
 
 Route::middleware('authenticate')->group(function () {
 

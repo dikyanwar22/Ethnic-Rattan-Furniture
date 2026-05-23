@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syarat & Ketentuan - Marketplace</title>
+    <title>Kebijakan Privasi - Marketplace</title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -250,86 +250,24 @@
         .highlight-box.danger  { background: #fdecea; border-left: 3px solid #dc3545; color: #721c24; }
         .highlight-box strong  { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; font-size: 12px; }
 
-        /* ── Tag pills ── */
-        .tag-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-        .tag {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
-            background: var(--blue-soft); color: var(--blue); border: 1px solid #c8e0ff;
-        }
-        .tag i { font-size: 9px; }
-
-        /* ── Special: Tukar Barang banner ── */
-        .tukar-banner {
-            background: linear-gradient(135deg, #fff8e1, #fff3cd);
-            border: 1.5px solid #ffc107; border-radius: 12px; padding: 16px;
-            margin: 12px 0;
-        }
-        .tukar-banner h6 {
-            font-size: 13px; font-weight: 700; color: #856404;
-            margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
-        }
-        .tukar-steps { display: flex; flex-direction: column; gap: 8px; }
-        .tukar-step {
-            display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: #5c4300;
-        }
-        .tukar-step-num {
-            width: 22px; height: 22px; border-radius: 50%; background: #ffc107;
-            color: white; font-size: 10px; font-weight: 800;
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-        }
-
-        /* ── Accordion ── */
-        .faq-item {
-            background: white; border-radius: 10px; margin-bottom: 8px;
-            box-shadow: 0 1px 6px rgba(0,0,0,0.05); overflow: hidden;
-        }
-        .faq-question {
-            padding: 14px 16px; font-size: 13px; font-weight: 600; color: var(--text);
-            display: flex; align-items: center; justify-content: space-between;
-            cursor: pointer; user-select: none; transition: background 0.2s;
-        }
-        .faq-question:hover { background: var(--blue-soft); }
-        .faq-question .faq-icon { font-size: 11px; color: var(--blue); transition: transform 0.3s; }
-        .faq-question.open .faq-icon { transform: rotate(180deg); }
-        .faq-answer {
-            display: none; padding: 0 16px 14px;
-            font-size: 12.5px; color: #4b5563; line-height: 1.7;
-            border-top: 1px solid var(--border);
-        }
-
-        /* ── Effective Date Card ── */
-        .effective-card {
+        /* ── Contact Card ── */
+        .contact-card {
             background: linear-gradient(135deg, var(--blue), #0056b3);
             border-radius: 14px; padding: 22px; margin-bottom: 20px;
             text-align: center; color: white;
         }
-        .effective-card h6 { font-size: 12px; opacity: .75; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
-        .effective-card .date-big { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; margin-bottom: 4px; }
-        .effective-card p { font-size: 12px; opacity: .75; margin: 0; }
-
-        /* ── Contact Card ── */
-        .contact-card {
-            background: white; border-radius: 14px; padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px;
-            border: 1.5px solid var(--border);
+        .contact-card h6 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .contact-card p { font-size: 13px; opacity: 0.9; margin-bottom: 16px; line-height: 1.5; }
+        .contact-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: white; color: var(--blue); padding: 10px 20px;
+            border-radius: 25px; text-decoration: none; font-size: 14px;
+            font-weight: 600; transition: all 0.2s;
         }
-        .contact-card h6 { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
-        .contact-row {
-            display: flex; align-items: center; gap: 12px;
-            padding: 10px; border-radius: 10px; background: var(--bg);
-            margin-bottom: 8px; font-size: 13px; color: var(--text);
+        .contact-btn:hover {
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            color: var(--blue); text-decoration: none;
         }
-        .contact-row:last-child { margin-bottom: 0; }
-        .contact-row .c-icon {
-            width: 36px; height: 36px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 15px; flex-shrink: 0;
-        }
-        .c-icon.phone { background: #e8f4fd; color: #17a2b8; }
-        .c-icon.wa    { background: #e8f5e9; color: #25d366; }
-        .c-icon.email { background: var(--blue-soft); color: var(--blue); }
-        .contact-row small { display: block; font-size: 10px; color: var(--muted); }
 
         /* ── Scroll Progress ── */
         .scroll-progress {
@@ -350,7 +288,7 @@
         .back-to-top:hover { transform: translateY(-2px); }
         .back-to-top.show { display: flex; }
 
-        /* ── Bottom Navbar (mobile) ── */
+        /* ── Bottom Navbar (mobile only) ── */
         .navbar-custom {
             position: fixed; bottom: 0; width: 100%;
             background-color: var(--blue); padding: 0.2rem 0; z-index: 1000;
@@ -374,8 +312,15 @@
             border-radius: 50%; transform: translate(-50%, -50%); z-index: -1;
         }
 
+        /* ── Mobile spacer ── */
+        .page-bottom-spacer { height: 80px; }
+
+        /* ── Scroll Margin for Smooth Navigation ── */
+        .content-card[id], .section-card[id] {
+            scroll-margin-top: 80px;
+        }
+
         @media (max-width: 991.98px) {
-            .page-bottom-spacer { height: 80px; }
             body { padding-left: 0; padding-right: 0; }
             .toc-grid { grid-template-columns: 1fr; }
         }
@@ -454,7 +399,7 @@
 <!-- Top Navbar (mobile) -->
 <div class="top-navbar d-lg-none">
     <a href="#" onclick="window.history.back()" class="back-btn"><i class="fas fa-arrow-left"></i></a>
-    <span class="title">Syarat &amp; Ketentuan</span>
+    <span class="title">Kebijakan Privasi</span>
     <a href="#" class="share-btn" onclick="copyLink(event)"><i class="fas fa-share-alt"></i></a>
 </div>
 
@@ -520,13 +465,13 @@
 
 <!-- Hero Banner -->
 <div class="hero-banner">
-    <div class="hero-icon"><i class="fas fa-file-contract"></i></div>
-    <h1 class="hero-title">Syarat &amp; Ketentuan</h1>
-    <p class="hero-subtitle">Harap baca dengan seksama sebelum menggunakan layanan kami</p>
+    <div class="hero-icon"><i class="fas fa-shield-alt"></i></div>
+    <h1 class="hero-title">Kebijakan Privasi</h1>
+    <p class="hero-subtitle">Komitmen kami untuk melindungi data pribadi Anda</p>
     <div class="hero-meta">
         <span><i class="fas fa-calendar-alt"></i> Berlaku: 1 Januari 2026</span>
         <span><i class="fas fa-sync-alt"></i> Diperbarui: 10 Mei 2026</span>
-        <span><i class="fas fa-layer-group"></i> 10 Bagian</span>
+        <span><i class="fas fa-layer-group"></i> 8 Bagian</span>
     </div>
 </div>
 
@@ -540,21 +485,19 @@
             <i class="fas fa-list-ul mr-1"></i> Daftar Isi
         </div>
         <nav id="sidebar-nav">
-            <a href="#s1" class="toc-item" style="display:flex;"><span class="toc-num">1</span> Ketentuan Umum</a>
-            <a href="#s2" class="toc-item" style="display:flex;"><span class="toc-num">2</span> Pendaftaran Akun</a>
-            <a href="#s3" class="toc-item" style="display:flex;"><span class="toc-num">3</span> Pembelian &amp; Pembayaran</a>
-            <a href="#s4" class="toc-item" style="display:flex;"><span class="toc-num">4</span> Pengiriman Barang</a>
-            <a href="#s5" class="toc-item" style="display:flex;"><span class="toc-num">5</span> Tukar Barang</a>
-            <a href="#s6" class="toc-item" style="display:flex;"><span class="toc-num">6</span> Hak &amp; Kewajiban</a>
-            <a href="#s7" class="toc-item" style="display:flex;"><span class="toc-num">7</span> Larangan</a>
-            <a href="#s8" class="toc-item" style="display:flex;"><span class="toc-num">8</span> Privasi Data</a>
-            <a href="#s9" class="toc-item" style="display:flex;"><span class="toc-num">9</span> Penyelesaian Sengketa</a>
-            <a href="#s10" class="toc-item" style="display:flex;"><span class="toc-num">10</span> Perubahan Ketentuan</a>
+            <a href="#section-1" class="toc-item" style="display:flex;"><span class="toc-num">1</span> Informasi yang Dikumpulkan</a>
+            <a href="#section-2" class="toc-item" style="display:flex;"><span class="toc-num">2</span> Penggunaan Informasi</a>
+            <a href="#section-3" class="toc-item" style="display:flex;"><span class="toc-num">3</span> Keamanan Data</a>
+            <a href="#section-4" class="toc-item" style="display:flex;"><span class="toc-num">4</span> Berbagi dengan Pihak Ketiga</a>
+            <a href="#section-5" class="toc-item" style="display:flex;"><span class="toc-num">5</span> Hak Pengguna</a>
+            <a href="#section-6" class="toc-item" style="display:flex;"><span class="toc-num">6</span> Cookie &amp; Pelacakan</a>
+            <a href="#section-7" class="toc-item" style="display:flex;"><span class="toc-num">7</span> Perubahan Kebijakan</a>
+            <a href="#section-8" class="toc-item" style="display:flex;"><span class="toc-num">8</span> Hubungi Kami</a>
         </nav>
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
             <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;">Butuh bantuan?</div>
-            <a href="https://wa.me/6282112529122" style="display:flex;align-items:center;gap:8px;background:#e8f5e9;border-radius:8px;padding:8px 10px;font-size:12px;color:#155724;text-decoration:none;font-weight:600;">
-                <i class="fab fa-whatsapp" style="color:#25d366;font-size:16px;"></i> Chat via WhatsApp
+            <a href="mailto:privacy@marketplace.com" style="display:flex;align-items:center;gap:8px;background:#e8f5e9;border-radius:8px;padding:8px 10px;font-size:12px;color:#155724;text-decoration:none;font-weight:600;">
+                <i class="fas fa-envelope" style="color:#28a745;font-size:16px;"></i> Email Tim Privasi
             </a>
         </div>
     </aside>
@@ -566,358 +509,227 @@
         <div class="toc-card">
             <div class="toc-title"><i class="fas fa-list-ul"></i> Daftar Isi</div>
             <div class="toc-grid">
-                <a href="#s1" class="toc-item"><span class="toc-num">1</span> Ketentuan Umum</a>
-                <a href="#s2" class="toc-item"><span class="toc-num">2</span> Pendaftaran Akun</a>
-                <a href="#s3" class="toc-item"><span class="toc-num">3</span> Pembelian &amp; Pembayaran</a>
-                <a href="#s4" class="toc-item"><span class="toc-num">4</span> Pengiriman Barang</a>
-                <a href="#s5" class="toc-item"><span class="toc-num">5</span> Tukar Barang</a>
-                <a href="#s6" class="toc-item"><span class="toc-num">6</span> Hak &amp; Kewajiban</a>
-                <a href="#s7" class="toc-item"><span class="toc-num">7</span> Larangan</a>
-                <a href="#s8" class="toc-item"><span class="toc-num">8</span> Privasi Data</a>
-                <a href="#s9" class="toc-item"><span class="toc-num">9</span> Penyelesaian Sengketa</a>
-                <a href="#s10" class="toc-item"><span class="toc-num">10</span> Perubahan Ketentuan</a>
+                <a href="#section-1" class="toc-item"><span class="toc-num">1</span> Informasi yang Dikumpulkan</a>
+                <a href="#section-2" class="toc-item"><span class="toc-num">2</span> Penggunaan Informasi</a>
+                <a href="#section-3" class="toc-item"><span class="toc-num">3</span> Keamanan Data</a>
+                <a href="#section-4" class="toc-item"><span class="toc-num">4</span> Berbagi dengan Pihak Ketiga</a>
+                <a href="#section-5" class="toc-item"><span class="toc-num">5</span> Hak Pengguna</a>
+                <a href="#section-6" class="toc-item"><span class="toc-num">6</span> Cookie &amp; Pelacakan</a>
+                <a href="#section-7" class="toc-item"><span class="toc-num">7</span> Perubahan Kebijakan</a>
+                <a href="#section-8" class="toc-item"><span class="toc-num">8</span> Hubungi Kami</a>
             </div>
         </div>
 
-        <!-- ── SECTION 1: Ketentuan Umum ── -->
-        <div class="section-card" id="s1">
+        <!-- Info Alert -->
+        <div class="highlight-box info">
+            <strong><i class="fas fa-info-circle"></i> Informasi Penting</strong>
+            <strong>Marketplace</strong> berkomitmen untuk melindungi privasi dan keamanan data pribadi Anda. Kebijakan ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi Anda.
+        </div>
+
+        <!-- SECTION 1 -->
+        <div class="section-card" id="section-1">
             <div class="section-header">
-                <div class="section-icon-wrap"><i class="fas fa-info-circle"></i></div>
+                <div class="section-icon-wrap"><i class="fas fa-database"></i></div>
                 <div>
                     <div class="section-num">Pasal 1</div>
-                    <h2 class="section-title">Ketentuan Umum</h2>
+                    <h2 class="section-title">Informasi yang Kami Kumpulkan</h2>
                 </div>
             </div>
             <div class="section-body">
-                <p>Selamat datang di <strong>Marketplace</strong>. Dengan mengakses atau menggunakan layanan kami, Anda dinyatakan telah membaca, memahami, dan menyetujui seluruh Syarat &amp; Ketentuan yang berlaku pada halaman ini.</p>
-                <p>Syarat &amp; Ketentuan ini merupakan perjanjian yang mengikat antara Anda sebagai pengguna dengan Marketplace selaku penyedia layanan platform jual beli online yang mencakup semua kategori produk.</p>
-                <div class="highlight-box info">
-                    <strong><i class="fas fa-info-circle"></i> Informasi Penting</strong>
-                    Jika Anda tidak menyetujui salah satu ketentuan dalam dokumen ini, kami mohon untuk tidak menggunakan layanan Marketplace. Penggunaan layanan berarti persetujuan penuh terhadap seluruh ketentuan.
-                </div>
-                <p>Marketplace berhak mengubah ketentuan ini sewaktu-waktu. Perubahan akan diberitahukan melalui notifikasi aplikasi atau email terdaftar.</p>
+                <p>Kami mengumpulkan berbagai jenis informasi untuk memberikan layanan terbaik kepada Anda:</p>
+                <ul class="term-list">
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Informasi Pribadi:</strong> Nama, alamat email, nomor telepon, alamat pengiriman, dan tanggal lahir</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Informasi Akun:</strong> Username, password (terenkripsi), dan preferensi akun</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Informasi Transaksi:</strong> Riwayat pembelian, metode pembayaran, dan detail pesanan</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Informasi Teknis:</strong> Alamat IP, jenis perangkat, browser, dan sistem operasi</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Informasi Lokasi:</strong> Lokasi geografis untuk pengiriman dan layanan lokal</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Komunikasi:</strong> Email, chat, dan komunikasi lain dengan customer service</li>
+                </ul>
             </div>
         </div>
 
-        <!-- ── SECTION 2: Pendaftaran Akun ── -->
-        <div class="section-card" id="s2">
+        <!-- SECTION 2 -->
+        <div class="section-card" id="section-2">
             <div class="section-header">
-                <div class="section-icon-wrap"><i class="fas fa-user-plus"></i></div>
+                <div class="section-icon-wrap"><i class="fas fa-cogs"></i></div>
                 <div>
                     <div class="section-num">Pasal 2</div>
-                    <h2 class="section-title">Pendaftaran Akun</h2>
+                    <h2 class="section-title">Bagaimana Kami Menggunakan Informasi</h2>
                 </div>
             </div>
             <div class="section-body">
-                <p>Untuk menggunakan layanan Marketplace secara penuh, Anda wajib memiliki akun yang terdaftar secara resmi. Berikut ketentuan pendaftaran akun:</p>
+                <p>Informasi yang kami kumpulkan digunakan untuk tujuan berikut:</p>
                 <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pendaftaran akun hanya dapat dilakukan oleh individu berusia minimal <strong>17 tahun</strong> atau yang telah memiliki kapasitas hukum penuh.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Setiap pengguna hanya diperkenankan memiliki <strong>satu akun aktif</strong>. Pembuatan akun ganda dapat mengakibatkan penangguhan seluruh akun.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Data yang dimasukkan saat pendaftaran — termasuk nama, alamat email, dan nomor telepon — harus <strong>valid dan akurat</strong>.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pengguna bertanggung jawab penuh atas kerahasiaan kata sandi dan seluruh aktivitas yang terjadi pada akun mereka.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Segera laporkan kepada kami jika Anda mendeteksi akses tidak sah atau penyalahgunaan akun melalui saluran yang tersedia.</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Memproses dan mengelola pesanan serta pengiriman produk</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Memberikan layanan customer support yang responsif</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Mengirimkan notifikasi tentang status pesanan dan promosi</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Meningkatkan pengalaman pengguna dan personalisasi konten</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Mencegah penipuan dan aktivitas yang mencurigakan</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Mematuhi kewajiban hukum dan peraturan yang berlaku</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Melakukan analisis data untuk pengembangan layanan</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Mengirimkan newsletter dan penawaran khusus (dengan persetujuan Anda)</li>
                 </ul>
+                
                 <div class="highlight-box warning">
-                    <strong><i class="fas fa-exclamation-triangle"></i> Perhatian</strong>
-                    Marketplace tidak bertanggung jawab atas kerugian yang timbul akibat kelalaian pengguna dalam menjaga kerahasiaan informasi akun.
+                    <strong><i class="fas fa-exclamation-triangle"></i> Penting</strong>
+                    Kami tidak akan pernah menjual atau menyewakan informasi pribadi Anda kepada pihak ketiga untuk tujuan pemasaran tanpa persetujuan eksplisit Anda.
                 </div>
             </div>
         </div>
 
-        <!-- ── SECTION 3: Pembelian & Pembayaran ── -->
-        <div class="section-card" id="s3">
-            <div class="section-header">
-                <div class="section-icon-wrap"><i class="fas fa-credit-card"></i></div>
-                <div>
-                    <div class="section-num">Pasal 3</div>
-                    <h2 class="section-title">Pembelian &amp; Pembayaran</h2>
-                </div>
-            </div>
-            <div class="section-body">
-                <p>Semua transaksi pembelian di Marketplace tunduk pada ketentuan berikut:</p>
-                <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Harga yang tertera pada halaman produk adalah harga dalam <strong>Rupiah (IDR)</strong> dan sudah termasuk PPN bila berlaku, namun belum termasuk biaya pengiriman.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pesanan dianggap sah setelah pembayaran dikonfirmasi oleh sistem kami. Konfirmasi pembayaran akan dikirimkan melalui notifikasi dan email.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Batas waktu pembayaran adalah <strong>2×24 jam</strong> sejak pesanan dibuat. Lewat batas waktu, pesanan akan dibatalkan otomatis.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Marketplace menyediakan berbagai metode pembayaran: transfer bank, dompet digital, kartu kredit/debit, dan COD (Cash on Delivery) untuk area tertentu.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Marketplace berhak membatalkan pesanan yang terindikasi penipuan atau pelanggaran ketentuan tanpa pemberitahuan sebelumnya.</li>
-                </ul>
-                <div class="tag-group">
-                    <span class="tag"><i class="fas fa-university"></i> Transfer Bank</span>
-                    <span class="tag"><i class="fas fa-wallet"></i> Dompet Digital</span>
-                    <span class="tag"><i class="fas fa-credit-card"></i> Kartu Kredit/Debit</span>
-                    <span class="tag"><i class="fas fa-money-bill-wave"></i> COD</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── SECTION 4: Pengiriman ── -->
-        <div class="section-card" id="s4">
-            <div class="section-header">
-                <div class="section-icon-wrap"><i class="fas fa-shipping-fast"></i></div>
-                <div>
-                    <div class="section-num">Pasal 4</div>
-                    <h2 class="section-title">Pengiriman Barang</h2>
-                </div>
-            </div>
-            <div class="section-body">
-                <p>Marketplace bekerja sama dengan mitra ekspedisi terpercaya untuk memastikan barang sampai dengan aman dan tepat waktu.</p>
-                <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Estimasi waktu pengiriman bervariasi tergantung lokasi tujuan dan jenis layanan ekspedisi yang dipilih, umumnya <strong>1–7 hari kerja</strong>.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Marketplace tidak bertanggung jawab atas keterlambatan pengiriman yang disebabkan oleh force majeure, bencana alam, atau kebijakan mitra ekspedisi.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pastikan alamat pengiriman yang dicantumkan sudah lengkap dan benar sebelum melakukan konfirmasi pesanan. Perubahan alamat setelah barang dikirim tidak dapat dilayani.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pengguna wajib memeriksa kondisi paket saat diterima. Jika terdapat kerusakan akibat pengiriman, dokumentasikan dan laporkan dalam waktu <strong>24 jam</strong>.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Biaya pengiriman ditanggung oleh pembeli kecuali ada promo bebas ongkir yang sedang berlaku.</li>
-                </ul>
-                <div class="highlight-box success">
-                    <strong><i class="fas fa-shield-alt"></i> Jaminan Keamanan Paket</strong>
-                    Setiap produk dikemas dengan standar packing yang aman. Untuk produk bernilai tinggi, tersedia opsi asuransi pengiriman yang dapat dipilih saat checkout.
-                </div>
-            </div>
-        </div>
-
-        <!-- ── SECTION 5: Tukar Barang ── -->
-        <div class="section-card" id="s5" style="border-left-color: #ffc107;">
-            <div class="section-header">
-                <div class="section-icon-wrap" style="background:#fff8e1;color:#856404;"><i class="fas fa-exchange-alt"></i></div>
-                <div>
-                    <div class="section-num" style="color:#856404;">Pasal 5</div>
-                    <h2 class="section-title">Kebijakan Tukar Barang</h2>
-                </div>
-            </div>
-            <div class="section-body">
-                <div class="highlight-box warning">
-                    <strong><i class="fas fa-exclamation-triangle"></i> Kebijakan Kami</strong>
-                    Marketplace <strong>tidak menyediakan pengembalian dana (refund)</strong>. Namun kami berkomitmen memberikan solusi terbaik melalui program <strong>Tukar Barang</strong> untuk produk yang memenuhi syarat.
-                </div>
-
-                <p><strong>Syarat pengajuan tukar barang:</strong></p>
-                <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pengajuan tukar barang dilakukan maksimal <strong>3×24 jam</strong> setelah barang diterima (berdasarkan konfirmasi penerimaan atau bukti ekspedisi).</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Barang yang dapat ditukar adalah produk dengan kondisi: <strong>cacat produksi, rusak saat tiba, tidak sesuai deskripsi, salah kirim</strong>, atau ukuran tidak sesuai pesanan.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Barang harus dalam kondisi <strong>belum digunakan, tag masih terpasang</strong> (untuk fashion), dan dikembalikan dalam kemasan asli beserta seluruh aksesori/bonus.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pengajuan wajib disertai foto/video bukti kerusakan atau ketidaksesuaian yang jelas minimal <strong>3 foto</strong> dari berbagai sudut.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Produk yang <strong>tidak dapat</strong> ditukar: produk digital, produk habis pakai (makanan, suplemen, kosmetik yang sudah dibuka), produk custom/made-to-order, dan produk yang sudah dimodifikasi.</li>
-                </ul>
-
-                <div class="tukar-banner">
-                    <h6><i class="fas fa-route"></i> Alur Proses Tukar Barang</h6>
-                    <div class="tukar-steps">
-                        <div class="tukar-step"><span class="tukar-step-num">1</span><span>Ajukan permintaan tukar barang melalui menu <strong>Pengembalian Barang</strong> dalam aplikasi beserta foto bukti.</span></div>
-                        <div class="tukar-step"><span class="tukar-step-num">2</span><span>Tim kami akan meninjau pengajuan dalam <strong>1–2 hari kerja</strong> dan menginformasikan hasil review via notifikasi.</span></div>
-                        <div class="tukar-step"><span class="tukar-step-num">3</span><span>Jika disetujui, kirimkan barang ke gudang kami dalam <strong>3 hari kerja</strong> dengan nomor resi yang valid.</span></div>
-                        <div class="tukar-step"><span class="tukar-step-num">4</span><span>Barang pengganti akan dikirim dalam <strong>2–3 hari kerja</strong> setelah barang lama diterima dan diverifikasi.</span></div>
-                        <div class="tukar-step"><span class="tukar-step-num">5</span><span>Biaya pengiriman barang pengganti ditanggung <strong>Marketplace</strong>. Biaya kirim barang lama ditanggung pembeli.</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── SECTION 6: Hak & Kewajiban ── -->
-        <div class="section-card" id="s6">
-            <div class="section-header">
-                <div class="section-icon-wrap"><i class="fas fa-balance-scale"></i></div>
-                <div>
-                    <div class="section-num">Pasal 6</div>
-                    <h2 class="section-title">Hak &amp; Kewajiban Pengguna</h2>
-                </div>
-            </div>
-            <div class="section-body">
-                <p><strong>Hak Pengguna:</strong></p>
-                <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Mendapatkan informasi produk yang jelas, jujur, dan tidak menyesatkan.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Mengajukan komplain atau sengketa melalui saluran yang tersedia.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Mendapatkan perlindungan data pribadi sesuai kebijakan privasi yang berlaku.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Menerima produk sesuai dengan deskripsi, kondisi, dan waktu yang dijanjikan.</li>
-                </ul>
-                <p style="margin-top:12px;"><strong>Kewajiban Pengguna:</strong></p>
-                <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Memberikan informasi yang akurat dan jujur dalam setiap transaksi dan pendaftaran.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Melakukan pembayaran tepat waktu sesuai metode dan nominal yang telah disepakati.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Menggunakan layanan Marketplace hanya untuk tujuan yang sah dan tidak melanggar hukum.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Menjaga etika berkomunikasi dengan penjual, tim CS, dan pengguna lain di platform.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- ── SECTION 7: Larangan ── -->
-        <div class="section-card" id="s7" style="border-left-color:#dc3545;">
-            <div class="section-header">
-                <div class="section-icon-wrap" style="background:#fdecea;color:#dc3545;"><i class="fas fa-ban"></i></div>
-                <div>
-                    <div class="section-num" style="color:#dc3545;">Pasal 7</div>
-                    <h2 class="section-title">Larangan Penggunaan</h2>
-                </div>
-            </div>
-            <div class="section-body">
-                <p>Pengguna dilarang keras melakukan hal-hal berikut di platform Marketplace:</p>
-                <ul class="term-list">
-                    <li><span class="bullet" style="background:#fdecea;"><i class="fas fa-times" style="color:#dc3545;font-size:8px;"></i></span> Menjual atau mempromosikan produk ilegal, berbahaya, atau yang melanggar peraturan perundang-undangan yang berlaku.</li>
-                    <li><span class="bullet" style="background:#fdecea;"><i class="fas fa-times" style="color:#dc3545;font-size:8px;"></i></span> Melakukan penipuan, manipulasi harga, pemalsuan ulasan, atau tindakan curang lainnya.</li>
-                    <li><span class="bullet" style="background:#fdecea;"><i class="fas fa-times" style="color:#dc3545;font-size:8px;"></i></span> Menyalahgunakan sistem promosi, voucher, atau program loyalitas untuk keuntungan yang tidak sah.</li>
-                    <li><span class="bullet" style="background:#fdecea;"><i class="fas fa-times" style="color:#dc3545;font-size:8px;"></i></span> Melakukan transaksi di luar platform untuk menghindari sistem keamanan dan perlindungan pembeli.</li>
-                    <li><span class="bullet" style="background:#fdecea;"><i class="fas fa-times" style="color:#dc3545;font-size:8px;"></i></span> Menggunakan bot, scraper, atau alat otomatis lain untuk mengakses atau memanipulasi data platform.</li>
-                </ul>
-                <div class="highlight-box danger">
-                    <strong><i class="fas fa-gavel"></i> Sanksi Pelanggaran</strong>
-                    Pelanggaran terhadap ketentuan ini dapat mengakibatkan penangguhan sementara, pemblokiran permanen akun, pembatalan semua transaksi aktif, dan/atau pelaporan kepada pihak berwenang sesuai hukum yang berlaku.
-                </div>
-            </div>
-        </div>
-
-        <!-- ── SECTION 8: Privasi ── -->
-        <div class="section-card" id="s8">
+        <!-- SECTION 3 -->
+        <div class="section-card" id="section-3">
             <div class="section-header">
                 <div class="section-icon-wrap"><i class="fas fa-shield-alt"></i></div>
                 <div>
-                    <div class="section-num">Pasal 8</div>
-                    <h2 class="section-title">Privasi &amp; Keamanan Data</h2>
+                    <div class="section-num">Pasal 3</div>
+                    <h2 class="section-title">Keamanan Data Anda</h2>
                 </div>
             </div>
             <div class="section-body">
-                <p>Marketplace berkomitmen untuk melindungi privasi dan keamanan data pribadi pengguna sesuai dengan peraturan perlindungan data yang berlaku di Indonesia.</p>
+                <p>Keamanan data Anda adalah prioritas utama kami. Kami menerapkan berbagai langkah keamanan teknis dan organisasi:</p>
                 <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Data pribadi yang dikumpulkan (nama, alamat, nomor telepon, email) digunakan <strong>semata-mata</strong> untuk keperluan transaksi, pengiriman, dan peningkatan layanan.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Marketplace <strong>tidak akan menjual</strong> data pribadi pengguna kepada pihak ketiga tanpa persetujuan pengguna.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pengguna memiliki hak untuk mengakses, memperbarui, atau meminta penghapusan data pribadi mereka kapan saja.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Marketplace menerapkan enkripsi SSL dan sistem keamanan berlapis untuk melindungi data transaksi pengguna.</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Enkripsi SSL/TLS:</strong> Semua data yang ditransmisikan dienkripsi dengan standar industri</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Firewall dan Proteksi DDoS:</strong> Sistem keamanan berlapis untuk melindungi server</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Autentikasi Dua Faktor:</strong> Opsi keamanan tambahan untuk akun Anda</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Pemantauan 24/7:</strong> Sistem monitoring untuk mendeteksi aktivitas mencurigakan</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Backup Berkala:</strong> Data dicadangkan secara rutin untuk mencegah kehilangan</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Akses Terbatas:</strong> Hanya karyawan tertentu yang dapat mengakses data sensitif</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Audit Keamanan:</strong> Pemeriksaan keamanan rutin oleh pihak ketiga independen</li>
                 </ul>
-                <div class="highlight-box info">
-                    <strong><i class="fas fa-lock"></i> Komitmen Kami</strong>
-                    Seluruh data pembayaran diproses melalui gateway pembayaran bersertifikat PCI-DSS. Kami tidak menyimpan informasi kartu kredit/debit Anda di server kami.
-                </div>
+                <p>Meskipun kami menerapkan langkah-langkah keamanan yang ketat, tidak ada sistem yang 100% aman. Kami mendorong Anda untuk menggunakan password yang kuat dan unik.</p>
             </div>
         </div>
 
-        <!-- ── SECTION 9: Penyelesaian Sengketa ── -->
-        <div class="section-card" id="s9">
+        <!-- SECTION 4 -->
+        <div class="section-card" id="section-4">
             <div class="section-header">
-                <div class="section-icon-wrap"><i class="fas fa-handshake"></i></div>
+                <div class="section-icon-wrap"><i class="fas fa-share-alt"></i></div>
                 <div>
-                    <div class="section-num">Pasal 9</div>
-                    <h2 class="section-title">Penyelesaian Sengketa</h2>
+                    <div class="section-num">Pasal 4</div>
+                    <h2 class="section-title">Berbagi Informasi dengan Pihak Ketiga</h2>
                 </div>
             </div>
             <div class="section-body">
-                <p>Jika terjadi perselisihan antara pengguna dengan Marketplace atau antar pengguna, prosedur penyelesaian yang berlaku adalah:</p>
+                <p>Kami dapat membagikan informasi Anda kepada pihak ketiga dalam kondisi terbatas berikut:</p>
                 <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span><span><strong>Langkah 1 — Negosiasi:</strong> Para pihak dianjurkan menyelesaikan perselisihan secara musyawarah mufakat dalam waktu <strong>14 hari kalender</strong>.</span></li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span><span><strong>Langkah 2 — Mediasi Tim CS:</strong> Apabila negosiasi gagal, pengguna dapat mengajukan sengketa kepada tim Customer Service Marketplace yang akan bertindak sebagai mediator netral.</span></li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span><span><strong>Langkah 3 — Arbitrase:</strong> Jika mediasi tidak menghasilkan kesepakatan, sengketa akan diselesaikan melalui Badan Arbitrase Nasional Indonesia (BANI) sesuai peraturan yang berlaku.</span></li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Mitra Pengiriman:</strong> Untuk memproses dan mengirimkan pesanan Anda (JNE, J&T, SiCepat, dll)</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Payment Gateway:</strong> Untuk memproses pembayaran Anda dengan aman</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Penyedia Layanan Cloud:</strong> Untuk hosting dan penyimpanan data</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Analitik:</strong> Google Analytics dan layanan sejenis untuk analisis penggunaan</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Kewajiban Hukum:</strong> Jika diwajibkan oleh hukum atau proses pengadilan</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Merger atau Akuisisi:</strong> Dalam kasus perubahan kepemilikan perusahaan</li>
                 </ul>
-                <p>Seluruh ketentuan dalam dokumen ini tunduk pada <strong>hukum Republik Indonesia</strong>.</p>
+                <p>Semua pihak ketiga yang kami ajak bekerja sama diwajibkan untuk menjaga kerahasiaan data Anda dan hanya menggunakannya untuk tujuan yang telah ditentukan.</p>
             </div>
         </div>
 
-        <!-- ── SECTION 10: Perubahan ── -->
-        <div class="section-card" id="s10">
+        <!-- SECTION 5 -->
+        <div class="section-card" id="section-5">
+            <div class="section-header">
+                <div class="section-icon-wrap"><i class="fas fa-user-shield"></i></div>
+                <div>
+                    <div class="section-num">Pasal 5</div>
+                    <h2 class="section-title">Hak Anda sebagai Pengguna</h2>
+                </div>
+            </div>
+            <div class="section-body">
+                <p>Sebagai pengguna Marketplace, Anda memiliki hak-hak berikut terkait data pribadi Anda:</p>
+                <ul class="term-list">
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Hak Akses:</strong> Meminta salinan data pribadi yang kami simpan tentang Anda</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Hak Koreksi:</strong> Memperbarui atau memperbaiki data yang tidak akurat</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Hak Penghapusan:</strong> Meminta penghapusan data pribadi Anda (dengan ketentuan tertentu)</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Hak Pembatasan:</strong> Membatasi pemrosesan data Anda dalam kondisi tertentu</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Hak Portabilitas:</strong> Menerima data Anda dalam format yang dapat dibaca mesin</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Hak Menolak:</strong> Menolak pemrosesan data untuk tujuan pemasaran</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Hak Penarikan Persetujuan:</strong> Menarik persetujuan kapan saja</li>
+                </ul>
+                
+                <div class="highlight-box info">
+                    <strong><i class="fas fa-info-circle"></i> Cara Menggunakan Hak Anda</strong>
+                    Untuk menggunakan hak-hak Anda, silakan hubungi kami melalui email di <strong>privacy@marketplace.com</strong> atau melalui halaman kontak kami.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6 -->
+        <div class="section-card" id="section-6">
+            <div class="section-header">
+                <div class="section-icon-wrap"><i class="fas fa-cookie-bite"></i></div>
+                <div>
+                    <div class="section-num">Pasal 6</div>
+                    <h2 class="section-title">Cookie dan Teknologi Pelacakan</h2>
+                </div>
+            </div>
+            <div class="section-body">
+                <p>Kami menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda:</p>
+                <p><strong>Jenis Cookie yang Kami Gunakan:</strong></p>
+                <ul class="term-list">
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Cookie Esensial:</strong> Diperlukan untuk fungsi dasar website (login, keranjang belanja)</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Cookie Performa:</strong> Membantu kami memahami bagaimana pengunjung menggunakan website</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Cookie Fungsional:</strong> Mengingat preferensi dan pilihan Anda</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> <strong>Cookie Pemasaran:</strong> Menampilkan iklan yang relevan dengan minat Anda</li>
+                </ul>
+                <p>Anda dapat mengatur browser Anda untuk menolak cookie, namun beberapa fitur website mungkin tidak berfungsi dengan baik. Anda dapat mengelola preferensi cookie di pengaturan akun Anda.</p>
+            </div>
+        </div>
+
+        <!-- SECTION 7 -->
+        <div class="section-card" id="section-7">
             <div class="section-header">
                 <div class="section-icon-wrap"><i class="fas fa-edit"></i></div>
                 <div>
-                    <div class="section-num">Pasal 10</div>
-                    <h2 class="section-title">Perubahan Ketentuan</h2>
+                    <div class="section-num">Pasal 7</div>
+                    <h2 class="section-title">Perubahan Kebijakan Privasi</h2>
                 </div>
             </div>
             <div class="section-body">
-                <p>Marketplace berhak mengubah, menambah, atau menghapus sebagian maupun seluruh isi Syarat &amp; Ketentuan ini kapan saja tanpa pemberitahuan terlebih dahulu.</p>
+                <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan perubahan dalam praktik kami atau untuk alasan hukum dan regulasi lainnya.</p>
+                <p>Setiap perubahan signifikan akan kami informasikan melalui:</p>
                 <ul class="term-list">
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Perubahan ketentuan akan diumumkan melalui notifikasi di aplikasi, email, atau pembaruan halaman ini.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Tanggal "Diperbarui" di bagian atas halaman ini mencerminkan kapan perubahan terakhir dilakukan.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Penggunaan layanan Marketplace setelah perubahan dianggap sebagai persetujuan terhadap ketentuan yang baru.</li>
-                    <li><span class="bullet"><i class="fas fa-check"></i></span> Kami menyarankan pengguna untuk memeriksa halaman ini secara berkala agar selalu mengetahui ketentuan terbaru.</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Notifikasi email ke alamat email terdaftar Anda</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Pemberitahuan di halaman utama website</li>
+                    <li><span class="bullet"><i class="fas fa-check"></i></span> Notifikasi push melalui aplikasi mobile</li>
                 </ul>
+                <p>Kami mendorong Anda untuk meninjau Kebijakan Privasi ini secara berkala. Tanggal "Diperbarui" di bagian atas halaman menunjukkan kapan kebijakan ini terakhir direvisi.</p>
             </div>
         </div>
 
-        <!-- FAQ -->
-        <div class="section-card" style="border-left-color:#28a745;">
+        <!-- SECTION 8 -->
+        <div class="section-card" id="section-8">
             <div class="section-header">
-                <div class="section-icon-wrap" style="background:#e8f5e9;color:#28a745;"><i class="fas fa-question-circle"></i></div>
+                <div class="section-icon-wrap"><i class="fas fa-phone-alt"></i></div>
                 <div>
-                    <div class="section-num" style="color:#28a745;">FAQ</div>
-                    <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+                    <div class="section-num">Pasal 8</div>
+                    <h2 class="section-title">Hubungi Kami</h2>
                 </div>
             </div>
-            <div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        Apakah saya bisa mendapatkan uang kembali (refund)?
-                        <i class="fas fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer" style="padding-top:12px;">
-                        Marketplace <strong>tidak menyediakan layanan refund</strong>. Sebagai gantinya, kami menyediakan program Tukar Barang untuk produk yang memenuhi syarat (rusak, cacat produksi, tidak sesuai pesanan). Pengajuan dilakukan melalui menu Pengembalian Barang dalam aplikasi.
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        Berapa lama batas waktu pengajuan tukar barang?
-                        <i class="fas fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer" style="padding-top:12px;">
-                        Pengajuan tukar barang harus dilakukan maksimal <strong>3×24 jam</strong> setelah barang diterima. Lewat dari batas waktu tersebut, pengajuan tidak dapat diproses.
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        Produk apa saja yang tidak bisa ditukar?
-                        <i class="fas fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer" style="padding-top:12px;">
-                        Produk yang tidak dapat ditukar antara lain: produk digital (voucher, lisensi software), produk habis pakai yang sudah dibuka (makanan, suplemen, kosmetik), produk custom/made-to-order, serta produk yang sudah dimodifikasi atau tidak dalam kondisi aslinya.
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        Siapa yang menanggung biaya kirim saat tukar barang?
-                        <i class="fas fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer" style="padding-top:12px;">
-                        Biaya pengiriman barang lama ke gudang kami ditanggung oleh <strong>pembeli</strong>. Sedangkan biaya pengiriman barang pengganti ke alamat pembeli ditanggung oleh <strong>Marketplace</strong>.
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        Bagaimana cara menghubungi tim Customer Service?
-                        <i class="fas fa-chevron-down faq-icon"></i>
-                    </div>
-                    <div class="faq-answer" style="padding-top:12px;">
-                        Anda dapat menghubungi tim CS kami melalui: <strong>Live Chat</strong> di aplikasi (Senin–Sabtu, 08.00–17.00 WIB), <strong>WhatsApp</strong> di 0821-1252-9122, atau <strong>Telepon</strong> di (021) 2929-2828.
-                    </div>
-                </div>
+            <div class="section-body">
+                <p>Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan terkait Kebijakan Privasi ini atau praktik privasi kami, silakan hubungi kami:</p>
+                <p>
+                    <strong>Data Protection Officer (DPO)</strong><br>
+                    PT Marketplace Indonesia<br>
+                    Jl. Sudirman No. 123, Jakarta Pusat 10110<br>
+                    Email: <strong>privacy@marketplace.com</strong><br>
+                    Telepon: <strong>(021) 2929-2828</strong><br>
+                    WhatsApp: <strong>0821-1252-9122</strong>
+                </p>
+                <p>
+                    Kami akan merespons pertanyaan Anda dalam waktu maksimal <strong>7 hari kerja</strong>.
+                </p>
             </div>
         </div>
 
-        <!-- Effective Date -->
-        <div class="effective-card">
-            <h6>Berlaku Sejak</h6>
-            <div class="date-big">1 Januari 2026</div>
-            <p>Terakhir diperbarui: 10 Mei 2026 &bull; Versi 2.1</p>
-        </div>
-
-        <!-- Contact Card -->
+        <!-- Contact Box -->
         <div class="contact-card">
-            <h6><i class="fas fa-headset mr-2" style="color:var(--blue);"></i>Hubungi Kami</h6>
-            <div class="contact-row">
-                <div class="c-icon phone"><i class="fas fa-phone-alt"></i></div>
-                <div>
-                    <div>(021) 2929-2828</div>
-                    <small>Senin – Sabtu, 08.00 – 17.00 WIB</small>
-                </div>
-            </div>
-            <div class="contact-row">
-                <div class="c-icon wa"><i class="fab fa-whatsapp"></i></div>
-                <div>
-                    <div>0821-1252-9122</div>
-                    <small>WhatsApp Chat</small>
-                </div>
-            </div>
-            <div class="contact-row">
-                <div class="c-icon email"><i class="fas fa-envelope"></i></div>
-                <div>
-                    <div>cs@marketplace.id</div>
-                    <small>Balasan dalam 1×24 jam kerja</small>
-                </div>
-            </div>
+            <h6>Ada Pertanyaan tentang Privasi Anda?</h6>
+            <p>
+                Tim kami siap membantu Anda memahami dan melindungi hak privasi Anda.
+            </p>
+            <a href="mailto:privacy@marketplace.com" class="contact-btn">
+                <i class="fas fa-envelope"></i>
+                Hubungi Tim Privasi
+            </a>
         </div>
 
         <div class="page-bottom-spacer"></div>
@@ -1016,7 +828,7 @@ window.addEventListener('scroll', function() {
 
 // ── Highlight active sidebar item ──
 function highlightSidebar() {
-    const sections = document.querySelectorAll('[id^="s"]');
+    const sections = document.querySelectorAll('[id^="section-"]');
     let active = null;
     sections.forEach(sec => {
         const rect = sec.getBoundingClientRect();
@@ -1042,7 +854,7 @@ function highlightSidebar() {
 }
 
 // ── Smooth scroll for TOC links ──
-document.querySelectorAll('a[href^="#s"]').forEach(a => {
+document.querySelectorAll('a[href^="#section-"]').forEach(a => {
     a.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
@@ -1064,22 +876,6 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.08 });
 
 document.querySelectorAll('.section-card').forEach(card => observer.observe(card));
-
-// ── FAQ Toggle ──
-function toggleFaq(el) {
-    const answer = el.nextElementSibling;
-    const isOpen = el.classList.contains('open');
-    // Close all
-    document.querySelectorAll('.faq-question').forEach(q => {
-        q.classList.remove('open');
-        q.nextElementSibling.style.display = 'none';
-    });
-    // Open clicked
-    if (!isOpen) {
-        el.classList.add('open');
-        answer.style.display = 'block';
-    }
-}
 
 // ── Dropdown Toggle ──
 function toggleDropdown(id) {

@@ -332,17 +332,5 @@ public function updateAccount(Request $request)
      public function notifikasi() {
          return view('marketplace.buyer.notification');
      }
- 
-     public function about_us() {
-         return view('marketplace.buyer.about_us');
-     }
- 
-     public function syarat_ketentuan() {
-         return view('marketplace.buyer.syarat_ketentuan');
-     }
-     
-     public function kebijakan_privasi() {
-         return view('marketplace.buyer.kebijakan_privasi');
-     }
 
 }
