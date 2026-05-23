@@ -21,7 +21,7 @@
                         <ul class="footer-links">
                             <li><a href="{{ url('about_us') }}">Tentang Kami</a></li>
                             <li><a href="{{ url('buyer_account') }}">Akun</a></li>
-                            <li><a href="">Hubungi Kami</a></li>
+                            <li><a href="{{ url('contact_us') }}">Hubungi Kami</a></li>
                         </ul>
                     </div>
                     <!-- Kolom 3: Layanan -->

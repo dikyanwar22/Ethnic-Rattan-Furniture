@@ -23,4 +23,8 @@ class StoreController extends Controller {
         return view('marketplace.store.kebijakan_privasi');
     }
 
+    public function contact_us() {
+        return view('marketplace.store.contact_us');
+    }
+
 }

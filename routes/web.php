@@ -119,6 +119,7 @@ Route::prefix('endpoint')->group(function () {
 Route::get('about_us', [App\Http\Controllers\Buyer\StoreController::class, 'about_us']);
 Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\StoreController::class, 'syarat_ketentuan']);
 Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\StoreController::class, 'kebijakan_privasi']);
+Route::get('contact_us', [App\Http\Controllers\Buyer\StoreController::class, 'contact_us']);
 
 Route::get('return', [App\Http\Controllers\Buyer\ReturnController::class, 'index']);
 Route::get ('return/list',  [App\Http\Controllers\Buyer\ReturnController::class, 'list'])->name('buyer.return.list');
