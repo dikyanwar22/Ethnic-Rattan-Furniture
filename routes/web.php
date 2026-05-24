@@ -120,12 +120,6 @@ Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\StoreController::clas
 Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\StoreController::class, 'kebijakan_privasi']);
 Route::get('contact_us', [App\Http\Controllers\Buyer\StoreController::class, 'contact_us']);
 
-Route::get('return', [App\Http\Controllers\Buyer\ReturnController::class, 'index']);
-Route::get ('return/list',  [App\Http\Controllers\Buyer\ReturnController::class, 'list'])->name('buyer.return.list');
-Route::post('return/store', [App\Http\Controllers\Buyer\ReturnController::class, 'store'])->name('buyer.return.store');
-Route::post('return/cancel',[App\Http\Controllers\Buyer\ReturnController::class, 'cancel'])->name('buyer.return.cancel');
-Route::post('return/resi',  [App\Http\Controllers\Buyer\ReturnController::class, 'simpanResi'])->name('buyer.return.resi');
-
 //buyer
 Route::middleware('authentication')->group(function () {
 
@@ -148,6 +142,12 @@ Route::middleware('authentication')->group(function () {
       Route::post('profile/update',   [App\Http\Controllers\Buyer\AuthController::class, 'updateProfile']);
       Route::post('password/update',  [App\Http\Controllers\Buyer\AuthController::class, 'updatePassword']);
     });
+
+    Route::get('return', [App\Http\Controllers\Buyer\ReturnController::class, 'index']);
+    Route::get ('return/list',  [App\Http\Controllers\Buyer\ReturnController::class, 'list'])->name('buyer.return.list');
+    Route::post('return/store', [App\Http\Controllers\Buyer\ReturnController::class, 'store'])->name('buyer.return.store');
+    Route::post('return/cancel',[App\Http\Controllers\Buyer\ReturnController::class, 'cancel'])->name('buyer.return.cancel');
+    Route::post('return/resi',  [App\Http\Controllers\Buyer\ReturnController::class, 'simpanResi'])->name('buyer.return.resi');
 
 });
 
