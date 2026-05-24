@@ -367,13 +367,13 @@
                 <a class="dd-item" href="#">
                     <i class="fas fa-shopping-bag dd-icon"></i> Pesanan Saya
                 </a>
-                <a class="dd-item" href="#">
+                <a class="dd-item" href="{{ url('buyer_account') }}">
                     <i class="fas fa-id-card dd-icon"></i> Data Diri
                 </a>
-                <a class="dd-item" href="#">
+                <a class="dd-item" href="{{ url('buyer_account/akun') }}">
                     <i class="fas fa-lock dd-icon"></i> Ganti Password
                 </a>
-                <a class="dd-item" href="#">
+                <a class="dd-item" href="{{ url('buyer_account/notifikasi') }}">
                     <i class="fas fa-bell dd-icon"></i> Notifikasi
                 </a>
                 <div class="dd-divider"></div>

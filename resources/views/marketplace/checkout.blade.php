@@ -295,68 +295,7 @@ main.desktop-main {
         <span style="width:24px;"></span>
     </div>
 
-    <!-- Navbar Desktop -->
-    <nav class="navbar-desktop d-none d-lg-flex">
-        <a class="nd-brand" href="{{ url('marketplace') }}">
-            <i class="fas fa-shopping-bag"></i> Marketplace
-        </a>
-        <div class="nd-divider"></div>
-        <div class="nd-menu">
-            <a class="nd-link" href="{{ url('marketplace') }}"><i class="fas fa-home"></i> Beranda</a>
-            <a class="nd-link" href="#"><i class="fas fa-tasks"></i> Aktivitas</a>
-            <div class="nd-dropdown" id="dd-laporan">
-                <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-laporan')">
-                    <i class="fas fa-file-alt"></i> Laporan <i class="fas fa-chevron-down nd-caret"></i>
-                </span>
-                <div class="nd-dropdown-menu">
-                    <span class="dd-label">Keuangan</span>
-                    <a class="dd-item" href="#"><i class="fas fa-chart-bar dd-icon"></i> Laporan Penjualan</a>
-                    <a class="dd-item" href="#"><i class="fas fa-wallet dd-icon"></i> Laporan Keuangan</a>
-                    <div class="dd-divider"></div>
-                    <span class="dd-label">Operasional</span>
-                    <a class="dd-item" href="#"><i class="fas fa-boxes dd-icon"></i> Laporan Stok</a>
-                    <div class="dd-item has-sub">
-                        <i class="fas fa-shopping-bag dd-icon"></i> Laporan Pesanan
-                        <div class="dd-submenu">
-                            <a class="dd-item" href="#"><i class="fas fa-clock dd-icon"></i> Pesanan Pending</a>
-                            <a class="dd-item" href="#"><i class="fas fa-check-circle dd-icon"></i> Pesanan Selesai</a>
-                            <a class="dd-item" href="#"><i class="fas fa-times-circle dd-icon"></i> Pesanan Dibatalkan</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div style="flex:0 0 10px;"></div>
-        <div class="nd-search">
-            <i class="fas fa-search"></i>
-            <input type="search" placeholder="Cari produk..." autocomplete="off"
-                   onkeypress="if(event.which==13&&this.value.trim()){window.location.href='{{ url('marketplace/search') }}?q='+encodeURIComponent(this.value.trim());}">
-        </div>
-        <div class="nd-divider"></div>
-        <div class="nd-dropdown" id="dd-profil">
-            <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-profil')" style="gap:8px;">
-                <span style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;">
-                    <i class="fas fa-user" style="font-size:13px;"></i>
-                </span>
-                <i class="fas fa-chevron-down nd-caret"></i>
-            </span>
-            <div class="nd-dropdown-menu" style="right:0;left:auto;min-width:180px;">
-                <div style="padding:12px 16px 10px; border-bottom:1px solid #f0f0f0;">
-                    <div style="font-weight:700;font-size:13px;color:#222;">Nama Pengguna</div>
-                    <div style="font-size:11px;color:#aaa;">user@email.com</div>
-                </div>
-                <a class="dd-item" href="#"><i class="fas fa-id-card dd-icon"></i> Data Diri</a>
-                <a class="dd-item" href="#"><i class="fas fa-lock dd-icon"></i> Ganti Password</a>
-                <a class="dd-item" href="#"><i class="fas fa-bell dd-icon"></i> Notifikasi</a>
-                <div class="dd-divider"></div>
-                <a class="dd-item" href="#" style="color:#dc3545;"><i class="fas fa-sign-out-alt dd-icon" style="color:#dc3545;"></i> Logout</a>
-            </div>
-        </div>
-        <a class="nd-cart" href="{{ url('marketplace/cart') }}">
-            <i class="fas fa-shopping-cart fa-lg"></i>
-            <span class="notification-badge">0</span>
-        </a>
-    </nav>
+    @include('marketplace.navbar')
 
     <!-- Konten Utama -->
     <main class="desktop-main">
@@ -568,51 +507,7 @@ main.desktop-main {
         <div class="page-bottom-spacer"></div>
     </main>
 
-    <!-- Footer (desktop only) -->
-    <footer class="desktop-footer d-none d-lg-block">
-        <div class="footer-grid">
-            <div>
-                <p class="footer-heading">APLIKASI</p>
-                <a href="#" class="footer-store-btn">
-                    <i class="fab fa-google-play"></i>
-                    <span><small>Temukan di</small><br><strong>Google Play</strong></span>
-                </a>
-                <p class="footer-heading mt-4">LET'S GET SOCIAL</p>
-                <div class="footer-socials">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-x-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-            <div>
-                <p class="footer-heading">MARKETPLACE</p>
-                <ul class="footer-links">
-                    <li><a href="#">Tentang Kami</a></li>
-                    <li><a href="#">Berita</a></li>
-                    <li><a href="#">Akun</a></li>
-                    <li><a href="#">Hubungi Kami</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="footer-heading">INFORMASI LAYANAN</p>
-                <ul class="footer-links">
-                    <li><a href="#">Pengembalian Barang</a></li>
-                    <li><a href="#">Syarat dan Ketentuan</a></li>
-                    <li><a href="#">Kebijakan Privasi</a></li>
-                    <li><a href="#">Lokasi Toko</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="footer-heading">CONTACT CENTER</p>
-                <ul class="footer-links">
-                    <li><i class="fas fa-phone-alt"></i> (021) 2929-2828</li>
-                    <li><i class="fab fa-whatsapp"></i> 0821-1252-9122</li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">&copy; 2026 Marketplace. All rights reserved.</div>
-    </footer>
+    @include('marketplace.footer')
 
     <!-- Bottom Navbar (mobile only) -->
     <nav class="navbar-custom navbar-expand bg-primary d-lg-none">
