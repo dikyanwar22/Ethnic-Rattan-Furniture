@@ -425,7 +425,17 @@ function formatDate(dateStr) {
 // ══════════════════════════════════════════════
 // RENDER KARTU PESANAN
 // ══════════════════════════════════════════════
+// ══════════════════════════════════════════════
+// CACHE ORDER DATA
+// ══════════════════════════════════════════════
+const orderCache = {};
+
+// ══════════════════════════════════════════════
+// RENDER KARTU PESANAN
+// ══════════════════════════════════════════════
 function renderOrderCard(order, tab) {
+
+    orderCache[order.order_code] = order;
 
     const badgeMap = {
         dikemas  : '<span class="status-badge badge-dikemas"><i class="fas fa-box"></i> Dikemas</span>',
@@ -434,7 +444,6 @@ function renderOrderCard(order, tab) {
         dibatalkan:'<span class="status-badge badge-dibatalkan"><i class="fas fa-times-circle"></i> Dibatalkan</span>',
     };
 
-    // Render max 2 produk, sisanya "+N lagi"
     let productsHtml = '';
     const showItems = order.items.slice(0, 2);
     showItems.forEach(function (item) {
@@ -452,7 +461,6 @@ function renderOrderCard(order, tab) {
         productsHtml += `<p style="font-size:12px; color:#aaa; margin:6px 0 0; text-align:center;">+${order.items.length - 2} produk lainnya</p>`;
     }
 
-    // Kurir info (jika ada)
     let courierHtml = '';
     if (order.courier_name) {
         courierHtml = `
@@ -463,7 +471,6 @@ function renderOrderCard(order, tab) {
         </div>`;
     }
 
-    // Tombol aksi sesuai tab
     let actionHtml = '';
     if (tab === 'dikemas') {
         actionHtml = `<button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Lacak Pesanan</button>`;
@@ -473,7 +480,7 @@ function renderOrderCard(order, tab) {
             <button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Lacak</button>`;
     } else if (tab === 'diterima') {
         actionHtml = `
-            <button class="btn-beli-lagi">Beli Lagi</button>
+            <button class="btn-beli-lagi" onclick="beliLagi('${order.order_code}')">Beli Lagi</button>
             <button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Detail</button>`;
     } else if (tab === 'dibatalkan') {
         actionHtml = `<button class="btn-detail" onclick="bukaDetail('${order.order_code}')">Lihat Detail</button>`;
@@ -500,6 +507,66 @@ function renderOrderCard(order, tab) {
     </div>`;
 }
 
+// ══════════════════════════════════════════════
+// BELI LAGI — ambil items dari cache
+// ══════════════════════════════════════════════
+function beliLagi(orderCode) {
+    const order = orderCache[orderCode];
+    if (!order || !order.items) {
+        Swal.fire({ icon: 'error', title: 'Gagal', text: 'Data pesanan tidak ditemukan.' });
+        return;
+    }
+
+    let selesai = 0;
+    let gagal   = 0;
+    const total = order.items.length;
+
+    order.items.forEach(function(item) {
+        $.ajax({
+            url: "{{ url('endpoint/cart/add') }}",
+            type: 'POST',
+            headers: {
+                'X-Guest-Token': getGuestToken(),
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            data: {
+                product_id: item.product_id,
+                quantity: item.quantity
+            },
+            success: function(res) {
+                selesai++;
+                if (selesai + gagal === total) {
+                    // Semua request selesai
+                    if (gagal === 0) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Berhasil!',
+                            text: total + ' produk ditambahkan ke keranjang.',
+                            showConfirmButton: false,
+                            timer: 1500,
+                            timerProgressBar: true,
+                            toast: true,
+                            position: 'top-end',
+                        });
+                    }
+                }
+            },
+            error: function() {
+                console.log(xhr.status, xhr.responseText);
+                gagal++;
+                if (selesai + gagal === total) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal!',
+                        text: 'Sebagian produk gagal ditambahkan ke keranjang.',
+                        confirmButtonColor: '#007bff',
+                    });
+                }
+            }
+        });
+    });
+}
+
 function bukaDetail(orderCode) {
     window.location.href = '{{ url("marketplace/track-order") }}?code=' + encodeURIComponent(orderCode);
 }
@@ -521,7 +588,7 @@ function renderEmpty(tab) {
         <div class="empty-state">
             <div class="empty-icon" style="background:${cfg.color}; font-size:36px;">${cfg.icon}</div>
             <p>${cfg.label}</p>
-            <a href="{{ url('marketplace') }}" class="btn btn-primary btn-sm px-4">
+            <a href="{{ url('/') }}" class="btn btn-primary btn-sm px-4">
                 <i class="fas fa-store mr-1"></i> Mulai Belanja
             </a>
         </div>
@@ -546,14 +613,13 @@ function loadTab(tab) {
 
     const listEl = $('#list-' + tab);
 
-    // Skeleton
     listEl.html(`
         <div class="order-card skeleton" style="height:160px;"></div>
         <div class="order-card skeleton" style="height:160px; opacity:.6;"></div>
     `);
 
     $.ajax({
-        url : "{{ url('endpoint/my-orders') }}",
+        url : "{{ url('endpoint/myOrders') }}",
         type: 'GET',
         headers: { 'X-Guest-Token': getGuestToken() },
         data: { status: statusMap[tab] },
@@ -595,7 +661,6 @@ function konfirmasiTerima(orderCode) {
             success: function () {
                 Swal.fire({ icon:'success', title:'Terima kasih!', text:'Pesanan telah dikonfirmasi diterima.', showConfirmButton:false, timer:1500 })
                 .then(function () {
-                    // Reload tab dikirim & diterima
                     loaded.dikirim  = false;
                     loaded.diterima = false;
                     loadTab('dikirim');
@@ -611,10 +676,8 @@ function konfirmasiTerima(orderCode) {
 
 $(document).ready(function () {
 
-    // Load tab pertama (dikemas) langsung
     loadTab('dikemas');
 
-    // Tab click
     $('.tab-btn').on('click', function () {
         const tab = $(this).data('tab');
         $('.tab-btn').removeClass('active');
@@ -624,20 +687,16 @@ $(document).ready(function () {
         loadTab(tab);
     });
 
-    // Cek URL param tab
     const urlParams = new URLSearchParams(window.location.search);
     const tabParam  = urlParams.get('tab');
     if (tabParam && ['dikemas','dikirim','diterima','dibatalkan'].includes(tabParam)) {
         $('.tab-btn[data-tab="' + tabParam + '"]').trigger('click');
     }
 
-// Auto-fetch jika ada ?code= di URL (tanpa perlu input no HP)
 const urlCode = new URLSearchParams(window.location.search).get('code');
 if (urlCode) {
-    // Isi input order code
     $('.input-order-code').val(urlCode.toUpperCase());
 
-    // Langsung hit endpoint tanpa phone
     const isMobile = $(window).width() < 992;
     const btn = isMobile ? $('.btn-track-mobile') : $('.btn-track-desktop');
     btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Memuat...');
@@ -645,7 +704,7 @@ if (urlCode) {
     $.ajax({
         url : "{{ url('endpoint/track-order') }}",
         type: 'GET',
-        data: { order_code: urlCode },   // ← tanpa phone
+        data: { order_code: urlCode },
         success: function (res) {
             if (!res.success) {
                 Swal.fire({ icon:'error', title:'Tidak Ditemukan', text: res.message, confirmButtonColor:'#007bff' });
@@ -672,7 +731,6 @@ if (urlCode) {
 
 });
 
-// ── Dropdown navbar desktop ──────────────────
 function toggleDropdown(id) {
     var el = document.getElementById(id);
     var isOpen = el.classList.contains('open');

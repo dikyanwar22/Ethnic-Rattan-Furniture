@@ -56,6 +56,7 @@ class ProductController extends Controller
                     'oi.quantity',
                     'oi.price',
                     DB::raw('oi.quantity * oi.price as subtotal'),
+                    'p.id as product_id',
                     'p.name',
                     'p.slug',
                     'pi.image_url as cover'
@@ -64,6 +65,7 @@ class ProductController extends Controller
                 ->map(function ($item) {
                     return [
                         'id'       => $item->id,
+                        'product_id' => $item->product_id,
                         'name'     => $item->name,
                         'slug'     => $item->slug,
                         'quantity' => $item->quantity,

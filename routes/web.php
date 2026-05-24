@@ -98,7 +98,7 @@ Route::prefix('endpoint')->group(function () {
   Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrderData']);
 
   // API: Daftar pesanan berdasarkan status (dikemas/dikirim/diterima/dibatalkan)
-  Route::get('my-orders', [App\Http\Controllers\Buyer\ProductController::class, 'myOrders']);
+  Route::get('myOrders', [App\Http\Controllers\Buyer\ProductController::class, 'myOrders']);
   // API: Konfirmasi pesanan sudah diterima
   Route::post('order/confirm-received', [App\Http\Controllers\Buyer\ProductController::class, 'confirmReceived']);
 });
