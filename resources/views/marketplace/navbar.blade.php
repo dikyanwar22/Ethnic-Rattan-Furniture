@@ -364,7 +364,7 @@
                     <div style="font-weight:700;font-size:13px;color:#222;"><?= auth()->user()->name; ?></div>
                     <div style="font-size:11px;color:#aaa;"><?= auth()->user()->email; ?></div>
                 </div>
-                <a class="dd-item" href="#">
+                <a class="dd-item" href="{{ url('marketplace/status_product') }}">
                     <i class="fas fa-shopping-bag dd-icon"></i> Pesanan Saya
                 </a>
                 <a class="dd-item" href="{{ url('buyer_account') }}">
