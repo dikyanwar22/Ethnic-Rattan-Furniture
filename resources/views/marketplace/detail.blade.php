@@ -1334,12 +1334,5 @@ function renderStars(rating) {
     });
     </script>
 
-    <!-- Chat Kami floating (desktop only) -->
-    <div class="chat-float d-none d-lg-flex" id="chatFloat">
-        <i class="fab fa-whatsapp"></i>
-        <span>Chat Kami</span>
-        <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
-    </div>
-
 </body>
 </html>

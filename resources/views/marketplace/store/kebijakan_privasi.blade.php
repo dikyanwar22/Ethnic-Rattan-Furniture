@@ -693,13 +693,6 @@
     </ul>
 </nav>
 
-<!-- Chat Float (desktop) -->
-<div class="chat-float d-none d-lg-flex" id="chatFloat">
-    <i class="fab fa-whatsapp"></i>
-    <span>Chat Kami</span>
-    <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
-</div>
-
 <!-- Back to Top -->
 <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <i class="fas fa-arrow-up"></i>
