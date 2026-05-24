@@ -306,28 +306,32 @@ main.desktop-main {
                 <div class="section-card" id="form-section">
                     <div class="section-title"><i class="fas fa-map-marker-alt mr-1"></i> Data Pengiriman</div>
 
-            <div class="row">
-                <div class="col-12 col-md-8">
-                    <div class="form-group mb-3">
-                        <label>Nama Lengkap <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="customer_name" placeholder="Masukkan nama lengkap">
-                        <small class="text-danger d-none" id="err_name">Nama wajib diisi</small>
-                    </div>
+                    <div class="row">
+    <div class="col-12 col-md-8">
+        <div class="form-group mb-3">
+            <label>Nama Lengkap <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;"><i class="fas fa-user"></i></span>
                 </div>
-
-                <div class="col-12 col-md-4">
-                    <div class="form-group mb-3">
-                        <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text" style="border-radius:8px 0 0 8px;"><i class="fas fa-phone"></i></span>
-                            </div>
-                            <input type="tel" class="form-control" id="customer_phone" placeholder="08xxx" style="border-radius:0 8px 8px 0;">
-                        </div>
-                        <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
-                    </div>
-                </div>
+                <input type="text" class="form-control" id="customer_name" placeholder="Masukkan nama lengkap" style="border-radius:0 8px 8px 0;">
             </div>
+            <small class="text-danger d-none" id="err_name">Nama wajib diisi</small>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Nomor HP / WhatsApp <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;"><i class="fas fa-phone"></i></span>
+                </div>
+                <input type="tel" class="form-control" id="customer_phone" placeholder="08xxx" style="border-radius:0 8px 8px 0;">
+            </div>
+            <small class="text-danger d-none" id="err_phone">Nomor HP wajib diisi</small>
+        </div>
+    </div>
+</div>
 
                     <div class="row">
                         <div class="col-12 col-md-4">
@@ -453,12 +457,17 @@ main.desktop-main {
             </div>
 
             <div class="row">
-                <div class="col-12 col-md-8">
-                     <div class="form-group mb-3">
-                        <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
-                        <input type="text" class="form-control" id="notes" placeholder="Contoh: Warna merah, ukuran L">
-                    </div>
-                </div>
+            <div class="col-12 col-md-8">
+    <div class="form-group mb-3">
+        <label>Catatan <span class="text-muted" style="font-weight:400;">(opsional)</span></label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text" style="border-radius:8px 0 0 8px;"><i class="fas fa-sticky-note"></i></span>
+            </div>
+            <input type="text" class="form-control" id="notes" placeholder="Contoh: Warna merah, ukuran L" style="border-radius:0 8px 8px 0;">
+        </div>
+    </div>
+</div>
 
                 <div class="col-12 col-md-4">
                     <div class="form-group mb-0">
