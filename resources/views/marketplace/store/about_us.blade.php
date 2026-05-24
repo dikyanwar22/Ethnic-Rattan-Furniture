@@ -770,10 +770,8 @@
         </div>{{-- /desktop-about-wrapper --}}
     </div>{{-- /d-none d-lg-block --}}
 
-    {{-- Footer (desktop only, sama seperti index) --}}
     @include('marketplace.footer')
 
-    {{-- ── MOBILE: Bottom Navbar ── --}}
     <nav class="navbar-custom navbar-expand bg-primary d-lg-none">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">
@@ -810,7 +808,6 @@
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-    // ── Dropdown toggle (sama seperti index) ──
     function toggleDropdown(id) {
         var el = document.getElementById(id);
         var isOpen = el.classList.contains('open');

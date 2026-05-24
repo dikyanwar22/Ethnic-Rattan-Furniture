@@ -126,33 +126,33 @@ Route::post('return/store', [App\Http\Controllers\Buyer\ReturnController::class,
 Route::post('return/cancel',[App\Http\Controllers\Buyer\ReturnController::class, 'cancel'])->name('buyer.return.cancel');
 Route::post('return/resi',  [App\Http\Controllers\Buyer\ReturnController::class, 'simpanResi'])->name('buyer.return.resi');
 
+//buyer
+Route::middleware('authentication')->group(function () {
+
+    Route::prefix('buyer_account')->group(function () {
+      Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'index']);
+      Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
+      Route::get('current', [App\Http\Controllers\Buyer\AuthController::class, 'getCurrentUser']);
+      Route::post('update', [App\Http\Controllers\Buyer\AuthController::class, 'updateAccount']);
+      Route::post('logout', [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
+      
+      Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
+      Route::get('/',           [App\Http\Controllers\Buyer\AuthController::class, 'index']);
+      Route::get('akun',        [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
+      Route::get('notifikasi',  [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
+      Route::get('cart', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cart']);
+    });
+  
+    Route::prefix('endpoint')->group(function () {
+      Route::get('profile',           [App\Http\Controllers\Buyer\AuthController::class, 'showProfile']);
+      Route::post('profile/update',   [App\Http\Controllers\Buyer\AuthController::class, 'updateProfile']);
+      Route::post('password/update',  [App\Http\Controllers\Buyer\AuthController::class, 'updatePassword']);
+    });
+
+});
+
+//admin
 Route::middleware('authenticate')->group(function () {
-
-  Route::prefix('buyer_account')->group(function () {
-    Route::get('/', [App\Http\Controllers\Buyer\AuthController::class, 'index']);
-    Route::get('akun', [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
-    Route::get('current', [App\Http\Controllers\Buyer\AuthController::class, 'getCurrentUser']);
-    Route::post('update', [App\Http\Controllers\Buyer\AuthController::class, 'updateAccount']);
-    Route::post('logout', [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
-    
-    Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
-    Route::get('/',           [App\Http\Controllers\Buyer\AuthController::class, 'index']);
-    Route::get('akun',        [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
-    Route::get('notifikasi',  [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
-    Route::get('cart', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cart']);
-  });
-
-  Route::prefix('endpoint')->group(function () {
-    Route::get('profile',           [App\Http\Controllers\Buyer\AuthController::class, 'showProfile']);
-    Route::post('profile/update',   [App\Http\Controllers\Buyer\AuthController::class, 'updateProfile']);
-    Route::post('password/update',  [App\Http\Controllers\Buyer\AuthController::class, 'updatePassword']);
-  });
-
-
-
-
-
-
 
     Route::prefix('dashboard')->group(function () {
       Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
