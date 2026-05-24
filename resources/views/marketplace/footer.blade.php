@@ -165,33 +165,35 @@
     <nav class="navbar-custom navbar-expand bg-primary">
         <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
             <li class="nav-item">
-                <a class="nav-link-custom" href="#">
-                    <i class="fas fa-home fa-lg"></i><br>
-                    <span>HOME</span>
+                <a class="nav-link-custom" href="{{ url('marketplace/status_product') }}">
+                    <i class="fas fa-shopping-bag fa-lg"></i><br>
+                    <span>ORDERKU</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link-custom" href="#">
-                    <i class="fas fa-tasks fa-lg"></i><br>
-                    <span>ACTIVITY</span>
+                <a class="nav-link-custom" href="{{ url('buyer_account/notifikasi') }}">
+                    <i class="fas fa-bell fa-lg"></i><br>
+                    <span>NOTIFIKASI</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link-custom report-button" href="#">
-                    <i class="fas fa-file-alt fa-2x"></i>
+                <a class="nav-link-custom report-button" href="{{ url('/') }}">
+                    <i class="fas fa-home fa-2x"></i>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link-custom" href="#">
+                <a class="nav-link-custom" href="{{ url('buyer_account') }}">
                     <i class="fas fa-user fa-lg"></i><br>
                     <span>PROFILE</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link-custom" href="#">
-                    <i class="fas fa-sign-out-alt fa-lg"></i><br>
-                    <span>LOGOUT</span>
-                </a>
+            
+<a class="nav-link-custom" href="javascript:void(0);" id="btn-logout-mobile">
+    <i class="fas fa-sign-out-alt fa-lg"></i><br>
+    <span>LOGOUT</span>
+</a>
+
             </li>
         </ul>
     </nav>
@@ -205,3 +207,82 @@
     </a>
     <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
 </div>
+
+@auth
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    function handleLogout(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        if (typeof Swal === 'undefined') {
+            console.error('SweetAlert2 belum loaded!');
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                doLogout();
+            }
+            return false;
+        }
+        
+        Swal.fire({
+            title: 'Konfirmasi Logout',
+            html: '<p style="font-size:14px; color:#666; margin:10px 0;">Apakah Anda yakin ingin keluar dari akun Anda?</p>',
+            icon: 'question',
+            iconColor: '#ffc107',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '<i class="fas fa-sign-out-alt"></i> Ya, Logout',
+            cancelButtonText: '<i class="fas fa-times"></i> Batal',
+            reverseButtons: true,
+            focusCancel: true,
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Logging out...',
+                    html: '<div style="padding:20px;"><i class="fas fa-spinner fa-spin fa-2x text-primary"></i></div>',
+                    showConfirmButton: false,
+                    allowOutsideClick: false,
+                    allowEscapeKey: false
+                });
+                setTimeout(doLogout, 500);
+            }
+        });
+        
+        return false;
+    }
+    
+    function doLogout() {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{{ url("sign_out") }}';
+        
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = '_token';
+        csrfInput.value = '{{ csrf_token() }}';
+        
+        form.appendChild(csrfInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+    
+    const logoutBtnDesktop = document.getElementById('btn-logout');
+    const logoutBtnMobile = document.getElementById('btn-logout-mobile');
+    
+    if (logoutBtnDesktop) {
+        logoutBtnDesktop.addEventListener('click', handleLogout);
+    }
+    
+    if (logoutBtnMobile) {
+        logoutBtnMobile.addEventListener('click', handleLogout);
+    }
+    
+});
+</script>
+@endauth

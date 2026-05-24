@@ -495,14 +495,7 @@
 
 @include('marketplace.footer')
 
-    <!-- Chat Kami floating (desktop only) -->
-    <div class="chat-float d-none d-lg-flex" id="chatFloat">
-        <i class="fab fa-whatsapp"></i>
-        <span>Chat Kami</span>
-        <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function () {
 
