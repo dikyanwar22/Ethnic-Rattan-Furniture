@@ -141,7 +141,7 @@
         @endauth
 
         <!-- Cart -->
-        <a class="nd-cart" href="{{ url('marketplace/cart') }}">
+        <a class="nd-cart" href="{{ url('buyer_account/cart') }}">
             <i class="fas fa-shopping-cart fa-lg"></i>
             @php
                 $cartCount = cart_count();
