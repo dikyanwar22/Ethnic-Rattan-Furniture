@@ -473,12 +473,12 @@ main.desktop-main {
                     <div class="form-group mb-0">
                         <label>Metode Pembayaran <span class="text-danger">*</span></label>
                         <div class="custom-control custom-radio mt-1">
-                            <input type="radio" id="cod" name="payment_method" class="custom-control-input" value="cod" checked>
-                            <label class="custom-control-label" for="cod">COD (Bayar di Tempat)</label>
+                            <input type="radio" id="transfer" name="payment_method" class="custom-control-input" value="transfer" checked>
+                            <label class="custom-control-label" for="transfer">Transfer Bank</label>
                         </div>
                         <div class="custom-control custom-radio mt-1">
-                            <input type="radio" id="transfer" name="payment_method" class="custom-control-input" value="transfer">
-                            <label class="custom-control-label" for="transfer">Transfer Bank</label>
+                            <input type="radio" id="cod" name="payment_method" class="custom-control-input" value="cod">
+                            <label class="custom-control-label" for="cod">COD (Bayar di Tempat)</label>
                         </div>
                     </div>
                 </div>

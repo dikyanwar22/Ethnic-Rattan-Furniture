@@ -278,23 +278,7 @@
                     <i class="fas fa-search"></i>
                     <input id="homeSearch" class="form-control" type="search" placeholder="Cari produk..." aria-label="Search" autocomplete="off">
                 </div>
-                <div class="icon-container">
-                    <div style="position: relative;">
-                        
-                        <a class="nd-cart" href="{{ url('buyer_account/cart') }}">
-                            <i class="fas fa-shopping-cart fa-lg"></i>
-                            @php
-                                $cartCount = cart_count();
-                            @endphp
-                            @if($cartCount > 0)
-                                <span class="notification-badge">
-                                    {{ $cartCount }}
-                                </span>
-                            @endif
-                        </a>
-
-                    </div>
-                </div>
+                               
             </div>
         </div>
     </nav>
@@ -420,5 +404,17 @@
         </div>
         @endauth
 
+        <!-- Cart -->
+        <a class="nd-cart" href="{{ url('buyer_account/cart') }}">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            @php
+                $cartCount = cart_count();
+            @endphp
+            @if($cartCount > 0)
+                <span class="notification-badge">
+                    {{ $cartCount }}
+                </span>
+            @endif
+        </a>
     </nav>
 
