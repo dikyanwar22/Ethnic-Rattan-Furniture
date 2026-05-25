@@ -328,9 +328,5 @@ public function updateAccount(Request $request)
      public function akun() {
          return view('marketplace.buyer.akun');
      }
- 
-     public function notifikasi() {
-         return view('marketplace.buyer.notification');
-     }
 
 }

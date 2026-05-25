@@ -130,10 +130,14 @@ Route::middleware('authentication')->group(function () {
       Route::post('update', [App\Http\Controllers\Buyer\AuthController::class, 'updateAccount']);
       Route::post('logout', [App\Http\Controllers\Buyer\AuthController::class, 'logout']);
       
-      Route::get('notifikasi', [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
       Route::get('/',           [App\Http\Controllers\Buyer\AuthController::class, 'index']);
       Route::get('akun',        [App\Http\Controllers\Buyer\AuthController::class, 'akun']);
-      Route::get('notifikasi',  [App\Http\Controllers\Buyer\AuthController::class, 'notifikasi']);
+
+      Route::get('notifikasi',              [App\Http\Controllers\Buyer\NotificationController::class, 'index']);
+      Route::get('notifikasi/list',         [App\Http\Controllers\Buyer\NotificationController::class, 'list']);
+      Route::post('notifikasi/mark-read/{id}',  [App\Http\Controllers\Buyer\NotificationController::class, 'markRead']);
+      Route::post('notifikasi/mark-all-read',   [App\Http\Controllers\Buyer\NotificationController::class, 'markAllRead']);
+      
       Route::get('cart', [App\Http\Controllers\Buyer\MarketplaceController::class, 'cart']);
     });
   

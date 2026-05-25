@@ -317,240 +317,129 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script type="text/javascript">
-
-// ── Sample Notification Data ──
-const sampleNotifications = [
-    {
-        id: 1,
-        icon: 'fas fa-check-circle',
-        iconType: 'success',
-        title: 'Pesanan Berhasil Diproses',
-        description: 'Pesanan #ORD-20260510-001 telah berhasil diproses dan akan segera dikirim. Estimasi pengiriman 2-3 hari kerja.',
-        timestamp: '2026-05-10 14:32:15',
-        isRead: false
-    },
-    {
-        id: 2,
-        icon: 'fas fa-shipping-fast',
-        iconType: 'info',
-        title: 'Paket Dalam Pengiriman',
-        description: 'Paket Anda dengan nomor resi JNE1234567890 sedang dalam perjalanan menuju alamat tujuan.',
-        timestamp: '2026-05-10 13:15:42',
-        isRead: false
-    },
-    {
-        id: 3,
-        icon: 'fas fa-gift',
-        iconType: 'warning',
-        title: 'Promo Spesial untuk Anda!',
-        description: 'Dapatkan diskon hingga 50% untuk semua produk elektronik. Promo berlaku hingga akhir bulan ini. Jangan lewatkan kesempatan emas ini!',
-        timestamp: '2026-05-10 11:20:30',
-        isRead: false
-    },
-    {
-        id: 4,
-        icon: 'fas fa-star',
-        iconType: 'primary',
-        title: 'Berikan Ulasan Produk',
-        description: 'Anda telah menerima pesanan #ORD-20260508-099. Berikan ulasan untuk membantu pembeli lain.',
-        timestamp: '2026-05-10 09:45:12',
-        isRead: true
-    },
-    {
-        id: 5,
-        icon: 'fas fa-exclamation-triangle',
-        iconType: 'danger',
-        title: 'Pembayaran Segera Berakhir',
-        description: 'Pesanan #ORD-20260510-002 akan otomatis dibatalkan jika pembayaran tidak dilakukan dalam 2 jam.',
-        timestamp: '2026-05-10 08:30:55',
-        isRead: false
-    },
-    {
-        id: 6,
-        icon: 'fas fa-money-bill-wave',
-        iconType: 'success',
-        title: 'Dana Dikembalikan',
-        description: 'Pengembalian dana untuk pesanan #ORD-20260505-045 sebesar Rp 150.000 telah diproses ke rekening Anda.',
-        timestamp: '2026-05-09 16:22:18',
-        isRead: true
-    },
-    {
-        id: 7,
-        icon: 'fas fa-box',
-        iconType: 'info',
-        title: 'Paket Telah Tiba',
-        description: 'Paket pesanan #ORD-20260507-078 telah tiba di alamat Anda. Terima kasih telah berbelanja!',
-        timestamp: '2026-05-09 14:10:40',
-        isRead: false
-    },
-    {
-        id: 8,
-        icon: 'fas fa-tag',
-        iconType: 'warning',
-        title: 'Flash Sale Malam Ini!',
-        description: 'Flash Sale mulai pukul 20:00 WIB. Produk pilihan dengan harga spesial. Set reminder Anda sekarang!',
-        timestamp: '2026-05-09 12:05:27',
-        isRead: true
-    },
-    {
-        id: 9,
-        icon: 'fas fa-comment-dots',
-        iconType: 'primary',
-        title: 'Pesan Baru dari Penjual',
-        description: 'Anda memiliki pesan baru dari Toko Elektronik ABC terkait pesanan Anda.',
-        timestamp: '2026-05-09 10:18:33',
-        isRead: true
-    },
-    {
-        id: 10,
-        icon: 'fas fa-trophy',
-        iconType: 'success',
-        title: 'Selamat! Anda Mendapat Voucher',
-        description: 'Terima kasih telah menjadi pelanggan setia. Anda mendapatkan voucher belanja senilai Rp 50.000 yang dapat digunakan untuk pembelian berikutnya.',
-        timestamp: '2026-05-08 18:45:09',
-        isRead: true
-    }
-];
+<script>
 
 let currentFilter = 'all';
 
-// ── Load Notifications ──
+// ── Load Notifications dari DB ──
 function loadNotifications() {
-    let filteredNotifications = sampleNotifications;
-    
-    if (currentFilter === 'unread') {
-        filteredNotifications = sampleNotifications.filter(n => !n.isRead);
-    } else if (currentFilter === 'read') {
-        filteredNotifications = sampleNotifications.filter(n => n.isRead);
-    }
-    
-    const container = $('#notification-list');
-    
-    if (filteredNotifications.length === 0) {
-        container.html(`
-            <div class="empty-notif">
-                <i class="fas fa-bell-slash"></i>
-                <h5>Tidak Ada Notifikasi</h5>
-                <p>Belum ada notifikasi ${currentFilter === 'unread' ? 'yang belum dibaca' : currentFilter === 'read' ? 'yang sudah dibaca' : ''}</p>
-            </div>
-        `);
-        return;
-    }
-    
-    let html = '';
-    
-    filteredNotifications.forEach(function(notif) {
-        html += `
-            <div class="notification-card ${notif.isRead ? '' : 'unread'}" onclick="viewNotification(${notif.id})">
-                <div class="notif-header">
-                    <div class="notif-icon ${notif.iconType}">
-                        <i class="${notif.icon}"></i>
+    $('#notification-list').html(`
+        <div class="text-center py-5">
+            <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+            <p class="mt-2 text-muted" style="font-size:13px;">Memuat notifikasi...</p>
+        </div>
+    `);
+
+    $.ajax({
+        url: "{{ url('buyer_account/notifikasi/list') }}",
+        type: 'GET',
+        data: { filter: currentFilter },
+        success: function(res) {
+            // Update counter tabs
+            $('#count-all').text(res.counts.all);
+            $('#count-unread').text(res.counts.unread);
+            $('#count-read').text(res.counts.read);
+
+            if (res.data.length === 0) {
+                $('#notification-list').html(`
+                    <div class="empty-notif">
+                        <i class="fas fa-bell-slash"></i>
+                        <h5>Tidak Ada Notifikasi</h5>
+                        <p>Belum ada notifikasi ${currentFilter === 'unread' ? 'yang belum dibaca' : currentFilter === 'read' ? 'yang sudah dibaca' : ''}</p>
                     </div>
-                    <div class="notif-content">
-                        <h6 class="notif-title">${notif.title}</h6>
-                        <p class="notif-description">${notif.description}</p>
-                        <div class="notif-time">
-                            <i class="fas fa-clock"></i>
-                            ${formatDateTime(notif.timestamp)}
+                `);
+                return;
+            }
+
+            let html = '';
+            res.data.forEach(function(notif) {
+                html += `
+                    <div class="notification-card ${notif.is_read ? '' : 'unread'}"
+                         onclick="viewNotification(${notif.id}, '${notif.icon_type}', \`${notif.title}\`, \`${notif.description}\`, '${notif.created_at}', ${notif.is_read})">
+                        <div class="notif-header">
+                            <div class="notif-icon ${notif.icon_type}">
+                                <i class="${notif.icon}"></i>
+                            </div>
+                            <div class="notif-content">
+                                <h6 class="notif-title">${notif.title}</h6>
+                                <p class="notif-description">${notif.description}</p>
+                                <div class="notif-time">
+                                    <i class="fas fa-clock"></i>
+                                    ${formatDateTime(notif.created_at)}
+                                </div>
+                            </div>
                         </div>
                     </div>
+                `;
+            });
+
+            $('#notification-list').html(html);
+        },
+        error: function() {
+            $('#notification-list').html(`
+                <div class="empty-notif">
+                    <i class="fas fa-exclamation-circle text-danger" style="font-size:48px;"></i>
+                    <h5 class="mt-3">Gagal Memuat</h5>
+                    <p>Terjadi kesalahan, silakan refresh halaman.</p>
                 </div>
-            </div>
-        `;
+            `);
+        }
     });
-    
-    container.html(html);
-    
-    // Update counters
-    updateCounters();
 }
 
 // ── Format DateTime ──
 function formatDateTime(timestamp) {
     const date = new Date(timestamp);
-    const now = new Date();
-    const diff = Math.floor((now - date) / 1000); // difference in seconds
-    
-    // Format: DD/MM/YYYY HH:MM:SS
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
-    const hours = String(date.getHours()).padStart(2, '0');
+    const now  = new Date();
+    const diff = Math.floor((now - date) / 1000);
+
+    const day     = String(date.getDate()).padStart(2, '0');
+    const month   = String(date.getMonth() + 1).padStart(2, '0');
+    const year    = date.getFullYear();
+    const hours   = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
-    const seconds = String(date.getSeconds()).padStart(2, '0');
-    
-    const formattedDate = `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
-    
-    // Relative time
-    if (diff < 60) {
-        return `Baru saja • ${formattedDate}`;
-    } else if (diff < 3600) {
-        const mins = Math.floor(diff / 60);
-        return `${mins} menit yang lalu • ${formattedDate}`;
-    } else if (diff < 86400) {
-        const hrs = Math.floor(diff / 3600);
-        return `${hrs} jam yang lalu • ${formattedDate}`;
-    } else if (diff < 172800) {
-        return `Kemarin • ${formattedDate}`;
-    } else {
-        const days = Math.floor(diff / 86400);
-        return `${days} hari yang lalu • ${formattedDate}`;
+    const formatted = `${day}/${month}/${year} ${hours}:${minutes}`;
+
+    if (diff < 60)          return `Baru saja • ${formatted}`;
+    if (diff < 3600)        return `${Math.floor(diff / 60)} menit lalu • ${formatted}`;
+    if (diff < 86400)       return `${Math.floor(diff / 3600)} jam lalu • ${formatted}`;
+    if (diff < 172800)      return `Kemarin • ${formatted}`;
+    return `${Math.floor(diff / 86400)} hari lalu • ${formatted}`;
+}
+
+// ── View & Mark Read ──
+function viewNotification(id, iconType, title, description, timestamp, isRead) {
+    // Kalau belum dibaca, tandai dulu
+    if (!isRead) {
+        $.ajax({
+            url: "{{ url('buyer_account/notifikasi/mark-read') }}/" + id,
+            type: 'POST',
+            headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+        });
     }
-}
 
-// ── Update Counters ──
-function updateCounters() {
-    const allCount = sampleNotifications.length;
-    const unreadCount = sampleNotifications.filter(n => !n.isRead).length;
-    const readCount = sampleNotifications.filter(n => n.isRead).length;
-    
-    $('#count-all').text(allCount);
-    $('#count-unread').text(unreadCount);
-    $('#count-read').text(readCount);
-}
+    const iconMap = { success:'success', info:'info', warning:'warning', danger:'error', primary:'info' };
 
-// ── View Notification ──
-function viewNotification(id) {
-    const notif = sampleNotifications.find(n => n.id === id);
-    
-    if (!notif) return;
-    
-    // Mark as read
-    notif.isRead = true;
-    
     Swal.fire({
-        icon: getIconType(notif.iconType),
-        title: notif.title,
+        icon: iconMap[iconType] || 'info',
+        title: title,
         html: `
-            <p style="text-align:left; margin-bottom:12px;">${notif.description}</p>
+            <p style="text-align:left; margin-bottom:12px;">${description}</p>
             <small style="color:#999; font-size:12px;">
-                <i class="fas fa-clock"></i> ${formatDateTime(notif.timestamp)}
+                <i class="fas fa-clock"></i> ${formatDateTime(timestamp)}
             </small>
         `,
         confirmButtonText: 'Tutup',
         confirmButtonColor: '#007bff'
     }).then(() => {
-        // Reload notifications
         loadNotifications();
     });
 }
 
-function getIconType(type) {
-    const iconMap = {
-        'success': 'success',
-        'info': 'info',
-        'warning': 'warning',
-        'danger': 'error',
-        'primary': 'info'
-    };
-    return iconMap[type] || 'info';
-}
-
-// ── Mark All as Read ──
+// ── Mark All Read ──
 function markAllAsRead(event) {
     event.preventDefault();
-    
+
     Swal.fire({
         icon: 'question',
         title: 'Tandai Semua Dibaca?',
@@ -561,18 +450,21 @@ function markAllAsRead(event) {
         confirmButtonColor: '#007bff',
         cancelButtonColor: '#6c757d'
     }).then((result) => {
-        if (result.isConfirmed) {
-            sampleNotifications.forEach(n => n.isRead = true);
-            loadNotifications();
-            
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil!',
-                text: 'Semua notifikasi telah ditandai sebagai sudah dibaca',
-                timer: 1500,
-                showConfirmButton: false
-            });
-        }
+        if (!result.isConfirmed) return;
+
+        $.ajax({
+            url: "{{ url('buyer_account/notifikasi/mark-all-read') }}",
+            type: 'POST',
+            headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+            success: function() {
+                loadNotifications();
+                Swal.fire({
+                    icon: 'success', title: 'Berhasil!',
+                    text: 'Semua notifikasi telah ditandai sebagai sudah dibaca.',
+                    timer: 1500, showConfirmButton: false
+                });
+            }
+        });
     });
 }
 
@@ -580,7 +472,6 @@ function markAllAsRead(event) {
 $('.filter-tab').on('click', function() {
     $('.filter-tab').removeClass('active');
     $(this).addClass('active');
-    
     currentFilter = $(this).data('filter');
     loadNotifications();
 });
@@ -589,21 +480,16 @@ $('.filter-tab').on('click', function() {
 function toggleDropdown(id) {
     var el = document.getElementById(id);
     var isOpen = el.classList.contains('open');
-    document.querySelectorAll('.nd-dropdown').forEach(function(d) {
-        d.classList.remove('open');
-    });
+    document.querySelectorAll('.nd-dropdown').forEach(function(d) { d.classList.remove('open'); });
     if (!isOpen) el.classList.add('open');
 }
-
 document.addEventListener('click', function(e) {
     if (!e.target.closest('.nd-dropdown')) {
-        document.querySelectorAll('.nd-dropdown').forEach(function(d) {
-            d.classList.remove('open');
-        });
+        document.querySelectorAll('.nd-dropdown').forEach(function(d) { d.classList.remove('open'); });
     }
 });
 
-// ── Load on Ready ──
+// ── Init ──
 $(document).ready(function() {
     loadNotifications();
 });
