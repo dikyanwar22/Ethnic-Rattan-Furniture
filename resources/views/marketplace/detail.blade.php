@@ -717,7 +717,7 @@
         /* Responsive adjustments */
         @media (max-width: 575.98px) {
             .you-may-like-section {
-                padding: 20px 12px; /* ← padding lebih kecil di mobile */
+                padding: 20px 12px;
             }
             .product-card-title {
                 font-size: 12px;
@@ -731,6 +731,19 @@
             }
             .product-card-stars i {
                 font-size: 11px;
+            }
+
+            /* ── Fix jarak antar card di mobile ── */
+            #youMayLikeContainer {
+                row-gap: 16px !important;
+                column-gap: 0;
+            }
+            #youMayLikeContainer .col-6 {
+                padding-left: 6px !important;
+                padding-right: 6px !important;
+            }
+            .product-card-body {
+                padding: 10px 8px 12px;
             }
         }
 
@@ -748,6 +761,90 @@
         #product-rating-container.no-rating .product-rating-stars {
             color: #ddd !important;
         }
+
+        /* ══════════════════════════════════════════════════════════════
+        MOBILE: Beri jarak antar tombol Add to Cart & Buy
+        ══════════════════════════════════════════════════════════════ */
+        @media (max-width: 991px) {
+            /* Override Bootstrap col-6 di section tombol */
+            .product-info > .row.mt-4 {
+                margin-left: -4px !important;
+                margin-right: -4px !important;
+            }
+            
+            .product-info > .row.mt-4 > .col-6 {
+                padding-left: 4px !important;
+                padding-right: 4px !important;
+            }
+        }
+
+        /* ══════════════════════════════════════════════════════════════
+   FIX: Deskripsi Produk - Rata Kiri & Rapi
+   ══════════════════════════════════════════════════════════════ */
+
+/* Header deskripsi */
+.product-info .mt-3 .d-flex {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Konten deskripsi di dalam collapse */
+#descCollapse > div {
+    padding: 15px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Text deskripsi */
+.product-description {
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* List group (Qty & Category) - rata kiri juga */
+.product-info .list-group {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.product-info .list-group-item {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+}
+
+/* Mobile: hapus padding samping di product-info */
+@media (max-width: 991px) {
+    .product-info {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+    
+    /* Pastikan semua konten di dalam product-info rata kiri */
+    .product-info > * {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    /* Title produk */
+    .product-title {
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+    }
+    
+    /* Harga */
+    .product-info > .mb-1 {
+        padding-left: 0 !important;
+    }
+    
+    /* Rating */
+    #product-rating-container {
+        padding-left: 0 !important;
+    }
+}
     </style>
 </head>
 
@@ -866,8 +963,8 @@
                                 <i class="fas fa-chevron-down" id="descIcon" style="transition: transform 0.3s;"></i>
                             </div>
                             <div class="collapse" id="descCollapse">
-                                <div style="padding:12px; border:1px solid #dee2e6; border-top:none; border-radius:0 0 8px 8px; background:#fff;">
-                                    <p class="product-description"></p>
+                                <div style="padding:15px 0; border:1px solid #dee2e6; border-top:none; border-radius:0 0 8px 8px; background:#fff;">
+                                    <p class="product-description" style="margin:0; padding:0; line-height:1.6;"></p>
                                 </div>
                             </div>
                         </div>
