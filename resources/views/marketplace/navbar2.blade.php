@@ -278,7 +278,17 @@
                     <i class="fas fa-search"></i>
                     <input id="homeSearch" class="form-control" type="search" placeholder="Cari produk..." aria-label="Search" autocomplete="off">
                 </div>
-                               
+
+                <!-- ini cart ketika muncul di mobile -->
+                <div class="icon-container">
+                    <div style="position: relative;">
+                        <a href="{{ url('buyer_account/cart') }}">
+                            <i class="fas fa-shopping-cart fa-lg text-white"></i>
+                            <span class="notification-badge">0</span>
+                        </a>                        
+                    </div>
+                </div>
+                
             </div>
         </div>
     </nav>
@@ -404,7 +414,7 @@
         </div>
         @endauth
 
-        <!-- Cart -->
+        <!-- ini Cart ketika muncul di laptop -->
         <a class="nd-cart" href="{{ url('buyer_account/cart') }}">
             <i class="fas fa-shopping-cart fa-lg"></i>
             @php
