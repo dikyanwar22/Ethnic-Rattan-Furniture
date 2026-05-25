@@ -758,7 +758,7 @@
         <a href="#" onclick="window.history.back()" class="back-btn"><i class="fas fa-arrow-left"></i></a>
         <span class="title">Detail Produk</span>
         <div class="icon-container">
-            <a href="{{ url('marketplace/cart') }}">
+            <a href="{{ url('buyer_account/cart') }}">
                 <div style="position: relative; color: white;">
                     <i class="fas fa-shopping-cart fa-lg"></i>
                     <span class="notification-badge">0</span>

@@ -33,8 +33,8 @@
             }
             .chat-float .close-chat:hover { opacity: 1; }
 
- /* ── Dropdown menu ── */
- .nd-dropdown {
+            /* ── Dropdown menu ── */
+            .nd-dropdown {
                 position: relative;
             }
             .nd-dropdown-toggle {
@@ -241,34 +241,34 @@
                 background: rgba(255,255,255,0.3);
                 flex-shrink: 0;
             }
-</style>
+    </style>
 
-<style>
-.swal2-popup {
-    border-radius: 12px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-.swal2-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: #222;
-    padding: 10px 0;
-}
-.swal2-html-container {
-    margin: 0;
-    padding: 10px 20px;
-}
-.swal2-icon.swal2-question {
-    border-color: #ffc107;
-    color: #ffc107;
-}
-.swal2-confirm, .swal2-cancel {
-    font-weight: 600 !important;
-    padding: 10px 28px !important;
-    border-radius: 6px !important;
-    font-size: 14px !important;
-}
-</style>
+    <style>
+    .swal2-popup {
+        border-radius: 12px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .swal2-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #222;
+        padding: 10px 0;
+    }
+    .swal2-html-container {
+        margin: 0;
+        padding: 10px 20px;
+    }
+    .swal2-icon.swal2-question {
+        border-color: #ffc107;
+        color: #ffc107;
+    }
+    .swal2-confirm, .swal2-cancel {
+        font-weight: 600 !important;
+        padding: 10px 28px !important;
+        border-radius: 6px !important;
+        font-size: 14px !important;
+    }
+    </style>
 
     <!-- Navbar Desktop (horizontal, hidden on mobile) -->
     <nav class="navbar-desktop d-none d-lg-flex">

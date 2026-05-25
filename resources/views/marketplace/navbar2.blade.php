@@ -280,7 +280,7 @@
                 </div>
                 <div class="icon-container">
                     <div style="position: relative;">
-                        <a href="{{ url('marketplace/cart') }}">
+                        <a href="{{ url('buyer_account/cart') }}">
                             <i class="fas fa-shopping-cart fa-lg text-white"></i>
                             <span class="notification-badge">0</span>
                         </a>                        
