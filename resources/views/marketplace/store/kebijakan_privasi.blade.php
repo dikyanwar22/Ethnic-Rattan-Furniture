@@ -422,7 +422,7 @@
 <div class="page-wrapper">
 
     <!-- Sidebar (desktop only) -->
-    <aside class="sidebar d-none d-lg-block">
+    <aside class="sidebar d-none d-lg-block mt-2">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">
             <i class="fas fa-list-ul mr-1"></i> Daftar Isi
         </div>

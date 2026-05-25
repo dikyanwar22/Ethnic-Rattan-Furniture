@@ -256,6 +256,14 @@
             .chat-float .close-chat { margin-left: 6px; font-size: 13px; opacity: .7; cursor: pointer; line-height: 1; }
             .chat-float .close-chat:hover { opacity: 1; }
         }
+/* ── Desktop: card ditengah tidak full width ── */
+@media (min-width: 992px) {
+    main.desktop-main {
+        max-width: 860px !important;
+        margin: 32px auto !important;
+        padding: 0 20px !important;
+    }
+}
     </style>
 </head>
 <body>
