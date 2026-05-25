@@ -162,41 +162,39 @@
                 </div>
             </footer>
 
-    <nav class="navbar-custom navbar-expand bg-primary">
-        <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
-            <li class="nav-item">
-                <a class="nav-link-custom" href="{{ url('marketplace/status_product') }}">
-                    <i class="fas fa-shopping-bag fa-lg"></i><br>
-                    <span>ORDERKU</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link-custom" href="{{ url('buyer_account/notifikasi') }}">
-                    <i class="fas fa-bell fa-lg"></i><br>
-                    <span>NOTIFIKASI</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link-custom report-button" href="{{ url('/') }}">
-                    <i class="fas fa-home fa-2x"></i>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link-custom" href="{{ url('buyer_account') }}">
-                    <i class="fas fa-user fa-lg"></i><br>
-                    <span>PROFILE</span>
-                </a>
-            </li>
-            <li class="nav-item">
-            
-<a class="nav-link-custom" href="javascript:void(0);" id="btn-logout-mobile">
-    <i class="fas fa-sign-out-alt fa-lg"></i><br>
-    <span>LOGOUT</span>
-</a>
-
-            </li>
-        </ul>
-    </nav>
+        <nav class="navbar-custom navbar-expand bg-primary">
+            <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link-custom" href="{{ url('marketplace/status_product') }}">
+                        <i class="fas fa-shopping-bag fa-lg"></i><br>
+                        <span>ORDER</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-custom" href="{{ url('buyer_account/notifikasi') }}">
+                        <i class="fas fa-bell fa-lg"></i><br>
+                        <span>NOTIFY</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-custom report-button" href="{{ url('/') }}">
+                        <i class="fas fa-home fa-2x"></i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-custom" href="{{ url('buyer_account') }}">
+                        <i class="fas fa-user fa-lg"></i><br>
+                        <span>PROFILE</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-custom" href="javascript:void(0);" id="btn-logout-mobile">
+                        <i class="fas fa-sign-out-alt fa-lg"></i><br>
+                        <span>LOGOUT</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
 <div class="chat-float d-none d-lg-flex" id="chatFloat">
     <a href="https://wa.me/6289514760700?text=Hay%20kak%20saya%20mau%20order%20sesuatu"
