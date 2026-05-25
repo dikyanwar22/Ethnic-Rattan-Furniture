@@ -561,6 +561,21 @@ html, body {
     padding: 2px 5px;
     border: 2px solid #007bff;
 }
+
+/* menu aktif */
+.nd-dropdown-menu .dd-item.active {
+    background: #e8f0fe;
+    color: #007bff;
+    font-weight: 600;
+}
+.nd-dropdown-menu .dd-item.active i.dd-icon {
+    color: #007bff;
+}
+
+.nd-dropdown-toggle.profile-active {
+    background: rgba(255,255,255,0.22) !important;
+    border-radius: 6px;
+}
 </style>
 
     <!-- Navbar Desktop (horizontal, hidden on mobile) -->
@@ -570,38 +585,43 @@ html, body {
         </a>
         <div class="nd-divider"></div>
 
-        <!-- Menu kiri -->
         <div class="nd-menu">
-            <a class="nd-link active" href="{{ url('/') }}"><i class="fas fa-home"></i> Beranda</a>
-            <!-- Kategori-->
-            <div class="nd-dropdown" id="dd-kategori">
-            <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-kategori')">
-                <i class="fas fa-th-large"></i> Kategori
-                <i class="fas fa-chevron-down nd-caret"></i>
-            </span>
+            {{-- Beranda --}}
+            <a class="nd-link {{ request()->is('/') || request()->is('') ? 'active' : '' }}" 
+            href="{{ url('/') }}">
+                <i class="fas fa-home"></i> Beranda
+            </a>
 
-            <div class="nd-dropdown-menu">
-                <span class="dd-label">Semua Kategori</span>
-
-                @forelse (getMarketplaceCategories() as $category)
-                    <a
-                        class="dd-item"
-                        href="{{ url('/marketplace/search?category=' . urlencode($category->slug)) }}"
-                        title="{{ $category->name }}"
-                    >
-                        <i class="{{ $category->icon ?: 'fas fa-folder' }} dd-icon"></i>
-
-                        {{ $category->name }}
-                    </a>
-                @empty
-                    <div class="dd-item text-muted">
-                        <i class="fas fa-info-circle dd-icon"></i>
-                        Belum ada kategori
-                    </div>
-                @endforelse
+            {{-- Kategori --}}
+            <div class="nd-dropdown {{ request()->is('marketplace/search*') ? 'active' : '' }}" id="dd-kategori">
+                <span class="nd-link nd-dropdown-toggle {{ request()->is('marketplace/search*') ? 'active' : '' }}" 
+                    onclick="toggleDropdown('dd-kategori')">
+                    <i class="fas fa-th-large"></i> Kategori
+                    <i class="fas fa-chevron-down nd-caret"></i>
+                </span>
+                <div class="nd-dropdown-menu">
+                    <span class="dd-label">Semua Kategori</span>
+                    @forelse (getMarketplaceCategories() as $category)
+                        <a class="dd-item {{ request()->is('marketplace/search*') && request()->get('category') == $category->slug ? 'active' : '' }}" 
+                        href="{{ url('/marketplace/search?category=' . urlencode($category->slug)) }}" 
+                        title="{{ $category->name }}">
+                            <i class="{{ $category->icon ?: 'fas fa-folder' }} dd-icon"></i>
+                            {{ $category->name }}
+                        </a>
+                    @empty
+                        <div class="dd-item text-muted">
+                            <i class="fas fa-info-circle dd-icon"></i>
+                            Belum ada kategori
+                        </div>
+                    @endforelse
+                </div>
             </div>
-        </div>
-            <a class="nd-link" href="{{ url('about_us') }}"><i class="fas fa-info-circle"></i> Tentang Kami</a>
+
+            {{-- Tentang Kami --}}
+            <a class="nd-link {{ request()->is('about_us') ? 'active' : '' }}" 
+            href="{{ url('about_us') }}">
+                <i class="fas fa-info-circle"></i> Tentang Kami
+            </a>
         </div>
 
         <div style="flex:0 0 10px;"></div>
@@ -651,9 +671,10 @@ html, body {
 @endguest
 
 @auth
-        <!-- Profil dropdown (kanan, sebelah cart) -->
         <div class="nd-dropdown nd-dropdown-right" id="dd-profil">
-            <span class="nd-link nd-dropdown-toggle" onclick="toggleDropdown('dd-profil')" style="gap:8px;">
+            <span class="nd-link nd-dropdown-toggle 
+                {{ request()->is('buyer_account*') || request()->is('marketplace/status_product*') ? 'profile-active' : '' }}" 
+                onclick="toggleDropdown('dd-profil')" style="gap:8px;">
                 <span style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;">
                     <i class="fas fa-user" style="font-size:13px;"></i>
                 </span>
@@ -661,23 +682,29 @@ html, body {
             </span>
             <div class="nd-dropdown-menu" style="right:0;left:auto;min-width:180px;">
                 <div style="padding:12px 16px 10px; border-bottom:1px solid #f0f0f0;">
-                    <div style="font-weight:700;font-size:13px;color:#222;"><?= auth()->user()->name; ?></div>
-                    <div style="font-size:11px;color:#aaa;"><?= auth()->user()->email; ?></div>
+                    <div style="font-weight:700;font-size:13px;color:#222;">{{ auth()->user()->name }}</div>
+                    <div style="font-size:11px;color:#aaa;">{{ auth()->user()->email }}</div>
                 </div>
-                <a class="dd-item" href="{{ url('marketplace/status_product') }}">
+
+                <a class="dd-item {{ request()->is('marketplace/status_product*') ? 'active' : '' }}" 
+                href="{{ url('marketplace/status_product') }}">
                     <i class="fas fa-shopping-bag dd-icon"></i> Pesanan Saya
                 </a>
-                <a class="dd-item" href="{{ url('buyer_account') }}">
+                <a class="dd-item {{ request()->is('buyer_account') ? 'active' : '' }}" 
+                href="{{ url('buyer_account') }}">
                     <i class="fas fa-id-card dd-icon"></i> Data Diri
                 </a>
-                <a class="dd-item" href="{{ url('buyer_account/akun') }}">
+                <a class="dd-item {{ request()->is('buyer_account/akun') ? 'active' : '' }}" 
+                href="{{ url('buyer_account/akun') }}">
                     <i class="fas fa-lock dd-icon"></i> Ganti Password
                 </a>
-                <a class="dd-item" href="{{ url('buyer_account/notifikasi') }}">
+                <a class="dd-item {{ request()->is('buyer_account/notifikasi') ? 'active' : '' }}" 
+                href="{{ url('buyer_account/notifikasi') }}">
                     <i class="fas fa-bell dd-icon"></i> Notifikasi
                 </a>
+
                 <div class="dd-divider"></div>
-                <a class="dd-item" href="javascript:void(0);" id="btn-logout" style="color:#dc3545; cursor:pointer;">
+                <a class="dd-item" href="javascript:void(0);" id="btn-logout" style="color:#dc3545;">
                     <i class="fas fa-sign-out-alt dd-icon" style="color:#dc3545;"></i> Logout
                 </a>
             </div>
