@@ -396,7 +396,7 @@
 </head>
 <body>
 
-    @include('marketplace.navbar')
+    @include('marketplace.navbar2')
 
     <!-- Desktop Layout Wrapper -->
     <div class="desktop-layout">

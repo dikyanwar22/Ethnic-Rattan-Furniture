@@ -270,26 +270,6 @@
 }
 </style>
 
-<nav class="navbar navbar-light bg-primary text-white sticky-top d-lg-none">
-        <div class="container-fluid d-flex align-items-center justify-content-between px-3">
-            <a class="navbar-brand text-white" href="#"><i class="fas fa-shopping-bag"></i> Marketplace</a>
-            <div class="d-flex align-items-center flex-grow-1">
-                <div class="search-container me-2 w-100">
-                    <i class="fas fa-search"></i>
-                    <input id="homeSearch" class="form-control" type="search" placeholder="Cari produk..." aria-label="Search" autocomplete="off">
-                </div>
-                <div class="icon-container">
-                    <div style="position: relative;">
-                        <a href="{{ url('marketplace/cart') }}">
-                            <i class="fas fa-shopping-cart fa-lg text-white"></i>
-                            <span class="notification-badge">0</span>
-                        </a>                        
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
-
     <!-- Navbar Desktop (horizontal, hidden on mobile) -->
     <nav class="navbar-desktop d-none d-lg-flex">
         <a class="nd-brand" href="{{ url('/') }}">
