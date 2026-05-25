@@ -137,9 +137,11 @@ CREATE TABLE IF NOT EXISTS `carts` (
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_guest_token` (`guest_token`)
-) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dumping data for table makanan.carts: ~0 rows (approximately)
+-- Dumping data for table makanan.carts: ~2 rows (approximately)
+INSERT INTO `carts` (`id`, `user_id`, `guest_token`, `product_id`, `quantity`, `created_at`, `updated_at`) VALUES
+	(37, 1, 'guest_1777878255250_xztq2tijx', 9, 1, '2026-05-24 22:58:01', '2026-05-24 22:58:01');
 
 -- Dumping structure for table makanan.categories
 CREATE TABLE IF NOT EXISTS `categories` (
@@ -152,7 +154,7 @@ CREATE TABLE IF NOT EXISTS `categories` (
   UNIQUE KEY `slug` (`slug`,`name`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dumping data for table makanan.categories: ~7 rows (approximately)
+-- Dumping data for table makanan.categories: ~6 rows (approximately)
 INSERT INTO `categories` (`id`, `name`, `icon`, `slug`, `created_at`) VALUES
 	(1, 'Sepatu', 'fa fa-user', 'sepatu', '2026-04-28 03:32:25'),
 	(2, 'Baju', 'fa fa-globe', 'baju', '2026-04-28 03:32:25'),
@@ -321,6 +323,75 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 	(13, '2023_11_24_120816_create_level_table', 1),
 	(14, '2024_01_22_040718_create_documentations_table', 1),
 	(15, '2024_01_22_043501_create_api_list', 1);
+
+-- Dumping structure for table makanan.notifications
+CREATE TABLE IF NOT EXISTS `notifications` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint unsigned NOT NULL,
+  `icon` varchar(100) NOT NULL DEFAULT 'fas fa-bell',
+  `icon_type` enum('success','info','warning','danger','primary') NOT NULL DEFAULT 'info',
+  `title` varchar(255) NOT NULL,
+  `description` text NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=51 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table makanan.notifications: ~50 rows (approximately)
+INSERT INTO `notifications` (`id`, `user_id`, `icon`, `icon_type`, `title`, `description`, `is_read`, `created_at`, `updated_at`) VALUES
+	(1, 1, 'fas fa-check-circle', 'success', 'Pesanan Berhasil Diproses', 'Pesanan #ORD-20260510-001 telah berhasil diproses dan akan segera dikirim. Estimasi pengiriman 2-3 hari kerja.', 1, '2026-05-25 05:37:34', '2026-05-24 23:11:02'),
+	(2, 1, 'fas fa-shipping-fast', 'info', 'Paket Dalam Pengiriman', 'Paket Anda dengan nomor resi JNE1234567890 sedang dalam perjalanan menuju alamat tujuan.', 1, '2026-05-25 04:07:34', '2026-05-24 23:11:02'),
+	(3, 1, 'fas fa-gift', 'warning', 'Promo Spesial untuk Anda!', 'Dapatkan diskon hingga 50% untuk semua produk. Promo berlaku hingga akhir bulan ini.', 1, '2026-05-25 01:07:34', '2026-05-24 23:11:02'),
+	(4, 1, 'fas fa-star', 'primary', 'Berikan Ulasan Produk', 'Anda telah menerima pesanan #ORD-20260508-099. Berikan ulasan untuk membantu pembeli lain.', 1, '2026-05-24 06:07:34', '2026-05-24 23:11:02'),
+	(5, 1, 'fas fa-exclamation-triangle', 'danger', 'Pembayaran Segera Berakhir', 'Pesanan #ORD-20260510-002 akan dibatalkan jika pembayaran tidak dilakukan dalam 2 jam.', 1, '2026-05-24 22:07:34', '2026-05-24 23:11:02'),
+	(6, 1, 'fas fa-money-bill-wave', 'success', 'Dana Dikembalikan', 'Pengembalian dana pesanan #ORD-20260505-045 sebesar Rp 150.000 telah diproses ke rekening Anda.', 1, '2026-05-23 06:07:34', '2026-05-24 23:11:02'),
+	(7, 1, 'fas fa-box', 'info', 'Paket Telah Tiba', 'Paket pesanan #ORD-20260507-078 telah tiba di alamat Anda. Terima kasih telah berbelanja!', 1, '2026-05-22 06:07:34', '2026-05-24 23:11:02'),
+	(8, 1, 'fas fa-tag', 'warning', 'Flash Sale Malam Ini!', 'Flash Sale mulai pukul 20:00 WIB. Produk pilihan dengan harga spesial.', 1, '2026-05-21 06:07:34', '2026-05-24 23:11:02'),
+	(9, 1, 'fas fa-comment-dots', 'primary', 'Pesan Baru dari Penjual', 'Anda memiliki pesan baru dari Toko Elektronik ABC terkait pesanan Anda.', 1, '2026-05-20 06:07:34', '2026-05-24 23:11:02'),
+	(10, 1, 'fas fa-trophy', 'success', 'Selamat! Anda Mendapat Voucher', 'Anda mendapatkan voucher belanja senilai Rp 50.000 untuk pembelian berikutnya.', 1, '2026-05-19 06:07:34', '2026-05-24 23:11:02'),
+	(11, 1, 'fas fa-check-circle', 'success', 'Pesanan Berhasil Diproses', 'Pesanan #ORD-20260510-001 telah berhasil diproses dan akan segera dikirim. Estimasi pengiriman 2-3 hari kerja.', 1, '2026-05-25 05:37:34', '2026-05-24 23:11:02'),
+	(12, 1, 'fas fa-shipping-fast', 'info', 'Paket Dalam Pengiriman', 'Paket Anda dengan nomor resi JNE1234567890 sedang dalam perjalanan menuju alamat tujuan.', 1, '2026-05-25 04:07:34', '2026-05-24 23:11:02'),
+	(13, 1, 'fas fa-gift', 'warning', 'Promo Spesial untuk Anda!', 'Dapatkan diskon hingga 50% untuk semua produk. Promo berlaku hingga akhir bulan ini.', 1, '2026-05-25 01:07:34', '2026-05-24 23:11:02'),
+	(14, 1, 'fas fa-star', 'primary', 'Berikan Ulasan Produk', 'Anda telah menerima pesanan #ORD-20260508-099. Berikan ulasan untuk membantu pembeli lain.', 1, '2026-05-24 06:07:34', '2026-05-24 23:11:02'),
+	(15, 1, 'fas fa-exclamation-triangle', 'danger', 'Pembayaran Segera Berakhir', 'Pesanan #ORD-20260510-002 akan dibatalkan jika pembayaran tidak dilakukan dalam 2 jam.', 1, '2026-05-24 22:07:34', '2026-05-24 23:11:02'),
+	(16, 1, 'fas fa-money-bill-wave', 'success', 'Dana Dikembalikan', 'Pengembalian dana pesanan #ORD-20260505-045 sebesar Rp 150.000 telah diproses ke rekening Anda.', 1, '2026-05-23 06:07:34', '2026-05-24 23:11:02'),
+	(17, 1, 'fas fa-box', 'info', 'Paket Telah Tiba', 'Paket pesanan #ORD-20260507-078 telah tiba di alamat Anda. Terima kasih telah berbelanja!', 1, '2026-05-22 06:07:34', '2026-05-24 23:11:02'),
+	(18, 1, 'fas fa-tag', 'warning', 'Flash Sale Malam Ini!', 'Flash Sale mulai pukul 20:00 WIB. Produk pilihan dengan harga spesial.', 1, '2026-05-21 06:07:34', '2026-05-24 23:11:02'),
+	(19, 1, 'fas fa-comment-dots', 'primary', 'Pesan Baru dari Penjual', 'Anda memiliki pesan baru dari Toko Elektronik ABC terkait pesanan Anda.', 1, '2026-05-20 06:07:34', '2026-05-24 23:11:02'),
+	(20, 1, 'fas fa-trophy', 'success', 'Selamat! Anda Mendapat Voucher', 'Anda mendapatkan voucher belanja senilai Rp 50.000 untuk pembelian berikutnya.', 1, '2026-05-19 06:07:34', '2026-05-24 23:11:02'),
+	(21, 1, 'fas fa-check-circle', 'success', 'Pesanan Berhasil Diproses', 'Pesanan #ORD-20260510-001 telah berhasil diproses dan akan segera dikirim. Estimasi pengiriman 2-3 hari kerja.', 1, '2026-05-25 05:37:34', '2026-05-24 23:11:02'),
+	(22, 1, 'fas fa-shipping-fast', 'info', 'Paket Dalam Pengiriman', 'Paket Anda dengan nomor resi JNE1234567890 sedang dalam perjalanan menuju alamat tujuan.', 1, '2026-05-25 04:07:34', '2026-05-24 23:11:02'),
+	(23, 1, 'fas fa-gift', 'warning', 'Promo Spesial untuk Anda!', 'Dapatkan diskon hingga 50% untuk semua produk. Promo berlaku hingga akhir bulan ini.', 1, '2026-05-25 01:07:34', '2026-05-24 23:11:02'),
+	(24, 1, 'fas fa-star', 'primary', 'Berikan Ulasan Produk', 'Anda telah menerima pesanan #ORD-20260508-099. Berikan ulasan untuk membantu pembeli lain.', 1, '2026-05-24 06:07:34', '2026-05-24 23:11:02'),
+	(25, 1, 'fas fa-exclamation-triangle', 'danger', 'Pembayaran Segera Berakhir', 'Pesanan #ORD-20260510-002 akan dibatalkan jika pembayaran tidak dilakukan dalam 2 jam.', 1, '2026-05-24 22:07:34', '2026-05-24 23:11:02'),
+	(26, 1, 'fas fa-money-bill-wave', 'success', 'Dana Dikembalikan', 'Pengembalian dana pesanan #ORD-20260505-045 sebesar Rp 150.000 telah diproses ke rekening Anda.', 1, '2026-05-23 06:07:34', '2026-05-24 23:11:02'),
+	(27, 1, 'fas fa-box', 'info', 'Paket Telah Tiba', 'Paket pesanan #ORD-20260507-078 telah tiba di alamat Anda. Terima kasih telah berbelanja!', 1, '2026-05-22 06:07:34', '2026-05-24 23:11:02'),
+	(28, 1, 'fas fa-tag', 'warning', 'Flash Sale Malam Ini!', 'Flash Sale mulai pukul 20:00 WIB. Produk pilihan dengan harga spesial.', 1, '2026-05-21 06:07:34', '2026-05-24 23:11:02'),
+	(29, 1, 'fas fa-comment-dots', 'primary', 'Pesan Baru dari Penjual', 'Anda memiliki pesan baru dari Toko Elektronik ABC terkait pesanan Anda.', 1, '2026-05-20 06:07:34', '2026-05-24 23:11:02'),
+	(30, 1, 'fas fa-trophy', 'success', 'Selamat! Anda Mendapat Voucher', 'Anda mendapatkan voucher belanja senilai Rp 50.000 untuk pembelian berikutnya.', 1, '2026-05-19 06:07:34', '2026-05-24 23:11:02'),
+	(31, 1, 'fas fa-check-circle', 'success', 'Pesanan Berhasil Diproses', 'Pesanan #ORD-20260510-001 telah berhasil diproses dan akan segera dikirim. Estimasi pengiriman 2-3 hari kerja.', 1, '2026-05-25 05:37:35', '2026-05-24 23:11:02'),
+	(32, 1, 'fas fa-shipping-fast', 'info', 'Paket Dalam Pengiriman', 'Paket Anda dengan nomor resi JNE1234567890 sedang dalam perjalanan menuju alamat tujuan.', 1, '2026-05-25 04:07:35', '2026-05-24 23:11:02'),
+	(33, 1, 'fas fa-gift', 'warning', 'Promo Spesial untuk Anda!', 'Dapatkan diskon hingga 50% untuk semua produk. Promo berlaku hingga akhir bulan ini.', 1, '2026-05-25 01:07:35', '2026-05-24 23:11:02'),
+	(34, 1, 'fas fa-star', 'primary', 'Berikan Ulasan Produk', 'Anda telah menerima pesanan #ORD-20260508-099. Berikan ulasan untuk membantu pembeli lain.', 1, '2026-05-24 06:07:35', '2026-05-24 23:11:02'),
+	(35, 1, 'fas fa-exclamation-triangle', 'danger', 'Pembayaran Segera Berakhir', 'Pesanan #ORD-20260510-002 akan dibatalkan jika pembayaran tidak dilakukan dalam 2 jam.', 1, '2026-05-24 22:07:35', '2026-05-24 23:11:02'),
+	(36, 1, 'fas fa-money-bill-wave', 'success', 'Dana Dikembalikan', 'Pengembalian dana pesanan #ORD-20260505-045 sebesar Rp 150.000 telah diproses ke rekening Anda.', 1, '2026-05-23 06:07:35', '2026-05-24 23:11:02'),
+	(37, 1, 'fas fa-box', 'info', 'Paket Telah Tiba', 'Paket pesanan #ORD-20260507-078 telah tiba di alamat Anda. Terima kasih telah berbelanja!', 1, '2026-05-22 06:07:35', '2026-05-24 23:11:02'),
+	(38, 1, 'fas fa-tag', 'warning', 'Flash Sale Malam Ini!', 'Flash Sale mulai pukul 20:00 WIB. Produk pilihan dengan harga spesial.', 1, '2026-05-21 06:07:35', '2026-05-24 23:11:02'),
+	(39, 1, 'fas fa-comment-dots', 'primary', 'Pesan Baru dari Penjual', 'Anda memiliki pesan baru dari Toko Elektronik ABC terkait pesanan Anda.', 1, '2026-05-20 06:07:35', '2026-05-24 23:11:02'),
+	(40, 1, 'fas fa-trophy', 'success', 'Selamat! Anda Mendapat Voucher', 'Anda mendapatkan voucher belanja senilai Rp 50.000 untuk pembelian berikutnya.', 1, '2026-05-19 06:07:35', '2026-05-24 23:11:02'),
+	(41, 1, 'fas fa-check-circle', 'success', 'Pesanan Berhasil Diproses', 'Pesanan #ORD-20260510-001 telah berhasil diproses dan akan segera dikirim. Estimasi pengiriman 2-3 hari kerja.', 1, '2026-05-25 05:37:35', '2026-05-24 23:11:02'),
+	(42, 1, 'fas fa-shipping-fast', 'info', 'Paket Dalam Pengiriman', 'Paket Anda dengan nomor resi JNE1234567890 sedang dalam perjalanan menuju alamat tujuan.', 1, '2026-05-25 04:07:35', '2026-05-24 23:11:02'),
+	(43, 1, 'fas fa-gift', 'warning', 'Promo Spesial untuk Anda!', 'Dapatkan diskon hingga 50% untuk semua produk. Promo berlaku hingga akhir bulan ini.', 1, '2026-05-25 01:07:35', '2026-05-24 23:11:02'),
+	(44, 1, 'fas fa-star', 'primary', 'Berikan Ulasan Produk', 'Anda telah menerima pesanan #ORD-20260508-099. Berikan ulasan untuk membantu pembeli lain.', 1, '2026-05-24 06:07:35', '2026-05-24 23:11:02'),
+	(45, 1, 'fas fa-exclamation-triangle', 'danger', 'Pembayaran Segera Berakhir', 'Pesanan #ORD-20260510-002 akan dibatalkan jika pembayaran tidak dilakukan dalam 2 jam.', 1, '2026-05-24 22:07:35', '2026-05-24 23:11:02'),
+	(46, 1, 'fas fa-money-bill-wave', 'success', 'Dana Dikembalikan', 'Pengembalian dana pesanan #ORD-20260505-045 sebesar Rp 150.000 telah diproses ke rekening Anda.', 1, '2026-05-23 06:07:35', '2026-05-24 23:11:02'),
+	(47, 1, 'fas fa-box', 'info', 'Paket Telah Tiba', 'Paket pesanan #ORD-20260507-078 telah tiba di alamat Anda. Terima kasih telah berbelanja!', 1, '2026-05-22 06:07:35', '2026-05-24 23:11:02'),
+	(48, 1, 'fas fa-tag', 'warning', 'Flash Sale Malam Ini!', 'Flash Sale mulai pukul 20:00 WIB. Produk pilihan dengan harga spesial.', 1, '2026-05-21 06:07:35', '2026-05-24 23:11:02'),
+	(49, 1, 'fas fa-comment-dots', 'primary', 'Pesan Baru dari Penjual', 'Anda memiliki pesan baru dari Toko Elektronik ABC terkait pesanan Anda.', 1, '2026-05-20 06:07:35', '2026-05-24 23:11:02'),
+	(50, 1, 'fas fa-trophy', 'success', 'Selamat! Anda Mendapat Voucher', 'Anda mendapatkan voucher belanja senilai Rp 50.000 untuk pembelian berikutnya.', 1, '2026-05-19 06:07:35', '2026-05-24 23:11:02');
 
 -- Dumping structure for table makanan.oauth_access_tokens
 CREATE TABLE IF NOT EXISTS `oauth_access_tokens` (
@@ -545,7 +616,7 @@ INSERT INTO `products` (`id`, `category_id`, `name`, `slug`, `description`, `pri
 	(6, 2, 'Sepatu bagus', 'sepatu-bagus', '<p>sepatu ini bagus dan keren yo</p>', 200000.00, 150000.00, 28, 0, 2600, 4.000000, '2026-04-28 01:14:08', '2026-05-06 03:02:08'),
 	(7, 2, 'Baju murah', 'baju-murah', '<p>baju yang sangat bagus</p>', 50000.00, 40000.00, 50, 0, 15, 5.000000, '2026-05-17 18:10:39', '2026-05-17 18:10:39'),
 	(8, 2, 'Baju keren', 'baju-keren', '<p>baju yang sangat bagus</p>', 70000.00, 65000.00, 50, 0, 50, 1.000000, '2026-05-17 18:11:32', '2026-05-17 18:11:32'),
-	(9, 2, 'Baju anak-anak', 'baju-anak-anak', '<p>Baju anak anak</p>', 80000.00, 75000.00, 70, 0, 50, 4.000000, '2026-05-17 18:13:12', '2026-05-18 20:04:59');
+	(9, 2, 'Baju anak-anak', 'baju-anak-anak', '<p>Baju anak anak</p>', 80000.00, 75000.00, 70, 0, 50, 2.500000, '2026-05-17 18:13:12', '2026-05-20 09:13:52');
 
 -- Dumping structure for table makanan.product_campaigns
 CREATE TABLE IF NOT EXISTS `product_campaigns` (
@@ -577,7 +648,7 @@ CREATE TABLE IF NOT EXISTS `product_campaign_items` (
   KEY `fk_campaign` (`campaign_id`),
   CONSTRAINT `fk_campaign` FOREIGN KEY (`campaign_id`) REFERENCES `product_campaigns` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_campaign_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Dumping data for table makanan.product_campaign_items: ~5 rows (approximately)
 INSERT INTO `product_campaign_items` (`id`, `product_id`, `campaign_id`) VALUES
@@ -585,7 +656,7 @@ INSERT INTO `product_campaign_items` (`id`, `product_id`, `campaign_id`) VALUES
 	(16, 6, 1),
 	(17, 7, 2),
 	(18, 8, 2),
-	(22, 9, 3);
+	(23, 9, 3);
 
 -- Dumping structure for table makanan.product_images
 CREATE TABLE IF NOT EXISTS `product_images` (
