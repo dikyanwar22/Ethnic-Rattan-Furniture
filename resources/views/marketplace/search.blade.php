@@ -418,10 +418,23 @@
                 </button>
             </div>
             <div class="icon-container">
+                
+            <a href="{{ url('buyer_account/cart') }}">
                 <div style="position: relative; color: white;">
                     <i class="fas fa-shopping-cart fa-lg"></i>
-                    <span class="notification-badge">99</span>
+                    
+                    @php
+                        $cartCount = cart_count();
+                    @endphp
+                    @if($cartCount > 0)
+                        <span class="notification-badge">
+                            {{ $cartCount }}
+                        </span>
+                    @endif
+
                 </div>
+            </a>     
+
             </div>
         </div>
     </div>
