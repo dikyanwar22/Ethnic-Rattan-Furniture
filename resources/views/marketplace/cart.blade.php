@@ -379,10 +379,10 @@
                             <span>Subtotal</span>
                             <span id="summary-subtotal">Rp 0</span>
                         </div>
-                        <div class="summary-row">
+                        <!-- <div class="summary-row">
                             <span>Ongkos Kirim</span>
                             <span style="color:#28a745; font-weight:600;">Gratis</span>
-                        </div>
+                        </div> -->
                         <div class="summary-row total">
                             <span>Total</span>
                             <span id="summary-total">Rp 0</span>
