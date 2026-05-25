@@ -374,7 +374,7 @@
 
       <p class="tos">
         Dengan mendaftar, saya menyetujui<br>
-        <a href="#">Syarat &amp; Ketentuan</a> serta <a href="#">Kebijakan Privasi</a> Marketplace.
+        <a href="{{ url('syarat_ketentuan') }}">Syarat &amp; Ketentuan</a> serta <a href="{{ url('kebijakan_privasi') }}">Kebijakan Privasi</a> Marketplace.
       </p>
 
     </div>
