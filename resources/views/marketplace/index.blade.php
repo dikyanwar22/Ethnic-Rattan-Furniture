@@ -683,6 +683,13 @@
         border-radius: 12px;
     }
 }
+
+.category-section {
+    overflow: visible !important;
+}
+.category-wrapper {
+    overflow: hidden;
+}
 </style>
 
 </head>
@@ -719,15 +726,15 @@
                     <i class="fas fa-th-large text-primary"></i> Kategori
                 </h5>
                 <div class="category-wrapper">
-                    <button class="category-arrow category-arrow-left" onclick="scrollCategory(-1)">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="category-scroll" id="category-list">
-                        <!-- diisi jQuery -->
-                    </div>
-                    <button class="category-arrow category-arrow-right" onclick="scrollCategory(1)">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
+                    
+                <button class="category-arrow category-arrow-left" id="catPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="category-scroll" id="category-list"></div>
+                <button class="category-arrow category-arrow-right" id="catNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
                 </div>
             </div>
 
@@ -898,9 +905,21 @@ $(document).ready(function () {
     </a>`;
 }
 
+document.getElementById('catPrev').addEventListener('click', function() {
+    var el = document.getElementById('category-list');
+    if (el) el.scrollBy({ left: -250, behavior: 'smooth' });
+});
+
+document.getElementById('catNext').addEventListener('click', function() {
+    var el = document.getElementById('category-list');
+    if (el) el.scrollBy({ left: 250, behavior: 'smooth' });
+});
+
 function scrollCategory(direction) {
     var el = document.getElementById('category-list');
-    if (el) el.scrollLeft += direction * 250;
+    if (el) {
+        el.scrollBy({ left: direction * 250, behavior: 'smooth' });
+    }
 }
 
     // ── AJAX load semua data ─────────────────────────────────
