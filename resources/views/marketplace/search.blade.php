@@ -402,6 +402,12 @@
             .chat-float .close-chat { margin-left: 6px; font-size: 13px; opacity: .7; cursor: pointer; line-height: 1; }
             .chat-float .close-chat:hover { opacity: 1; }
         }
+
+        @media (min-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
     </style>
 </head>
 <body>

@@ -1225,7 +1225,7 @@ $(document).ready(function () {
                 let itemRatingText = itemRating > 0 ? itemRating.toFixed(1) : '0.0';
 
                 ymlHtml += `
-                    <div class="col-6 col-lg-3">
+                    <div class="col-6 col-lg-2">
                         <div class="product-card" onclick="window.location.href='{{ url('marketplace/detail') }}/${item.id}/${item.slug}'">
                             <div class="product-card-img-wrapper">
                                 ${discountBadge}
