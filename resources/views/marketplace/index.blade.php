@@ -321,6 +321,13 @@
     box-shadow: 0 4px 16px rgba(255, 160, 0, 0.20);
 }
 
+.campaign-header {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
     /* ── Kategori Desktop: chip/pill style ── */
     @media (min-width: 992px) {
         .category-chip {
@@ -396,7 +403,6 @@
         margin-bottom: 14px;
     }
     .campaign-header .section-title {
-        border-left: 4px solid #007bff;
         padding-left: 10px;
         font-size: 16px;
         font-weight: 700;
@@ -650,8 +656,18 @@
         display: none !important;
     }
 }
+
+.campaign-header .section-title {
+    border-left: none;
+    padding-left: 0;
+}
+
+.category-section .section-title,
+.section-title {
+    border-left: none;
+    padding-left: 0;
+}
 .category-section .section-title {
-    border-left: 4px solid #007bff;
     padding-left: 10px;
     font-size: 16px;
     font-weight: 700;
