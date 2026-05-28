@@ -8,6 +8,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
     <style type="text/css">
         /* ── Image frame ── */
         .pimg-wrapper {
@@ -1021,11 +1026,7 @@
     </div>
 
 
-    @include('marketplace.footer')
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+@include('marketplace.footer')
 
 <script>
 const userId = <?= auth()->check() ? auth()->user()->id : "''"; ?>;
@@ -1264,6 +1265,15 @@ $(document).ready(function () {
         $('#modalImage').attr('src', imageUrl);
     });
 
+    $(document).on('keypress', '#homeSearch, #homeSearchDesktop', function (e) {
+        if (e.which === 13) {
+            const keyword = $(this).val().trim();
+            if (keyword !== '') {
+                window.location.href = "{{ url('marketplace/search') }}?q=" + encodeURIComponent(keyword);
+            }
+        }
+    });
+
     // ══════════════════════════════════════════════
     // TOMBOL ADD TO CART
     // ══════════════════════════════════════════════
@@ -1402,6 +1412,5 @@ function renderStars(rating) {
         }
     });
     </script>
-
 </body>
 </html>

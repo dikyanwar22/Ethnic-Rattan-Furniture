@@ -518,15 +518,12 @@
 <script>
 $(document).ready(function () {
 
-    // ── State ────────────────────────────────────────────────────
     let currentPage    = 1;
     let currentKeyword = '';
     let currentFilter  = 'semua';
     let currentCategory = '';
     let isLoading      = false;
 
-    // Jika category dari URL tidak ada di chip yang tersedia,
-    // tampilkan label kategori aktif di atas result info
     if (currentCategory !== '') {
         $('.result-info').before(`
             <div style="padding: 6px 15px; background:#e8f0fe; font-size:12px; color:#1a56db;">
@@ -832,27 +829,37 @@ $(document).ready(function () {
 
 });
 </script>
-    <script>
-    function toggleDropdown(id) {
-        var el = document.getElementById(id);
-        var isOpen = el.classList.contains('open');
-        document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
-        if (!isOpen) el.classList.add('open');
+
+<script type="text/javascript">
+ $(document).on('keypress', '#homeSearch, #homeSearchDesktop', function (e) {
+    if (e.which === 13) {
+        const keyword = $(this).val().trim();
+        if (keyword !== '') {
+            window.location.href = "{{ url('marketplace/search') }}?q=" + encodeURIComponent(keyword);
+        }
     }
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.nd-dropdown')) {
-            document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
+});
+
+function toggleDropdown(id) {
+    var el = document.getElementById(id);
+    var isOpen = el.classList.contains('open');
+    document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
+    if (!isOpen) el.classList.add('open');
+}
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nd-dropdown')) {
+        document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
+    }
+});
+
+var deskInput = document.getElementById('searchInputDesktop');
+if (deskInput) {
+    deskInput.addEventListener('keypress', function(e) {
+        if (e.which === 13 && this.value.trim()) {
+            window.location.href = '{{ url("marketplace/search") }}?q=' + encodeURIComponent(this.value.trim());
         }
     });
-    // Search desktop sync
-    var deskInput = document.getElementById('searchInputDesktop');
-    if (deskInput) {
-        deskInput.addEventListener('keypress', function(e) {
-            if (e.which === 13 && this.value.trim()) {
-                window.location.href = '{{ url("marketplace/search") }}?q=' + encodeURIComponent(this.value.trim());
-            }
-        });
-    }
-    </script>
+}
+</script>
 </body>
 </html>

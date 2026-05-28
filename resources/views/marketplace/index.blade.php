@@ -949,31 +949,31 @@ function scrollCategory(direction) {
             $('#carousel-items').html(carouselHtml);
 
             // ── Kategori ──────────────────────────────────────
-let catHtml = '';
-res.categories.forEach(function (cat) {
-    const url = "{{ url('marketplace/search') }}?category=" + encodeURIComponent(cat.name);
+            let catHtml = '';
+            res.categories.forEach(function (cat) {
+                const url = "{{ url('marketplace/search') }}?category=" + encodeURIComponent(cat.name);
 
-    // Desktop: chip/pill
-    const iconSrc = 'https://cdn-icons-png.flaticon.com/512/4577/4577267.png';
-    catHtml += `
-    <a href="${url}" class="category-chip">
-        <img src="${iconSrc}" alt="${cat.name}" style="width:22px; height:22px; object-fit:contain; flex-shrink:0;">
-        ${cat.name}
-    </a>`;
+                // Desktop: chip/pill
+                const iconSrc = 'https://cdn-icons-png.flaticon.com/512/4577/4577267.png';
+                catHtml += `
+                <a href="${url}" class="category-chip">
+                    <img src="${iconSrc}" alt="${cat.name}" style="width:22px; height:22px; object-fit:contain; flex-shrink:0;">
+                    ${cat.name}
+                </a>`;
 
-    // Mobile: lingkaran
-    const iconSrcMobile = 'https://cdn-icons-png.flaticon.com/512/4577/4577267.png';
-    catHtml += `
-    <a href="${url}" class="category-circle" style="text-decoration:none; color:inherit;">
-        <div class="text-center">
-            <div class="category-icon">
-                <img src="${iconSrcMobile}" alt="${cat.name}" style="width:28px; height:28px; object-fit:contain;">
-            </div>
-            <small>${cat.name}</small>
-        </div>
-    </a>`;
+                // Mobile: lingkaran
+                const iconSrcMobile = 'https://cdn-icons-png.flaticon.com/512/4577/4577267.png';
+                catHtml += `
+                <a href="${url}" class="category-circle" style="text-decoration:none; color:inherit;">
+                    <div class="text-center">
+                        <div class="category-icon">
+                            <img src="${iconSrcMobile}" alt="${cat.name}" style="width:28px; height:28px; object-fit:contain;">
+                        </div>
+                        <small>${cat.name}</small>
+                    </div>
+                </a>`;
 
-});
+            });
 
 $('#category-list').html(catHtml);
 
@@ -1000,68 +1000,68 @@ if (catEl) {
 
 let sectionsHtml = '';
 res.campaigns.forEach(function (campaign) {
-    let products = [];
-    let priceClass = 'text-primary';
-    let icon = '';
-    let extraHeader = '';
-    let seeAllUrl = "{{ url('marketplace/search') }}";
+        let products = [];
+        let priceClass = 'text-primary';
+        let icon = '';
+        let extraHeader = '';
+        let seeAllUrl = "{{ url('marketplace/search') }}";
 
-    if (campaign.type === 'flash_sale') {
-        products = res.flash_sale;
-        priceClass = 'text-danger';
-        icon = '<i class="fas fa-bolt text-warning"></i>';
-        seeAllUrl = "{{ url('marketplace/search') }}?campaign=flash_sale";
-        extraHeader = `
-            <div class="flash-timer-chip" id="flashSaleTimer" style="display:none;">
-                <i class="fas fa-clock"></i>
-                <span class="tbox" id="timerDays">00</span>:
-                <span class="tbox" id="timerHours">00</span>:
-                <span class="tbox" id="timerMinutes">00</span>:
-                <span class="tbox" id="timerSeconds">00</span>
-            </div>`;
-    } else if (campaign.type === 'popular') {
-        products = res.popular;
-        priceClass = 'text-primary';
-        icon = '<i class="fas fa-fire" style="color:#ff6b35;"></i>';
-        seeAllUrl = "{{ url('marketplace/search') }}?campaign=popular";
-    } else if (campaign.type === 'terlaris') {
-        products = res.terlaris;
-        priceClass = 'text-success';
-        icon = '<i class="fas fa-trophy text-warning"></i>';
-        seeAllUrl = "{{ url('marketplace/search') }}?campaign=terlaris";
-    }
+        if (campaign.type === 'flash_sale') {
+            products = res.flash_sale;
+            priceClass = 'text-danger';
+            icon = '<i class="fas fa-bolt text-warning"></i>';
+            seeAllUrl = "{{ url('marketplace/search') }}?campaign=flash_sale";
+            extraHeader = `
+                <div class="flash-timer-chip" id="flashSaleTimer" style="display:none;">
+                    <i class="fas fa-clock"></i>
+                    <span class="tbox" id="timerDays">00</span>:
+                    <span class="tbox" id="timerHours">00</span>:
+                    <span class="tbox" id="timerMinutes">00</span>:
+                    <span class="tbox" id="timerSeconds">00</span>
+                </div>`;
+        } else if (campaign.type === 'popular') {
+            products = res.popular;
+            priceClass = 'text-primary';
+            icon = '<i class="fas fa-fire" style="color:#ff6b35;"></i>';
+            seeAllUrl = "{{ url('marketplace/search') }}?campaign=popular";
+        } else if (campaign.type === 'terlaris') {
+            products = res.terlaris;
+            priceClass = 'text-success';
+            icon = '<i class="fas fa-trophy text-warning"></i>';
+            seeAllUrl = "{{ url('marketplace/search') }}?campaign=terlaris";
+        }
 
-    if (!products || products.length === 0) return;
+        if (!products || products.length === 0) return;
 
-    let productCards = '';
-    products.forEach(function (item) {
-        productCards += renderProductCard(item, priceClass);
+        let productCards = '';
+        products.forEach(function (item) {
+            productCards += renderProductCard(item, priceClass);
+        });
+
+        const cardClass = campaign.type === 'flash_sale' ? 'flash-sale-card' : '';
+        sectionsHtml += `
+        <div class="campaign-section ${cardClass}">
+            <div class="campaign-header">
+                <h5 class="section-title">${icon} ${campaign.name} ${extraHeader}</h5>
+                <a href="${seeAllUrl}" class="lihat-semua-desktop">Lihat Semua →</a>
+            </div>
+            <div class="product-scroll-row">
+                ${productCards}
+            </div>
+            <div class="lihat-semua-mobile">
+                <a href="${seeAllUrl}">Lihat Semua →</a>
+            </div>
+        </div>`;
     });
 
-    const cardClass = campaign.type === 'flash_sale' ? 'flash-sale-card' : '';
-    sectionsHtml += `
-    <div class="campaign-section ${cardClass}">
-        <div class="campaign-header">
-            <h5 class="section-title">${icon} ${campaign.name} ${extraHeader}</h5>
-            <a href="${seeAllUrl}" class="lihat-semua-desktop">Lihat Semua →</a>
-        </div>
-        <div class="product-scroll-row">
-            ${productCards}
-        </div>
-        <div class="lihat-semua-mobile">
-            <a href="${seeAllUrl}">Lihat Semua →</a>
-        </div>
-    </div>`;
-});
+    $('#campaign-sections').html(sectionsHtml);
 
-$('#campaign-sections').html(sectionsHtml);
-
-// Start timer flash sale jika ada
-if (res.flash_sale && res.flash_sale.length > 0) {
-    startCountdown(res.flash_sale_end);
-} else {
-    $('#flashSaleTimer').hide();
-}
+        // Start timer flash sale jika ada
+        if (res.flash_sale && res.flash_sale.length > 0) {
+            startCountdown(res.flash_sale_end);
+        } else {
+            $('#flashSaleTimer').hide();
+        }
 
         },
 
