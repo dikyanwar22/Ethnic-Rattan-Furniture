@@ -46,7 +46,7 @@
                             <i class="fas fa-user-slash"></i>
                         </span>
                         <div class="info-box-content">
-                            <span class="info-box-text">Nonaktif</span>
+                            <span class="info-box-text">Off</span>
                             <span class="info-box-number" id="count-inactive">-</span>
                         </div>
                     </div>
@@ -63,7 +63,7 @@
                         <div class="btn-group btn-group-sm" id="filter-status">
                             <button class="btn btn-outline-secondary active" data-filter="all">Semua</button>
                             <button class="btn btn-outline-success" data-filter="active">Aktif</button>
-                            <button class="btn btn-outline-secondary" data-filter="inactive">Nonaktif</button>
+                            <button class="btn btn-outline-secondary" data-filter="inactive">Off</button>
                         </div>
                     </div>
                 </div>
@@ -149,7 +149,7 @@ $(document).ready(function () {
     }
 
     // ══════════════════════════════════════════════
-    // FILTER STATUS - DIPERBAIKI
+    // FILTER STATUS - INJECT KE SEARCH BOX
     // ══════════════════════════════════════════════
     $('#filter-status button').on('click', function () {
         $('#filter-status button').removeClass('active');
@@ -157,26 +157,17 @@ $(document).ready(function () {
 
         var filter = $(this).data('filter');
 
-        // Clear existing search functions
-        $.fn.dataTable.ext.search.pop();
-
         if (filter === 'active') {
-            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-                // data[4] adalah kolom status (index 4)
-                return data[4].indexOf('badge-success') !== -1;
-            });
+            table.search('Aktif').draw();
         } else if (filter === 'inactive') {
-            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-                // data[4] adalah kolom status (index 4)
-                return data[4].indexOf('badge-secondary') !== -1;
-            });
+            table.search('Off').draw();
+        } else {
+            table.search('').draw();
         }
-
-        table.draw();
     });
 
     // ══════════════════════════════════════════════
-    // TOGGLE AKTIF / NONAKTIF
+    // TOGGLE AKTIF / Off
     // ══════════════════════════════════════════════
     $(document).on('click', '.btn-toggle', function () {
         var id  = $(this).data('id');

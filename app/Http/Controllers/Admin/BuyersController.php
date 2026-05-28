@@ -40,7 +40,7 @@ class BuyersController extends Controller
 
             $statusBadge = $item->is_active
                 ? '<span class="badge badge-success">Aktif</span>'
-                : '<span class="badge badge-secondary">Nonaktif</span>';
+                : '<span class="badge badge-secondary">Off</span>';
 
             $detailBtn = '<a href="' . route('users.detail', $item->id) . '" class="btn btn-sm btn-info" title="Lihat Detail">
                             <i class="fas fa-eye"></i>
