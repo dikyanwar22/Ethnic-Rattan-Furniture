@@ -1,8 +1,12 @@
 <?php
 $request = app('request');
-function formatSegment($seg) {
-    return ucwords(str_replace('_', ' ', $seg));
+
+if (!function_exists('formatSegment')) {
+    function formatSegment($seg) {
+        return ucwords(str_replace('_', ' ', $seg));
+    }
 }
+
 $seg1 = $request->segment(1);
 $seg2 = $request->segment(2);
 $seg3 = $request->segment(3);
