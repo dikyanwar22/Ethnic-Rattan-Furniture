@@ -86,6 +86,16 @@
                 color: #aaa;
                 padding-bottom: 8px;
             }
+
+            /* warna orange pada bottom */
+            .navbar-custom .nav-link-custom.nav-active i {
+                color: #fbbf24 !important;
+            }
+
+            .navbar-custom .nav-link-custom.nav-active span {
+                color: #fbbf24 !important;
+                font-weight: 700 !important;
+            }
 </style>
 
 <footer class="desktop-footer d-none d-lg-block">
@@ -162,39 +172,43 @@
                 </div>
             </footer>
 
-        <nav class="navbar-custom navbar-expand bg-primary">
-            <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
-                <li class="nav-item">
-                    <a class="nav-link-custom" href="{{ url('marketplace/status_product') }}">
-                        <i class="fas fa-shopping-bag fa-lg"></i><br>
-                        <span>ORDER</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link-custom" href="{{ url('buyer_account/notifikasi') }}">
-                        <i class="fas fa-bell fa-lg"></i><br>
-                        <span>NOTIFY</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link-custom report-button" href="{{ url('/') }}">
-                        <i class="fas fa-home fa-2x"></i>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link-custom" href="{{ url('buyer_account') }}">
-                        <i class="fas fa-user fa-lg"></i><br>
-                        <span>PROFILE</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link-custom" href="javascript:void(0);" id="btn-logout-mobile">
-                        <i class="fas fa-sign-out-alt fa-lg"></i><br>
-                        <span>LOGOUT</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+            <nav class="navbar-custom navbar-expand bg-primary">
+                <ul class="navbar-nav w-100 d-flex justify-content-around align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link-custom {{ request()->is('marketplace/status_product*') ? 'nav-active' : '' }}" 
+                        href="{{ url('marketplace/status_product') }}">
+                            <i class="fas fa-shopping-bag fa-lg"></i><br>
+                            <span>ORDER</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom {{ request()->is('buyer_account/notifikasi') ? 'nav-active' : '' }}" 
+                        href="{{ url('buyer_account/notifikasi') }}">
+                            <i class="fas fa-bell fa-lg"></i><br>
+                            <span>NOTIFY</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom report-button {{ request()->is('/') || request()->is('') ? 'nav-active' : '' }}" 
+                        href="{{ url('/') }}">
+                            <i class="fas fa-home fa-2x"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom {{ request()->is('buyer_account') && !request()->is('buyer_account/*') ? 'nav-active' : '' }}" 
+                        href="{{ url('buyer_account') }}">
+                            <i class="fas fa-user fa-lg"></i><br>
+                            <span>PROFILE</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="javascript:void(0);" id="btn-logout-mobile">
+                            <i class="fas fa-sign-out-alt fa-lg"></i><br>
+                            <span>LOGOUT</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
 
 <div class="chat-float d-none d-lg-flex" id="chatFloat">
     <a href="https://wa.me/6289514760700?text=Hay%20kak%20saya%20mau%20order%20sesuatu"

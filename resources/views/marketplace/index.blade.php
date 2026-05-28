@@ -866,7 +866,7 @@
     </div>
     <!-- Footer (desktop only) -->
 
-@include('marketplace.footer')
+@include('marketplace.footer2')
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>

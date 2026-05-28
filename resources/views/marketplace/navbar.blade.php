@@ -680,6 +680,7 @@ html, body {
                 </span>
                 <i class="fas fa-chevron-down nd-caret"></i>
             </span>
+
             <div class="nd-dropdown-menu" style="right:0;left:auto;min-width:180px;">
                 <div style="padding:12px 16px 10px; border-bottom:1px solid #f0f0f0;">
                     <div style="font-weight:700;font-size:13px;color:#222;">{{ auth()->user()->name }}</div>
@@ -708,6 +709,7 @@ html, body {
                     <i class="fas fa-sign-out-alt dd-icon" style="color:#dc3545;"></i> Logout
                 </a>
             </div>
+            
         </div>
         @endauth
 
