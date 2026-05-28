@@ -178,14 +178,14 @@ class MarketplaceController extends Controller {
     }
 
     public function search(Request $request) {
-
         $keyword  = trim($request->get('q', ''));
         $filter   = $request->get('filter', 'semua');
         $category = trim($request->get('category', ''));
+        $campaign = trim($request->get('campaign', ''));
         $perPage  = 50;
         $page     = max(1, (int) $request->get('page', 1));
         $offset   = ($page - 1) * $perPage;
-    
+
         $base = DB::table('products as p')
             ->leftJoin('product_images as pi', function ($join) {
                 $join->on('p.id', '=', 'pi.product_id')
@@ -198,17 +198,22 @@ class MarketplaceController extends Controller {
                 'p.name',
                 'p.price',
                 'p.price_discount',
-                'p.rating', 
+                'p.rating',
                 'p.created_at',
                 'pi.image_url as cover',
                 'c.name as category_name'
             );
     
+        if ($campaign !== '') {
+            $base->join('product_campaign_items as d', 'p.id', '=', 'd.product_id')
+                 ->join('product_campaigns as e', 'e.id', '=', 'd.campaign_id')
+                 ->where('e.type', $campaign);
+        }
+    
         if ($keyword !== '') {
             $base->where(function ($q) use ($keyword) {
                 $q->where('p.name', 'like', "%{$keyword}%")
                   ->orWhere('c.name', 'like', "%{$keyword}%");
-                  // ↑ hapus p.description karena kolom itu belum tentu ada
             });
         }
     
@@ -230,20 +235,15 @@ class MarketplaceController extends Controller {
         $products = (clone $base)->limit($perPage)->offset($offset)->get();
     
         $products->transform(function ($item) {
-
             $item->cover = ($item->cover && trim($item->cover) !== '')
                 ? asset('uploads/product/' . basename($item->cover))
                 : 'https://placehold.co/400x400?text=No+Image';
-        
+    
             $item->discount_percent = 0;
-            if (
-                !empty($item->price) &&
-                !empty($item->price_discount) &&
-                $item->price_discount < $item->price
-            ) {
+            if (!empty($item->price) && !empty($item->price_discount) && $item->price_discount < $item->price) {
                 $item->discount_percent = round((1 - $item->price_discount / $item->price) * 100);
             }
-        
+    
             return $item;
         });
     

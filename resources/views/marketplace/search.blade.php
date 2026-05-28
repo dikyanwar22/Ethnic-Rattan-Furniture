@@ -522,6 +522,7 @@ $(document).ready(function () {
     let currentKeyword = '';
     let currentFilter  = 'semua';
     let currentCategory = '';
+    let currentCampaign = '';
     let isLoading      = false;
 
     if (currentCategory !== '') {
@@ -555,10 +556,18 @@ $(document).ready(function () {
 
     if (urlParams.get('category')) {
         currentCategory = urlParams.get('category');
-
-        // Aktifkan chip yang sesuai jika ada
         $('.chip').each(function () {
             if ($(this).text().trim() === currentCategory) {
+                $('.chip').removeClass('active');
+                $(this).addClass('active');
+            }
+        });
+    }
+
+    if (urlParams.get('campaign')) {
+        currentCampaign = urlParams.get('campaign');
+        $('.chip').each(function () {
+            if ($(this).text().trim() === currentCampaign) {
                 $('.chip').removeClass('active');
                 $(this).addClass('active');
             }
@@ -607,6 +616,7 @@ $(document).ready(function () {
                 q        : currentKeyword,
                 filter   : currentFilter,
                 category : currentCategory,
+                campaign : currentCampaign,
                 page     : page,
             },
             success: function (res) {
