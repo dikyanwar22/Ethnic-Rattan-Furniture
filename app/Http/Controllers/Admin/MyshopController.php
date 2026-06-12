@@ -16,27 +16,39 @@ class MyshopController extends Controller
 
     public function update(Request $request) {
         $request->validate([
-            'nama_toko' => 'required|string|max:100',
-            'hp_toko'   => 'required|string|max:20',
-            'alamat'    => 'required|string',
-            'logo'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'nama_toko'   => 'required|string|max:100',
+            'hp_toko'     => 'required|string|max:20',
+            'alamat'      => 'required|string',
+            'province'    => 'nullable|string|max:100',
+            'city'        => 'nullable|string|max:100',
+            'district'    => 'nullable|string|max:100',
+            'village'     => 'nullable|string|max:100',
+            'postal_code' => 'nullable|string|max:10',
+            'logo'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
-
+    
         $updateData = [
-            'nama_toko' => $request->nama_toko,
-            'hp_toko'   => $request->hp_toko,
-            'alamat'    => $request->alamat,
+            'nama_toko'   => $request->nama_toko,
+            'hp_toko'     => $request->hp_toko,
+            'alamat'      => $request->alamat,
+            'province'    => $request->province,
+            'city'        => $request->city,
+            'district'    => $request->district,
+            'village'     => $request->village,
+            'postal_code' => $request->postal_code,
+            'updated_at'  => now(),
         ];
-
+    
         if ($request->hasFile('logo')) {
             $file     = $request->file('logo');
             $filename = 'logo_' . time() . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('uploads/shop'), $filename);
             $updateData['logo'] = $filename;
         }
-
+    
         DB::table('shops')->where('id', $request->id)->update($updateData);
-
+    
         return redirect()->back()->with('success', 'Data toko berhasil diperbarui.');
     }
+    
 }

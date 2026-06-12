@@ -131,6 +131,50 @@
                                     </div>
                                 </div>
 
+                                {{-- Wilayah --}}
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label><i class="fas fa-map mr-1 text-primary"></i> Provinsi</label>
+                                            <select class="form-control" id="province" name="province">
+                                                <option value="">Pilih Provinsi</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label><i class="fas fa-city mr-1 text-primary"></i> Kota / Kabupaten</label>
+                                            <select class="form-control" id="city" name="city">
+                                                <option value="">Pilih Kota</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label><i class="fas fa-map-pin mr-1 text-primary"></i> Kecamatan</label>
+                                            <select class="form-control" id="district" name="district">
+                                                <option value="">Pilih Kecamatan</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label><i class="fas fa-home mr-1 text-primary"></i> Kelurahan / Desa</label>
+                                            <select class="form-control" id="village" name="village">
+                                                <option value="">Pilih Kelurahan/Desa</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label><i class="fas fa-mail-bulk mr-1 text-primary"></i> Kode Pos</label>
+                                            <input type="text" class="form-control" id="postal_code" name="postal_code"
+                                                value="{{ old('postal_code', $shop->postal_code ?? '') }}"
+                                                placeholder="00000">
+                                        </div>
+                                    </div>
+                                </div>
+
                                 {{-- Alamat Lengkap --}}
                                 <div class="form-group">
                                     <label for="alamat">
@@ -169,6 +213,80 @@
 
 @push('scripts')
 <script>
+// ── Load wilayah ──────────────────────────────────────
+const savedProvince = "{{ $shop->province ?? '' }}";
+const savedCity     = "{{ $shop->city ?? '' }}";
+const savedDistrict = "{{ $shop->district ?? '' }}";
+const savedVillage  = "{{ $shop->village ?? '' }}";
+
+function loadProvinces() {
+    $.get('/api/provinces', function(data) {
+        let html = '<option value="">Pilih Provinsi</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}" ${item.id == savedProvince ? 'selected' : ''}>${item.name}</option>`;
+        });
+        $('#province').html(html);
+        if (savedProvince) loadCities(savedProvince);
+    });
+}
+
+function loadCities(provinceId) {
+    $.get('/api/cities/' + provinceId, function(data) {
+        let html = '<option value="">Pilih Kota</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}" ${item.id == savedCity ? 'selected' : ''}>${item.name}</option>`;
+        });
+        $('#city').html(html);
+        if (savedCity) loadDistricts(savedCity);
+    });
+}
+
+function loadDistricts(cityId) {
+    $.get('/api/districts/' + cityId, function(data) {
+        let html = '<option value="">Pilih Kecamatan</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}" ${item.id == savedDistrict ? 'selected' : ''}>${item.name}</option>`;
+        });
+        $('#district').html(html);
+        if (savedDistrict) loadVillages(savedDistrict);
+    });
+}
+
+function loadVillages(districtId) {
+    $.get('/api/villages/' + districtId, function(data) {
+        let html = '<option value="">Pilih Kelurahan/Desa</option>';
+        data.forEach(item => {
+            html += `<option value="${item.id}" ${item.id == savedVillage ? 'selected' : ''}>${item.name}</option>`;
+        });
+        $('#village').html(html);
+    });
+}
+
+// ── Event change ──────────────────────────────────────
+$('#province').on('change', function() {
+    $('#city').html('<option value="">Pilih Kota</option>');
+    $('#district').html('<option value="">Pilih Kecamatan</option>');
+    $('#village').html('<option value="">Pilih Kelurahan/Desa</option>');
+    if ($(this).val()) loadCities($(this).val());
+});
+
+$('#city').on('change', function() {
+    $('#district').html('<option value="">Pilih Kecamatan</option>');
+    $('#village').html('<option value="">Pilih Kelurahan/Desa</option>');
+    if ($(this).val()) loadDistricts($(this).val());
+});
+
+$('#district').on('change', function() {
+    $('#village').html('<option value="">Pilih Kelurahan/Desa</option>');
+    if ($(this).val()) loadVillages($(this).val());
+});
+
+// ── Init ──────────────────────────────────────────────
+$(document).ready(function() {
+    loadProvinces();
+});
+
+
     // Preview logo sebelum upload
     document.getElementById('logo').addEventListener('change', function () {
         const file = this.files[0];
