@@ -313,7 +313,7 @@
     {{-- ── Nama Toko ── --}}
     <div class="shop-row">
         <span class="shop-label">Toko</span>
-        <span class="shop-name">Online Shop</span>
+        <span class="shop-name">{{ $myshop->nama_toko }}</span>
         <span class="shop-sub">Marketplace</span>
         <div class="clearfix"></div>
     </div>
@@ -356,8 +356,8 @@
         </div>
         <div class="info-col-right">
             <div class="info-label">Pengirim</div>
-            <div class="info-name">Online Shop</div>
-            <div class="info-sub">Marketplace</div>
+            <div class="info-name">{{ $myshop->nama_toko }}</div>
+            <div class="info-sub">{{ $myshop->alamat }}</div>
         </div>
         <div class="clearfix"></div>
     </div>

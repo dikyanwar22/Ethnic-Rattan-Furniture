@@ -254,6 +254,7 @@ class OrdersController extends Controller
 public function cetakResi($id)
 {
     $order = DB::table('orders')->where('id', $id)->first();
+    $myshop = DB::table('shops')->first();
 
     if (!$order) {
         abort(404, 'Order tidak ditemukan');
@@ -263,10 +264,10 @@ public function cetakResi($id)
         ->where('order_id', $id)
         ->get();
 
-    // Generate barcode string dari order_code
     $data = [
         'order'  => $order,
         'items'  => $items,
+        'myshop' => $myshop
     ];
 
     $pdf = Pdf::loadView('admin.orders.resi', $data)
