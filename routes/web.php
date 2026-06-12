@@ -75,10 +75,10 @@ Route::post('api/ongkir', [App\Http\Controllers\Buyer\MarketplaceController::cla
 Route::prefix('marketplace')->group(function () {
   Route::get('detail/{item1}/{item2}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'detail']);
   Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'searchPage']);
-  Route::get('checkout', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkout']);
-  Route::get('order-success/{order_code}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'orderSuccess']);
-  Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrder']);  
-  Route::get('status_product', [App\Http\Controllers\Buyer\ProductController::class, 'index']);
+  Route::get('checkout', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkout'])->middleware('authentication');
+  Route::get('order-success/{order_code}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'orderSuccess'])->middleware('authentication');
+  Route::get('track-order', [App\Http\Controllers\Buyer\MarketplaceController::class, 'trackOrder'])->middleware('authentication');  
+  Route::get('status_product', [App\Http\Controllers\Buyer\ProductController::class, 'index'])->middleware('authentication');
 });
 
 Route::prefix('endpoint')->group(function () {
