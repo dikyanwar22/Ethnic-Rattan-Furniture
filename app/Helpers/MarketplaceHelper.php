@@ -11,3 +11,11 @@ if (!function_exists('getMarketplaceCategories')) {
             ->get();
     }
 }
+
+if(!function_exists('mystore')) {
+    function mystore()
+    {
+        return DB::table('shops')
+            ->first();
+    }
+}

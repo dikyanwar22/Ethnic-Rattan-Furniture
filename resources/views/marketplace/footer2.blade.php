@@ -127,8 +127,8 @@
                     <div>
                         <p class="footer-heading">CONTACT CENTER</p>
                         <ul class="footer-links">
-                            <li><i class="fas fa-phone-alt"></i> (021) 2929-2828</li>
-                            <li><i class="fab fa-whatsapp"></i> 0821-1252-9122</li>
+                            <li><i class="fas fa-phone-alt"></i> {{ mystore()->telp_toko }}</li>
+                            <li><i class="fab fa-whatsapp"></i> {{ mystore()->hp_toko }}</li>
                         </ul>
 
                         <p class="footer-heading mt-4">TEMUKAN KAMI DI</p>
