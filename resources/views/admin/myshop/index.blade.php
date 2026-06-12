@@ -52,6 +52,14 @@
                                 <i class="fas fa-phone-alt mr-1"></i>
                                 {{ $shop->hp_toko ?? '-' }}
                             </p>
+                            <p class="text-muted mt-1" id="preview-telp">
+                                <i class="fas fa-phone-square mr-1"></i>
+                                {{ $shop->telp_toko ?? '-' }}
+                            </p>
+                            <p class="text-muted mt-1" id="preview-email">
+                                <i class="fas fa-envelope mr-1"></i>
+                                {{ $shop->email ?? '-' }}
+                            </p>
                             <p class="text-muted mt-1">
                                 <i class="fas fa-map-marker-alt mr-1"></i>
                                 {{ $shop->alamat ?? '-' }}
@@ -94,42 +102,101 @@
                                     <small class="text-muted">Format: JPG, JPEG, PNG. Maks 2MB.</small>
                                 </div>
 
-                                {{-- Nama Toko --}}
-                                <div class="form-group">
-                                    <label for="nama_toko">
-                                        <i class="fas fa-store mr-1 text-primary"></i> Nama Toko
-                                    </label>
-                                    <input type="text"
-                                        class="form-control @error('nama_toko') is-invalid @enderror"
-                                        id="nama_toko" name="nama_toko"
-                                        value="{{ old('nama_toko', $shop->nama_toko ?? '') }}"
-                                        placeholder="Masukkan nama toko">
-                                    @error('nama_toko')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                <div class="row">
+    {{-- Nama Toko --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="nama_toko">
+                <i class="fas fa-store mr-1 text-primary"></i> Nama Toko
+            </label>
+            <input type="text"
+                class="form-control @error('nama_toko') is-invalid @enderror"
+                id="nama_toko" name="nama_toko"
+                value="{{ old('nama_toko', $shop->nama_toko ?? '') }}"
+                placeholder="Masukkan nama toko">
+            @error('nama_toko')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+    </div>
 
-                                {{-- HP Toko --}}
-                                <div class="form-group">
-                                    <label for="hp_toko">
-                                        <i class="fas fa-phone-alt mr-1 text-primary"></i> Nomor HP Toko
-                                    </label>
-                                    <div class="input-group">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text">
-                                                <i class="fas fa-phone"></i>
-                                            </span>
-                                        </div>
-                                        <input type="text"
-                                            class="form-control @error('hp_toko') is-invalid @enderror"
-                                            id="hp_toko" name="hp_toko"
-                                            value="{{ old('hp_toko', $shop->hp_toko ?? '') }}"
-                                            placeholder="Contoh: 08123456789">
-                                        @error('hp_toko')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                </div>
+    {{-- Email Toko --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="email">
+                <i class="fas fa-envelope mr-1 text-primary"></i> Email Toko
+            </label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">
+                        <i class="fas fa-at"></i>
+                    </span>
+                </div>
+                <input type="email"
+                    class="form-control @error('email') is-invalid @enderror"
+                    id="email" name="email"
+                    value="{{ old('email', $shop->email ?? '') }}"
+                    placeholder="Contoh: toko@email.com">
+                @error('email')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+            <small class="text-muted">Email resmi toko (opsional)</small>
+        </div>
+    </div>
+</div>
+                                
+
+<div class="row">
+    {{-- HP Toko --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="hp_toko">
+                <i class="fas fa-phone-alt mr-1 text-primary"></i> Nomor HP Toko
+            </label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">
+                        <i class="fas fa-phone"></i>
+                    </span>
+                </div>
+                <input type="text"
+                    class="form-control @error('hp_toko') is-invalid @enderror"
+                    id="hp_toko" name="hp_toko"
+                    value="{{ old('hp_toko', $shop->hp_toko ?? '') }}"
+                    placeholder="Contoh: 08123456789">
+                @error('hp_toko')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+        </div>
+    </div>
+
+    {{-- Telp Toko --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="telp_toko">
+                <i class="fas fa-phone mr-1 text-primary"></i> Nomor Telepon Toko
+            </label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">
+                        <i class="fas fa-phone-square"></i>
+                    </span>
+                </div>
+                <input type="text"
+                    class="form-control @error('telp_toko') is-invalid @enderror"
+                    id="telp_toko" name="telp_toko"
+                    value="{{ old('telp_toko', $shop->telp_toko ?? '') }}"
+                    placeholder="Contoh: 02112345678">
+                @error('telp_toko')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+            <small class="text-muted">Nomor telepon kantor/toko (opsional)</small>
+        </div>
+    </div>
+</div>
 
                                 {{-- Wilayah --}}
                                 <div class="row">
@@ -310,6 +377,18 @@ $(document).ready(function() {
     document.getElementById('hp_toko').addEventListener('input', function () {
         const el = document.querySelector('.text-muted.mb-0');
         el.innerHTML = '<i class="fas fa-phone-alt mr-1"></i>' + (this.value || '-');
+    });
+
+    // Live preview Telp di kartu kiri
+    document.getElementById('telp_toko').addEventListener('input', function () {
+        const el = document.getElementById('preview-telp');
+        el.innerHTML = '<i class="fas fa-phone-square mr-1"></i>' + (this.value || '-');
+    });
+
+    // Live preview Email di kartu kiri
+    document.getElementById('email').addEventListener('input', function () {
+        const el = document.getElementById('preview-email');
+        el.innerHTML = '<i class="fas fa-envelope mr-1"></i>' + (this.value || '-');
     });
 
     // Live preview alamat di kartu kiri

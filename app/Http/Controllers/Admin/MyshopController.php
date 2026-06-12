@@ -18,6 +18,8 @@ class MyshopController extends Controller
         $request->validate([
             'nama_toko'   => 'required|string|max:100',
             'hp_toko'     => 'required|string|max:20',
+            'telp_toko' => 'nullable|string|max:20',
+            'email'     => 'nullable|email|max:100',
             'alamat'      => 'required|string',
             'province'    => 'nullable|string|max:100',
             'city'        => 'nullable|string|max:100',
@@ -29,7 +31,9 @@ class MyshopController extends Controller
     
         $updateData = [
             'nama_toko'   => $request->nama_toko,
+            'telp_toko'   => $request->telp_toko,
             'hp_toko'     => $request->hp_toko,
+            'email'       => $request->email,
             'alamat'      => $request->alamat,
             'province'    => $request->province,
             'city'        => $request->city,
