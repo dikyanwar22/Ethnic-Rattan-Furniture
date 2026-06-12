@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class MyshopController extends Controller
+{
+    public function index() {
+        $data['title'] = 'My Shop';
+        $data['shop']  = DB::table('shops')->first();
+        return view('admin.myshop.index', $data);
+    }
+
+    public function update(Request $request) {
+        $request->validate([
+            'nama_toko' => 'required|string|max:100',
+            'hp_toko'   => 'required|string|max:20',
+            'alamat'    => 'required|string',
+            'logo'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+        $updateData = [
+            'nama_toko' => $request->nama_toko,
+            'hp_toko'   => $request->hp_toko,
+            'alamat'    => $request->alamat,
+        ];
+
+        if ($request->hasFile('logo')) {
+            $file     = $request->file('logo');
+            $filename = 'logo_' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/shop'), $filename);
+            $updateData['logo'] = $filename;
+        }
+
+        DB::table('shops')->where('id', $request->id)->update($updateData);
+
+        return redirect()->back()->with('success', 'Data toko berhasil diperbarui.');
+    }
+}

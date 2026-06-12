@@ -1,0 +1,203 @@
+@extends('layout.default')
+@section('content')
+<div class="content-wrapper">
+
+    {{-- Page Header --}}
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1><i class="fas fa-store mr-2"></i>My Shop</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item">Setting</li>
+                        <li class="breadcrumb-item active">My Shop</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container-fluid">
+
+            {{-- Alert Success --}}
+            @if(session('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle mr-1"></i> {{ session('success') }}
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span>&times;</span>
+                    </button>
+                </div>
+            @endif
+
+            <div class="row">
+                {{-- Kolom Kiri: Preview Logo --}}
+                <div class="col-md-4">
+                    <div class="card card-primary card-outline">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <img id="preview-logo"
+                                    src="{{ isset($shop->logo) && $shop->logo ? asset('uploads/shop/' . $shop->logo) : asset('adminlte/dist/img/noimage.png') }}"
+                                    alt="Logo Toko"
+                                    class="img-fluid rounded shadow"
+                                    style="max-height: 200px; object-fit: contain;">
+                            </div>
+                            <h5 class="font-weight-bold text-dark">
+                                {{ $shop->nama_toko ?? 'Nama Toko' }}
+                            </h5>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-phone-alt mr-1"></i>
+                                {{ $shop->hp_toko ?? '-' }}
+                            </p>
+                            <p class="text-muted mt-1">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                {{ $shop->alamat ?? '-' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Kolom Kanan: Form Update --}}
+                <div class="col-md-8">
+                    <div class="card card-primary card-outline">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-edit mr-1"></i> Update Data Toko
+                            </h3>
+                        </div>
+
+                        <form action="{{ route('myshop.update') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <input type="hidden" name="id" value="{{ $shop->id ?? '' }}">
+
+                            <div class="card-body">
+
+                                {{-- Logo Toko --}}
+                                <div class="form-group">
+                                    <label for="logo">
+                                        <i class="fas fa-image mr-1 text-primary"></i> Logo Toko
+                                    </label>
+                                    <div class="input-group">
+                                        <div class="custom-file">
+                                            <input type="file"
+                                                class="custom-file-input @error('logo') is-invalid @enderror"
+                                                id="logo" name="logo" accept="image/*">
+                                            <label class="custom-file-label" for="logo">Pilih file gambar...</label>
+                                        </div>
+                                    </div>
+                                    @error('logo')
+                                        <small class="text-danger"><i class="fas fa-exclamation-circle"></i> {{ $message }}</small>
+                                    @enderror
+                                    <small class="text-muted">Format: JPG, JPEG, PNG. Maks 2MB.</small>
+                                </div>
+
+                                {{-- Nama Toko --}}
+                                <div class="form-group">
+                                    <label for="nama_toko">
+                                        <i class="fas fa-store mr-1 text-primary"></i> Nama Toko
+                                    </label>
+                                    <input type="text"
+                                        class="form-control @error('nama_toko') is-invalid @enderror"
+                                        id="nama_toko" name="nama_toko"
+                                        value="{{ old('nama_toko', $shop->nama_toko ?? '') }}"
+                                        placeholder="Masukkan nama toko">
+                                    @error('nama_toko')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- HP Toko --}}
+                                <div class="form-group">
+                                    <label for="hp_toko">
+                                        <i class="fas fa-phone-alt mr-1 text-primary"></i> Nomor HP Toko
+                                    </label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-phone"></i>
+                                            </span>
+                                        </div>
+                                        <input type="text"
+                                            class="form-control @error('hp_toko') is-invalid @enderror"
+                                            id="hp_toko" name="hp_toko"
+                                            value="{{ old('hp_toko', $shop->hp_toko ?? '') }}"
+                                            placeholder="Contoh: 08123456789">
+                                        @error('hp_toko')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                {{-- Alamat Lengkap --}}
+                                <div class="form-group">
+                                    <label for="alamat">
+                                        <i class="fas fa-map-marker-alt mr-1 text-primary"></i> Alamat Lengkap
+                                    </label>
+                                    <textarea
+                                        class="form-control @error('alamat') is-invalid @enderror"
+                                        id="alamat" name="alamat"
+                                        rows="4"
+                                        placeholder="Masukkan alamat lengkap toko">{{ old('alamat', $shop->alamat ?? '') }}</textarea>
+                                    @error('alamat')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                            </div>{{-- end card-body --}}
+
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save mr-1"></i> Simpan Perubahan
+                                </button>
+                                <button type="reset" class="btn btn-secondary ml-2">
+                                    <i class="fas fa-undo mr-1"></i> Reset
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>{{-- end row --}}
+
+        </div>
+    </section>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    // Preview logo sebelum upload
+    document.getElementById('logo').addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('preview-logo').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            // Update label custom-file
+            document.querySelector('.custom-file-label').textContent = file.name;
+        }
+    });
+
+    // Live preview nama toko di kartu kiri
+    document.getElementById('nama_toko').addEventListener('input', function () {
+        document.querySelector('.font-weight-bold.text-dark').textContent = this.value || 'Nama Toko';
+    });
+
+    // Live preview HP di kartu kiri
+    document.getElementById('hp_toko').addEventListener('input', function () {
+        const el = document.querySelector('.text-muted.mb-0');
+        el.innerHTML = '<i class="fas fa-phone-alt mr-1"></i>' + (this.value || '-');
+    });
+
+    // Live preview alamat di kartu kiri
+    document.getElementById('alamat').addEventListener('input', function () {
+        const el = document.querySelector('.text-muted.mt-1');
+        el.innerHTML = '<i class="fas fa-map-marker-alt mr-1"></i>' + (this.value || '-');
+    });
+</script>
+@endpush

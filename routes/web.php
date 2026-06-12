@@ -192,6 +192,10 @@ Route::middleware('authenticate')->group(function () {
       Route::post('services/store', [App\Http\Controllers\Admin\CourierController::class, 'serviceStore']);
       Route::post('services/update/{id}', [App\Http\Controllers\Admin\CourierController::class, 'serviceUpdate']);
       Route::delete('services/delete/{id}', [App\Http\Controllers\Admin\CourierController::class, 'serviceDestroy']);
+
+      //My shop
+      Route::get('my_shop', [App\Http\Controllers\Admin\MyshopController::class, 'index']);
+      Route::post('my_shop/update', [App\Http\Controllers\Admin\MyshopController::class, 'update'])->name('myshop.update');
     });
 
     Route::prefix('orders')->name('orders.')->group(function () {
