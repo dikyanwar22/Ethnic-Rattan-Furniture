@@ -284,6 +284,21 @@ main.desktop-main {
 }
 
 }
+
+.input-group-text {
+    background: #f8f9fa;
+    border: 1.5px solid #e0e0e0;
+    color: #6c757d;
+    min-width: 40px;
+    justify-content: center;
+}
+.input-group .form-control,
+.input-group select.form-control {
+    border-left: none;
+}
+.input-group select.form-control {
+    appearance: auto;
+}
     </style>
 </head>
 <body>
@@ -333,128 +348,197 @@ main.desktop-main {
     </div>
 </div>
 
-                    <div class="row">
-                        <div class="col-12 col-md-4">
-                            <div class="form-group mb-3">
-                                <label>Provinsi <span class="text-danger">*</span></label>
-                                <select class="form-control" id="province"><option value="">Pilih Provinsi</option></select>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="form-group mb-3">
-                                <label>Kota / Kabupaten <span class="text-danger">*</span></label>
-                                <select class="form-control" id="city"><option value="">Pilih Kota</option></select>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="form-group mb-3">
-                                <label>Kecamatan <span class="text-danger">*</span></label>
-                                <select class="form-control" id="district"><option value="">Pilih Kecamatan</option></select>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="form-group mb-3">
-                                <label>Kelurahan / Desa <span class="text-danger">*</span></label>
-                                <select class="form-control" id="village"><option value="">Pilih Kelurahan/Desa</option></select>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="form-group mb-3">
-                                <label>Kode Pos <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="postal_code" placeholder="Kode Pos">
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="form-group mb-3">
-                                <label>Pilih Kurir <span class="text-danger">*</span></label>
-                                <select class="form-control" id="courier"><option value="">Pilih Kurir</option></select>
-                            </div>
-                        </div>
-                    </div>
-
-            <div class="row">
-                <div class="col-12 col-md-4">
-                <div class="form-group mb-3">
-                                <label>Tipe Lokasi <span class="text-danger">*</span></label>
-                                <select class="form-control" id="location_type" name="location_type" required>
-                                    <option value="">Pilih Tipe Lokasi</option>
-
-                                    <!-- Hunian -->
-                                    <option value="Rumah">Rumah</option>
-                                    <option value="Kost">Kost</option>
-                                    <option value="Kontrakan">Kontrakan</option>
-                                    <option value="Apartemen">Apartemen</option>
-                                    <option value="Rusun">Rusun</option>
-                                    <option value="Villa">Villa</option>
-                                    <option value="Perumahan">Perumahan</option>
-                                    <option value="Asrama">Asrama</option>
-                                    <option value="Guest House">Guest House</option>
-                                    <option value="Homestay">Homestay</option>
-
-                                    <!-- Usaha -->
-                                    <option value="Warung">Warung</option>
-                                    <option value="Toko">Toko</option>
-                                    <option value="Ruko">Ruko</option>
-                                    <option value="Kios">Kios</option>
-                                    <option value="Gudang">Gudang</option>
-                                    <option value="Pabrik">Pabrik</option>
-                                    <option value="Bengkel">Bengkel</option>
-                                    <option value="Salon">Salon</option>
-                                    <option value="Laundry">Laundry</option>
-                                    <option value="Apotek">Apotek</option>
-
-                                    <!-- Perkantoran -->
-                                    <option value="Kantor">Kantor</option>
-                                    <option value="Gedung">Gedung</option>
-                                    <option value="Rukan">Rukan</option>
-                                    <option value="Co-Working Space">Co-Working Space</option>
-
-                                    <!-- Pendidikan -->
-                                    <option value="Sekolah">Sekolah</option>
-                                    <option value="Kampus">Kampus</option>
-                                    <option value="Pesantren">Pesantren</option>
-
-                                    <!-- Kesehatan -->
-                                    <option value="Rumah Sakit">Rumah Sakit</option>
-                                    <option value="Klinik">Klinik</option>
-                                    <option value="Puskesmas">Puskesmas</option>
-
-                                    <!-- Pariwisata -->
-                                    <option value="Hotel">Hotel</option>
-                                    <option value="Resort">Resort</option>
-                                    <option value="Villa">Villa</option>
-                                    <option value="Cottage">Cottage</option>
-
-                                    <!-- Pemerintahan -->
-                                    <option value="Instansi Pemerintah">Instansi Pemerintah</option>
-                                    <option value="Kelurahan">Kelurahan</option>
-                                    <option value="Kecamatan">Kecamatan</option>
-
-                                    <!-- Keagamaan -->
-                                    <option value="Masjid">Masjid</option>
-                                    <option value="Gereja">Gereja</option>
-                                    <option value="Pura">Pura</option>
-                                    <option value="Vihara">Vihara</option>
-
-                                    <!-- Lainnya -->
-                                    <option value="Pos Security">Pos Security</option>
-                                    <option value="Mess">Mess</option>
-                                    <option value="Barak">Barak</option>
-                                    <option value="Tempat Usaha">Tempat Usaha</option>
-                                    <option value="Lainnya">Lainnya</option>
-                                </select>
-                                <small class="text-danger d-none" id="err_location_type">Tipe Lokasi wajib diisi</small>
-                            </div>
+<div class="row">
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Provinsi <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                        <i class="fas fa-map"></i>
+                    </span>
                 </div>
-
-                <div class="col-12 col-md-8">
-                <div class="form-group mb-3">
-                        <label>Alamat Lengkap <span class="text-danger">*</span></label>
-                        <textarea class="form-control" id="customer_address" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."></textarea>
-                        <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
-                    </div>
-                </div>
+                <select class="form-control" id="province" style="border-radius:0 8px 8px 0;">
+                    <option value="">Pilih Provinsi</option>
+                </select>
             </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Kota / Kabupaten <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                        <i class="fas fa-city"></i>
+                    </span>
+                </div>
+                <select class="form-control" id="city" style="border-radius:0 8px 8px 0;">
+                    <option value="">Pilih Kota</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Kecamatan <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                        <i class="fas fa-map-pin"></i>
+                    </span>
+                </div>
+                <select class="form-control" id="district" style="border-radius:0 8px 8px 0;">
+                    <option value="">Pilih Kecamatan</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Kelurahan / Desa <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                        <i class="fas fa-home"></i>
+                    </span>
+                </div>
+                <select class="form-control" id="village" style="border-radius:0 8px 8px 0;">
+                    <option value="">Pilih Kelurahan/Desa</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Kode Pos <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                        <i class="fas fa-mail-bulk"></i>
+                    </span>
+                </div>
+                <input type="number" class="form-control" id="postal_code"
+                    placeholder="Kode Pos" style="border-radius:0 8px 8px 0;">
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Pilih Kurir <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                        <i class="fas fa-truck"></i>
+                    </span>
+                </div>
+                <select class="form-control" id="courier" style="border-radius:0 8px 8px 0;">
+                    <option value="">Pilih Kurir</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-md-4">
+        <div class="form-group mb-3">
+            <label>Tipe Lokasi <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px;">
+                        <i class="fas fa-building"></i>
+                    </span>
+                </div>
+                <select class="form-control" id="location_type" name="location_type"
+                    required style="border-radius:0 8px 8px 0;">
+                    <option value="">Pilih Tipe Lokasi</option>
+                    <optgroup label="── Hunian ──">
+                        <option value="Rumah">Rumah</option>
+                        <option value="Kost">Kost</option>
+                        <option value="Kontrakan">Kontrakan</option>
+                        <option value="Apartemen">Apartemen</option>
+                        <option value="Rusun">Rusun</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Perumahan">Perumahan</option>
+                        <option value="Asrama">Asrama</option>
+                        <option value="Guest House">Guest House</option>
+                        <option value="Homestay">Homestay</option>
+                    </optgroup>
+                    <optgroup label="── Usaha ──">
+                        <option value="Warung">Warung</option>
+                        <option value="Toko">Toko</option>
+                        <option value="Ruko">Ruko</option>
+                        <option value="Kios">Kios</option>
+                        <option value="Gudang">Gudang</option>
+                        <option value="Pabrik">Pabrik</option>
+                        <option value="Bengkel">Bengkel</option>
+                        <option value="Salon">Salon</option>
+                        <option value="Laundry">Laundry</option>
+                        <option value="Apotek">Apotek</option>
+                    </optgroup>
+                    <optgroup label="── Perkantoran ──">
+                        <option value="Kantor">Kantor</option>
+                        <option value="Gedung">Gedung</option>
+                        <option value="Rukan">Rukan</option>
+                        <option value="Co-Working Space">Co-Working Space</option>
+                    </optgroup>
+                    <optgroup label="── Pendidikan ──">
+                        <option value="Sekolah">Sekolah</option>
+                        <option value="Kampus">Kampus</option>
+                        <option value="Pesantren">Pesantren</option>
+                    </optgroup>
+                    <optgroup label="── Kesehatan ──">
+                        <option value="Rumah Sakit">Rumah Sakit</option>
+                        <option value="Klinik">Klinik</option>
+                        <option value="Puskesmas">Puskesmas</option>
+                    </optgroup>
+                    <optgroup label="── Pariwisata ──">
+                        <option value="Hotel">Hotel</option>
+                        <option value="Resort">Resort</option>
+                        <option value="Cottage">Cottage</option>
+                    </optgroup>
+                    <optgroup label="── Pemerintahan ──">
+                        <option value="Instansi Pemerintah">Instansi Pemerintah</option>
+                        <option value="Kelurahan">Kelurahan</option>
+                        <option value="Kecamatan">Kecamatan</option>
+                    </optgroup>
+                    <optgroup label="── Keagamaan ──">
+                        <option value="Masjid">Masjid</option>
+                        <option value="Gereja">Gereja</option>
+                        <option value="Pura">Pura</option>
+                        <option value="Vihara">Vihara</option>
+                    </optgroup>
+                    <optgroup label="── Lainnya ──">
+                        <option value="Pos Security">Pos Security</option>
+                        <option value="Mess">Mess</option>
+                        <option value="Barak">Barak</option>
+                        <option value="Tempat Usaha">Tempat Usaha</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </optgroup>
+                </select>
+            </div>
+            <small class="text-danger d-none" id="err_location_type">Tipe Lokasi wajib diisi</small>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-8">
+        <div class="form-group mb-3">
+            <label>Alamat Lengkap <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="border-radius:8px 0 0 8px; align-items:flex-start; padding-top:8px;">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </span>
+                </div>
+                <textarea class="form-control" id="customer_address" rows="3"
+                    placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota..."
+                    style="border-radius:0 8px 8px 0;"></textarea>
+            </div>
+            <small class="text-danger d-none" id="err_address">Alamat wajib diisi</small>
+        </div>
+    </div>
+</div>
 
             <div class="row">
             <div class="col-12 col-md-8">
