@@ -201,7 +201,7 @@
 </nav>
 
 <div class="chat-float d-none d-lg-flex" id="chatFloat">
-    <a href="https://wa.me/6289514760700?text=Hay%20kak%20saya%20mau%20order%20sesuatu"
+    <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu"
        target="_blank"
        style="color:#fff; text-decoration:none; display:flex; align-items:center; gap:8px;">
         <i class="fab fa-whatsapp"></i>
