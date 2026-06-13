@@ -730,23 +730,23 @@
                         <div class="contact-icon phone"><i class="fas fa-phone"></i></div>
                         <div class="contact-info" style="flex:1;">
                             <div class="contact-label">Telepon</div>
-                            <p class="contact-value">(021) 2929-2828</p>
+                            <p class="contact-value">{{ mystore()->telp_toko }}</p>
                         </div>
                         <i class="fas fa-chevron-right" style="color:#ccc;"></i>
                     </a>
-                    <a href="https://wa.me/6282112529122" class="contact-item">
+                    <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu" class="contact-item">
                         <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
                         <div class="contact-info" style="flex:1;">
                             <div class="contact-label">WhatsApp</div>
-                            <p class="contact-value">0821-1252-9122</p>
+                            <p class="contact-value">{{ mystore()->hp_toko }}</p>
                         </div>
                         <i class="fas fa-chevron-right" style="color:#ccc;"></i>
                     </a>
-                    <a href="mailto:support@marketplace.com" class="contact-item">
+                    <a href="mailto:{{ mystore()->email }}" class="contact-item">
                         <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
                         <div class="contact-info" style="flex:1;">
                             <div class="contact-label">Email</div>
-                            <p class="contact-value">support@marketplace.com</p>
+                            <p class="contact-value">{{ mystore()->email }}</p>
                         </div>
                         <i class="fas fa-chevron-right" style="color:#ccc;"></i>
                     </a>
@@ -754,7 +754,7 @@
                         <div class="contact-icon location"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="contact-info" style="flex:1;">
                             <div class="contact-label">Alamat Kantor</div>
-                            <p class="contact-value">Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10110</p>
+                            <p class="contact-value">{{ mystore()->alamat }}</p>
                         </div>
                     </div>
 

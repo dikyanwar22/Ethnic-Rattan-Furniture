@@ -650,11 +650,11 @@
                 <p>Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan terkait Kebijakan Privasi ini atau praktik privasi kami, silakan hubungi kami:</p>
                 <p>
                     <strong>Data Protection Officer (DPO)</strong><br>
-                    PT Marketplace Indonesia<br>
-                    Jl. Sudirman No. 123, Jakarta Pusat 10110<br>
-                    Email: <strong>privacy@marketplace.com</strong><br>
-                    Telepon: <strong>(021) 2929-2828</strong><br>
-                    WhatsApp: <strong>0821-1252-9122</strong>
+                    {{ mystore()->nama_toko }}<br>
+                    {{ mystore()->alamat }}<br>
+                    Email: <strong>{{ mystore()->email }}</strong><br>
+                    Telepon: <strong>{{ mystore()->telp_toko }}</strong><br>
+                    WhatsApp: <strong>{{ mystore()->hp_toko }}</strong>
                 </p>
                 <p>
                     Kami akan merespons pertanyaan Anda dalam waktu maksimal <strong>7 hari kerja</strong>.

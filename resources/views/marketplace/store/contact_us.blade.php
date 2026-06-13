@@ -704,7 +704,7 @@
                     <h2>Butuh bantuan segera?</h2>
                     <p>Chat langsung dengan tim support kami via WhatsApp — respon dalam hitungan menit</p>
                 </div>
-                <a href="https://wa.me/6282112529122" class="btn-wa">
+                <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu" class="btn-wa">
                     <i class="fab fa-whatsapp fa-lg"></i> Chat WhatsApp Sekarang
                 </a>
             </div>
@@ -720,34 +720,25 @@
                         <div class="contact-icon ci-phone"><i class="fas fa-phone"></i></div>
                         <div style="flex:1">
                             <div class="contact-label">Telepon</div>
-                            <p class="contact-value">(021) 2929-2828</p>
+                            <p class="contact-value">{{ mystore()->telp_toko }}</p>
                         </div>
                         <i class="fas fa-chevron-right contact-chevron"></i>
                     </a>
 
-                    <a href="https://wa.me/6282112529122" class="contact-item">
+                    <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu" class="contact-item">
                         <div class="contact-icon ci-whatsapp"><i class="fab fa-whatsapp"></i></div>
                         <div style="flex:1">
                             <div class="contact-label">WhatsApp</div>
-                            <p class="contact-value">0821-1252-9122</p>
+                            <p class="contact-value">{{ mystore()->hp_toko }}</p>
                         </div>
                         <i class="fas fa-chevron-right contact-chevron"></i>
                     </a>
 
-                    <a href="mailto:support@marketplace.com" class="contact-item">
+                    <a href="mailto:{{ mystore()->email }}" class="contact-item">
                         <div class="contact-icon ci-email"><i class="fas fa-envelope"></i></div>
                         <div style="flex:1">
                             <div class="contact-label">Email Support</div>
-                            <p class="contact-value">support@marketplace.com</p>
-                        </div>
-                        <i class="fas fa-chevron-right contact-chevron"></i>
-                    </a>
-
-                    <a href="mailto:business@marketplace.com" class="contact-item">
-                        <div class="contact-icon ci-email2"><i class="fas fa-handshake"></i></div>
-                        <div style="flex:1">
-                            <div class="contact-label">Email Kemitraan</div>
-                            <p class="contact-value">business@marketplace.com</p>
+                            <p class="contact-value">{{ mystore()->email }}</p>
                         </div>
                         <i class="fas fa-chevron-right contact-chevron"></i>
                     </a>
@@ -756,7 +747,7 @@
                         <div class="contact-icon ci-location"><i class="fas fa-map-marker-alt"></i></div>
                         <div style="flex:1">
                             <div class="contact-label">Alamat Kantor</div>
-                            <p class="contact-value" style="font-size:13px;">Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10110</p>
+                            <p class="contact-value" style="font-size:13px;">{{ mystore()->alamat }}</p>
                         </div>
                     </div>
 
@@ -807,7 +798,7 @@
                     <div class="content-card">
                         <h3 class="content-title"><i class="fas fa-map-marked-alt"></i> Lokasi Kami</h3>
                         <p style="font-size:13px;color:#777;line-height:1.6;">
-                            Jl. Jendral Sudirman No. 123, Karet Tengsin, Jakarta Pusat, DKI Jakarta 10110
+                        {{ mystore()->alamat }}
                         </p>
                         <div class="map-placeholder">
                             <div class="map-icon-box"><i class="fas fa-map-marker-alt"></i></div>

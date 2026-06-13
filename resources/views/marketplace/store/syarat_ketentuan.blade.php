@@ -841,21 +841,21 @@
             <div class="contact-row">
                 <div class="c-icon phone"><i class="fas fa-phone-alt"></i></div>
                 <div>
-                    <div>(021) 2929-2828</div>
+                    <div>{{ mystore()->telp_toko }}</div>
                     <small>Senin – Sabtu, 08.00 – 17.00 WIB</small>
                 </div>
             </div>
             <div class="contact-row">
                 <div class="c-icon wa"><i class="fab fa-whatsapp"></i></div>
                 <div>
-                    <div>0821-1252-9122</div>
+                    <div>{{ mystore()->hp_toko }}</div>
                     <small>WhatsApp Chat</small>
                 </div>
             </div>
             <div class="contact-row">
                 <div class="c-icon email"><i class="fas fa-envelope"></i></div>
                 <div>
-                    <div>cs@marketplace.id</div>
+                    <div>{{ mystore()->email }}</div>
                     <small>Balasan dalam 1×24 jam kerja</small>
                 </div>
             </div>
