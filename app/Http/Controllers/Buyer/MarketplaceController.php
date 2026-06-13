@@ -698,7 +698,63 @@ public function getOngkir_terakhir(Request $request)
 }
 
 //Pilihan Kurir
-public function getOngkir(Request $request)
+public function getOngkir(Request $request) {
+    $token = $request->header('X-Guest-Token');
+
+    if (!$token) {
+        return response()->json([]);
+    }
+
+    $weight = $this->getTotalWeight($token);
+
+    if ($weight <= 0) {
+        return response()->json([]);
+    }
+
+    $kg = ceil($weight / 1000);
+
+    $couriers = DB::table('couriers')
+        ->where('is_active', 1)
+        ->get();
+
+    $results = [];
+
+    foreach ($couriers as $courier) {
+
+        $services = DB::table('courier_services')
+            ->where('courier_id', $courier->id)
+            ->get();
+
+        $costs = [];
+
+        foreach ($services as $service) {
+
+            $costValue = max($service->price_per_kg * $kg, $service->min_price);
+
+            $costs[] = [
+                'service' => $service->service,
+                'etd' => $service->estimated_days,
+                'cost' => [
+                    [
+                        'value' => $costValue
+                    ]
+                ]
+            ];
+        }
+
+        if (!empty($costs)) {
+            $results[] = [
+                'name' => $courier->name,
+                'code' => $courier->code,
+                'costs' => $costs
+            ];
+        }
+    }
+
+    return response()->json($results);
+}
+
+public function getOngkir_old(Request $request)
 {
     $token = $request->header('X-Guest-Token');
     $destination = $request->destination;

@@ -423,6 +423,7 @@ main.desktop-main {
             </div>
         </div>
     </div>
+    
     <div class="col-12 col-md-4">
         <div class="form-group mb-3">
             <label>Pilih Kurir <span class="text-danger">*</span></label>
@@ -438,6 +439,7 @@ main.desktop-main {
             </div>
         </div>
     </div>
+
 </div>
 
 <div class="row">
