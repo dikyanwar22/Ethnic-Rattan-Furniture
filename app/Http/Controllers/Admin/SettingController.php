@@ -288,4 +288,67 @@ public function campaignDelete($id)
     ]);
 }
 
+public function message() {
+    $data['title'] = 'Inbox';
+    return view('admin.setting.message', $data);
+}
+
+public function get_message(Request $request) {
+    $query = DB::table('contact_messages')->orderBy('created_at', 'desc');
+
+    $total = $query->count();
+
+    $rows = $query->offset($request->start)
+                  ->limit($request->length)
+                  ->get();
+
+    $data = [];
+    foreach ($rows as $i => $row) {
+        $badgeColor = match($row->topik) {
+            'Pesanan & Pengiriman'  => 'primary',
+            'Pembayaran & Tagihan'  => 'warning',
+            'Pengembalian Barang'   => 'danger',
+            'Akun & Keamanan'       => 'dark',
+            'Kemitraan Seller'      => 'success',
+            default                 => 'secondary',
+        };
+
+        $data[] = [
+            'no'         => $request->start + $i + 1,
+            'nama'       => e($row->nama),
+            'kontak'     => e($row->kontak),
+            'topik'      => '<span class="badge badge-'.$badgeColor.'">'.e($row->topik).'</span>',
+            'pesan'      => '<span class="text-truncate d-inline-block" style="max-width:220px;" title="'.e($row->pesan).'">'.e($row->pesan).'</span>',
+            'created_at' => \Carbon\Carbon::parse($row->created_at)->format('d M Y, H:i'),
+            'action'     => '
+                <button class="btn btn-sm btn-info btn-detail"
+                    data-id="'.$row->id.'"
+                    data-nama="'.e($row->nama).'"
+                    data-kontak="'.e($row->kontak).'"
+                    data-topik="'.e($row->topik).'"
+                    data-pesan="'.e($row->pesan).'"
+                    data-waktu="'.\Carbon\Carbon::parse($row->created_at)->format('d M Y, H:i').'"
+                    data-ip="'.e($row->ip_address).'">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-danger btn-delete" data-id="'.$row->id.'">
+                    <i class="fas fa-trash"></i>
+                </button>
+            ',
+        ];
+    }
+
+    return response()->json([
+        'draw'            => intval($request->draw),
+        'recordsTotal'    => $total,
+        'recordsFiltered' => $total,
+        'data'            => $data,
+    ]);
+}
+
+public function delete_message(Request $request) {
+    DB::table('contact_messages')->where('id', $request->id)->delete();
+    return response()->json(['success' => true, 'message' => 'Pesan berhasil dihapus.']);
+}
+
 }

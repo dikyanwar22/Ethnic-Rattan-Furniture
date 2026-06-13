@@ -441,6 +441,29 @@
             transition: background .12s, color .12s; cursor: pointer;
         }
         .nd-dropdown-menu .dd-item:hover { background: #f0f5ff; color: #007bff; }
+    
+        .alert-success-box {
+            background: #d4edda;
+            color: #155724;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .is-invalid-custom {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 3px rgba(220,53,69,0.1) !important;
+        }
+        .error-msg {
+            font-size: 12px;
+            color: #dc3545;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
     </style>
 </head>
 <body>
@@ -481,7 +504,7 @@
                     <h2>Butuh bantuan segera?</h2>
                     <p>Chat langsung dengan tim support kami</p>
                 </div>
-                <a href="https://wa.me/6282112529122" class="btn-wa">
+                <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu" class="btn-wa">
                     <i class="fab fa-whatsapp fa-lg"></i> Chat WhatsApp
                 </a>
             </div>
@@ -494,34 +517,25 @@
                     <div class="contact-icon ci-phone"><i class="fas fa-phone"></i></div>
                     <div style="flex:1">
                         <div class="contact-label">Telepon</div>
-                        <p class="contact-value">(021) 2929-2828</p>
+                        <p class="contact-value">{{ mystore()->telp_toko }}</p>
                     </div>
                     <i class="fas fa-chevron-right contact-chevron"></i>
                 </a>
 
-                <a href="https://wa.me/6282112529122" class="contact-item">
+                <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu" class="contact-item">
                     <div class="contact-icon ci-whatsapp"><i class="fab fa-whatsapp"></i></div>
                     <div style="flex:1">
                         <div class="contact-label">WhatsApp</div>
-                        <p class="contact-value">0821-1252-9122</p>
+                        <p class="contact-value">{{ mystore()->hp_toko }}</p>
                     </div>
                     <i class="fas fa-chevron-right contact-chevron"></i>
                 </a>
 
-                <a href="mailto:support@marketplace.com" class="contact-item">
+                <a href="mailto:{{ mystore()->email }}" class="contact-item">
                     <div class="contact-icon ci-email"><i class="fas fa-envelope"></i></div>
                     <div style="flex:1">
                         <div class="contact-label">Email Support</div>
-                        <p class="contact-value">support@marketplace.com</p>
-                    </div>
-                    <i class="fas fa-chevron-right contact-chevron"></i>
-                </a>
-
-                <a href="mailto:business@marketplace.com" class="contact-item">
-                    <div class="contact-icon ci-email2"><i class="fas fa-handshake"></i></div>
-                    <div style="flex:1">
-                        <div class="contact-label">Email Kemitraan</div>
-                        <p class="contact-value">business@marketplace.com</p>
+                        <p class="contact-value">{{ mystore()->email }}</p>
                     </div>
                     <i class="fas fa-chevron-right contact-chevron"></i>
                 </a>
@@ -530,7 +544,7 @@
                     <div class="contact-icon ci-location"><i class="fas fa-map-marker-alt"></i></div>
                     <div style="flex:1">
                         <div class="contact-label">Alamat Kantor</div>
-                        <p class="contact-value" style="font-size:13px;">Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10110</p>
+                        <p class="contact-value" style="font-size:13px;">{{ mystore()->alamat }}</p>
                     </div>
                 </div>
 
@@ -581,7 +595,7 @@
             <div class="content-card">
                 <h3 class="content-title"><i class="fas fa-map-marked-alt"></i> Lokasi Kami</h3>
                 <p style="font-size:13px; color:#777; line-height:1.6;">
-                    Jl. Jendral Sudirman No. 123, Karet Tengsin,<br>Jakarta Pusat, DKI Jakarta 10110
+                    {{ mystore()->alamat }}
                 </p>
                 <div class="map-placeholder">
                     <div class="map-icon-box"><i class="fas fa-map-marker-alt"></i></div>
@@ -594,33 +608,41 @@
             {{-- Form Pesan --}}
             <div class="content-card">
                 <h3 class="content-title"><i class="fas fa-paper-plane"></i> Kirim Pesan</h3>
-                <div class="mb-3">
-                    <label class="form-label-custom">Nama Lengkap</label>
-                    <input type="text" class="form-control-custom" placeholder="Masukkan nama Anda">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label-custom">Email / Nomor HP</label>
-                    <input type="text" class="form-control-custom" placeholder="email@contoh.com atau 08xx">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label-custom">Topik Pertanyaan</label>
-                    <select class="form-control-custom">
-                        <option value="">-- Pilih Topik --</option>
-                        <option>Pesanan &amp; Pengiriman</option>
-                        <option>Pembayaran &amp; Tagihan</option>
-                        <option>Pengembalian Barang</option>
-                        <option>Akun &amp; Keamanan</option>
-                        <option>Kemitraan Seller</option>
-                        <option>Lainnya</option>
-                    </select>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label-custom">Pesan</label>
-                    <textarea class="form-control-custom" placeholder="Ceritakan masalah atau pertanyaan Anda..."></textarea>
-                </div>
-                <button class="btn-send" id="sendBtn" onclick="handleSend()">
-                    <i class="fas fa-paper-plane me-2"></i> Kirim Pesan
-                </button>
+
+                <form id="formMobile">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label-custom">Nama Lengkap</label>
+                        <input type="text" name="nama" id="m_nama" class="form-control-custom" placeholder="Masukkan nama Anda">
+                        <div class="error-msg" id="err_m_nama"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-custom">Email / Nomor HP</label>
+                        <input type="text" name="kontak" id="m_kontak" class="form-control-custom" placeholder="email@contoh.com atau 08xx">
+                        <div class="error-msg" id="err_m_kontak"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-custom">Topik Pertanyaan</label>
+                        <select name="topik" id="m_topik" class="form-control-custom">
+                            <option value="">-- Pilih Topik --</option>
+                            <option>Pesanan &amp; Pengiriman</option>
+                            <option>Pembayaran &amp; Tagihan</option>
+                            <option>Pengembalian Barang</option>
+                            <option>Akun &amp; Keamanan</option>
+                            <option>Kemitraan Seller</option>
+                            <option>Lainnya</option>
+                        </select>
+                        <div class="error-msg" id="err_m_topik"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-custom">Pesan</label>
+                        <textarea name="pesan" id="m_pesan" class="form-control-custom" placeholder="Ceritakan masalah atau pertanyaan Anda..."></textarea>
+                        <div class="error-msg" id="err_m_pesan"></div>
+                    </div>
+                    <button type="button" class="btn-send" onclick="submitForm('formMobile')">
+                        <i class="fas fa-paper-plane me-2"></i> Kirim Pesan
+                    </button>
+                </form>
             </div>
 
             {{-- FAQ --}}
@@ -813,36 +835,44 @@
             {{-- Form + FAQ --}}
             <div class="desktop-two-col">
 
-                {{-- Form Pesan --}}
+                {{-- Form Pesan Desktop --}}
                 <div class="content-card">
                     <h3 class="content-title"><i class="fas fa-paper-plane"></i> Kirim Pesan</h3>
-                    <div class="mb-3">
-                        <label class="form-label-custom">Nama Lengkap</label>
-                        <input type="text" class="form-control-custom" placeholder="Masukkan nama Anda">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-custom">Email / Nomor HP</label>
-                        <input type="text" class="form-control-custom" placeholder="email@contoh.com atau 08xx">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-custom">Topik Pertanyaan</label>
-                        <select class="form-control-custom">
-                            <option value="">-- Pilih Topik --</option>
-                            <option>Pesanan &amp; Pengiriman</option>
-                            <option>Pembayaran &amp; Tagihan</option>
-                            <option>Pengembalian Barang</option>
-                            <option>Akun &amp; Keamanan</option>
-                            <option>Kemitraan Seller</option>
-                            <option>Lainnya</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label-custom">Pesan</label>
-                        <textarea class="form-control-custom" placeholder="Ceritakan masalah atau pertanyaan Anda..."></textarea>
-                    </div>
-                    <button class="btn-send" id="sendBtnDesktop" onclick="handleSendDesktop()">
-                        <i class="fas fa-paper-plane me-2"></i> Kirim Pesan
-                    </button>
+
+                    <form id="formDesktop">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label-custom">Nama Lengkap</label>
+                            <input type="text" name="nama" id="d_nama" class="form-control-custom" placeholder="Masukkan nama Anda">
+                            <div class="error-msg" id="err_d_nama"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Email / Nomor HP</label>
+                            <input type="text" name="kontak" id="d_kontak" class="form-control-custom" placeholder="email@contoh.com atau 08xx">
+                            <div class="error-msg" id="err_d_kontak"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Topik Pertanyaan</label>
+                            <select name="topik" id="d_topik" class="form-control-custom">
+                                <option value="">-- Pilih Topik --</option>
+                                <option>Pesanan &amp; Pengiriman</option>
+                                <option>Pembayaran &amp; Tagihan</option>
+                                <option>Pengembalian Barang</option>
+                                <option>Akun &amp; Keamanan</option>
+                                <option>Kemitraan Seller</option>
+                                <option>Lainnya</option>
+                            </select>
+                            <div class="error-msg" id="err_d_topik"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Pesan</label>
+                            <textarea name="pesan" id="d_pesan" class="form-control-custom" placeholder="Ceritakan masalah atau pertanyaan Anda..."></textarea>
+                            <div class="error-msg" id="err_d_pesan"></div>
+                        </div>
+                        <button type="button" class="btn-send" onclick="submitForm('formDesktop')">
+                            <i class="fas fa-paper-plane me-2"></i> Kirim Pesan
+                        </button>
+                    </form>
                 </div>
 
                 {{-- FAQ --}}
@@ -898,43 +928,91 @@
 
     @include('marketplace.footer')
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        function handleSend() {
-            var btn = document.getElementById('sendBtn');
-            btn.innerHTML = '<i class="fas fa-check me-2"></i> Pesan Terkirim!';
-            btn.classList.add('sent');
-            setTimeout(function() {
-                btn.innerHTML = '<i class="fas fa-paper-plane me-2"></i> Kirim Pesan';
-                btn.classList.remove('sent');
-            }, 3000);
-        }
-        function handleSendDesktop() {
-            var btn = document.getElementById('sendBtnDesktop');
-            btn.innerHTML = '<i class="fas fa-check me-2"></i> Pesan Terkirim!';
-            btn.classList.add('sent');
-            setTimeout(function() {
-                btn.innerHTML = '<i class="fas fa-paper-plane me-2"></i> Kirim Pesan';
-                btn.classList.remove('sent');
-            }, 3000);
-        }
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function submitForm(formId) {
+        var form   = document.getElementById(formId);
+        var prefix = formId === 'formMobile' ? 'm' : 'd';
 
-        // Dropdown toggle
-        function toggleDropdown(id) {
-            var el = document.getElementById(id);
-            var isOpen = el.classList.contains('open');
-            document.querySelectorAll('.nd-dropdown').forEach(function(d) {
-                d.classList.remove('open');
-            });
-            if (!isOpen) el.classList.add('open');
-        }
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.nd-dropdown')) {
-                document.querySelectorAll('.nd-dropdown').forEach(function(d) {
-                    d.classList.remove('open');
+        // Reset error
+        form.querySelectorAll('.error-msg').forEach(el => el.innerText = '');
+        form.querySelectorAll('.form-control-custom').forEach(el => el.classList.remove('is-invalid-custom'));
+
+        var formData = new FormData(form);
+
+        fetch('{{ url("send_message") }}', {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
+                'Accept': 'application/json',
+            },
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                // Kosongkan form
+                form.querySelectorAll('input, textarea').forEach(el => el.value = '');
+                form.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+
+                // SweetAlert sukses
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Terkirim!',
+                    text: data.message,
+                    confirmButtonColor: '#007bff',
+                    confirmButtonText: 'Oke'
                 });
+            } else {
+                Swal.fire({ icon: 'error', title: 'Gagal', text: 'Terjadi kesalahan, coba lagi.', confirmButtonColor: '#dc3545' });
+            }
+        })
+        .catch(err => {
+            // Tangkap error validasi Laravel (422)
+            if (err && err.status === 422) {
+                err.json().then(data => {
+                    Object.keys(data.errors).forEach(field => {
+                        var errEl = document.getElementById('err_' + prefix + '_' + field);
+                        var inputEl = document.getElementById(prefix + '_' + field);
+                        if (errEl) errEl.innerText = data.errors[field][0];
+                        if (inputEl) inputEl.classList.add('is-invalid-custom');
+                    });
+                });
+            } else {
+                Swal.fire({ icon: 'error', title: 'Error', text: 'Koneksi bermasalah.', confirmButtonColor: '#dc3545' });
             }
         });
-    </script>
+    }
+
+    // Fetch error 422 perlu ditangkap manual
+    var _origFetch = window.fetch;
+    window.fetch = function() {
+        return _origFetch.apply(this, arguments).then(function(res) {
+            if (!res.ok && res.status === 422) {
+                return res.json().then(function(data) {
+                    var err = new Error('Validation error');
+                    err.status = 422;
+                    err.json = () => Promise.resolve(data);
+                    throw err;
+                });
+            }
+            return res;
+        });
+    };
+
+    // Dropdown toggle
+    function toggleDropdown(id) {
+        var el = document.getElementById(id);
+        var isOpen = el.classList.contains('open');
+        document.querySelectorAll('.nd-dropdown').forEach(d => d.classList.remove('open'));
+        if (!isOpen) el.classList.add('open');
+    }
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.nd-dropdown')) {
+            document.querySelectorAll('.nd-dropdown').forEach(d => d.classList.remove('open'));
+        }
+    });
+</script>
 </body>
 </html>

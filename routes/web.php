@@ -119,6 +119,7 @@ Route::get('about_us', [App\Http\Controllers\Buyer\StoreController::class, 'abou
 Route::get('syarat_ketentuan', [App\Http\Controllers\Buyer\StoreController::class, 'syarat_ketentuan']);
 Route::get('kebijakan_privasi', [App\Http\Controllers\Buyer\StoreController::class, 'kebijakan_privasi']);
 Route::get('contact_us', [App\Http\Controllers\Buyer\StoreController::class, 'contact_us']);
+Route::post('send_message', [App\Http\Controllers\Buyer\StoreController::class, 'send_message']);
 
 //buyer
 Route::middleware('authentication')->group(function () {
@@ -242,6 +243,11 @@ Route::middleware('authenticate')->group(function () {
       Route::post('campaign/update/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignUpdate']);
       Route::post('campaign/toggle/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignToggle']);
       Route::delete('campaign/delete/{id}', [App\Http\Controllers\Admin\SettingController::class, 'campaignDelete']);
+
+      //message
+      Route::get('message', [App\Http\Controllers\Admin\SettingController::class, 'message']);
+      Route::get('get_message', [App\Http\Controllers\Admin\SettingController::class, 'get_message']);
+      Route::post('delete_message', [App\Http\Controllers\Admin\SettingController::class, 'delete_message']);
     });
 
     Route::prefix('Profile')->group(function () {
