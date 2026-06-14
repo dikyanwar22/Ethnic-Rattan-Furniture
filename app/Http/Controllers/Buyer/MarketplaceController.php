@@ -29,15 +29,15 @@ class MarketplaceController extends Controller {
                 $item->image_url = asset('uploads/carousel/' . $item->image);
                 return $item;
             });
-    
+
         // ── Kategori ─────────────────────────────────────────────
         $categories = DB::table('categories')
             ->orderBy('name')
             ->get();
-    
+
         // ── Ambil semua campaign dari DB ──────────────────────────
         $campaigns = DB::table('product_campaigns')->where('is_active', 1)->orderBy('id')->get();
-    
+
         // ── Base query produk ─────────────────────────────────────
         $products = DB::table('products as p')
             ->leftJoin('product_images as pi', function ($join) {
@@ -49,7 +49,7 @@ class MarketplaceController extends Controller {
                 'p.price', 'p.price_discount',
                 'p.rating', 'pi.image_url as cover'
             );
-    
+
         // ── Flash Sale ────────────────────────────────────────────
         $flashSale = (clone $products)
             ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
@@ -58,12 +58,12 @@ class MarketplaceController extends Controller {
             ->where('pc.is_active', 1)
             ->whereRaw('NOW() BETWEEN pc.start_date AND pc.end_date')
             ->orderByDesc('p.id')->limit(10)->get();
-    
+
         $flashSaleEndDate = DB::table('product_campaigns')
             ->where('type', 'flash_sale')
             ->whereRaw('NOW() BETWEEN start_date AND end_date')
             ->value('end_date');
-    
+
         // ── Popular ───────────────────────────────────────────────
         $popular = (clone $products)
             ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
@@ -71,7 +71,7 @@ class MarketplaceController extends Controller {
             ->where('pc.type', 'popular')
             ->where('pc.is_active', 1)
             ->orderByDesc('p.id')->limit(10)->get();
-    
+
         // ── Terlaris ──────────────────────────────────────────────
         $terlaris = (clone $products)
             ->join('product_campaign_items as pci', 'p.id', '=', 'pci.product_id')
@@ -79,14 +79,14 @@ class MarketplaceController extends Controller {
             ->where('pc.type', 'terlaris')
             ->where('pc.is_active', 1)
             ->orderByDesc('p.id')->limit(10)->get();
-    
+
         // ── Format cover & diskon ─────────────────────────────────
         $formatProducts = function ($collection) {
             return $collection->map(function ($item) {
                 $item->cover = ($item->cover && trim($item->cover) !== '')
                     ? asset('uploads/product/' . basename($item->cover))
                     : asset('uploads/product/no-image.png');
-    
+
                 $item->discount_percent = 0;
                 if (!empty($item->price_discount) && $item->price_discount < $item->price) {
                     $item->discount_percent = round((1 - $item->price_discount / $item->price) * 100);
@@ -94,7 +94,7 @@ class MarketplaceController extends Controller {
                 return $item;
             });
         };
-    
+
         return response()->json([
             'campaigns'      => $campaigns,
             'carousel'       => $carousel,
@@ -114,19 +114,19 @@ class MarketplaceController extends Controller {
     public function detail_product(Request $request) {
 
         $id = $request->id;
-    
+
         // ambil produk
         $product = DB::table('products as p')
             ->leftJoin('categories as c', 'p.category_id', '=', 'c.id')
             ->select('p.*', 'c.name as category_name')
             ->where('p.id', $id)
             ->first();
-    
+
         // ambil semua gambar
         $images = DB::table('product_images')
             ->where('product_id', $id)
             ->get();
-    
+
         // ── TAMBAHAN: Mungkin Kamu Suka (20 produk random, exclude produk ini) ──
         $youMayLike = DB::table('products as p')
         ->leftJoin('product_images as pi', function ($join) {
@@ -163,7 +163,7 @@ class MarketplaceController extends Controller {
 
         return $item;
         });
-    
+
         return response()->json([
             'product' => $product,
             'images' => $images,
@@ -203,24 +203,24 @@ class MarketplaceController extends Controller {
                 'pi.image_url as cover',
                 'c.name as category_name'
             );
-    
+
         if ($campaign !== '') {
             $base->join('product_campaign_items as d', 'p.id', '=', 'd.product_id')
                  ->join('product_campaigns as e', 'e.id', '=', 'd.campaign_id')
                  ->where('e.type', $campaign);
         }
-    
+
         if ($keyword !== '') {
             $base->where(function ($q) use ($keyword) {
                 $q->where('p.name', 'like', "%{$keyword}%")
                   ->orWhere('c.name', 'like', "%{$keyword}%");
             });
         }
-    
+
         if ($category !== '' && $category !== 'semua') {
             $base->where('c.name', $category);
         }
-    
+
         switch ($filter) {
             case 'termurah':
                 $base->orderBy(DB::raw('COALESCE(p.price_discount, p.price)'));
@@ -230,23 +230,23 @@ class MarketplaceController extends Controller {
                 $base->orderByDesc('p.created_at');
                 break;
         }
-    
+
         $total    = (clone $base)->count();
         $products = (clone $base)->limit($perPage)->offset($offset)->get();
-    
+
         $products->transform(function ($item) {
             $item->cover = ($item->cover && trim($item->cover) !== '')
                 ? asset('uploads/product/' . basename($item->cover))
                 : 'https://placehold.co/400x400?text=No+Image';
-    
+
             $item->discount_percent = 0;
             if (!empty($item->price) && !empty($item->price_discount) && $item->price_discount < $item->price) {
                 $item->discount_percent = round((1 - $item->price_discount / $item->price) * 100);
             }
-    
+
             return $item;
         });
-    
+
         return response()->json([
             'data'         => $products,
             'total'        => $total,
@@ -278,7 +278,6 @@ private function getGuestToken(Request $request) {
 // CART — Tambah produk
 // ══════════════════════════════════════════════
 public function cartAdd(Request $request) {
-
     $token      = $this->getGuestToken($request);
     $product_id = $request->product_id;
     $quantity   = max(1, (int) $request->get('quantity', 1));
@@ -287,32 +286,26 @@ public function cartAdd(Request $request) {
     if (!$token || !$product_id) {
         return response()->json(['success' => false, 'message' => 'Data tidak valid'], 422);
     }
-
-    // Cek produk ada
     $product = DB::table('products')->where('id', $product_id)->first();
     if (!$product) {
         return response()->json(['success' => false, 'message' => 'Produk tidak ditemukan'], 404);
     }
-
-    // Cek apakah sudah ada di keranjang
     $existing = DB::table('carts')
         ->where('guest_token', $token)
         ->where('product_id', $product_id)
         ->first();
 
     if ($existing) {
-        // Tambah quantity
         DB::table('carts')
             ->where('id', $existing->id)
-            ->where('user_id', $user_id)
+            ->where('user_id', auth()->user()->id)
             ->update([
                 'quantity'   => $existing->quantity + $quantity,
                 'updated_at' => now(),
             ]);
     } else {
-        // Insert baru
         DB::table('carts')->insert([
-            'user_id'     => $user_id,
+            'user_id'     => auth()->user()->id,
             'guest_token' => $token,
             'product_id'  => $product_id,
             'quantity'    => $quantity,
@@ -320,9 +313,7 @@ public function cartAdd(Request $request) {
             'updated_at'  => now(),
         ]);
     }
-
     $count = DB::table('carts')->where('guest_token', $token)->sum('quantity');
-
     return response()->json([
         'success' => true,
         'message' => 'Produk ditambahkan ke keranjang',

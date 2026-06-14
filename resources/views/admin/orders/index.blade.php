@@ -306,7 +306,21 @@ $(document).ready(function () {
         columns: [
             { data: 'no',          width: '4%',  orderable: false },
             { data: 'order_code',  width: '15%' },
-            { data: 'customer' },
+            {
+                data: 'customer',
+                render: function(data, type, row) {
+                    var phone = data.toString().replace(/\D/g, '');
+                    if (phone.startsWith('0')) {
+                        phone = '62' + phone.substring(1);
+                    }
+                    var orderCode = row.order_code.replace(/<[^>]*>/g, '').trim();
+                    var pesan = 'Halo, saya admin marketplace ingin konfirmasi tentang pesanan *' + orderCode + '*';
+                    var waUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(pesan);
+                    return row.customer +
+                        '<a href="' + waUrl + '" target="_blank" style="font-size:11px; color:#25D366; font-weight:600;">' +
+                        '<i class="fab fa-whatsapp"></i> ' + phone + '</a>';
+                }
+            },
             { data: 'total_price', width: '13%' },
             { data: 'status',      width: '14%', orderable: false },
             { data: 'created_at',  width: '13%' },

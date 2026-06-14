@@ -21,7 +21,7 @@ class AuthController extends Controller
      public function showProfile()
      {
          $user = Auth::user();
- 
+
          return response()->json([
              'success' => true,
              'data' => [
@@ -41,7 +41,7 @@ class AuthController extends Controller
              ]
          ]);
      }
- 
+
 public function updateProfile(Request $request) {
     $user = Auth::user();
 
@@ -119,13 +119,13 @@ public function updateProfile(Request $request) {
         ], 500);
     }
 }
- 
+
      // POST: ganti password
      // Method untuk mendapatkan data user saat ini
 public function getCurrentUser()
 {
     $user = Auth::user();
-    
+
     return response()->json([
         'success' => true,
         'data' => [
@@ -139,10 +139,10 @@ public function getCurrentUser()
 public function updateAccount(Request $request)
 {
     $user = Auth::user();
-    
+
     $rules = [];
     $messages = [];
-    
+
     // Validasi email jika diisi
     if ($request->filled('email')) {
         $rules['email'] = 'required|email|unique:users,email,' . $user->id;
@@ -150,7 +150,7 @@ public function updateAccount(Request $request)
         $messages['email.email'] = 'Format email tidak valid';
         $messages['email.unique'] = 'Email sudah digunakan';
     }
-    
+
     // Validasi password jika diisi
     if ($request->filled('password')) {
         $rules['password'] = 'required|min:5|confirmed';
@@ -158,7 +158,7 @@ public function updateAccount(Request $request)
         $messages['password.min'] = 'Password minimal 5 karakter';
         $messages['password.confirmed'] = 'Konfirmasi password tidak cocok';
     }
-    
+
     // Jika tidak ada yang diisi
     if (empty($rules)) {
         return response()->json([
@@ -166,9 +166,9 @@ public function updateAccount(Request $request)
             'message' => 'Tidak ada data yang diubah'
         ], 422);
     }
-    
+
     $validator = Validator::make($request->all(), $rules, $messages);
-    
+
     if ($validator->fails()) {
         return response()->json([
             'success' => false,
@@ -176,32 +176,32 @@ public function updateAccount(Request $request)
             'errors' => $validator->errors()
         ], 422);
     }
-    
+
     try {
         DB::beginTransaction();
-        
+
         $updateData = [];
-        
+
         // Update email jika diisi
         if ($request->filled('email')) {
             $updateData['email'] = $request->email;
         }
-        
+
         // Update password jika diisi
         if ($request->filled('password')) {
             $updateData['password'] = Hash::make($request->password);
         }
-        
+
         User::where('id', $user->id)->update($updateData);
-        
+
         DB::commit();
-        
+
         return response()->json([
             'success' => true,
             'message' => 'Akun berhasil diperbarui',
             'email_changed' => $request->filled('email')
         ]);
-        
+
     } catch (\Exception $e) {
         DB::rollBack();
         return response()->json([
@@ -218,12 +218,12 @@ public function updateAccount(Request $request)
          }
          return view('marketplace.auth.login');
      }
- 
+
      public function register()
      {
          return view('marketplace.auth.register');
      }
- 
+
      public function doLogin(Request $request)
      {
          $validator = Validator::make($request->all(), [
@@ -235,35 +235,35 @@ public function updateAccount(Request $request)
              'password.required' => 'Password wajib diisi',
              'password.min' => 'Password minimal 3 karakter',
          ]);
- 
+
          if ($validator->fails()) {
              return response()->json([
                  'success' => false,
                  'message' => $validator->errors()->first()
              ], 422);
          }
- 
+
          $credentials = [
              'email' => $request->email,
              'password' => $request->password
          ];
- 
+
          if (Auth::attempt($credentials, $request->remember ?? false)) {
              $request->session()->regenerate();
- 
+
              return response()->json([
                  'success' => true,
                  'message' => 'Login berhasil',
                  'user' => Auth::user()
              ], 200);
          }
- 
+
          return response()->json([
              'success' => false,
              'message' => 'Email atau password salah'
          ], 401);
      }
- 
+
  public function doRegister(Request $request) {
      $validator = Validator::make($request->all(), [
          'name'     => 'required|string|max:255',
@@ -278,31 +278,32 @@ public function updateAccount(Request $request)
          'password.min'       => 'Password minimal 3 karakter',
          'password.confirmed' => 'Konfirmasi password tidak sama',
      ]);
- 
+
      if ($validator->fails()) {
          return response()->json([
              'success' => false,
              'message' => $validator->errors()->first()
          ], 422);
      }
- 
+
      try {
          DB::beginTransaction();
- 
+
          $user = User::create([
              'name'      => $request->name,
              'email'     => $request->email,
              'password'  => Hash::make($request->password),
+             'level_id'  => '2', //buyer
              'is_active' => '1',
          ]);
- 
+
          DB::commit();
- 
+
          return response()->json([
              'success' => true,
              'message' => 'Registrasi berhasil! Silakan login',
          ], 201);
- 
+
      } catch (\Exception $e) {
          DB::rollBack();
          return response()->json([
@@ -311,20 +312,20 @@ public function updateAccount(Request $request)
          ], 500);
      }
  }
- 
+
  public function logout(Request $request)
  {
      Auth::logout();
- 
+
      $request->session()->invalidate();
      $request->session()->regenerateToken();
- 
+
      return response()->json([
          'success' => true,
          'message' => 'Logout berhasil'
      ], 200);
  }
- 
+
      public function akun() {
          return view('marketplace.buyer.akun');
      }
