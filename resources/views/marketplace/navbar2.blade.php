@@ -272,7 +272,7 @@
 
 <nav class="navbar navbar-light bg-primary text-white sticky-top d-lg-none">
         <div class="container-fluid d-flex align-items-center justify-content-between px-3">
-            <a class="navbar-brand text-white" href="#"><i class="fas fa-shopping-bag"></i> Marketplace</a>
+            <a class="navbar-brand text-white" href="#"><i class="fas fa-shopping-bag"></i> {{ mystore()->nama_toko }}</a>
             <div class="d-flex align-items-center flex-grow-1">
                 <div class="search-container me-2 w-100">
                     <i class="fas fa-search"></i>
@@ -296,7 +296,7 @@
     <!-- Navbar Desktop (horizontal, hidden on mobile) -->
     <nav class="navbar-desktop d-none d-lg-flex">
         <a class="nd-brand" href="{{ url('/') }}">
-            <i class="fas fa-shopping-bag"></i> Marketplace
+            <i class="fas fa-shopping-bag"></i> {{ mystore()->nama_toko }}
         </a>
         <div class="nd-divider"></div>
 

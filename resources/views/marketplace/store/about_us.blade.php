@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tentang Kami - Marketplace</title>
+    <title>Tentang Kami - {{ mystore()->nama_toko }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -412,7 +412,7 @@
         {{-- Hero --}}
         <div class="hero-section">
             <div class="hero-logo"><i class="fas fa-shopping-bag"></i></div>
-            <h1 class="hero-title">Marketplace</h1>
+            <h1 class="hero-title">{{ mystore()->nama_toko }}</h1>
             <p class="hero-tagline">Platform Belanja Online Terpercaya #1 di Indonesia</p>
         </div>
 
@@ -444,9 +444,9 @@
 
             {{-- Tentang --}}
             <div class="content-card">
-                <h3 class="content-title"><i class="fas fa-info-circle"></i> Tentang Marketplace</h3>
+                <h3 class="content-title"><i class="fas fa-info-circle"></i> Tentang {{ mystore()->nama_toko }}</h3>
                 <p class="content-text">
-                    <strong>Marketplace</strong> adalah platform e-commerce terdepan di Indonesia yang didirikan pada tahun 2020. Kami berkomitmen untuk menyediakan pengalaman berbelanja online yang aman, nyaman, dan terpercaya bagi seluruh masyarakat Indonesia.
+                    <strong>{{ mystore()->nama_toko }}</strong> adalah platform e-commerce terdepan di Indonesia yang didirikan pada tahun 2020. Kami berkomitmen untuk menyediakan pengalaman berbelanja online yang aman, nyaman, dan terpercaya bagi seluruh masyarakat Indonesia.
                 </p>
                 <p class="content-text mt-3">
                     Dengan lebih dari <strong>2.5 juta pengguna aktif</strong> dan <strong>500 ribu produk</strong> dari berbagai kategori, kami terus berinovasi untuk memberikan layanan terbaik kepada pelanggan dan mitra seller kami.
@@ -511,7 +511,7 @@
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
                         <div class="timeline-year">2020</div>
-                        <p class="timeline-text">Marketplace resmi diluncurkan dengan 100 seller pertama dan 10.000 produk awal.</p>
+                        <p class="timeline-text">{{ mystore()->nama_toko }} resmi diluncurkan dengan 100 seller pertama dan 10.000 produk awal.</p>
                     </div>
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
@@ -556,11 +556,11 @@
                     </div>
                     <i class="fas fa-chevron-right" style="color:#ccc;"></i>
                 </a>
-                <a href="mailto:support@marketplace.com" class="contact-item">
+                <a href="mailto:{{ mystore()->email }}" class="contact-item">
                     <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
                     <div class="contact-info" style="flex:1;">
                         <div class="contact-label">Email</div>
-                        <p class="contact-value">support@marketplace.com</p>
+                        <p class="contact-value">{{ mystore()->email }}</p>
                     </div>
                     <i class="fas fa-chevron-right" style="color:#ccc;"></i>
                 </a>
@@ -568,7 +568,7 @@
                     <div class="contact-icon location"><i class="fas fa-map-marker-alt"></i></div>
                     <div class="contact-info" style="flex:1;">
                         <div class="contact-label">Alamat Kantor</div>
-                        <p class="contact-value">Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10110</p>
+                        <p class="contact-value">{{ mystore()->alamat }}</p>
                     </div>
                 </div>
 
@@ -596,7 +596,7 @@
             {{-- Hero --}}
             <div class="hero-section">
                 <div class="hero-logo"><i class="fas fa-shopping-bag"></i></div>
-                <h1 class="hero-title">Marketplace</h1>
+                <h1 class="hero-title">{{ mystore()->nama_toko }}</h1>
                 <p class="hero-tagline">Platform Belanja Online Terpercaya #1 di Indonesia</p>
             </div>
 
@@ -627,9 +627,9 @@
             {{-- Tentang + Visi Misi — 2 kolom --}}
             <div class="desktop-two-col">
                 <div class="content-card">
-                    <h3 class="content-title"><i class="fas fa-info-circle"></i> Tentang Marketplace</h3>
+                    <h3 class="content-title"><i class="fas fa-info-circle"></i> Tentang {{ mystore()->nama_toko }}</h3>
                     <p class="content-text">
-                        <strong>Marketplace</strong> adalah platform e-commerce terdepan di Indonesia yang didirikan pada tahun 2020. Kami berkomitmen untuk menyediakan pengalaman berbelanja online yang aman, nyaman, dan terpercaya bagi seluruh masyarakat Indonesia.
+                        <strong>{{ mystore()->nama_toko }}</strong> adalah platform e-commerce terdepan di Indonesia yang didirikan pada tahun 2020. Kami berkomitmen untuk menyediakan pengalaman berbelanja online yang aman, nyaman, dan terpercaya bagi seluruh masyarakat Indonesia.
                     </p>
                     <p class="content-text mt-3">
                         Dengan lebih dari <strong>2.5 juta pengguna aktif</strong> dan <strong>500 ribu produk</strong> dari berbagai kategori, kami terus berinovasi untuk memberikan layanan terbaik kepada pelanggan dan mitra seller kami.
@@ -698,7 +698,7 @@
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
                             <div class="timeline-year">2020</div>
-                            <p class="timeline-text">Marketplace resmi diluncurkan dengan 100 seller pertama dan 10.000 produk awal.</p>
+                            <p class="timeline-text">{{ mystore()->nama_toko }} resmi diluncurkan dengan 100 seller pertama dan 10.000 produk awal.</p>
                         </div>
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>

@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style type="text/css">
 /* ══════════════════════════════════════════════════════════════
    RESET & BASE STYLES
@@ -581,7 +582,7 @@ html, body {
     <!-- Navbar Desktop (horizontal, hidden on mobile) -->
     <nav class="navbar-desktop d-none d-lg-flex">
         <a class="nd-brand" href="{{ url('/') }}">
-            <i class="fas fa-shopping-bag"></i> Marketplace
+            <i class="fas fa-shopping-bag"></i> {{ mystore()->nama_toko }}
         </a>
         <div class="nd-divider"></div>
 
