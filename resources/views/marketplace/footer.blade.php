@@ -202,10 +202,17 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link-custom" href="javascript:void(0);" id="btn-logout-mobile">
-                            <i class="fas fa-sign-out-alt fa-lg"></i><br>
-                            <span>LOGOUT</span>
-                        </a>
+                    @auth
+                    <a class="nav-link-custom" href="javascript:void(0);" id="btn-logout-mobile">
+                        <i class="fas fa-sign-out-alt fa-lg"></i><br>
+                        <span>LOGOUT</span>
+                    </a>
+                    @else
+                    <a class="nav-link-custom" href="{{ url('sign') }}">
+                        <i class="fas fa-sign-out-alt fa-lg"></i><br>
+                        <span>LOGIN</span>
+                    </a>
+                    @endauth
                     </li>
                 </ul>
             </nav>
