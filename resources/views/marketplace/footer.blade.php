@@ -17,85 +17,90 @@
         margin: 0 -40px;
         padding: 16px 40px;
     }
-            /* ── Desktop footer (override) ── */
-            .desktop-footer-x {
-                margin-top: 40px;
-                border-top: 1px solid #e9ecef;
-                padding-top: 32px;
-            }
-            .footer-grid {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 32px;
-                margin-bottom: 28px;
-            }
-            .footer-heading {
-                font-size: 11px;
-                font-weight: 700;
-                color: #444;
-                letter-spacing: 1px;
-                margin-bottom: 12px;
-            }
-            .footer-links {
-                list-style: none;
-                padding: 0; margin: 0;
-            }
-            .footer-links li {
-                font-size: 13px;
-                color: #666;
-                margin-bottom: 8px;
-            }
-            .footer-links a {
-                font-size: 13px;
-                color: #666 !important;
-                text-decoration: none !important;
-                transition: color .15s;
-            }
-            .footer-links a:hover { color: #007bff !important; }
-            .footer-store-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                background: #111;
-                color: #fff !important;
-                border-radius: 8px;
-                padding: 8px 14px;
-                font-size: 13px;
-                text-decoration: none !important;
-                transition: opacity .2s;
-            }
-            .footer-store-btn:hover { opacity: .85; }
-            .footer-store-btn i { font-size: 22px; color: #fff; }
-            .footer-socials {
-                display: flex;
-                gap: 14px;
-                margin-top: 4px;
-            }
-            .footer-socials a {
-                font-size: 20px;
-                color: #444 !important;
-                text-decoration: none !important;
-                transition: color .15s;
-            }
-            .footer-socials a:hover { color: #007bff !important; }
-            .footer-bottom {
-                border-top: 1px solid #e9ecef;
-                padding-top: 16px;
-                text-align: center;
-                font-size: 12px;
-                color: #aaa;
-                padding-bottom: 8px;
-            }
+    /* ── Desktop footer (override) ── */
+    .desktop-footer-x {
+        margin-top: 40px;
+        border-top: 1px solid #e9ecef;
+        padding-top: 32px;
+    }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+        margin-bottom: 28px;
+    }
+    .footer-heading {
+        font-size: 11px;
+        font-weight: 700;
+        color: #444;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    .footer-links {
+        list-style: none;
+        padding: 0; margin: 0;
+    }
+    .footer-links li {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 8px;
+    }
+    .footer-links a {
+        font-size: 13px;
+        color: #666 !important;
+        text-decoration: none !important;
+        transition: color .15s;
+    }
+    .footer-links a:hover { color: #007bff !important; }
+    .footer-store-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #111;
+        color: #fff !important;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        text-decoration: none !important;
+        transition: opacity .2s;
+    }
+    .footer-store-btn:hover { opacity: .85; }
+    .footer-store-btn i { font-size: 22px; color: #fff; }
+    .footer-socials {
+        display: flex;
+        gap: 14px;
+        margin-top: 4px;
+    }
+    .footer-socials a {
+        font-size: 20px;
+        color: #444 !important;
+        text-decoration: none !important;
+        transition: color .15s;
+    }
+    .footer-socials a:hover { color: #007bff !important; }
+    .footer-bottom {
+        border-top: 1px solid #e9ecef;
+        padding-top: 16px;
+        text-align: center;
+        font-size: 12px;
+        color: #aaa;
+        padding-bottom: 8px;
+    }
 
-            /* warna orange pada bottom */
-            .navbar-custom .nav-link-custom.nav-active i {
-                color: #fbbf24 !important;
-            }
+    .navbar-custom .nav-link-custom {
+        margin-top: 2px;
+        position: relative;
+        top: 10px;
+    }
+    /* warna orange pada bottom */
+    .navbar-custom .nav-link-custom.nav-active i {
+        color: #fbbf24 !important;
+    }
 
-            .navbar-custom .nav-link-custom.nav-active span {
-                color: #fbbf24 !important;
-                font-weight: 700 !important;
-            }
+    .navbar-custom .nav-link-custom.nav-active span {
+        color: #fbbf24 !important;
+        font-weight: 700 !important;
+    }
 </style>
 
 <footer class="desktop-footer d-none d-lg-block">
