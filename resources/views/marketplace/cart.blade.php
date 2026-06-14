@@ -469,16 +469,18 @@ function renderCart(res) {
                     <p class="item-name">${item.name}</p>
                     ${originalPrice}
                     <p class="item-price">Rp ${formatRupiah(item.final_price)}</p>
+                    
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="qty-control">
                             <button class="btn-qty-minus" data-id="${item.cart_id}">−</button>
                             <span class="qty-value" id="qty-${item.cart_id}">${item.quantity}</span>
                             <button class="btn-qty-plus" data-id="${item.cart_id}">+</button>
                         </div>
-                        <span style="font-size:12px; color:#888;">
+                        <span style="font-size:12px; color:#888; margin-left:10px; white-space:nowrap;">
                             Subtotal: <strong style="color:#007bff;" id="subtotal-${item.cart_id}">Rp ${formatRupiah(item.subtotal)}</strong>
                         </span>
                     </div>
+
                 </div>
                 <button class="btn btn-outline-danger btn-sm btn-remove flex-shrink-0"
                         data-id="${item.cart_id}" style="border-radius:8px; padding:6px 10px; align-self:flex-start;">

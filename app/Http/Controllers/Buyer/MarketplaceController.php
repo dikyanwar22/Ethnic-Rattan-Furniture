@@ -358,7 +358,7 @@ public function cartList(Request $request) {
             'p.is_preorder',
             'pi.image_url as cover'
         )
-        ->where('c.guest_token', $token)
+        ->where('c.user_id', auth()->user()->id)
         ->orderByDesc('c.id')
         ->get();
 
