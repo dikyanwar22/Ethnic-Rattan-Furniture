@@ -954,20 +954,17 @@ function scrollCategory(direction) {
                 const url = "{{ url('marketplace/search') }}?category=" + encodeURIComponent(cat.name);
 
                 // Desktop: chip/pill
-                const iconSrc = 'https://cdn-icons-png.flaticon.com/512/4577/4577267.png';
                 catHtml += `
                 <a href="${url}" class="category-chip">
-                    <img src="${iconSrc}" alt="${cat.name}" style="width:22px; height:22px; object-fit:contain; flex-shrink:0;">
-                    ${cat.name}
+                    <i class="${cat.icon}"></i> ${cat.name}
                 </a>`;
 
                 // Mobile: lingkaran
-                const iconSrcMobile = 'https://cdn-icons-png.flaticon.com/512/4577/4577267.png';
                 catHtml += `
                 <a href="${url}" class="category-circle" style="text-decoration:none; color:inherit;">
                     <div class="text-center">
                         <div class="category-icon">
-                            <img src="${iconSrcMobile}" alt="${cat.name}" style="width:28px; height:28px; object-fit:contain;">
+                            <i class="${cat.icon}"></i>
                         </div>
                         <small>${cat.name}</small>
                     </div>
@@ -1128,9 +1125,8 @@ function updateCartBadge() {
     });
 }
 
-// ── Countdown Timer Flash Sale ──────────────────────────
-let countdownInterval;
 
+let countdownInterval;
 function startCountdown(endDate) {
     if (!endDate) {
         $('#flashSaleTimer').hide();
@@ -1162,31 +1158,27 @@ function startCountdown(endDate) {
         $('#flashSaleTimer').show();
     }
 
-    updateTimer(); // Jalankan sekali langsung
+    updateTimer();
     countdownInterval = setInterval(updateTimer, 1000);
 }
 </script>
 
-    <script>
-    // ── Dropdown toggle (click-based, tutup klik di luar) ──
-    function toggleDropdown(id) {
-        var el = document.getElementById(id);
-        var isOpen = el.classList.contains('open');
-        // Tutup semua dropdown dulu
+<script>
+function toggleDropdown(id) {
+    var el = document.getElementById(id);
+    var isOpen = el.classList.contains('open');
+    document.querySelectorAll('.nd-dropdown').forEach(function(d) {
+        d.classList.remove('open');
+    });
+    if (!isOpen) el.classList.add('open');
+}
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nd-dropdown')) {
         document.querySelectorAll('.nd-dropdown').forEach(function(d) {
             d.classList.remove('open');
         });
-        // Buka yang diklik kalau sebelumnya tertutup
-        if (!isOpen) el.classList.add('open');
     }
-    // Klik di luar = tutup semua
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.nd-dropdown')) {
-            document.querySelectorAll('.nd-dropdown').forEach(function(d) {
-                d.classList.remove('open');
-            });
-        }
-    });
-    </script>
+});
+</script>
 </body>
 </html>
