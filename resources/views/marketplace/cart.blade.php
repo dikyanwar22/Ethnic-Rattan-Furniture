@@ -462,15 +462,43 @@ function renderCart(res) {
         const originalPrice = (item.price_discount && item.price_discount < item.price)
             ? `<p class="item-original">Rp ${formatRupiah(item.price)}</p>` : '';
 
+        // ── Varian: size, warna, style ──
+        let varianHtml = '';
+        let varianParts = [];
+        if (item.size  && item.size.trim()  !== '') varianParts.push(`<span><i class="fas fa-ruler-horizontal" style="color:#aaa; font-size:10px;"></i> ${item.size}</span>`);
+        if (item.warna && item.warna.trim() !== '') varianParts.push(`<span><i class="fas fa-palette" style="color:#aaa; font-size:10px;"></i> ${item.warna}</span>`);
+        if (item.style && item.style.trim() !== '') varianParts.push(`<span><i class="fas fa-tag" style="color:#aaa; font-size:10px;"></i> ${item.style}</span>`);
+
+        if (varianParts.length > 0) {
+            varianHtml = `
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                    ${varianParts.map(v => `
+                        <span style="
+                            background:#f0f5ff;
+                            color:#007bff;
+                            font-size:11px;
+                            font-weight:600;
+                            padding:3px 8px;
+                            border-radius:20px;
+                            border:1px solid #d0e3ff;
+                            display:inline-flex;
+                            align-items:center;
+                            gap:4px;
+                        ">${v}</span>
+                    `).join('')}
+                </div>
+            `;
+        }
+
         html += `
         <div class="cart-item" data-id="${item.cart_id}">
-            <div class="d-flex align-items-center gap-2" style="gap:12px;">
+            <div class="d-flex align-items-center" style="gap:12px;">
                 <img src="${item.cover}" alt="${item.name}">
                 <div class="flex-grow-1" style="min-width:0;">
                     <p class="item-name">${item.name}</p>
                     ${originalPrice}
                     <p class="item-price">Rp ${formatRupiah(item.final_price)}</p>
-                    
+                    ${varianHtml}
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="qty-control">
                             <button class="btn-qty-minus" data-id="${item.cart_id}">−</button>
@@ -481,7 +509,6 @@ function renderCart(res) {
                             Subtotal: <strong style="color:#007bff;" id="subtotal-${item.cart_id}">Rp ${formatRupiah(item.subtotal)}</strong>
                         </span>
                     </div>
-
                 </div>
                 <button class="btn btn-outline-danger btn-sm btn-remove flex-shrink-0"
                         data-id="${item.cart_id}" style="border-radius:8px; padding:6px 10px; align-self:flex-start;">

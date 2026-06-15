@@ -281,6 +281,72 @@ public function cartAdd(Request $request) {
     $token      = $this->getGuestToken($request);
     $product_id = $request->product_id;
     $quantity   = max(1, (int) $request->get('quantity', 1));
+    $size       = $request->get('size');
+    $warna      = $request->get('warna');
+    $style      = $request->get('style');
+
+    if (!$token || !$product_id) {
+        return response()->json(['success' => false, 'message' => 'Data tidak valid'], 422);
+    }
+
+    $product = DB::table('products')->where('id', $product_id)->first();
+    if (!$product) {
+        return response()->json(['success' => false, 'message' => 'Produk tidak ditemukan'], 404);
+    }
+
+    // Validasi pilihan wajib (hanya jika produk punya opsi)
+    if (!empty($product->size) && !$size) {
+        return response()->json(['success' => false, 'message' => 'Pilih ukuran terlebih dahulu'], 422);
+    }
+    if (!empty($product->warna) && !$warna) {
+        return response()->json(['success' => false, 'message' => 'Pilih warna terlebih dahulu'], 422);
+    }
+    if (!empty($product->style) && !$style) {
+        return response()->json(['success' => false, 'message' => 'Pilih style terlebih dahulu'], 422);
+    }
+
+    // Cek existing cart dengan kombinasi yang sama
+    $existing = DB::table('carts')
+        ->where('guest_token', $token)
+        ->where('product_id', $product_id)
+        ->where('size', $size)
+        ->where('warna', $warna)
+        ->where('style', $style)
+        ->first();
+
+    if ($existing) {
+        DB::table('carts')
+            ->where('id', $existing->id)
+            ->update([
+                'quantity'   => $existing->quantity + $quantity,
+                'updated_at' => now(),
+            ]);
+    } else {
+        DB::table('carts')->insert([
+            'user_id'     => auth()->user()->id,
+            'guest_token' => $token,
+            'product_id'  => $product_id,
+            'size'        => $size,
+            'warna'       => $warna,
+            'style'       => $style,
+            'quantity'    => $quantity,
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+    }
+
+    $count = DB::table('carts')->where('guest_token', $token)->sum('quantity');
+    return response()->json([
+        'success' => true,
+        'message' => 'Produk ditambahkan ke keranjang',
+        'count'   => $count,
+    ]);
+}
+
+public function cartAdd_old(Request $request) {
+    $token      = $this->getGuestToken($request);
+    $product_id = $request->product_id;
+    $quantity   = max(1, (int) $request->get('quantity', 1));
     $user_id = auth()->check() ? auth()->id() : null;
 
     if (!$token || !$product_id) {
@@ -341,6 +407,9 @@ public function cartList(Request $request) {
         ->select(
             'c.id as cart_id',
             'c.quantity',
+            'c.size',  
+            'c.warna',  
+            'c.style',  
             'p.id as product_id',
             'p.name',
             'p.price',
@@ -510,6 +579,9 @@ public function checkoutProcess(Request $request) {
             'product_id'    => $item->product_id,
             'product_name'  => $item->name,
             'product_cover' => $cover,
+            'size'          => $item->size,  
+            'warna'         => $item->warna,  
+            'style'         => $item->style, 
             'price'         => $price,
             'quantity'      => $item->quantity,
         ]);

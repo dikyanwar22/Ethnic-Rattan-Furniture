@@ -850,6 +850,31 @@
         padding-left: 0 !important;
     }
 }
+
+/* ── Variant option button ── */
+.variant-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #dee2e6;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+}
+.variant-btn:hover {
+    border-color: #007bff;
+    color: #007bff;
+}
+.variant-btn.active {
+    background: #007bff;
+    border-color: #007bff;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+}
     </style>
 </head>
 
@@ -976,17 +1001,18 @@
 
                         <!-- Tombol -->
                         <div class="row mt-4">
-                            <div class="col-6">
-                                <button class="btn btn-warning add-to-cart-btn">
-                                    <i class="bi bi-cart-plus"></i> Add to Cart
-                                </button>
-                            </div>
-                            <div class="col-6">
-                                <button class="btn btn-success buy-btn">
-                                    <i class="bi bi-bag-check"></i> Buy
-                                </button>
-                            </div>
-                        </div>
+    <div class="col-6">
+        <button class="btn btn-warning add-to-cart-btn" id="btnOpenCart">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+        </button>
+    </div>
+    <div class="col-6">
+        <button class="btn btn-success buy-btn" id="btnOpenBuy">
+            <i class="bi bi-bag-check"></i> Buy
+        </button>
+    </div>
+</div>
+
                     </div>
 
                 </div><!-- /detail-grid -->
@@ -1025,6 +1051,85 @@
         </div>
     </div>
 
+<!-- ══════════════════════════════════════════════ -->
+<!-- MODAL: Pilih Varian (Size, Warna, Style)       -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="modal fade" id="variantModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" style="border-radius: 16px; overflow: hidden;">
+
+            <div class="modal-header" style="background: #007bff; color: white; border: none; padding: 14px 20px;">
+                <h5 class="modal-title fw-bold" id="variantModalTitle">
+                    <i class="fas fa-tshirt me-2"></i> Pilih Varian
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" style="padding: 20px;">
+
+                <!-- Preview produk -->
+                <div class="d-flex align-items-center gap-3 mb-4 p-3"
+                     style="background: #f8f9fa; border-radius: 12px; border: 1px solid #e9ecef;">
+                    <img id="variantProductImg" src="" alt=""
+                         style="width: 70px; height: 70px; object-fit: cover; border-radius: 10px; border: 1px solid #dee2e6;">
+                    <div>
+                        <div id="variantProductName" style="font-weight: 600; font-size: 14px; color: #222;"></div>
+                        <div id="variantProductPrice" style="font-size: 15px; font-weight: 700; color: #007bff; margin-top: 4px;"></div>
+                    </div>
+                </div>
+
+                <!-- SIZE -->
+                <div id="sizeSection" class="mb-4" style="display:none;">
+                    <div style="font-size: 13px; font-weight: 700; color: #444; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
+                        Ukuran <span id="selectedSizeLabel" style="color: #007bff; font-weight: 400; text-transform: none;"></span>
+                    </div>
+                    <div id="sizeOptions" class="d-flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- WARNA -->
+                <div id="warnaSection" class="mb-4" style="display:none;">
+                    <div style="font-size: 13px; font-weight: 700; color: #444; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
+                        Warna <span id="selectedWarnaLabel" style="color: #007bff; font-weight: 400; text-transform: none;"></span>
+                    </div>
+                    <div id="warnaOptions" class="d-flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- STYLE -->
+                <div id="styleSection" class="mb-4" style="display:none;">
+                    <div style="font-size: 13px; font-weight: 700; color: #444; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
+                        Style <span id="selectedStyleLabel" style="color: #007bff; font-weight: 400; text-transform: none;"></span>
+                    </div>
+                    <div id="styleOptions" class="d-flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- QUANTITY -->
+                <div class="mb-3">
+                    <div style="font-size: 13px; font-weight: 700; color: #444; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
+                        Jumlah
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <button type="button" id="qtyMinus"
+                                style="width:36px; height:36px; border-radius:50%; border:1.5px solid #007bff; background:#fff; color:#007bff; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer; transition: all .15s;">-</button>
+                        <span id="qtyValue" style="font-size: 16px; font-weight: 700; min-width: 24px; text-align:center;">1</span>
+                        <button type="button" id="qtyPlus"
+                                style="width:36px; height:36px; border-radius:50%; border:1.5px solid #007bff; background:#007bff; color:#fff; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer; transition: all .15s;">+</button>
+                        <span id="stockInfo" style="font-size: 12px; color: #888; margin-left: 4px;"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer" style="border: none; padding: 12px 20px 20px; gap: 10px;">
+                <button type="button" id="variantConfirmBtn" class="btn btn-primary w-100"
+                        style="border-radius: 10px; padding: 12px; font-weight: 700; font-size: 15px;">
+                    <i class="fas fa-shopping-cart me-2"></i>
+                    <span id="variantConfirmLabel">Tambah ke Keranjang</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
 
 @include('marketplace.footer')
 
@@ -1092,6 +1197,10 @@ descCollapse.addEventListener('hide.bs.collapse', () => {
 });
 </script>
 
+
+
+
+
 <script>
 var baseUrl = '{{ asset("") }}';
 
@@ -1108,7 +1217,33 @@ function getGuestToken() {
 }
 
 // ══════════════════════════════════════════════
-// UPDATE BADGE CART DI NAVBAR
+// FORMAT RUPIAH
+// ══════════════════════════════════════════════
+function formatRupiah(angka) {
+    if (!angka) return 0;
+    return parseInt(angka).toLocaleString('id-ID');
+}
+
+// ══════════════════════════════════════════════
+// RENDER BINTANG RATING
+// ══════════════════════════════════════════════
+function renderStars(rating) {
+    let starsHtml = '';
+    rating = parseFloat(rating) || 0;
+    for (let i = 1; i <= 5; i++) {
+        if (rating >= i) {
+            starsHtml += '<i class="fas fa-star"></i>';
+        } else if (rating >= i - 0.5) {
+            starsHtml += '<i class="fas fa-star-half-alt"></i>';
+        } else {
+            starsHtml += '<i class="far fa-star star-empty"></i>';
+        }
+    }
+    return starsHtml;
+}
+
+// ══════════════════════════════════════════════
+// UPDATE BADGE CART NAVBAR
 // ══════════════════════════════════════════════
 function updateCartBadge() {
     $.ajax({
@@ -1125,16 +1260,99 @@ function updateCartBadge() {
     });
 }
 
-$(document).ready(function () {
+// ══════════════════════════════════════════════
+// VARIANT MODAL STATE
+// ══════════════════════════════════════════════
+let variantAction  = 'cart';
+let currentProduct = null;
+let selectedSize   = null;
+let selectedWarna  = null;
+let selectedStyle  = null;
+let variantQty     = 1;
 
-    function formatRupiah(angka) {
-        if (!angka) return 0;
-        return parseInt(angka).toLocaleString('id-ID');
+function openVariantModal(action) {
+    if (!checkLogin()) return;
+    if (!currentProduct) {
+        Swal.fire({ icon: 'warning', title: 'Tunggu sebentar', text: 'Data produk sedang dimuat.', confirmButtonColor: '#007bff' });
+        return;
     }
+
+    variantAction = action;
+    selectedSize  = null;
+    selectedWarna = null;
+    selectedStyle = null;
+    variantQty    = 1;
+
+    // Reset tampilan
+    $('#selectedSizeLabel').text('');
+    $('#selectedWarnaLabel').text('');
+    $('#selectedStyleLabel').text('');
+    $('#qtyValue').text(1);
+    $('#stockInfo').text('Stok: ' + (currentProduct.stock || 0));
+
+    // Preview produk
+    $('#variantProductImg').attr('src', $('.product-image').attr('src'));
+    $('#variantProductName').text(currentProduct.name);
+    let price = (currentProduct.price_discount && currentProduct.price_discount < currentProduct.price)
+        ? currentProduct.price_discount : currentProduct.price;
+    $('#variantProductPrice').text('Rp ' + formatRupiah(price));
+
+    // Label tombol aksi
+    if (action === 'buy') {
+        $('#variantModalTitle').html('<i class="fas fa-shopping-bag me-2"></i> Beli Sekarang');
+        $('#variantConfirmLabel').text('Beli Sekarang');
+        $('#variantConfirmBtn').removeClass('btn-primary').addClass('btn-success');
+    } else {
+        $('#variantModalTitle').html('<i class="fas fa-cart-plus me-2"></i> Tambah ke Keranjang');
+        $('#variantConfirmLabel').text('Tambah ke Keranjang');
+        $('#variantConfirmBtn').removeClass('btn-success').addClass('btn-primary');
+    }
+
+    // Render SIZE
+    if (currentProduct.size && currentProduct.size.trim() !== '') {
+        let sizes = currentProduct.size.split(',').map(s => s.trim()).filter(Boolean);
+        $('#sizeOptions').html(sizes.map(s =>
+            `<button class="variant-btn" data-type="size" data-value="${s}">${s}</button>`
+        ).join(''));
+        $('#sizeSection').show();
+    } else {
+        $('#sizeSection').hide();
+    }
+
+    // Render WARNA
+    if (currentProduct.warna && currentProduct.warna.trim() !== '') {
+        let warnas = currentProduct.warna.split(',').map(w => w.trim()).filter(Boolean);
+        $('#warnaOptions').html(warnas.map(w =>
+            `<button class="variant-btn" data-type="warna" data-value="${w}">${w}</button>`
+        ).join(''));
+        $('#warnaSection').show();
+    } else {
+        $('#warnaSection').hide();
+    }
+
+    // Render STYLE
+    if (currentProduct.style && currentProduct.style.trim() !== '') {
+        let styles = currentProduct.style.split(',').map(s => s.trim()).filter(Boolean);
+        $('#styleOptions').html(styles.map(s =>
+            `<button class="variant-btn" data-type="style" data-value="${s}">${s}</button>`
+        ).join(''));
+        $('#styleSection').show();
+    } else {
+        $('#styleSection').hide();
+    }
+
+    new bootstrap.Modal(document.getElementById('variantModal')).show();
+}
+
+// ══════════════════════════════════════════════
+// DOCUMENT READY
+// ══════════════════════════════════════════════
+$(document).ready(function () {
 
     const path = window.location.pathname.split('/');
     const id   = path[3];
 
+    // ── Load detail produk via AJAX ──────────────
     $.ajax({
         url: "{{ url('endpoint/detail_product') }}",
         type: 'GET',
@@ -1142,45 +1360,35 @@ $(document).ready(function () {
         success: function (res) {
 
             let product = res.product;
-            let images  = res.images || [];
+            currentProduct = product; // ← simpan ke global
+            let images = res.images || [];
 
-            // Badge diskon
+            // Badge diskon ribbon
             if (product.price_discount && product.price_discount < product.price) {
                 let pct = Math.round((1 - product.price_discount / product.price) * 100);
                 $('#badge-discount-pct').text(pct);
                 $('#badge-ribbon').show();
             }
 
-            // Info produk
+            // Info dasar
             $('.product-title').text(product.name);
             $('.product-price-discount').text('Rp ' + formatRupiah(product.price_discount || product.price));
-
             if (product.price_discount && product.price_discount < product.price) {
                 $('.product-price-original').text('Rp ' + formatRupiah(product.price));
             } else {
                 $('.product-price-original').text('');
             }
-
             $('.product-description').html(product.description);
 
             let Qty = product.is_preorder ? 'Pre Order' : product.stock;
             $('li:contains("Category")').html('<strong>Category:</strong> ' + (product.category_name || '-'));
             $('li:contains("Qty")').html('<strong>Qty:</strong> ' + Qty);
 
-            // ══════════════════════════════════════════════
-            // RENDER RATING PRODUK UTAMA
-            // ══════════════════════════════════════════════
+            // Rating
             let rating = parseFloat(product.rating) || 0;
-            let starsHtml = renderStars(rating);
-            let ratingText = rating > 0 ? rating.toFixed(1) : '0.0';
-            
-            $('.product-rating-stars').html(starsHtml);
-            $('.product-rating-text').text(ratingText + ' / 5');
-
-            // Jika rating 0, bisa sembunyikan atau beri style berbeda
-            if (rating === 0) {
-                $('#product-rating-container').addClass('no-rating');
-            }
+            $('.product-rating-stars').html(renderStars(rating));
+            $('.product-rating-text').text((rating > 0 ? rating.toFixed(1) : '0.0') + ' / 5');
+            if (rating === 0) $('#product-rating-container').addClass('no-rating');
 
             // Gambar utama
             let primary = images.find(img => img.is_primary == 1);
@@ -1203,27 +1411,15 @@ $(document).ready(function () {
             });
             $('.carousel-images').html(thumbHtml);
 
-            // ══════════════════════════════════════════════
-            // RENDER: MUNGKIN KAMU SUKA
-            // ══════════════════════════════════════════════
+            // Mungkin Kamu Suka
             let youMayLike = res.you_may_like || [];
             let ymlHtml = '';
-            
             youMayLike.forEach(function (item) {
-                let discountBadge = '';
-                if (item.discount_percent > 0) {
-                    discountBadge = `<span class="product-card-badge">${item.discount_percent}% OFF</span>`;
-                }
-
-                let priceOriginal = '';
-                if (item.price_discount && item.price_discount < item.price) {
-                    priceOriginal = `<span class="product-card-price-original">Rp ${formatRupiah(item.price)}</span>`;
-                }
-
-                // Render rating stars
+                let discountBadge = item.discount_percent > 0
+                    ? `<span class="product-card-badge">${item.discount_percent}% OFF</span>` : '';
+                let priceOriginal = (item.price_discount && item.price_discount < item.price)
+                    ? `<span class="product-card-price-original">Rp ${formatRupiah(item.price)}</span>` : '';
                 let itemRating = parseFloat(item.rating) || 0;
-                let itemStarsHtml = renderStars(itemRating);
-                let itemRatingText = itemRating > 0 ? itemRating.toFixed(1) : '0.0';
 
                 ymlHtml += `
                     <div class="col-6 col-lg-2">
@@ -1235,10 +1431,8 @@ $(document).ready(function () {
                             <div class="product-card-body">
                                 <div class="product-card-title">${item.name}</div>
                                 <div class="product-card-rating">
-                                    <div class="product-card-stars">
-                                        ${itemStarsHtml}
-                                    </div>
-                                    <span class="product-card-rating-text">${itemRatingText}</span>
+                                    <div class="product-card-stars">${renderStars(itemRating)}</div>
+                                    <span class="product-card-rating-text">${itemRating > 0 ? itemRating.toFixed(1) : '0.0'}</span>
                                 </div>
                                 <div class="product-card-price">
                                     <span class="product-card-price-discount">Rp ${formatRupiah(item.price_discount || item.price)}</span>
@@ -1249,22 +1443,22 @@ $(document).ready(function () {
                     </div>
                 `;
             });
-
             $('#youMayLikeContainer').html(ymlHtml);
+        },
+        error: function () {
+            Swal.fire({ icon: 'error', title: 'Gagal', text: 'Gagal memuat data produk.', confirmButtonColor: '#007bff' });
         }
     });
 
     // Update badge saat halaman dibuka
     updateCartBadge();
 
-    // ══════════════════════════════════════════════
-    // KLIK THUMBNAIL — update modal image
-    // ══════════════════════════════════════════════
+    // ── Klik thumbnail → update modal image ──────
     $(document).on('click', '.thumbnail, .product-image', function () {
-        const imageUrl = $(this).data('bs-image');
-        $('#modalImage').attr('src', imageUrl);
+        $('#modalImage').attr('src', $(this).data('bs-image'));
     });
 
+    // ── Search enter ──────────────────────────────
     $(document).on('keypress', '#homeSearch, #homeSearchDesktop', function (e) {
         if (e.which === 13) {
             const keyword = $(this).val().trim();
@@ -1275,18 +1469,66 @@ $(document).ready(function () {
     });
 
     // ══════════════════════════════════════════════
-    // TOMBOL ADD TO CART
+    // TOMBOL ADD TO CART & BUY → Buka Modal Varian
     // ══════════════════════════════════════════════
-    $('.add-to-cart-btn').on('click', function () {
+    $('#btnOpenCart').on('click', function () {
+        openVariantModal('cart');
+    });
 
-        if (!checkLogin()) {
+    $('#btnOpenBuy').on('click', function () {
+        openVariantModal('buy');
+    });
+
+    // ── Pilih varian ──────────────────────────────
+    $(document).on('click', '.variant-btn', function () {
+        let type  = $(this).data('type');
+        let value = $(this).data('value');
+
+        $(`.variant-btn[data-type="${type}"]`).removeClass('active');
+        $(this).addClass('active');
+
+        if (type === 'size')  { selectedSize  = value; $('#selectedSizeLabel').text(': ' + value); }
+        if (type === 'warna') { selectedWarna = value; $('#selectedWarnaLabel').text(': ' + value); }
+        if (type === 'style') { selectedStyle = value; $('#selectedStyleLabel').text(': ' + value); }
+    });
+
+    // ── Quantity +/- ──────────────────────────────
+    $('#qtyMinus').on('click', function () {
+        if (variantQty > 1) {
+            variantQty--;
+            $('#qtyValue').text(variantQty);
+        }
+    });
+
+    $('#qtyPlus').on('click', function () {
+        let maxStock = parseInt(currentProduct?.stock) || 99;
+        if (variantQty < maxStock) {
+            variantQty++;
+            $('#qtyValue').text(variantQty);
+        }
+    });
+
+    // ══════════════════════════════════════════════
+    // CONFIRM — Submit Cart / Buy
+    // ══════════════════════════════════════════════
+    $('#variantConfirmBtn').on('click', function () {
+
+        // Validasi wajib pilih varian
+        if (currentProduct.size && currentProduct.size.trim() !== '' && !selectedSize) {
+            Swal.fire({ icon: 'warning', title: 'Pilih Ukuran', text: 'Silakan pilih ukuran terlebih dahulu.', confirmButtonColor: '#007bff' });
+            return;
+        }
+        if (currentProduct.warna && currentProduct.warna.trim() !== '' && !selectedWarna) {
+            Swal.fire({ icon: 'warning', title: 'Pilih Warna', text: 'Silakan pilih warna terlebih dahulu.', confirmButtonColor: '#007bff' });
+            return;
+        }
+        if (currentProduct.style && currentProduct.style.trim() !== '' && !selectedStyle) {
+            Swal.fire({ icon: 'warning', title: 'Pilih Style', text: 'Silakan pilih style terlebih dahulu.', confirmButtonColor: '#007bff' });
             return;
         }
 
-        const productId = window.location.pathname.split('/')[3];
-        const btn       = $(this);
-
-        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+        const btn = $(this);
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i> Memproses...');
 
         $.ajax({
             url: "{{ url('endpoint/cart/add') }}",
@@ -1295,122 +1537,90 @@ $(document).ready(function () {
                 'X-Guest-Token': getGuestToken(),
                 'X-CSRF-TOKEN' : '{{ csrf_token() }}'
             },
-            data: { product_id: productId, quantity: 1 },
+            data: {
+                product_id : currentProduct.id,
+                quantity   : variantQty,
+                size       : selectedSize  || '',
+                warna      : selectedWarna || '',
+                style      : selectedStyle || '',
+            },
             success: function (res) {
+
+                // Kembalikan tombol
+                btn.prop('disabled', false).html(
+                    variantAction === 'buy'
+                        ? '<i class="fas fa-shopping-bag me-2"></i> <span id="variantConfirmLabel">Beli Sekarang</span>'
+                        : '<i class="fas fa-shopping-cart me-2"></i> <span id="variantConfirmLabel">Tambah ke Keranjang</span>'
+                );
+
                 if (res.success) {
+                    // Update badge
                     $('.notification-badge').text(res.count);
 
-                    Swal.fire({
-                        icon             : 'success',
-                        title            : 'Berhasil!',
-                        text             : 'Produk ditambahkan ke keranjang',
-                        showConfirmButton: false,
-                        timer            : 1500,
-                        timerProgressBar : true,
-                        toast            : true,
-                        position         : 'top-end',
-                    });
+                    // Tutup modal
+                    bootstrap.Modal.getInstance(document.getElementById('variantModal')).hide();
 
-                    btn.prop('disabled', false).html('<i class="bi bi-cart-plus"></i> Add to Cart');
+                    if (variantAction === 'buy') {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Siap!',
+                            text: 'Mengarahkan ke halaman checkout...',
+                            showConfirmButton: false,
+                            timer: 1200,
+                            timerProgressBar: true,
+                        }).then(() => {
+                            window.location.href = "{{ url('marketplace/checkout') }}";
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Berhasil!',
+                            text: 'Produk ditambahkan ke keranjang',
+                            showConfirmButton: false,
+                            timer: 1500,
+                            timerProgressBar: true,
+                            toast: true,
+                            position: 'top-end',
+                        });
+                    }
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Gagal!', text: res.message || 'Terjadi kesalahan.', confirmButtonColor: '#007bff' });
                 }
             },
-            error: function () {
-                btn.prop('disabled', false).html('<i class="bi bi-cart-plus"></i> Add to Cart');
+            error: function (xhr) {
+                btn.prop('disabled', false).html(
+                    variantAction === 'buy'
+                        ? '<i class="fas fa-shopping-bag me-2"></i> <span id="variantConfirmLabel">Beli Sekarang</span>'
+                        : '<i class="fas fa-shopping-cart me-2"></i> <span id="variantConfirmLabel">Tambah ke Keranjang</span>'
+                );
 
-                Swal.fire({
-                    icon             : 'error',
-                    title            : 'Gagal!',
-                    text             : 'Gagal menambahkan ke keranjang, coba lagi.',
-                    confirmButtonColor: '#007bff',
-                });
+                let msg = 'Terjadi kesalahan, coba lagi.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    msg = xhr.responseJSON.message;
+                }
+                Swal.fire({ icon: 'error', title: 'Gagal!', text: msg, confirmButtonColor: '#007bff' });
             }
         });
     });
 
-    // ══════════════════════════════════════════════
-    // TOMBOL BUY — langsung ke checkout
-    // ══════════════════════════════════════════════
-    $('.buy-btn').on('click', function () {
-        
-        if (!checkLogin()) {
-            return;
-        }
-
-        const productId = window.location.pathname.split('/')[3];
-        const btn       = $(this);
-
-        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
-
-        $.ajax({
-            url: "{{ url('endpoint/cart/add') }}",
-            type: 'POST',
-            headers: {
-                'X-Guest-Token': getGuestToken(),
-                'X-CSRF-TOKEN' : '{{ csrf_token() }}'
-            },
-            data: { product_id: productId, quantity: 1 },
-            success: function (res) {
-                if (res.success) {
-                    Swal.fire({
-                        icon             : 'success',
-                        title            : 'Siap!',
-                        text             : 'Mengarahkan ke halaman checkout...',
-                        showConfirmButton : false,
-                        timer            : 1200,
-                        timerProgressBar : true,
-                    }).then(function () {
-                        window.location.href = "{{ url('marketplace/checkout') }}";
-                    });
-                }
-            },
-            error: function () {
-                btn.prop('disabled', false).html('<i class="bi bi-bag-check"></i> Buy');
-
-                Swal.fire({
-                    icon             : 'error',
-                    title            : 'Gagal!',
-                    text             : 'Terjadi kesalahan, coba lagi.',
-                    confirmButtonColor: '#007bff',
-                });
-            }
-        });
-    });
-
-});
-
-// ══════════════════════════════════════════════
-// HELPER: RENDER RATING STARS
-// ══════════════════════════════════════════════
-function renderStars(rating) {
-    let starsHtml = '';
-    rating = parseFloat(rating) || 0;
-    
-    for (let i = 1; i <= 5; i++) {
-        if (rating >= i) {
-            starsHtml += '<i class="fas fa-star"></i>';
-        } else if (rating >= i - 0.5) {
-            starsHtml += '<i class="fas fa-star-half-alt"></i>';
-        } else {
-            starsHtml += '<i class="far fa-star star-empty"></i>';
-        }
-    }
-    
-    return starsHtml;
-}
+}); // end document.ready
 </script>
 
-    <script>
-    function toggleDropdown(id) {
-        var el = document.getElementById(id);
-        var isOpen = el.classList.contains('open');
+<script>
+// ══════════════════════════════════════════════
+// DROPDOWN DESKTOP NAVBAR
+// ══════════════════════════════════════════════
+function toggleDropdown(id) {
+    var el = document.getElementById(id);
+    var isOpen = el.classList.contains('open');
+    document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
+    if (!isOpen) el.classList.add('open');
+}
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nd-dropdown')) {
         document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
-        if (!isOpen) el.classList.add('open');
     }
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.nd-dropdown')) {
-            document.querySelectorAll('.nd-dropdown').forEach(function(d){ d.classList.remove('open'); });
-        }
-    });
-    </script>
+});
+</script>
 </body>
 </html>

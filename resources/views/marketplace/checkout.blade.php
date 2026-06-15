@@ -744,21 +744,66 @@ function loadOrderSummary() {
         headers: { 'X-Guest-Token': getGuestToken() },
         success: function (res) {
             if (!res.data || res.data.length === 0) {
-                $('#order-items').html(`<div class="empty-box"><img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" alt="empty"><p>Keranjang kosong</p><a href="{{ url('marketplace') }}" class="btn btn-primary btn-sm"><i class="fas fa-store"></i> Belanja Sekarang</a></div>`);
+                $('#order-items').html(`
+                    <div class="empty-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" alt="empty">
+                        <p>Keranjang kosong</p>
+                        <a href="{{ url('marketplace') }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-store"></i> Belanja Sekarang
+                        </a>
+                    </div>
+                `);
                 return;
             }
 
             let html = '';
             res.data.forEach(function (item) {
-                html += `<div class="order-item"><img src="${item.cover}" alt="${item.name}"><div style="flex:1;min-width:0;"><p class="item-name">${item.name}</p><p class="item-qty">${item.quantity} x Rp ${formatRupiah(item.final_price)}</p></div><span class="item-price">Rp ${formatRupiah(item.subtotal)}</span></div>`;
+
+                // ── Varian badge ──
+                let varianParts = [];
+                if (item.size  && item.size.trim()  !== '') varianParts.push(`<i class="fas fa-ruler-horizontal" style="font-size:9px;"></i> ${item.size}`);
+                if (item.warna && item.warna.trim() !== '') varianParts.push(`<i class="fas fa-palette" style="font-size:9px;"></i> ${item.warna}`);
+                if (item.style && item.style.trim() !== '') varianParts.push(`<i class="fas fa-tag" style="font-size:9px;"></i> ${item.style}`);
+
+                let varianHtml = '';
+                if (varianParts.length > 0) {
+                    varianHtml = `
+                        <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:3px;">
+                            ${varianParts.map(v => `
+                                <span style="
+                                    background: #f0f5ff;
+                                    color: #007bff;
+                                    font-size: 10px;
+                                    font-weight: 600;
+                                    padding: 2px 7px;
+                                    border-radius: 20px;
+                                    border: 1px solid #d0e3ff;
+                                    display: inline-flex;
+                                    align-items: center;
+                                    gap: 3px;
+                                ">${v}</span>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="order-item">
+                        <img src="${item.cover}" alt="${item.name}">
+                        <div style="flex:1; min-width:0;">
+                            <p class="item-name">${item.name}</p>
+                            ${varianHtml}
+                            <p class="item-qty" style="margin-top:4px;">${item.quantity} x Rp ${formatRupiah(item.final_price)}</p>
+                        </div>
+                        <span class="item-price">Rp ${formatRupiah(item.subtotal)}</span>
+                    </div>
+                `;
             });
 
             $('#order-items').html(html);
             $('#summary-subtotal').text('Rp ' + formatRupiah(res.total));
-
             $('#shipping-cost').text('Rp ' + formatRupiah(ongkir));
             $('#summary-total').text('Rp ' + formatRupiah(res.total + ongkir));
-
             $('#summary-section').show();
             $('#checkout-btn-wrapper').show();
         },
