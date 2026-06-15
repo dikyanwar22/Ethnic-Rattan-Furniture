@@ -145,6 +145,7 @@
             grid-template-columns: 1fr 1.6fr;
             gap: 10px;
             margin-top: 14px;
+            margin-bottom: 20px;
         }
         .btn-clear { border-radius: 10px; font-size: 13px; font-weight: 600; padding: 10px; }
         .btn-checkout-m { border-radius: 10px; font-size: 13px; font-weight: 700; padding: 10px; }
