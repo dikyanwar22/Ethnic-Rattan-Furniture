@@ -215,22 +215,63 @@
         @if($items && count($items) > 0)
         <div class="section-card">
             <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Produk Dipesan</div>
+            
             @foreach($items as $item)
-            <div class="order-item">
-                <img src="{{ $item->product_cover ?: 'https://placehold.co/50x50?text=No+Img' }}" alt="{{ $item->product_name }}">
-                <div style="flex:1; min-width:0;">
-                    <p class="item-name">{{ $item->product_name }}</p>
-                    <p class="item-qty">{{ $item->quantity }} x Rp {{ number_format($item->price, 0, ',', '.') }}</p>
-                </div>
-                <span class="item-price">Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}</span>
-            </div>
-            @endforeach
-            @if($order)
-            <div class="total-row">
-                <span>Total Pembayaran</span>
-                <span style="color:#007bff;">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
-            </div>
+<div class="order-item">
+    <img src="{{ $item->product_cover ?: 'https://placehold.co/50x50?text=No+Img' }}" alt="{{ $item->product_name }}">
+    <div style="flex:1; min-width:0;">
+        <p class="item-name">{{ $item->product_name }}</p>
+
+        {{-- ── Badge Varian ── --}}
+        @if($item->size || $item->warna || $item->style)
+        <div style="display:flex; flex-wrap:wrap; gap:4px; margin: 3px 0 4px;">
+            @if($item->size)
+            <span style="background:#f0f5ff; color:#007bff; font-size:10px; font-weight:600;
+                         padding:2px 7px; border-radius:20px; border:1px solid #d0e3ff;
+                         display:inline-flex; align-items:center; gap:3px;">
+                <i class="fas fa-ruler-horizontal" style="font-size:9px;"></i> {{ $item->size }}
+            </span>
             @endif
+            @if($item->warna)
+            <span style="background:#f0f5ff; color:#007bff; font-size:10px; font-weight:600;
+                         padding:2px 7px; border-radius:20px; border:1px solid #d0e3ff;
+                         display:inline-flex; align-items:center; gap:3px;">
+                <i class="fas fa-palette" style="font-size:9px;"></i> {{ $item->warna }}
+            </span>
+            @endif
+            @if($item->style)
+            <span style="background:#f0f5ff; color:#007bff; font-size:10px; font-weight:600;
+                         padding:2px 7px; border-radius:20px; border:1px solid #d0e3ff;
+                         display:inline-flex; align-items:center; gap:3px;">
+                <i class="fas fa-tag" style="font-size:9px;"></i> {{ $item->style }}
+            </span>
+            @endif
+        </div>
+        @endif
+
+        <p class="item-qty">{{ $item->quantity }} x Rp {{ number_format($item->price, 0, ',', '.') }}</p>
+    </div>
+    <span class="item-price">Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}</span>
+</div>
+@endforeach
+
+@if($order)
+<div style="margin-top:10px; border-top:1px solid #eee; padding-top:10px;">
+    <div style="display:flex; justify-content:space-between; font-size:13px; color:#555; margin-bottom:6px;">
+        <span>Subtotal Produk</span>
+        <span>Rp {{ number_format($order->total_price - $order->shipping_cost, 0, ',', '.') }}</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:13px; color:#555; margin-bottom:6px;">
+        <span>Ongkos Kirim <small style="color:#aaa;">({{ $order->courier }} - {{ $order->courier_service }})</small></span>
+        <span>Rp {{ number_format($order->shipping_cost, 0, ',', '.') }}</span>
+    </div>
+    <div class="total-row">
+        <span>Total Pembayaran</span>
+        <span style="color:#007bff;">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+    </div>
+</div>
+@endif
+
         </div>
         @endif
 
@@ -279,22 +320,63 @@
                 @if($items && count($items) > 0)
                 <div class="section-card">
                     <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Produk Dipesan</div>
+
                     @foreach($items as $item)
-                    <div class="order-item">
-                        <img src="{{ $item->product_cover ?: 'https://placehold.co/50x50?text=No+Img' }}" alt="{{ $item->product_name }}">
-                        <div style="flex:1; min-width:0;">
-                            <p class="item-name">{{ $item->product_name }}</p>
-                            <p class="item-qty">{{ $item->quantity }} x Rp {{ number_format($item->price, 0, ',', '.') }}</p>
-                        </div>
-                        <span class="item-price">Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}</span>
-                    </div>
-                    @endforeach
-                    @if($order)
-                    <div class="total-row">
-                        <span>Total Pembayaran</span>
-                        <span style="color:#007bff;">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
-                    </div>
-                    @endif
+<div class="order-item">
+    <img src="{{ $item->product_cover ?: 'https://placehold.co/50x50?text=No+Img' }}" alt="{{ $item->product_name }}">
+    <div style="flex:1; min-width:0;">
+        <p class="item-name">{{ $item->product_name }}</p>
+
+        {{-- ── Badge Varian ── --}}
+        @if($item->size || $item->warna || $item->style)
+        <div style="display:flex; flex-wrap:wrap; gap:4px; margin: 3px 0 4px;">
+            @if($item->size)
+            <span style="background:#f0f5ff; color:#007bff; font-size:10px; font-weight:600;
+                         padding:2px 7px; border-radius:20px; border:1px solid #d0e3ff;
+                         display:inline-flex; align-items:center; gap:3px;">
+                <i class="fas fa-ruler-horizontal" style="font-size:9px;"></i> {{ $item->size }}
+            </span>
+            @endif
+            @if($item->warna)
+            <span style="background:#f0f5ff; color:#007bff; font-size:10px; font-weight:600;
+                         padding:2px 7px; border-radius:20px; border:1px solid #d0e3ff;
+                         display:inline-flex; align-items:center; gap:3px;">
+                <i class="fas fa-palette" style="font-size:9px;"></i> {{ $item->warna }}
+            </span>
+            @endif
+            @if($item->style)
+            <span style="background:#f0f5ff; color:#007bff; font-size:10px; font-weight:600;
+                         padding:2px 7px; border-radius:20px; border:1px solid #d0e3ff;
+                         display:inline-flex; align-items:center; gap:3px;">
+                <i class="fas fa-tag" style="font-size:9px;"></i> {{ $item->style }}
+            </span>
+            @endif
+        </div>
+        @endif
+
+        <p class="item-qty">{{ $item->quantity }} x Rp {{ number_format($item->price, 0, ',', '.') }}</p>
+    </div>
+    <span class="item-price">Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}</span>
+</div>
+@endforeach
+
+@if($order)
+<div style="margin-top:10px; border-top:1px solid #eee; padding-top:10px;">
+    <div style="display:flex; justify-content:space-between; font-size:13px; color:#555; margin-bottom:6px;">
+        <span>Subtotal Produk</span>
+        <span>Rp {{ number_format($order->total_price - $order->shipping_cost, 0, ',', '.') }}</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:13px; color:#555; margin-bottom:6px;">
+        <span>Ongkos Kirim <small style="color:#aaa;">({{ $order->courier }} - {{ $order->courier_service }})</small></span>
+        <span>Rp {{ number_format($order->shipping_cost, 0, ',', '.') }}</span>
+    </div>
+    <div class="total-row">
+        <span>Total Pembayaran</span>
+        <span style="color:#007bff;">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+    </div>
+</div>
+@endif
+
                 </div>
                 @endif
 
