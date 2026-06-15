@@ -10,7 +10,7 @@ if (!function_exists('cart_count')) {
             return 0;
         }
 
-        return DB::table('carts')
+        return (int) DB::table('carts')
             ->where('user_id', Auth::id())
             ->sum('quantity');
     }

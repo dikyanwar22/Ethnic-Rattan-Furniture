@@ -267,9 +267,7 @@ public function checkout() {
     return view('marketplace.checkout', $data);
 }
 
-// ══════════════════════════════════════════════
-// HELPER — Guest Token
-// ══════════════════════════════════════════════
+
 private function getGuestToken(Request $request) {
     return $request->header('X-Guest-Token') ?? $request->get('guest_token', '');
 }
@@ -307,7 +305,6 @@ public function cartAdd(Request $request) {
 
     // Cek existing cart dengan kombinasi yang sama
     $existing = DB::table('carts')
-        ->where('guest_token', $token)
         ->where('product_id', $product_id)
         ->where('size', $size)
         ->where('warna', $warna)
@@ -324,7 +321,6 @@ public function cartAdd(Request $request) {
     } else {
         DB::table('carts')->insert([
             'user_id'     => auth()->user()->id,
-            'guest_token' => $token,
             'product_id'  => $product_id,
             'size'        => $size,
             'warna'       => $warna,
@@ -335,7 +331,7 @@ public function cartAdd(Request $request) {
         ]);
     }
 
-    $count = DB::table('carts')->where('guest_token', $token)->sum('quantity');
+    $count = DB::table('carts')->where('user_id', auth()->user()->id)->sum('quantity');
     return response()->json([
         'success' => true,
         'message' => 'Produk ditambahkan ke keranjang',
@@ -392,10 +388,8 @@ public function cartAdd_old(Request $request) {
 // ══════════════════════════════════════════════
 public function cartList(Request $request) {
 
-    $token = $this->getGuestToken($request);
-
-    if (!$token) {
-        return response()->json(['success' => false, 'data' => [], 'total' => 0]);
+    if (!Auth::check()) {
+        return response()->json(['data' => [], 'total' => 0]);
     }
 
     $items = DB::table('carts as c')
@@ -451,13 +445,11 @@ public function cartList(Request $request) {
 // ══════════════════════════════════════════════
 public function cartUpdate(Request $request) {
 
-    $token    = $this->getGuestToken($request);
     $cart_id  = $request->cart_id;
     $quantity = max(1, (int) $request->quantity);
 
     DB::table('carts')
         ->where('id', $cart_id)
-        ->where('guest_token', $token)
         ->update(['quantity' => $quantity, 'updated_at' => now()]);
 
     return response()->json(['success' => true]);
@@ -468,14 +460,11 @@ public function cartUpdate(Request $request) {
 // ══════════════════════════════════════════════
 public function cartRemove(Request $request, $id) {
 
-    $token = $this->getGuestToken($request);
-
     DB::table('carts')
         ->where('id', $id)
-        ->where('guest_token', $token)
         ->delete();
 
-    $count = DB::table('carts')->where('guest_token', $token)->sum('quantity');
+    $count = DB::table('carts')->where('id', $id)->sum('quantity');
 
     return response()->json(['success' => true, 'count' => $count]);
 }
@@ -484,10 +473,7 @@ public function cartRemove(Request $request, $id) {
 // CART — Jumlah item (untuk badge navbar)
 // ══════════════════════════════════════════════
 public function cartCount(Request $request) {
-
-    $token = $this->getGuestToken($request);
-    $count = $token ? DB::table('carts')->where('guest_token', $token)->sum('quantity') : 0;
-
+    $count = DB::table('carts')->where('user_id', auth()->user()->id)->sum('quantity');
     return response()->json(['count' => $count]);
 }
 
@@ -496,7 +482,6 @@ public function cartCount(Request $request) {
 // ══════════════════════════════════════════════
 public function checkoutProcess(Request $request) {
     $user_id = auth()->check() ? auth()->id() : null;
-    $token = $this->getGuestToken($request);
 
     $request->validate([
         'customer_name'    => 'required|string|max:100',
@@ -511,10 +496,6 @@ public function checkoutProcess(Request $request) {
         'courier'    => 'required',
 
     ]);
-
-    if (!$token) {
-        return response()->json(['success' => false, 'message' => 'Token tidak valid'], 422);
-    }
 
     // Ambil cart
     $cartItems = DB::table('carts as c')
@@ -533,7 +514,7 @@ public function checkoutProcess(Request $request) {
             'p.price_discount',
             'pi.image_url as cover'
         )
-        ->where('c.guest_token', $token)
+        ->where('c.user_id', auth()->user()->id)
         ->get();
 
     if ($cartItems->isEmpty()) {
@@ -555,7 +536,6 @@ public function checkoutProcess(Request $request) {
     $orderId = DB::table('orders')->insertGetId([
         'user_id'          => $user_id,
         'order_code'       => $orderCode,
-        'guest_token'      => $token,
         'customer_name'    => $request->customer_name,
         'customer_phone'   => $request->customer_phone,
         'customer_address' => $request->customer_address,
@@ -599,8 +579,7 @@ public function checkoutProcess(Request $request) {
         ]);
     }
 
-    // Hapus cart setelah checkout
-    DB::table('carts')->where('guest_token', $token)->delete();
+    DB::table('carts')->where('user_id', auth()->user()->id)->delete();
 
     return response()->json([
         'success'    => true,
@@ -918,7 +897,7 @@ private function getTotalWeight($token)
     $totalWeight = DB::table('carts as c')
         ->join('products as p', 'c.product_id', '=', 'p.id')
         ->selectRaw('SUM(COALESCE(p.weight, 500) * c.quantity) as total_weight')
-        ->where('c.guest_token', $token)
+        ->where('c.user_id', auth()->user()->id)
         ->value('total_weight');
 
     return $totalWeight ?? 1000;
