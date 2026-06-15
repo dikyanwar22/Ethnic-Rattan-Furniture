@@ -430,29 +430,62 @@ $(document).ready(function () {
         $('#detail-notes').text(o.notes || '-');
         $('#detail-created-at').text(formatDate(o.created_at));
         $('#detail-total').text('Rp ' + formatNumber(o.total_price));
-        $('#detail-total-ongkir').text('Rp ' + formatNumber(o.shipping_cost));
+        
+        var courierInfo = '';
+        if (o.courier && o.courier.trim() !== '') {
+            courierInfo = ' <small class="text-muted">(' + o.courier.toUpperCase();
+            if (o.courier_service && o.courier_service.trim() !== '') {
+                courierInfo += ' - ' + o.courier_service;
+            }
+            courierInfo += ')</small>';
+        }
+        $('#detail-total-ongkir').html('Rp ' + formatNumber(o.shipping_cost) + courierInfo);
+
         $('#detail-total-footer').text('Rp ' + formatNumber(o.total_price));
         $('#detail-status-badge').html('<span class="badge badge-' + badge + '">' + label + '</span>');
 
         // Items
-        var itemsHtml = '';
-        $.each(res.items, function (i, item) {
-            var subtotal = item.price * item.quantity;
-            itemsHtml += '<tr>' +
-                '<td>' +
-                    '<div class="d-flex align-items-center">' +
-                        (item.product_cover
-                            ? '<img src="' + item.product_cover + '" width="40" height="40" class="rounded mr-2" style="object-fit:cover">'
-                            : '<div class="bg-light rounded mr-2 d-flex align-items-center justify-content-center" style="width:40px;height:40px"><i class="fas fa-image text-muted"></i></div>') +
-                        '<span>' + item.product_name + '</span>' +
-                    '</div>' +
-                '</td>' +
-                '<td class="text-center">' + item.quantity + '</td>' +
-                '<td class="text-right">Rp ' + formatNumber(item.price) + '</td>' +
-                '<td class="text-right">Rp ' + formatNumber(subtotal) + '</td>' +
-            '</tr>';
-        });
-        $('#detail-items').html(itemsHtml || '<tr><td colspan="4" class="text-center text-muted">Tidak ada item.</td></tr>');
+        // Items
+var itemsHtml = '';
+$.each(res.items, function (i, item) {
+    var subtotal = item.price * item.quantity;
+
+    // ── Badge varian ──
+    var varianParts = [];
+    if (item.size  && item.size.trim()  !== '') varianParts.push('<i class="fas fa-ruler-horizontal" style="font-size:9px;"></i> ' + item.size);
+    if (item.warna && item.warna.trim() !== '') varianParts.push('<i class="fas fa-palette" style="font-size:9px;"></i> ' + item.warna);
+    if (item.style && item.style.trim() !== '') varianParts.push('<i class="fas fa-tag" style="font-size:9px;"></i> ' + item.style);
+
+    var varianHtml = '';
+    if (varianParts.length > 0) {
+        var badges = varianParts.map(function(v) {
+            return '<span style="' +
+                'background:#f0f5ff; color:#007bff; font-size:10px; font-weight:600;' +
+                'padding:2px 7px; border-radius:20px; border:1px solid #d0e3ff;' +
+                'display:inline-flex; align-items:center; gap:3px; margin-right:3px;' +
+            '">' + v + '</span>';
+        }).join('');
+        varianHtml = '<div style="margin-top:4px;">' + badges + '</div>';
+    }
+
+    itemsHtml += '<tr>' +
+        '<td>' +
+            '<div class="d-flex align-items-start">' +
+                (item.product_cover
+                    ? '<img src="' + item.product_cover + '" width="40" height="40" class="rounded mr-2" style="object-fit:cover; flex-shrink:0;">'
+                    : '<div class="bg-light rounded mr-2 d-flex align-items-center justify-content-center" style="width:40px;height:40px;flex-shrink:0;"><i class="fas fa-image text-muted"></i></div>') +
+                '<div>' +
+                    '<div style="font-weight:600;">' + item.product_name + '</div>' +
+                    varianHtml +
+                '</div>' +
+            '</div>' +
+        '</td>' +
+        '<td class="text-center">' + item.quantity + '</td>' +
+        '<td class="text-right">Rp ' + formatNumber(item.price) + '</td>' +
+        '<td class="text-right">Rp ' + formatNumber(subtotal) + '</td>' +
+    '</tr>';
+});
+$('#detail-items').html(itemsHtml || '<tr><td colspan="4" class="text-center text-muted">Tidak ada item.</td></tr>');
 
         // Tracking timeline
         renderTracking(res.trackings, statusLabel, badgeMap);

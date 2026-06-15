@@ -402,10 +402,30 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($items as $i => $item)
+            @foreach($items as $i => $item)
                 <tr>
                     <td>{{ $i + 1 }}</td>
-                    <td>{{ $item->product_name }}</td>
+                    <td>
+                        {{ $item->product_name }}
+                        @if($item->size || $item->warna || $item->style)
+                        <br>
+                        @if($item->size)
+                        <span style="font-size:7px; color:#007bff; background:#f0f5ff; border:1px solid #d0e3ff; border-radius:3px; padding:1px 4px;">
+                            {{ $item->size }}
+                        </span>
+                        @endif
+                        @if($item->warna)
+                        <span style="font-size:7px; color:#007bff; background:#f0f5ff; border:1px solid #d0e3ff; border-radius:3px; padding:1px 4px;">
+                            {{ $item->warna }}
+                        </span>
+                        @endif
+                        @if($item->style)
+                        <span style="font-size:7px; color:#007bff; background:#f0f5ff; border:1px solid #d0e3ff; border-radius:3px; padding:1px 4px;">
+                            {{ $item->style }}
+                        </span>
+                        @endif
+                        @endif
+                    </td>
                     <td style="text-align:center;">{{ $item->quantity }}</td>
                     <td style="text-align:right;">
                         Rp {{ number_format($item->price, 0, ',', '.') }}
