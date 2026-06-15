@@ -785,10 +785,10 @@
       <div class="input-wrap">
         <label>Password</label>
         <i class="fas fa-lock input-icon"></i>
-        <input type="password" id="password" class="input-field" placeholder="Minimal 6 karakter" style="padding-right:44px;">
+        <input type="password" id="password" class="input-field" placeholder="Password" style="padding-right:44px;">
         <button type="button" class="toggle-pw" id="togglePw1"><i class="fas fa-eye"></i></button>
         <div class="pw-strength"><div class="pw-strength-bar" id="pwBar"></div></div>
-        <div class="err-msg" id="err_password">Password minimal 6 karakter</div>
+        <div class="err-msg" id="err_password">Password</div>
       </div>
 
       <!-- Konfirmasi Password -->
@@ -873,7 +873,7 @@
     showErr('err_email', !email);  markField('email', !email);  if(!email)   valid=false;
     showErr('err_phone', !phone);  markField('phone', !phone);  if(!phone)   valid=false;
 
-    const pwBad = !pw || pw.length < 6;
+    const pwBad = !pw;
     showErr('err_password', pwBad); markField('password', pwBad); if(pwBad) valid=false;
 
     const confirmBad = pw !== confirm;
