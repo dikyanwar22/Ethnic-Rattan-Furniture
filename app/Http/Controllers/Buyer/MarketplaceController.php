@@ -523,7 +523,16 @@ public function checkoutProcess(Request $request) {
             $join->on('p.id', '=', 'pi.product_id')
                  ->where('pi.is_primary', true);
         })
-        ->select('c.*', 'p.name', 'p.price', 'p.price_discount', 'pi.image_url as cover')
+        ->select(
+            'c.*',
+            'c.size', 
+            'c.warna', 
+            'c.style',  
+            'p.name',
+            'p.price',
+            'p.price_discount',
+            'pi.image_url as cover'
+        )
         ->where('c.guest_token', $token)
         ->get();
 
@@ -579,6 +588,9 @@ public function checkoutProcess(Request $request) {
             'product_id'    => $item->product_id,
             'product_name'  => $item->name,
             'product_cover' => $cover,
+            'size'          => $item->size  ?? null,  
+            'warna'         => $item->warna ?? null,  
+            'style'         => $item->style ?? null, 
             'size'          => $item->size,  
             'warna'         => $item->warna,  
             'style'         => $item->style, 
