@@ -428,17 +428,47 @@ function renderOrderCard(order, tab) {
 
     let productsHtml = '';
     const showItems = order.items.slice(0, 2);
+    
     showItems.forEach(function (item) {
-        productsHtml += `
-        <div class="product-row">
-            <img src="${item.cover || 'https://placehold.co/52x52?text=Img'}" alt="${item.name}">
-            <div style="flex:1; min-width:0;">
-                <p class="prod-name">${item.name}</p>
-                <p class="prod-qty">${item.quantity} barang</p>
+    let varianParts = [];
+    if (item.size  && item.size.trim()  !== '') varianParts.push(`<i class="fas fa-ruler-horizontal" style="font-size:9px;"></i> ${item.size}`);
+    if (item.warna && item.warna.trim() !== '') varianParts.push(`<i class="fas fa-palette" style="font-size:9px;"></i> ${item.warna}`);
+    if (item.style && item.style.trim() !== '') varianParts.push(`<i class="fas fa-tag" style="font-size:9px;"></i> ${item.style}`);
+
+    let varianHtml = '';
+    if (varianParts.length > 0) {
+        varianHtml = `
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin: 3px 0 4px;">
+                ${varianParts.map(v => `
+                    <span style="
+                        background: #f0f5ff;
+                        color: #007bff;
+                        font-size: 10px;
+                        font-weight: 600;
+                        padding: 2px 7px;
+                        border-radius: 20px;
+                        border: 1px solid #d0e3ff;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 3px;
+                    ">${v}</span>
+                `).join('')}
             </div>
-            <span class="prod-price">Rp ${formatRupiah(item.subtotal)}</span>
-        </div>`;
+        `;
+    }
+
+    productsHtml += `
+    <div class="product-row">
+        <img src="${item.cover || 'https://placehold.co/52x52?text=Img'}" alt="${item.name}">
+        <div style="flex:1; min-width:0;">
+            <p class="prod-name">${item.name}</p>
+            ${varianHtml}
+            <p class="prod-qty">${item.quantity} barang</p>
+        </div>
+        <span class="prod-price">Rp ${formatRupiah(item.subtotal)}</span>
+    </div>`;
     });
+
     if (order.items.length > 2) {
         productsHtml += `<p style="font-size:12px; color:#aaa; margin:6px 0 0; text-align:center;">+${order.items.length - 2} produk lainnya</p>`;
     }

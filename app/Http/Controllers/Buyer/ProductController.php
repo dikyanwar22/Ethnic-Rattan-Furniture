@@ -55,6 +55,9 @@ class ProductController extends Controller
                     'oi.id',
                     'oi.quantity',
                     'oi.price',
+                    'oi.size',  
+                    'oi.warna',  
+                    'oi.style', 
                     DB::raw('oi.quantity * oi.price as subtotal'),
                     'p.id as product_id',
                     'p.name',
@@ -72,6 +75,9 @@ class ProductController extends Controller
                         'price'    => $item->price,
                         'subtotal' => $item->subtotal,
                         'cover'    => $item->cover ? asset($item->cover) : null,
+                        'size'       => $item->size  ?? null,
+                        'warna'      => $item->warna ?? null,  
+                        'style'      => $item->style ?? null,  
                     ];
                 });
 

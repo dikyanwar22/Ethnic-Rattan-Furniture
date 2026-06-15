@@ -328,7 +328,6 @@
             <div class="section-card">
                 <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Produk Dipesan</div>
                 <div id="res-items"></div>
-                <div class="total-row"><span>Total Pembayaran</span><span style="color:#007bff;" id="res-total"></span></div>
             </div>
             <a href="{{ url('/') }}" class="d-block text-center text-decoration-none mb-2"
                style="background:linear-gradient(135deg,#007bff,#0056b3); color:#fff; border-radius:12px; padding:13px; font-size:14px; font-weight:700; box-shadow:0 4px 12px rgba(0,123,255,0.3);">
@@ -385,7 +384,6 @@
                     <div class="section-card">
                         <div class="section-title"><i class="fas fa-shopping-bag mr-1"></i> Produk Dipesan</div>
                         <div id="res-items-d"></div>
-                        <div class="total-row"><span>Total Pembayaran</span><span style="color:#007bff;" id="res-total-d"></span></div>
                     </div>
                 </div>
                 <div class="full-col">
@@ -472,17 +470,86 @@ function fillResult(res, suffix) {
     $('#res-phone' + suffix).text(order.customer_phone);
     $('#res-address' + suffix).text(order.customer_address);
     $('#res-date' + suffix).text(formatDate(order.created_at));
-    $('#res-total' + suffix).text('Rp ' + formatRupiah(order.total_price));
+
     if (order.notes) { $('#res-notes' + suffix).text(order.notes); $('#res-notes-row' + suffix).show(); }
     else { $('#res-notes-row' + suffix).hide(); }
+
     const timelineId = suffix === '-d' ? 'status-timeline-d' : 'status-timeline';
     renderTimeline(order, res.trackings, res.all_steps, res.status_order, timelineId);
+
     let itemsHtml = '';
     items.forEach(function (item) {
         const cover = item.product_cover || 'https://placehold.co/50x50?text=No+Img';
-        itemsHtml += `<div class="order-item"><img src="${cover}" alt="${item.product_name}"><div style="flex:1;min-width:0;"><p class="item-name">${item.product_name}</p><p class="item-qty">${item.quantity} x Rp ${formatRupiah(item.price)}</p></div><span class="item-price">Rp ${formatRupiah(item.price * item.quantity)}</span></div>`;
+
+        // ── Badge varian ──
+        let varianParts = [];
+        if (item.size  && item.size.trim()  !== '') varianParts.push(`<i class="fas fa-ruler-horizontal" style="font-size:9px;"></i> ${item.size}`);
+        if (item.warna && item.warna.trim() !== '') varianParts.push(`<i class="fas fa-palette" style="font-size:9px;"></i> ${item.warna}`);
+        if (item.style && item.style.trim() !== '') varianParts.push(`<i class="fas fa-tag" style="font-size:9px;"></i> ${item.style}`);
+
+        let varianHtml = '';
+        if (varianParts.length > 0) {
+            varianHtml = `
+                <div style="display:flex; flex-wrap:wrap; gap:4px; margin: 3px 0 4px;">
+                    ${varianParts.map(v => `
+                        <span style="
+                            background: #f0f5ff;
+                            color: #007bff;
+                            font-size: 10px;
+                            font-weight: 600;
+                            padding: 2px 7px;
+                            border-radius: 20px;
+                            border: 1px solid #d0e3ff;
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 3px;
+                        ">${v}</span>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        itemsHtml += `
+            <div class="order-item">
+                <img src="${cover}" alt="${item.product_name}">
+                <div style="flex:1; min-width:0;">
+                    <p class="item-name">${item.product_name}</p>
+                    ${varianHtml}
+                    <p class="item-qty">${item.quantity} x Rp ${formatRupiah(item.price)}</p>
+                </div>
+                <span class="item-price">Rp ${formatRupiah(item.price * item.quantity)}</span>
+            </div>
+        `;
     });
+
     $('#res-items' + suffix).html(itemsHtml);
+
+    // ── Render rincian harga ──
+const subtotal   = order.total_price - order.shipping_cost;
+const ongkir     = order.shipping_cost;
+const courierInfo = (order.courier && order.courier_service)
+    ? ` <small style="color:#aaa;">(${order.courier} - ${order.courier_service})</small>`
+    : '';
+
+const priceHtml = `
+    <div style="margin-top:10px; border-top:1px solid #eee; padding-top:10px;">
+        <div style="display:flex; justify-content:space-between; font-size:13px; color:#555; margin-bottom:6px;">
+            <span>Subtotal Produk</span>
+            <span>Rp ${formatRupiah(subtotal)}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; color:#555; margin-bottom:6px;">
+            <span>Ongkos Kirim${courierInfo}</span>
+            <span>Rp ${formatRupiah(ongkir)}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:700; color:#222; border-top:1px solid #eee; padding-top:10px; margin-top:4px;">
+            <span>Total Pembayaran</span>
+            <span style="color:#007bff;">Rp ${formatRupiah(order.total_price)}</span>
+        </div>
+    </div>
+`;
+
+$('#res-items' + suffix).after(priceHtml);
+
 }
 
 function doTrack(btn, isMobile) {
