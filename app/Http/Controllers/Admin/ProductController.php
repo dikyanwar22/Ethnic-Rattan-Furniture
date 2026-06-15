@@ -166,6 +166,9 @@ class ProductController extends Controller
             'weight'      => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'size'        => 'nullable|string|max:500',
+            'warna'       => 'nullable|string|max:500',
+            'style'       => 'nullable|string|max:500',
         ]);
 
         $productId = DB::table('products')->insertGetId([
@@ -179,6 +182,9 @@ class ProductController extends Controller
             'weight'         => $request->weight,
             'rating'         => $request->rating,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
+            'size'           => $request->size ?: null,
+            'warna'          => $request->warna ?: null,
+            'style'          => $request->style ?: null,
             'created_at'     => now(),
             'updated_at'     => now(),
         ]);
@@ -246,6 +252,9 @@ class ProductController extends Controller
             'weight'      => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'size'        => 'nullable|string|max:500',
+            'warna'       => 'nullable|string|max:500',
+            'style'       => 'nullable|string|max:500',
         ]);
 
         DB::table('products')->where('id', $id)->update([
@@ -259,6 +268,9 @@ class ProductController extends Controller
             'weight'         => $request->weight,
             'rating'         => $request->rating,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
+            'size'           => $request->size ?: null,
+            'warna'          => $request->warna ?: null,
+            'style'          => $request->style ?: null,
             'updated_at'     => now(),
         ]);
 

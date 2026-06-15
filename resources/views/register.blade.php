@@ -377,7 +377,7 @@
         .input-wrap .input-icon {
             position: absolute;
             left: 14px;
-            bottom: 12px;
+            bottom: 20px;
             color: #aab;
             font-size: 15px;
             pointer-events: none;
@@ -385,7 +385,7 @@
         .input-wrap .toggle-pw {
             position: absolute;
             right: 14px;
-            bottom: 12px;
+            bottom: 20px;
             color: #aab;
             font-size: 15px;
             cursor: pointer;

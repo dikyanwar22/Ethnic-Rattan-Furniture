@@ -162,6 +162,53 @@
                                     </div>
                                 </div>
 
+{{-- ===== SIZE / WARNA / STYLE (Tag Chips) ===== --}}
+<div class="row mt-3">
+
+{{-- SIZE --}}
+<div class="col-md-4">
+    <div class="form-group">
+        <label>Ukuran (Size) <small class="text-muted">(opsional)</small></label>
+        <div class="tag-input-wrapper border rounded p-2" id="wrapper_size"
+             style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+            <input type="text" id="input_size" placeholder="Ketik lalu Enter..."
+                   style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
+        </div>
+        <input type="hidden" name="size" id="hidden_size">
+        <small class="text-muted">Contoh: S, M, L, XL</small>
+    </div>
+</div>
+
+{{-- WARNA --}}
+<div class="col-md-4">
+    <div class="form-group">
+        <label>Warna <small class="text-muted">(opsional)</small></label>
+        <div class="tag-input-wrapper border rounded p-2" id="wrapper_warna"
+             style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+            <input type="text" id="input_warna" placeholder="Ketik lalu Enter..."
+                   style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
+        </div>
+        <input type="hidden" name="warna" id="hidden_warna">
+        <small class="text-muted">Contoh: Hitam, Putih, Coklat</small>
+    </div>
+</div>
+
+{{-- STYLE --}}
+<div class="col-md-4">
+    <div class="form-group">
+        <label>Style <small class="text-muted">(opsional)</small></label>
+        <div class="tag-input-wrapper border rounded p-2" id="wrapper_style"
+             style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+            <input type="text" id="input_style" placeholder="Ketik lalu Enter..."
+                   style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
+        </div>
+        <input type="hidden" name="style" id="hidden_style">
+        <small class="text-muted">Contoh: Outer, Slit, Peplum</small>
+    </div>
+</div>
+
+</div>
+
                                 <div class="form-group">
                                     <label>Deskripsi</label>
                                     <textarea id="description" name="description" class="form-control" rows="4"
@@ -252,5 +299,72 @@ $(document).ready(function () {
         });
     });
 });
+
+// ===== TAG CHIPS =====
+function initTagInput(wrapperId, inputId, hiddenId) {
+    const wrapper = document.getElementById(wrapperId);
+    const input   = document.getElementById(inputId);
+    const hidden  = document.getElementById(hiddenId);
+    let tags = [];
+
+    // Klik wrapper → fokus ke input
+    wrapper.addEventListener('click', () => input.focus());
+
+    function renderTags() {
+        // Hapus semua chip lama (bukan input-nya)
+        wrapper.querySelectorAll('.chip').forEach(c => c.remove());
+
+        tags.forEach((tag, i) => {
+            const chip = document.createElement('span');
+            chip.className = 'chip badge badge-primary';
+            chip.style.cssText = 'font-size:12px;padding:5px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;';
+            chip.innerHTML = `${tag} <span data-i="${i}" style="cursor:pointer;font-weight:bold;margin-left:2px;">&times;</span>`;
+            chip.querySelector('span').addEventListener('click', () => {
+                tags.splice(i, 1);
+                renderTags();
+                syncHidden();
+            });
+            wrapper.insertBefore(chip, input);
+        });
+    }
+
+    function syncHidden() {
+        hidden.value = tags.join(',');
+    }
+
+    function addTag(val) {
+        const trimmed = val.trim();
+        if (trimmed && !tags.includes(trimmed)) {
+            tags.push(trimmed);
+            renderTags();
+            syncHidden();
+        }
+        input.value = '';
+    }
+
+    input.addEventListener('keydown', function (e) {
+        // Enter atau koma → tambah tag
+        if (e.key === 'Enter' || e.key === ',') {
+            e.preventDefault();
+            addTag(this.value.replace(',', ''));
+        }
+        // Backspace saat input kosong → hapus tag terakhir
+        if (e.key === 'Backspace' && this.value === '' && tags.length) {
+            tags.pop();
+            renderTags();
+            syncHidden();
+        }
+    });
+
+    // Juga bisa blur → tambah tag otomatis
+    input.addEventListener('blur', function () {
+        if (this.value.trim()) addTag(this.value);
+    });
+}
+
+// Inisialisasi ketiganya
+initTagInput('wrapper_size',  'input_size',  'hidden_size');
+initTagInput('wrapper_warna', 'input_warna', 'hidden_warna');
+initTagInput('wrapper_style', 'input_style', 'hidden_style');
 </script>
 @endpush
