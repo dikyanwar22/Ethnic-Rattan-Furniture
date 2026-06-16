@@ -24,7 +24,7 @@
                 @csrf
                 <div class="row">
 
-                    {{-- Kolom Kiri --}}
+                    {{-- ===== KOLOM KIRI ===== --}}
                     <div class="col-md-8">
                         <div class="card">
                             <div class="card-header">
@@ -32,21 +32,22 @@
                             </div>
                             <div class="card-body">
 
+                                {{-- Nama --}}
                                 <div class="form-group">
                                     <label>Nama Produk <span class="text-danger">*</span></label>
-                                    <input type="text" name="name" class="form-control @error('name') is-invalid @enderror"
+                                    <input type="text" name="name"
+                                        class="form-control @error('name') is-invalid @enderror"
                                         value="{{ old('name') }}" placeholder="Masukkan nama produk">
-                                    @error('name')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                    @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
 
+                                {{-- Kategori, Campaign, Rating --}}
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label>Kategori <span class="text-danger">*</span></label>
                                             <select name="category_id"
-                                                    class="form-control @error('category_id') is-invalid @enderror">
+                                                class="form-control @error('category_id') is-invalid @enderror">
                                                 <option value="">-- Pilih Kategori --</option>
                                                 @foreach($categories as $cat)
                                                     <option value="{{ $cat->id }}"
@@ -55,12 +56,9 @@
                                                     </option>
                                                 @endforeach
                                             </select>
-                                            @error('category_id')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
+                                            @error('category_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                         </div>
                                     </div>
-
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label>Campaign <small class="text-muted">(opsional)</small></label>
@@ -76,16 +74,15 @@
                                             </select>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label>Rating <small class="text-muted">(Star)</small></label>
                                             <select name="rating" class="form-control">
                                                 <option value="">-- Silakan Pilih --</option>
-                                                @foreach([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as $rating)
-                                                    <option value="{{ $rating }}"
-                                                        {{ old('rating') == $rating ? 'selected' : '' }}>
-                                                        {{ $rating }} Star
+                                                @foreach([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as $r)
+                                                    <option value="{{ $r }}"
+                                                        {{ old('rating') == $r ? 'selected' : '' }}>
+                                                        {{ $r }} Star
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -93,7 +90,7 @@
                                     </div>
                                 </div>
 
-                                {{-- Harga & Stok Default (dipakai jika tidak ada size) --}}
+                                {{-- Harga --}}
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -107,9 +104,7 @@
                                                 <input type="number" name="price" min="0"
                                                     class="form-control @error('price') is-invalid @enderror"
                                                     value="{{ old('price') }}" placeholder="0">
-                                                @error('price')
-                                                    <div class="invalid-feedback">{{ $message }}</div>
-                                                @enderror
+                                                @error('price')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                             </div>
                                         </div>
                                     </div>
@@ -128,6 +123,7 @@
                                     </div>
                                 </div>
 
+                                {{-- Stok, Berat, Status --}}
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="form-group">
@@ -135,9 +131,7 @@
                                             <input type="number" name="stock" min="0"
                                                 class="form-control @error('stock') is-invalid @enderror"
                                                 value="{{ old('stock') }}" placeholder="0">
-                                            @error('stock')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
+                                            @error('stock')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -146,9 +140,7 @@
                                             <input type="number" name="weight" min="0"
                                                 class="form-control @error('weight') is-invalid @enderror"
                                                 value="{{ old('weight') }}" placeholder="0">
-                                            @error('weight')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
+                                            @error('weight')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -164,7 +156,7 @@
                                     </div>
                                 </div>
 
-                                {{-- ===== VARIASI SIZE + HARGA ===== --}}
+                                {{-- ===== VARIASI SIZE ===== --}}
                                 <div class="card card-outline card-primary mt-3">
                                     <div class="card-header">
                                         <h3 class="card-title">
@@ -184,17 +176,16 @@
                                                     <th style="width:20%">Stok</th>
                                                     <th style="width:15%" class="text-center">
                                                         <button type="button" class="btn btn-xs btn-success" id="btn_add_size">
-                                                            <i class="fas fa-plus"></i> Tambah Size
+                                                            <i class="fas fa-plus"></i> Tambah
                                                         </button>
                                                     </th>
                                                 </tr>
                                             </thead>
                                             <tbody id="size_body">
-                                                {{-- Baris akan ditambah via JS --}}
                                                 <tr id="size_empty_row">
                                                     <td colspan="5" class="text-center text-muted py-3">
                                                         <i class="fas fa-info-circle mr-1"></i>
-                                                        Belum ada variasi size. Klik "+ Tambah Size" untuk menambahkan.
+                                                        Belum ada variasi size. Klik "+ Tambah" untuk menambahkan.
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -202,28 +193,27 @@
                                     </div>
                                 </div>
 
-                                {{-- WARNA & STYLE (tag chips tetap) --}}
+                                {{-- WARNA & STYLE --}}
                                 <div class="row mt-3">
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Warna <small class="text-muted">(opsional)</small></label>
                                             <div class="tag-input-wrapper border rounded p-2" id="wrapper_warna"
-                                                 style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                                                style="min-height:42px;cursor:text;display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
                                                 <input type="text" id="input_warna" placeholder="Ketik lalu Enter..."
-                                                       style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
+                                                    style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
                                             </div>
                                             <input type="hidden" name="warna" id="hidden_warna">
                                             <small class="text-muted">Contoh: Hitam, Putih, Coklat</small>
                                         </div>
                                     </div>
-
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Style <small class="text-muted">(opsional)</small></label>
                                             <div class="tag-input-wrapper border rounded p-2" id="wrapper_style"
-                                                 style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                                                style="min-height:42px;cursor:text;display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
                                                 <input type="text" id="input_style" placeholder="Ketik lalu Enter..."
-                                                       style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
+                                                    style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
                                             </div>
                                             <input type="hidden" name="style" id="hidden_style">
                                             <small class="text-muted">Contoh: Outer, Slit, Peplum</small>
@@ -231,6 +221,7 @@
                                     </div>
                                 </div>
 
+                                {{-- Deskripsi --}}
                                 <div class="form-group">
                                     <label>Deskripsi</label>
                                     <textarea id="description" name="description" class="form-control" rows="4"
@@ -241,26 +232,54 @@
                         </div>
                     </div>
 
-                    {{-- Kolom Kanan --}}
+                    {{-- ===== KOLOM KANAN ===== --}}
                     <div class="col-md-4">
+
+                        {{-- FOTO PRODUK --}}
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title"><i class="fas fa-images mr-1"></i> Foto Produk</h3>
                             </div>
                             <div class="card-body">
-                                <div class="custom-file mb-2">
-                                    <input type="file" class="custom-file-input" id="product_images"
-                                        name="images[]" accept="image/*" multiple>
-                                    <label class="custom-file-label" for="product_images">Pilih foto (bisa lebih dari 1)...</label>
+
+                                {{-- Drop Zone --}}
+                                <div id="drop_zone"
+                                    style="border:2px dashed #ced4da;border-radius:8px;padding:20px;
+                                    text-align:center;cursor:pointer;transition:border-color .2s,background .2s;
+                                    background:#f8f9fa;margin-bottom:8px;">
+                                    <i class="fas fa-cloud-upload-alt fa-2x text-muted mb-2 d-block"></i>
+                                    <span class="text-muted" style="font-size:13px;">
+                                        Drag & drop foto di sini, atau
+                                        <span class="text-primary font-weight-bold" id="btn_browse" style="cursor:pointer;">
+                                            klik untuk pilih
+                                        </span>
+                                    </span>
+                                    <input type="file" id="product_images" name="images[]"
+                                        accept="image/jpeg,image/jpg,image/png,image/webp"
+                                        multiple style="display:none;">
                                 </div>
-                                <small class="text-muted d-block mb-2">JPG, PNG, WEBP — maks 2MB/file. Foto pertama otomatis jadi primary.</small>
-                                @error('images.*')
-                                    <div class="text-danger small mb-2">{{ $message }}</div>
-                                @enderror
+
+                                <small class="text-muted d-block mb-3">
+                                    <i class="fas fa-info-circle mr-1"></i>
+                                    Format: JPG, PNG, WEBP. Maks 2MB per file.
+                                    Foto <strong>pertama</strong> otomatis jadi foto utama.
+                                </small>
+
+                                {{-- Preview --}}
                                 <div id="preview_container" class="d-flex flex-wrap" style="gap:8px;"></div>
+
+                                <div id="upload_info" class="text-muted small mt-2" style="display:none;">
+                                    <i class="fas fa-check-circle text-success mr-1"></i>
+                                    <span id="upload_count">0</span> foto siap diupload
+                                    <a href="#" id="btn_clear_all" class="text-danger ml-2">
+                                        <i class="fas fa-times"></i> Batal semua
+                                    </a>
+                                </div>
+
                             </div>
                         </div>
 
+                        {{-- Tombol Simpan --}}
                         <div class="card">
                             <div class="card-body">
                                 <button type="submit" class="btn btn-primary btn-block">
@@ -271,8 +290,8 @@
                                 </a>
                             </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
             </form>
         </div>
@@ -293,32 +312,166 @@ tinymce.init({
 
 $(document).ready(function () {
 
-    // ===== Preview Foto =====
-    $('#product_images').on('change', function () {
-        var files = this.files;
-        $('#preview_container').empty();
-        if (files.length === 0) {
-            $(this).next('.custom-file-label').text('Pilih foto (bisa lebih dari 1)...');
-            return;
-        }
-        $(this).next('.custom-file-label').text(files.length + ' file dipilih');
-        Array.from(files).forEach(function (file, index) {
-            var reader = new FileReader();
-            reader.onload = function (e) {
-                var badge = index === 0
-                    ? '<span class="badge badge-primary" style="position:absolute;top:4px;left:4px;font-size:9px;">PRIMARY</span>'
-                    : '';
-                var html = '<div style="position:relative;display:inline-block;">'
-                    + badge
-                    + '<img src="' + e.target.result + '" style="width:80px;height:80px;object-fit:cover;border-radius:6px;border:2px solid ' + (index === 0 ? '#007bff' : '#ddd') + '">'
-                    + '</div>';
-                $('#preview_container').append(html);
-            };
-            reader.readAsDataURL(file);
+    // ============================================================
+    // UPLOAD FOTO
+    // ============================================================
+    var selectedFiles = [];
+    var dropZone  = document.getElementById('drop_zone');
+    var fileInput = document.getElementById('product_images');
+
+    dropZone.addEventListener('click', function () { fileInput.click(); });
+
+    document.getElementById('btn_browse').addEventListener('click', function (e) {
+        e.stopPropagation();
+        fileInput.click();
+    });
+
+    dropZone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropZone.style.borderColor = '#007bff';
+        dropZone.style.background  = '#e8f0fe';
+    });
+
+    ['dragleave', 'dragend'].forEach(function (ev) {
+        dropZone.addEventListener(ev, function () {
+            dropZone.style.borderColor = '#ced4da';
+            dropZone.style.background  = '#f8f9fa';
         });
     });
 
-    // ===== Tabel Size Dinamis =====
+    dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropZone.style.borderColor = '#ced4da';
+        dropZone.style.background  = '#f8f9fa';
+        addFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', function () {
+        addFiles(this.files);
+        this.value = '';
+    });
+
+    function addFiles(files) {
+        Array.from(files).forEach(function (file) {
+            if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
+                toastr.warning('Format tidak didukung: ' + file.name);
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                toastr.warning('File terlalu besar (maks 2MB): ' + file.name);
+                return;
+            }
+            selectedFiles.push(file);
+        });
+        renderPreviews();
+        updateInfo();
+    }
+
+    function renderPreviews() {
+        var container = document.getElementById('preview_container');
+        container.innerHTML = '';
+        selectedFiles.forEach(function (file, idx) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var isPrimary = idx === 0;
+                var wrap = document.createElement('div');
+                wrap.style.cssText = 'position:relative;display:inline-block;';
+                wrap.innerHTML =
+                    (isPrimary
+                        ? '<span class="badge badge-primary" style="position:absolute;top:3px;left:3px;font-size:9px;z-index:2;">UTAMA</span>'
+                        : '')
+                    + '<img src="' + e.target.result + '" style="width:80px;height:80px;object-fit:cover;border-radius:6px;'
+                    + 'border:2px solid ' + (isPrimary ? '#007bff' : '#28a745') + ';">'
+                    + '<button type="button" class="btn btn-xs btn-danger btn-remove-preview" data-idx="' + idx + '"'
+                    + ' style="position:absolute;top:2px;right:2px;" title="Hapus">'
+                    + '<i class="fas fa-times" style="font-size:9px;"></i></button>';
+                container.appendChild(wrap);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function updateInfo() {
+        var info = document.getElementById('upload_info');
+        document.getElementById('upload_count').textContent = selectedFiles.length;
+        info.style.display = selectedFiles.length > 0 ? '' : 'none';
+    }
+
+    $(document).on('click', '.btn-remove-preview', function () {
+        selectedFiles.splice(parseInt($(this).data('idx')), 1);
+        renderPreviews();
+        updateInfo();
+    });
+
+    document.getElementById('btn_clear_all').addEventListener('click', function (e) {
+        e.preventDefault();
+        selectedFiles = [];
+        renderPreviews();
+        updateInfo();
+    });
+
+
+    // ============================================================
+    // SUBMIT FORM PAKAI FORMDATA (agar file pasti ikut terkirim)
+    // ============================================================
+    $('form').on('submit', function (e) {
+        e.preventDefault();
+
+        // Simpan konten TinyMCE ke textarea dulu
+        if (typeof tinymce !== 'undefined') {
+            tinymce.triggerSave();
+        }
+
+        var form     = this;
+        var formData = new FormData(form);
+
+        // Hapus images[] bawaan form (input file kosong), ganti dengan selectedFiles
+        formData.delete('images[]');
+        selectedFiles.forEach(function (file) {
+            formData.append('images[]', file);
+        });
+
+        // Disable tombol submit supaya tidak double submit
+        var btnSubmit = $(form).find('[type=submit]');
+        btnSubmit.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
+
+        $.ajax({
+            url        : $(form).attr('action'),
+            type       : 'POST',
+            data       : formData,
+            processData: false,
+            contentType: false,
+            success: function () {
+                toastr.success('Produk berhasil ditambahkan!');
+                setTimeout(function () {
+                    window.location.href = '{{ route("product.items") }}';
+                }, 800);
+            },
+            error: function (xhr) {
+                btnSubmit.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan Produk');
+
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON && xhr.responseJSON.errors ? xhr.responseJSON.errors : {};
+                    var messages = [];
+                    $.each(errors, function (field, msgs) {
+                        messages.push(msgs[0]);
+                    });
+                    if (messages.length > 0) {
+                        toastr.error(messages.join('<br>'), 'Validasi gagal', { allowHtml: true });
+                    } else {
+                        toastr.error('Data tidak valid, periksa kembali form.');
+                    }
+                } else {
+                    toastr.error('Terjadi kesalahan server (HTTP ' + xhr.status + '). Coba lagi.');
+                }
+            }
+        });
+    });
+
+
+    // ============================================================
+    // VARIASI SIZE DINAMIS
+    // ============================================================
     var sizeIndex = 0;
 
     function addSizeRow(data) {
@@ -326,90 +479,90 @@ $(document).ready(function () {
         $('#size_empty_row').hide();
 
         var row = '<tr id="size_row_' + sizeIndex + '">'
-            + '<td><input type="text" name="sizes[' + sizeIndex + '][size]" class="form-control form-control-sm" placeholder="Contoh: S, M, L, XL" value="' + (data.size || '') + '" required></td>'
-            + '<td><div class="input-group input-group-sm"><div class="input-group-prepend"><span class="input-group-text">Rp</span></div>'
-            + '<input type="number" name="sizes[' + sizeIndex + '][price]" class="form-control" min="0" placeholder="0" value="' + (data.price || '') + '" required></div></td>'
-            + '<td><div class="input-group input-group-sm"><div class="input-group-prepend"><span class="input-group-text">Rp</span></div>'
-            + '<input type="number" name="sizes[' + sizeIndex + '][price_discount]" class="form-control" min="0" placeholder="0 (opsional)" value="' + (data.price_discount || '') + '"></div></td>'
-            + '<td><input type="number" name="sizes[' + sizeIndex + '][stock]" class="form-control form-control-sm" min="0" placeholder="0" value="' + (data.stock || '') + '" required></td>'
-            + '<td class="text-center"><button type="button" class="btn btn-xs btn-danger btn-remove-size" data-row="' + sizeIndex + '"><i class="fas fa-trash"></i></button></td>'
-            + '</tr>';
+            + '<td><input type="text" name="sizes[' + sizeIndex + '][size]" '
+            + 'class="form-control form-control-sm" placeholder="S / M / L / XL" '
+            + 'value="' + (data.size || '') + '" required></td>'
+            + '<td><div class="input-group input-group-sm">'
+            + '<div class="input-group-prepend"><span class="input-group-text">Rp</span></div>'
+            + '<input type="number" name="sizes[' + sizeIndex + '][price]" class="form-control" '
+            + 'min="0" placeholder="0" value="' + (data.price || '') + '" required>'
+            + '</div></td>'
+            + '<td><div class="input-group input-group-sm">'
+            + '<div class="input-group-prepend"><span class="input-group-text">Rp</span></div>'
+            + '<input type="number" name="sizes[' + sizeIndex + '][price_discount]" class="form-control" '
+            + 'min="0" placeholder="0 (opsional)" value="' + (data.price_discount || '') + '">'
+            + '</div></td>'
+            + '<td><input type="number" name="sizes[' + sizeIndex + '][stock]" '
+            + 'class="form-control form-control-sm" min="0" placeholder="0" '
+            + 'value="' + (data.stock || '') + '" required></td>'
+            + '<td class="text-center">'
+            + '<button type="button" class="btn btn-xs btn-danger btn-remove-size" data-row="' + sizeIndex + '">'
+            + '<i class="fas fa-trash"></i></button>'
+            + '</td></tr>';
 
         $('#size_body').append(row);
         sizeIndex++;
     }
 
-    $('#btn_add_size').on('click', function () {
-        addSizeRow();
-    });
+    $('#btn_add_size').on('click', function () { addSizeRow(); });
 
     $(document).on('click', '.btn-remove-size', function () {
-        var rowId = $(this).data('row');
-        $('#size_row_' + rowId).remove();
-        // Tampilkan baris kosong kalau semua terhapus
+        $('#size_row_' + $(this).data('row')).remove();
         if ($('#size_body tr:visible').length === 0) {
             $('#size_empty_row').show();
         }
     });
-});
 
-// ===== TAG CHIPS (Warna & Style) =====
-function initTagInput(wrapperId, inputId, hiddenId) {
-    const wrapper = document.getElementById(wrapperId);
-    const input   = document.getElementById(inputId);
-    const hidden  = document.getElementById(hiddenId);
-    let tags = [];
 
-    wrapper.addEventListener('click', () => input.focus());
+    // ============================================================
+    // TAG CHIPS — WARNA & STYLE
+    // ============================================================
+    function initTagInput(wrapperId, inputId, hiddenId, initialValue) {
+        var wrapper = document.getElementById(wrapperId);
+        var input   = document.getElementById(inputId);
+        var hidden  = document.getElementById(hiddenId);
+        var tags = initialValue
+            ? initialValue.split(',').map(function (t) { return t.trim(); }).filter(Boolean)
+            : [];
 
-    function renderTags() {
-        wrapper.querySelectorAll('.chip').forEach(c => c.remove());
-        tags.forEach((tag, i) => {
-            const chip = document.createElement('span');
-            chip.className = 'chip badge badge-primary';
-            chip.style.cssText = 'font-size:12px;padding:5px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;';
-            chip.innerHTML = `${tag} <span data-i="${i}" style="cursor:pointer;font-weight:bold;margin-left:2px;">&times;</span>`;
-            chip.querySelector('span').addEventListener('click', () => {
-                tags.splice(i, 1);
-                renderTags();
-                syncHidden();
+        wrapper.addEventListener('click', function () { input.focus(); });
+
+        function renderTags() {
+            wrapper.querySelectorAll('.chip').forEach(function (c) { c.remove(); });
+            tags.forEach(function (tag, i) {
+                var chip = document.createElement('span');
+                chip.className = 'chip badge badge-primary';
+                chip.style.cssText = 'font-size:12px;padding:5px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;';
+                chip.innerHTML = tag + ' <span data-i="' + i + '" style="cursor:pointer;font-weight:bold;">&times;</span>';
+                chip.querySelector('span').addEventListener('click', function () {
+                    tags.splice(i, 1);
+                    renderTags();
+                    syncHidden();
+                });
+                wrapper.insertBefore(chip, input);
             });
-            wrapper.insertBefore(chip, input);
+        }
+
+        function syncHidden() { hidden.value = tags.join(','); }
+
+        function addTag(val) {
+            var v = val.trim();
+            if (v && tags.indexOf(v) === -1) { tags.push(v); renderTags(); syncHidden(); }
+            input.value = '';
+        }
+
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTag(this.value.replace(',', '')); }
+            if (e.key === 'Backspace' && !this.value && tags.length) { tags.pop(); renderTags(); syncHidden(); }
         });
+        input.addEventListener('blur', function () { if (this.value.trim()) addTag(this.value); });
+
+        renderTags();
     }
 
-    function syncHidden() {
-        hidden.value = tags.join(',');
-    }
+    initTagInput('wrapper_warna', 'input_warna', 'hidden_warna', '{{ old("warna") }}');
+    initTagInput('wrapper_style', 'input_style', 'hidden_style', '{{ old("style") }}');
 
-    function addTag(val) {
-        const trimmed = val.trim();
-        if (trimmed && !tags.includes(trimmed)) {
-            tags.push(trimmed);
-            renderTags();
-            syncHidden();
-        }
-        input.value = '';
-    }
-
-    input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ',') {
-            e.preventDefault();
-            addTag(this.value.replace(',', ''));
-        }
-        if (e.key === 'Backspace' && this.value === '' && tags.length) {
-            tags.pop();
-            renderTags();
-            syncHidden();
-        }
-    });
-
-    input.addEventListener('blur', function () {
-        if (this.value.trim()) addTag(this.value);
-    });
-}
-
-initTagInput('wrapper_warna', 'input_warna', 'hidden_warna');
-initTagInput('wrapper_style', 'input_style', 'hidden_style');
+});
 </script>
 @endpush

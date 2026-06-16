@@ -158,22 +158,15 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'        => 'required|string|max:255',
-            'category_id' => 'required|integer',
-            'price'       => 'required|numeric|min:0',
-            'stock'       => 'required|integer|min:0',
-            'rating'      => 'required',
-            'weight'      => 'required|integer|min:0',
-            'images'      => 'nullable|array',
-            'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
-            'warna'       => 'nullable|string|max:500',
-            'style'       => 'nullable|string|max:500',
-            // Validasi sizes (array of rows)
-            'sizes'              => 'nullable|array',
-            'sizes.*.size'       => 'required_with:sizes|string|max:50',
-            'sizes.*.price'      => 'required_with:sizes|numeric|min:0',
-            'sizes.*.price_discount' => 'nullable|numeric|min:0',
-            'sizes.*.stock'      => 'required_with:sizes|integer|min:0',
+            'name'                       => 'required|string|max:255',
+            'category_id'                => 'required|integer',
+            'price'                      => 'required|numeric|min:0',
+            'stock'                      => 'required|integer|min:0',
+            'rating'                     => 'required',
+            'weight'                     => 'required|integer|min:0',
+            'images'                     => 'nullable|array',
+            'warna'                      => 'nullable|string|max:500',
+            'style'                      => 'nullable|string|max:500'
         ]);
 
         $productId = DB::table('products')->insertGetId([
@@ -193,6 +186,8 @@ class ProductController extends Controller
             'updated_at'     => now(),
         ]);
 
+        $files = (array) $request->file('images');
+
         // ===== Simpan sizes =====
         if ($request->has('sizes') && is_array($request->sizes)) {
             foreach ($request->sizes as $s) {
@@ -210,21 +205,22 @@ class ProductController extends Controller
         }
 
         // ===== Upload gambar =====
-        if ($request->hasFile('images')) {
+        foreach ((array) $request->file('images') as $index => $file) {
+            if (!$file || !$file->isValid()) continue;
+
             if (!file_exists(public_path('uploads/product'))) {
                 mkdir(public_path('uploads/product'), 0755, true);
             }
-            foreach ($request->file('images') as $index => $file) {
-                $filename = time() . '_' . $index . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('uploads/product'), $filename);
-                $path = 'uploads/product/' . $filename;
-                DB::table('product_images')->insert([
-                    'product_id' => $productId,
-                    'image_url'  => $path,
-                    'is_primary' => $index === 0 ? 1 : 0,
-                    'created_at' => now(),
-                ]);
-            }
+
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/product'), $filename);
+
+            DB::table('product_images')->insert([
+                'product_id' => $productId,
+                'image_url'  => 'uploads/product/' . $filename,
+                'is_primary' => $index === 0 ? 1 : 0,   // foto pertama jadi primary
+                'created_at' => now(),
+            ]);
         }
 
         // ===== Campaign =====
@@ -235,6 +231,9 @@ class ProductController extends Controller
             ]);
         }
 
+        if ($request->ajax()) {
+            return response()->json(['success' => true]);
+        }
         return redirect()->route('product.items')->with('success', 'Produk berhasil ditambahkan!');
     }
 
