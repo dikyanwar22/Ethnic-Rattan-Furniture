@@ -166,9 +166,14 @@ class ProductController extends Controller
             'weight'      => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
-            'size'        => 'nullable|string|max:500',
             'warna'       => 'nullable|string|max:500',
             'style'       => 'nullable|string|max:500',
+            // Validasi sizes (array of rows)
+            'sizes'              => 'nullable|array',
+            'sizes.*.size'       => 'required_with:sizes|string|max:50',
+            'sizes.*.price'      => 'required_with:sizes|numeric|min:0',
+            'sizes.*.price_discount' => 'nullable|numeric|min:0',
+            'sizes.*.stock'      => 'required_with:sizes|integer|min:0',
         ]);
 
         $productId = DB::table('products')->insertGetId([
@@ -182,13 +187,29 @@ class ProductController extends Controller
             'weight'         => $request->weight,
             'rating'         => $request->rating,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
-            'size'           => $request->size ?: null,
             'warna'          => $request->warna ?: null,
             'style'          => $request->style ?: null,
             'created_at'     => now(),
             'updated_at'     => now(),
         ]);
 
+        // ===== Simpan sizes =====
+        if ($request->has('sizes') && is_array($request->sizes)) {
+            foreach ($request->sizes as $s) {
+                if (empty($s['size'])) continue;
+                DB::table('product_sizes')->insert([
+                    'product_id'     => $productId,
+                    'size'           => $s['size'],
+                    'price'          => $s['price'] ?? 0,
+                    'price_discount' => !empty($s['price_discount']) ? $s['price_discount'] : null,
+                    'stock'          => $s['stock'] ?? 0,
+                    'created_at'     => now(),
+                    'updated_at'     => now(),
+                ]);
+            }
+        }
+
+        // ===== Upload gambar =====
         if ($request->hasFile('images')) {
             if (!file_exists(public_path('uploads/product'))) {
                 mkdir(public_path('uploads/product'), 0755, true);
@@ -206,6 +227,7 @@ class ProductController extends Controller
             }
         }
 
+        // ===== Campaign =====
         if ($request->campaign_id) {
             DB::table('product_campaign_items')->insert([
                 'product_id'  => $productId,
@@ -224,19 +246,23 @@ class ProductController extends Controller
             return redirect()->route('product.items')->with('error', 'Produk tidak ditemukan.');
         }
 
-        $image = DB::table('product_images')
+        $images = DB::table('product_images')
             ->where('product_id', $id)
-            ->where('is_primary', 1)
-            ->first();
+            ->orderBy('is_primary', 'desc')
+            ->get();
 
         $campaignItem = DB::table('product_campaign_items')->where('product_id', $id)->first();
 
+        // ===== Load sizes =====
+        $sizes = DB::table('product_sizes')->where('product_id', $id)->get();
+
         $data['title']           = 'Edit Produk';
         $data['product']         = $product;
-        $data['image']           = $image;
+        $data['images']          = $images;
         $data['categories']      = DB::table('categories')->orderBy('name')->get();
         $data['campaigns']       = DB::table('product_campaigns')->orderBy('name')->get();
         $data['active_campaign'] = $campaignItem ? $campaignItem->campaign_id : null;
+        $data['sizes']           = $sizes; // <-- tambahan baru
 
         return view('admin.product.edit', $data);
     }
@@ -244,19 +270,23 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name'        => 'required|string|max:255',
-            'category_id' => 'required|integer',
-            'price'       => 'required|numeric|min:0',
-            'stock'       => 'required|integer|min:0',
-            'rating'      => 'required',
-            'weight'      => 'required|integer|min:0',
-            'images'      => 'nullable|array',
-            'images.*'    => 'image|mimes:jpg,jpeg,png,webp|max:2048',
-            'size'        => 'nullable|string|max:500',
-            'warna'       => 'nullable|string|max:500',
-            'style'       => 'nullable|string|max:500',
+            'name'                       => 'required|string|max:255',
+            'category_id'                => 'required|integer',
+            'price'                      => 'required|numeric|min:0',
+            'stock'                      => 'required|integer|min:0',
+            'rating'                     => 'required',
+            'weight'                     => 'required|integer|min:0',
+            'images'                     => 'nullable|array',
+            'warna'                      => 'nullable|string|max:500',
+            'style'                      => 'nullable|string|max:500',
+            'sizes'                      => 'nullable|array',
+            'sizes.*.size'               => 'required_with:sizes|string|max:50',
+            'sizes.*.price'              => 'required_with:sizes|numeric|min:0',
+            'sizes.*.price_discount'     => 'nullable|numeric|min:0',
+            'sizes.*.stock'              => 'required_with:sizes|integer|min:0',
         ]);
 
+        // ===== Update produk utama =====
         DB::table('products')->where('id', $id)->update([
             'category_id'    => $request->category_id,
             'name'           => $request->name,
@@ -268,32 +298,102 @@ class ProductController extends Controller
             'weight'         => $request->weight,
             'rating'         => $request->rating,
             'is_preorder'    => $request->has('is_preorder') ? 1 : 0,
-            'size'           => $request->size ?: null,
             'warna'          => $request->warna ?: null,
             'style'          => $request->style ?: null,
             'updated_at'     => now(),
         ]);
 
-        if ($request->hasFile('images')) {
+        // ===== Update sizes =====
+        // Strategi: kumpulkan ID yang dikirim form, update existing, insert baru, hapus yang hilang
+        $submittedIds = [];
+
+        if ($request->has('sizes') && is_array($request->sizes)) {
+            foreach ($request->sizes as $s) {
+                if (empty($s['size'])) continue;
+
+                $sizeId          = isset($s['id']) && $s['id'] ? (int)$s['id'] : null;
+                $priceDiscount   = !empty($s['price_discount']) ? $s['price_discount'] : null;
+
+                if ($sizeId) {
+                    // Update existing size
+                    $exists = DB::table('product_sizes')
+                        ->where('id', $sizeId)
+                        ->where('product_id', $id)
+                        ->exists();
+
+                    if ($exists) {
+                        DB::table('product_sizes')->where('id', $sizeId)->update([
+                            'size'           => $s['size'],
+                            'price'          => $s['price'] ?? 0,
+                            'price_discount' => $priceDiscount,
+                            'stock'          => $s['stock'] ?? 0,
+                            'updated_at'     => now(),
+                        ]);
+                        $submittedIds[] = $sizeId;
+                    }
+                } else {
+                    // Insert size baru
+                    $newId = DB::table('product_sizes')->insertGetId([
+                        'product_id'     => $id,
+                        'size'           => $s['size'],
+                        'price'          => $s['price'] ?? 0,
+                        'price_discount' => $priceDiscount,
+                        'stock'          => $s['stock'] ?? 0,
+                        'created_at'     => now(),
+                        'updated_at'     => now(),
+                    ]);
+                    $submittedIds[] = $newId;
+                }
+            }
+        }
+
+        // Hapus sizes yang tidak ada di form (user menghapus baris di UI)
+        DB::table('product_sizes')
+            ->where('product_id', $id)
+            ->when(!empty($submittedIds), function ($q) use ($submittedIds) {
+                $q->whereNotIn('id', $submittedIds);
+            })
+            ->delete();
+
+        // Kalau sizes kosong sama sekali, hapus semua
+        if (empty($submittedIds)) {
+            DB::table('product_sizes')->where('product_id', $id)->delete();
+        }
+
+        // ===== Upload gambar baru =====
+        if ($request->files->has('images') && count($request->file('images')) > 0) {
             if (!file_exists(public_path('uploads/product'))) {
                 mkdir(public_path('uploads/product'), 0755, true);
             }
 
-            $hasPrimary = DB::table('product_images')->where('product_id', $id)->where('is_primary', 1)->exists();
+            // Cek apakah sudah ada primary
+            $hasPrimary = DB::table('product_images')
+                ->where('product_id', $id)
+                ->where('is_primary', 1)
+                ->exists();
 
-            foreach ($request->file('images') as $index => $file) {
-                $filename = time() . '_' . $index . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('uploads/product'), $filename);
-                $path = 'uploads/product/' . $filename;
-                DB::table('product_images')->insert([
-                    'product_id' => $id,
-                    'image_url'  => $path,
-                    'is_primary' => (!$hasPrimary && $index === 0) ? 1 : 0,
-                    'created_at' => now(),
-                ]);
-            }
+                foreach ((array) $request->file('images') as $index => $file) {
+                    if (!$file || !$file->isValid()) continue;
+                    
+                    $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                    $file->move(public_path('uploads/product'), $filename);
+                    $path = 'uploads/product/' . $filename;
+                    
+                    $hasPrimary = DB::table('product_images')
+                        ->where('product_id', $id)
+                        ->where('is_primary', 1)
+                        ->exists();
+                
+                    DB::table('product_images')->insert([
+                        'product_id' => $id,
+                        'image_url'  => $path,
+                        'is_primary' => (!$hasPrimary) ? 1 : 0,
+                        'created_at' => now(),
+                    ]);
+                }
         }
 
+        // ===== Campaign =====
         DB::table('product_campaign_items')->where('product_id', $id)->delete();
         if ($request->campaign_id) {
             DB::table('product_campaign_items')->insert([
@@ -314,6 +414,7 @@ class ProductController extends Controller
             }
         }
         DB::table('product_images')->where('product_id', $id)->delete();
+        DB::table('product_sizes')->where('product_id', $id)->delete(); // hapus sizes juga
         DB::table('products')->where('id', $id)->delete();
 
         return response()->json(['success' => true, 'message' => 'Produk berhasil dihapus']);
@@ -328,9 +429,7 @@ class ProductController extends Controller
             return response()->json(['success' => false, 'message' => 'Gambar tidak ditemukan']);
         }
 
-        // Reset semua jadi 0 dulu
         DB::table('product_images')->where('product_id', $image->product_id)->update(['is_primary' => 0]);
-        // Set yang dipilih jadi primary
         DB::table('product_images')->where('id', $id)->update(['is_primary' => 1]);
 
         return response()->json(['success' => true, 'message' => 'Foto primary berhasil diubah']);
@@ -348,7 +447,6 @@ class ProductController extends Controller
         }
         DB::table('product_images')->where('id', $id)->delete();
 
-        // Jika yang dihapus adalah primary, set gambar lain sebagai primary
         if ($image->is_primary) {
             $next = DB::table('product_images')->where('product_id', $image->product_id)->first();
             if ($next) {
@@ -358,5 +456,4 @@ class ProductController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Foto berhasil dihapus']);
     }
-
 }

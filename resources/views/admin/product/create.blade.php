@@ -41,63 +41,65 @@
                                     @enderror
                                 </div>
 
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>Kategori <span class="text-danger">*</span></label>
-                                        <select name="category_id"
-                                                class="form-control @error('category_id') is-invalid @enderror">
-                                            <option value="">-- Pilih Kategori --</option>
-                                            @foreach($categories as $cat)
-                                                <option value="{{ $cat->id }}"
-                                                    {{ old('category_id') == $cat->id ? 'selected' : '' }}>
-                                                    {{ $cat->name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                        @error('category_id')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Kategori <span class="text-danger">*</span></label>
+                                            <select name="category_id"
+                                                    class="form-control @error('category_id') is-invalid @enderror">
+                                                <option value="">-- Pilih Kategori --</option>
+                                                @foreach($categories as $cat)
+                                                    <option value="{{ $cat->id }}"
+                                                        {{ old('category_id') == $cat->id ? 'selected' : '' }}>
+                                                        {{ $cat->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('category_id')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Campaign <small class="text-muted">(opsional)</small></label>
+                                            <select name="campaign_id" class="form-control">
+                                                <option value="">-- Silakan Pilih --</option>
+                                                @foreach($campaigns as $campaign)
+                                                    <option value="{{ $campaign->id }}"
+                                                        {{ old('campaign_id') == $campaign->id ? 'selected' : '' }}>
+                                                        {{ $campaign->name }}
+                                                        ({{ ucfirst(str_replace('_', ' ', $campaign->type)) }})
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Rating <small class="text-muted">(Star)</small></label>
+                                            <select name="rating" class="form-control">
+                                                <option value="">-- Silakan Pilih --</option>
+                                                @foreach([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as $rating)
+                                                    <option value="{{ $rating }}"
+                                                        {{ old('rating') == $rating ? 'selected' : '' }}>
+                                                        {{ $rating }} Star
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>Campaign <small class="text-muted">(opsional)</small></label>
-                                        <select name="campaign_id" class="form-control">
-                                            <option value="">-- Silakan Pilih --</option>
-                                            @foreach($campaigns as $campaign)
-                                                <option value="{{ $campaign->id }}"
-                                                    {{ old('campaign_id') == $campaign->id ? 'selected' : '' }}>
-                                                    {{ $campaign->name }}
-                                                    ({{ ucfirst(str_replace('_', ' ', $campaign->type)) }})
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>Rating <small class="text-muted">(Star)</small></label>
-                                        <select name="rating" class="form-control">
-                                            <option value="">-- Silakan Pilih --</option>
-                                            @foreach([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as $rating)
-                                                <option value="{{ $rating }}"
-                                                    {{ old('rating') == $rating ? 'selected' : '' }}>
-                                                    {{ $rating }} Star
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-
-                            </div> 
-
+                                {{-- Harga & Stok Default (dipakai jika tidak ada size) --}}
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Harga <span class="text-danger">*</span></label>
+                                            <label>Harga Default <span class="text-danger">*</span>
+                                                <small class="text-muted">(dipakai jika tanpa variasi size)</small>
+                                            </label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Rp</span>
@@ -113,7 +115,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Harga Diskon <small class="text-muted">(opsional)</small></label>
+                                            <label>Harga Diskon Default <small class="text-muted">(opsional)</small></label>
                                             <div class="input-group">
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Rp</span>
@@ -129,7 +131,7 @@
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Stok <span class="text-danger">*</span></label>
+                                            <label>Stok Default <span class="text-danger">*</span></label>
                                             <input type="number" name="stock" min="0"
                                                 class="form-control @error('stock') is-invalid @enderror"
                                                 value="{{ old('stock') }}" placeholder="0">
@@ -162,52 +164,72 @@
                                     </div>
                                 </div>
 
-{{-- ===== SIZE / WARNA / STYLE (Tag Chips) ===== --}}
-<div class="row mt-3">
+                                {{-- ===== VARIASI SIZE + HARGA ===== --}}
+                                <div class="card card-outline card-primary mt-3">
+                                    <div class="card-header">
+                                        <h3 class="card-title">
+                                            <i class="fas fa-ruler mr-1"></i> Variasi Ukuran (Size) & Harga
+                                        </h3>
+                                        <div class="card-tools">
+                                            <small class="text-muted">Opsional — isi jika harga beda per size</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <table class="table table-bordered table-sm mb-0" id="size_table">
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th style="width:15%">Size</th>
+                                                    <th style="width:25%">Harga (Rp)</th>
+                                                    <th style="width:25%">Harga Diskon (Rp)</th>
+                                                    <th style="width:20%">Stok</th>
+                                                    <th style="width:15%" class="text-center">
+                                                        <button type="button" class="btn btn-xs btn-success" id="btn_add_size">
+                                                            <i class="fas fa-plus"></i> Tambah Size
+                                                        </button>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="size_body">
+                                                {{-- Baris akan ditambah via JS --}}
+                                                <tr id="size_empty_row">
+                                                    <td colspan="5" class="text-center text-muted py-3">
+                                                        <i class="fas fa-info-circle mr-1"></i>
+                                                        Belum ada variasi size. Klik "+ Tambah Size" untuk menambahkan.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
 
-{{-- SIZE --}}
-<div class="col-md-4">
-    <div class="form-group">
-        <label>Ukuran (Size) <small class="text-muted">(opsional)</small></label>
-        <div class="tag-input-wrapper border rounded p-2" id="wrapper_size"
-             style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
-            <input type="text" id="input_size" placeholder="Ketik lalu Enter..."
-                   style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
-        </div>
-        <input type="hidden" name="size" id="hidden_size">
-        <small class="text-muted">Contoh: S, M, L, XL</small>
-    </div>
-</div>
+                                {{-- WARNA & STYLE (tag chips tetap) --}}
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Warna <small class="text-muted">(opsional)</small></label>
+                                            <div class="tag-input-wrapper border rounded p-2" id="wrapper_warna"
+                                                 style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                                                <input type="text" id="input_warna" placeholder="Ketik lalu Enter..."
+                                                       style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
+                                            </div>
+                                            <input type="hidden" name="warna" id="hidden_warna">
+                                            <small class="text-muted">Contoh: Hitam, Putih, Coklat</small>
+                                        </div>
+                                    </div>
 
-{{-- WARNA --}}
-<div class="col-md-4">
-    <div class="form-group">
-        <label>Warna <small class="text-muted">(opsional)</small></label>
-        <div class="tag-input-wrapper border rounded p-2" id="wrapper_warna"
-             style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
-            <input type="text" id="input_warna" placeholder="Ketik lalu Enter..."
-                   style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
-        </div>
-        <input type="hidden" name="warna" id="hidden_warna">
-        <small class="text-muted">Contoh: Hitam, Putih, Coklat</small>
-    </div>
-</div>
-
-{{-- STYLE --}}
-<div class="col-md-4">
-    <div class="form-group">
-        <label>Style <small class="text-muted">(opsional)</small></label>
-        <div class="tag-input-wrapper border rounded p-2" id="wrapper_style"
-             style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
-            <input type="text" id="input_style" placeholder="Ketik lalu Enter..."
-                   style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
-        </div>
-        <input type="hidden" name="style" id="hidden_style">
-        <small class="text-muted">Contoh: Outer, Slit, Peplum</small>
-    </div>
-</div>
-
-</div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Style <small class="text-muted">(opsional)</small></label>
+                                            <div class="tag-input-wrapper border rounded p-2" id="wrapper_style"
+                                                 style="min-height:42px; cursor:text; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                                                <input type="text" id="input_style" placeholder="Ketik lalu Enter..."
+                                                       style="border:none;outline:none;flex:1;min-width:100px;font-size:13px;">
+                                            </div>
+                                            <input type="hidden" name="style" id="hidden_style">
+                                            <small class="text-muted">Contoh: Outer, Slit, Peplum</small>
+                                        </div>
+                                    </div>
+                                </div>
 
                                 <div class="form-group">
                                     <label>Deskripsi</label>
@@ -235,8 +257,6 @@
                                 @error('images.*')
                                     <div class="text-danger small mb-2">{{ $message }}</div>
                                 @enderror
-
-                                {{-- Preview --}}
                                 <div id="preview_container" class="d-flex flex-wrap" style="gap:8px;"></div>
                             </div>
                         </div>
@@ -272,17 +292,16 @@ tinymce.init({
 });
 
 $(document).ready(function () {
+
+    // ===== Preview Foto =====
     $('#product_images').on('change', function () {
         var files = this.files;
         $('#preview_container').empty();
-
         if (files.length === 0) {
             $(this).next('.custom-file-label').text('Pilih foto (bisa lebih dari 1)...');
             return;
         }
-
         $(this).next('.custom-file-label').text(files.length + ' file dipilih');
-
         Array.from(files).forEach(function (file, index) {
             var reader = new FileReader();
             reader.onload = function (e) {
@@ -298,22 +317,53 @@ $(document).ready(function () {
             reader.readAsDataURL(file);
         });
     });
+
+    // ===== Tabel Size Dinamis =====
+    var sizeIndex = 0;
+
+    function addSizeRow(data) {
+        data = data || {};
+        $('#size_empty_row').hide();
+
+        var row = '<tr id="size_row_' + sizeIndex + '">'
+            + '<td><input type="text" name="sizes[' + sizeIndex + '][size]" class="form-control form-control-sm" placeholder="Contoh: S, M, L, XL" value="' + (data.size || '') + '" required></td>'
+            + '<td><div class="input-group input-group-sm"><div class="input-group-prepend"><span class="input-group-text">Rp</span></div>'
+            + '<input type="number" name="sizes[' + sizeIndex + '][price]" class="form-control" min="0" placeholder="0" value="' + (data.price || '') + '" required></div></td>'
+            + '<td><div class="input-group input-group-sm"><div class="input-group-prepend"><span class="input-group-text">Rp</span></div>'
+            + '<input type="number" name="sizes[' + sizeIndex + '][price_discount]" class="form-control" min="0" placeholder="0 (opsional)" value="' + (data.price_discount || '') + '"></div></td>'
+            + '<td><input type="number" name="sizes[' + sizeIndex + '][stock]" class="form-control form-control-sm" min="0" placeholder="0" value="' + (data.stock || '') + '" required></td>'
+            + '<td class="text-center"><button type="button" class="btn btn-xs btn-danger btn-remove-size" data-row="' + sizeIndex + '"><i class="fas fa-trash"></i></button></td>'
+            + '</tr>';
+
+        $('#size_body').append(row);
+        sizeIndex++;
+    }
+
+    $('#btn_add_size').on('click', function () {
+        addSizeRow();
+    });
+
+    $(document).on('click', '.btn-remove-size', function () {
+        var rowId = $(this).data('row');
+        $('#size_row_' + rowId).remove();
+        // Tampilkan baris kosong kalau semua terhapus
+        if ($('#size_body tr:visible').length === 0) {
+            $('#size_empty_row').show();
+        }
+    });
 });
 
-// ===== TAG CHIPS =====
+// ===== TAG CHIPS (Warna & Style) =====
 function initTagInput(wrapperId, inputId, hiddenId) {
     const wrapper = document.getElementById(wrapperId);
     const input   = document.getElementById(inputId);
     const hidden  = document.getElementById(hiddenId);
     let tags = [];
 
-    // Klik wrapper → fokus ke input
     wrapper.addEventListener('click', () => input.focus());
 
     function renderTags() {
-        // Hapus semua chip lama (bukan input-nya)
         wrapper.querySelectorAll('.chip').forEach(c => c.remove());
-
         tags.forEach((tag, i) => {
             const chip = document.createElement('span');
             chip.className = 'chip badge badge-primary';
@@ -343,12 +393,10 @@ function initTagInput(wrapperId, inputId, hiddenId) {
     }
 
     input.addEventListener('keydown', function (e) {
-        // Enter atau koma → tambah tag
         if (e.key === 'Enter' || e.key === ',') {
             e.preventDefault();
             addTag(this.value.replace(',', ''));
         }
-        // Backspace saat input kosong → hapus tag terakhir
         if (e.key === 'Backspace' && this.value === '' && tags.length) {
             tags.pop();
             renderTags();
@@ -356,14 +404,11 @@ function initTagInput(wrapperId, inputId, hiddenId) {
         }
     });
 
-    // Juga bisa blur → tambah tag otomatis
     input.addEventListener('blur', function () {
         if (this.value.trim()) addTag(this.value);
     });
 }
 
-// Inisialisasi ketiganya
-initTagInput('wrapper_size',  'input_size',  'hidden_size');
 initTagInput('wrapper_warna', 'input_warna', 'hidden_warna');
 initTagInput('wrapper_style', 'input_style', 'hidden_style');
 </script>
