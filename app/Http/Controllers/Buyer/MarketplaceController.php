@@ -143,12 +143,19 @@ public function detail_product(Request $request) {
             ->get();
 
         $youMayLike = DB::table('products as a')
-            ->join('product_images as b', 'a.id', '=', 'b.product_id')
-            ->select('a.*', 'b.image_url')
-            ->where('a.id', '!=', $id)
-            ->inRandomOrder()
-            ->limit(8)
-            ->get();
+        ->join('product_images as b', function ($join) {
+            $join->on('a.id', '=', 'b.product_id')
+                    ->whereRaw('b.id = (
+                        SELECT MIN(id)
+                        FROM product_images
+                        WHERE product_id = a.id
+                    )');
+        })
+        ->select('a.*', 'b.image_url')
+        ->where('a.id', '!=', $id)
+        ->inRandomOrder()
+        ->limit(8)
+        ->get();
 
         return response()->json([
             'success'       => true,
