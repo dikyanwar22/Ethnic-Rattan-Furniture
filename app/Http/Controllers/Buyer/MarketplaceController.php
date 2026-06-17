@@ -111,8 +111,7 @@ class MarketplaceController extends Controller {
         return view('marketplace/detail', $data);
     }
 
-    public function detail_product(Request $request)
-{
+public function detail_product(Request $request) {
     try {
 
         $id = $request->id;
@@ -138,14 +137,15 @@ class MarketplaceController extends Controller {
             ->orderBy('id')
             ->get();
 
-        // AMBIL DATA SIZE BESERTA HARGANYA
         $productSizes = DB::table('product_sizes')
             ->where('product_id', $id)
             ->orderBy('id')
             ->get();
 
-        $youMayLike = DB::table('products')
-            ->where('id', '!=', $id)
+        $youMayLike = DB::table('products as a')
+            ->join('product_images as b', 'a.id', '=', 'b.product_id')
+            ->select('a.*', 'b.image_url')
+            ->where('a.id', '!=', $id)
             ->inRandomOrder()
             ->limit(8)
             ->get();

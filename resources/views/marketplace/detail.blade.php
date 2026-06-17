@@ -1356,9 +1356,7 @@ function openVariantModal(action) {
     new bootstrap.Modal(document.getElementById('variantModal')).show();
 }
 
-// ══════════════════════════════════════════════
-// DOCUMENT READY
-// ══════════════════════════════════════════════
+
 $(document).ready(function () {
 
     const path = window.location.pathname.split('/');
@@ -1433,13 +1431,13 @@ $(document).ready(function () {
                 let priceOriginal = (item.price_discount && item.price_discount < item.price)
                     ? `<span class="product-card-price-original">Rp ${formatRupiah(item.price)}</span>` : '';
                 let itemRating = parseFloat(item.rating) || 0;
-
+                let src_img = baseUrl + item.image_url;
                 ymlHtml += `
                     <div class="col-6 col-lg-2">
                         <div class="product-card" onclick="window.location.href='{{ url('marketplace/detail') }}/${item.id}/${item.slug}'">
                             <div class="product-card-img-wrapper">
                                 ${discountBadge}
-                                <img src="${item.cover}" alt="${item.name}" class="product-card-img">
+                                <img src="${src_img}" alt="${item.name}" class="product-card-img">
                             </div>
                             <div class="product-card-body">
                                 <div class="product-card-title">${item.name}</div>
@@ -1564,16 +1562,8 @@ $(document).ready(function () {
         }
     });
 
-    // ══════════════════════════════════════════════
-    // CONFIRM — Submit Cart / Buy
-    // ══════════════════════════════════════════════
     $('#variantConfirmBtn').on('click', function () {
 
-        // Validasi wajib pilih varian
-        // if (currentProduct.size && currentProduct.size.trim() !== '' && !selectedSize) {
-        //     Swal.fire({ icon: 'warning', title: 'Pilih Ukuran', text: 'Silakan pilih ukuran terlebih dahulu.', confirmButtonColor: '#007bff' });
-        //     return;
-        // }
         if (currentProduct.warna && currentProduct.warna.trim() !== '' && !selectedWarna) {
             Swal.fire({ icon: 'warning', title: 'Pilih Warna', text: 'Silakan pilih warna terlebih dahulu.', confirmButtonColor: '#007bff' });
             return;
