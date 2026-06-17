@@ -8,17 +8,12 @@ use Illuminate\Http\Request;
 
 class CourierController extends Controller
 {
-    // ══════════════════════════════════════════════
-    // PAGE
-    // ══════════════════════════════════════════════
+
     public function index() {
         $data['title'] = 'Kurir';
         return view('admin.courier.index', $data);
     }
 
-    // ══════════════════════════════════════════════
-    // DATATABLE KURIR
-    // ══════════════════════════════════════════════
     public function data() {
         $couriers = DB::table('couriers')->orderBy('id')->get();
 
@@ -50,28 +45,21 @@ class CourierController extends Controller
                 ',
                 'layanan'  => '<span class="badge badge-info">'.$totalLayanan.' layanan</span>',
                 'status'   => $statusBadge,
-                'action'   => '
-                    <div class="btn-group btn-group-sm">
-                        '.$toggleBtn.'
-                        <button class="btn btn-info btn-layanan"
-                            data-id="'.$item->id.'"
-                            data-name="'.$item->name.'">
-                            <i class="fas fa-list"></i> Layanan
-                        </button>
-                        <button class="btn btn-warning btn-edit"
-                            data-id="'.$item->id.'"
-                            data-name="'.e($item->name).'"
-                            data-code="'.e($item->code).'"
-                            data-active="'.$item->is_active.'">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="btn btn-danger btn-delete"
-                            data-id="'.$item->id.'"
-                            data-name="'.e($item->name).'">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </div>
-                '
+                'action' =>
+                '<div class="aksi-wrapper">
+                    <button class="btn btn-sm btn-success btn-toggle" data-id="' . $item->id . '">
+                        <i class="fas fa-toggle-on"></i>
+                    </button>
+                    <button class="btn btn-sm btn-info btn-layanan" data-id="' . $item->id . '" data-name="' . $item->name . '">
+                        <i class="fas fa-list"></i> <span>Layanan</span>
+                    </button>
+                    <button class="btn btn-sm btn-warning btn-edit" data-id="' . $item->id . '" data-name="' . $item->name . '" data-code="' . $item->code . '">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger btn-delete" data-id="' . $item->id . '" data-name="' . $item->name . '">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>',
             ];
         });
 

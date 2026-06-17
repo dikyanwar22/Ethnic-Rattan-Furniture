@@ -1,6 +1,95 @@
 @extends('layout.default')
-
 @section('content')
+
+<style>
+/* ══════════════════════════════════════════
+   FIX: Prevent horizontal scroll global
+══════════════════════════════════════════ */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100%;
+}
+
+/* ══════════════════════════════════════════
+   TABLE RESPONSIVE
+══════════════════════════════════════════ */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#table-courier, #table-layanan {
+    min-width: 600px; /* paksa tabel scroll horizontal di dalam wrapper, bukan body */
+}
+
+/* ══════════════════════════════════════════
+   KOLOM AKSI: susun tombol jadi rapi & tidak melebar
+══════════════════════════════════════════ */
+#table-courier td:last-child,
+#table-courier th:last-child {
+    white-space: nowrap;
+}
+
+.aksi-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.aksi-wrapper .btn-layanan {
+    font-size: 11px;
+    padding: 4px 8px;
+}
+
+/* ══════════════════════════════════════════
+   MOBILE: perkecil elemen, modal full-width
+══════════════════════════════════════════ */
+@media (max-width: 576px) {
+    .content-header h1 {
+        font-size: 18px;
+    }
+    .card-body {
+        padding: 10px;
+    }
+
+    /* Modal full-screen di HP biar nyaman */
+    .modal-dialog {
+        margin: 8px;
+        max-width: calc(100% - 16px);
+    }
+    .modal-dialog.modal-lg {
+        max-width: calc(100% - 16px);
+    }
+
+    /* Form layanan: stack vertikal di HP */
+    #modalLayanan .row > [class*="col-"] {
+        margin-bottom: 8px;
+    }
+
+    /* Tombol aksi lebih kecil di HP */
+    .aksi-wrapper .btn {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+    .aksi-wrapper .btn-layanan span {
+        display: none; /* sembunyikan text "Layanan", sisakan icon saja */
+    }
+
+    /* DataTables search/length: stack di HP */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        text-align: left !important;
+        margin-bottom: 8px;
+    }
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+        margin-left: 0 !important;
+    }
+}
+</style>
+
 <div class="content-wrapper">
 
     <section class="content-header">
@@ -27,6 +116,7 @@
                     <h3 class="card-title"><i class="fas fa-list mr-1"></i> Daftar Kurir</h3>
                 </div>
                 <div class="card-body">
+                 <div class="table-responsive">
                     <table id="table-courier" class="table table-bordered table-striped table-hover" width="100%">
                         <thead>
                             <tr>
@@ -38,6 +128,7 @@
                             </tr>
                         </thead>
                     </table>
+                    </div>
                 </div>
             </div>
 

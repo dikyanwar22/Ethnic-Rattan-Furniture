@@ -25,7 +25,17 @@
         justify-content: center;
         border-radius: 50%;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
     }
+
+    .category-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 50%;
+    }
+
     .product-card img {
         border-radius: 10px;
     }
@@ -346,6 +356,15 @@
             transition: border-color .15s, background .15s, color .15s;
             text-decoration: none !important;
             flex-shrink: 0;
+        }
+
+        .category-chip img {
+            width: 24px;
+            height: 24px;
+            object-fit: cover;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: block;
         }
         .category-chip:hover {
             border-color: #007bff;
@@ -956,7 +975,8 @@ function scrollCategory(direction) {
                 // Desktop: chip/pill
                 catHtml += `
                 <a href="${url}" class="category-chip">
-                    <i class="${cat.icon}"></i> ${cat.name}
+                    <img src="${cat.icon}">
+                    <span>${cat.name}</span>
                 </a>`;
 
                 // Mobile: lingkaran
@@ -964,7 +984,7 @@ function scrollCategory(direction) {
                 <a href="${url}" class="category-circle" style="text-decoration:none; color:inherit;">
                     <div class="text-center">
                         <div class="category-icon">
-                            <i class="${cat.icon}"></i>
+                            <img src="${cat.icon}">
                         </div>
                         <small>${cat.name}</small>
                     </div>

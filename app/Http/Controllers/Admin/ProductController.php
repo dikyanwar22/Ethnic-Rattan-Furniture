@@ -18,72 +18,116 @@ class ProductController extends Controller
     }
 
     public function categoryData()
-    {
-        $categories = DB::table('categories')->orderBy('id', 'desc')->get();
+{
+    $categories = DB::table('categories')->orderBy('id', 'desc')->get();
 
-        $result = $categories->map(function ($item, $index) {
-            return [
-                'no'     => $index + 1,
-                'id'     => $item->id,
-                'name'   => $item->name,
-                'icon'   => '<i class="' . $item->icon . '"></i> ' . $item->icon,
-                'slug'   => $item->slug,
-                'action' =>
-                    '<button class="btn btn-sm btn-warning btn-edit-category"
-                    data-id="' . $item->id . '"
-                    data-name="' . htmlspecialchars($item->name) . '"
-                    data-icon="' . htmlspecialchars($item->icon) . '">
-                    <i class="fa fa-edit"></i>
-                    </button>
-                    <button class="btn btn-sm btn-danger btn-delete-category" data-id="' . $item->id . '">
-                        <i class="fas fa-trash"></i>
-                    </button>',
-            ];
-        });
+    $result = $categories->map(function ($item, $index) {
+        $imgTag = $item->icon
+            ? '<img src="' . asset($item->icon) . '" width="40" height="40" style="object-fit:cover;border-radius:50%;">'
+            : '<span class="badge badge-secondary">No Icon</span>';
 
-        return response()->json(['data' => $result]);
+        return [
+            'no'     => $index + 1,
+            'id'     => $item->id,
+            'name'   => $item->name,
+            'icon'   => $imgTag,
+            'slug'   => $item->slug,
+            'action' =>
+                '<button class="btn btn-sm btn-warning btn-edit-category"
+                data-id="' . $item->id . '"
+                data-name="' . htmlspecialchars($item->name) . '"
+                data-icon="' . htmlspecialchars($item->icon ?? '') . '">
+                <i class="fa fa-edit"></i>
+                </button>
+                <button class="btn btn-sm btn-danger btn-delete-category" data-id="' . $item->id . '">
+                    <i class="fas fa-trash"></i>
+                </button>',
+        ];
+    });
+
+    return response()->json(['data' => $result]);
+}
+
+public function categoryStore(Request $request)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'icon' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048', // max 2MB
+    ]);
+
+    $iconPath = null;
+
+    if ($request->hasFile('icon')) {
+        if (!file_exists(public_path('uploads/category'))) {
+            mkdir(public_path('uploads/category'), 0755, true);
+        }
+
+        $file     = $request->file('icon');
+        $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('uploads/category'), $filename);
+        $iconPath = 'uploads/category/' . $filename;
     }
 
-    public function categoryStore(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'icon' => 'required|string|max:255'
-        ]);
+    DB::table('categories')->insert([
+        'name' => $request->name,
+        'icon' => $iconPath,
+        'slug' => Str::slug($request->name),
+    ]);
 
-        DB::table('categories')->insert([
-            'name' => $request->name,
-            'icon' => $request->icon,
-            'slug' => Str::slug($request->name),
-        ]);
+    return response()->json(['success' => true, 'message' => 'Kategori berhasil ditambahkan']);
+}
 
-        return response()->json(['success' => true, 'message' => 'Kategori berhasil ditambahkan']);
+public function categoryUpdate(Request $request, $id)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'icon' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+    ]);
+
+    $category = DB::table('categories')->where('id', $id)->first();
+    if (!$category) {
+        return response()->json(['success' => false, 'message' => 'Kategori tidak ditemukan']);
     }
 
-    public function categoryUpdate(Request $request, $id)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'icon' => 'required|string|max:255'
-        ]);
+    $updateData = [
+        'name' => $request->name,
+        'slug' => Str::slug($request->name),
+    ];
 
-        DB::table('categories')->where('id', $id)->update([
-            'name' => $request->name,
-            'icon' => $request->icon,
-            'slug' => Str::slug($request->name),
-        ]);
+    if ($request->hasFile('icon')) {
+        if (!file_exists(public_path('uploads/category'))) {
+            mkdir(public_path('uploads/category'), 0755, true);
+        }
 
-        return response()->json(['success' => true, 'message' => 'Kategori berhasil diupdate']);
+        // Hapus icon lama kalau ada
+        if ($category->icon && file_exists(public_path($category->icon))) {
+            @unlink(public_path($category->icon));
+        }
+
+        $file     = $request->file('icon');
+        $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('uploads/category'), $filename);
+        $updateData['icon'] = 'uploads/category/' . $filename;
     }
 
-    public function categoryDestroy($id)
-    {
-        DB::table('categories')->where('id', $id)->delete();
-        return response()->json(['success' => true, 'message' => 'Kategori berhasil dihapus']);
+    DB::table('categories')->where('id', $id)->update($updateData);
+
+    return response()->json(['success' => true, 'message' => 'Kategori berhasil diupdate']);
+}
+
+public function categoryDestroy($id)
+{
+    $category = DB::table('categories')->where('id', $id)->first();
+
+    if ($category && $category->icon && file_exists(public_path($category->icon))) {
+        @unlink(public_path($category->icon));
     }
+
+    DB::table('categories')->where('id', $id)->delete();
+    return response()->json(['success' => true, 'message' => 'Kategori berhasil dihapus']);
+}
 
     // ===================== PRODUCT =====================
-
     public function items()
     {
         $data['title'] = 'Produk';

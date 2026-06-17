@@ -60,9 +60,13 @@
                     <small class="text-danger d-none" id="err_category_name">Nama kategori wajib diisi</small>
                 </div>
                 <div class="form-group">
-                    <label>Icon <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="icon" placeholder="Masukkan icon">
+                    <label>Icon (Gambar) <span class="text-danger" id="icon_required_mark">*</span></label>
+                    <input type="file" class="form-control" id="icon" accept="image/jpeg,image/png,image/jpg,image/webp">
+                    <small class="text-muted">Format: JPG, PNG, WEBP. Maks 2MB.</small>
                     <small class="text-danger d-none" id="err_icon">Icon wajib diisi</small>
+                    <div class="mt-2">
+                        <img id="icon_preview" src="" alt="Preview" style="display:none; width:60px; height:60px; object-fit:cover; border-radius:50%; border:1px solid #ddd;">
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -127,7 +131,10 @@ $(document).ready(function () {
         $('#category_id').val('');
         $('#category_name').val('');
         $('#icon').val('');
+        $('#icon_preview').hide().attr('src', '');
+        $('#icon_required_mark').show();
         $('#err_category_name').addClass('d-none');
+        $('#err_icon').addClass('d-none');
         $('#modalCategory').modal('show');
     });
 
@@ -136,70 +143,102 @@ $(document).ready(function () {
         $('#modalCategoryTitle').text('Edit Kategori');
         $('#category_id').val($(this).data('id'));
         $('#category_name').val($(this).data('name'));
+        $('#icon').val('');
         $('#err_category_name').addClass('d-none');
-        $('#icon').val($(this).data('icon'));
         $('#err_icon').addClass('d-none');
+        $('#icon_required_mark').hide();
+
+        var existingIcon = $(this).data('icon');
+        if (existingIcon) {
+            $('#icon_preview').attr('src', '{{ url("/") }}/' + existingIcon).show();
+        } else {
+            $('#icon_preview').hide().attr('src', '');
+        }
+
         $('#modalCategory').modal('show');
     });
 
-    // Simpan
-$('#btn-save-category').on('click', function () {
-    var name = $('#category_name').val().trim();
-    var icon = $('#icon').val().trim();
-
-    if (!name) {
-        $('#err_category_name').removeClass('d-none');
-        return;
-    }
-    $('#err_category_name').addClass('d-none');
-
-    if (!icon) {
-        $('#err_icon').removeClass('d-none');
-        return;
-    }
-    $('#err_icon').addClass('d-none');
-
-    var id  = $('#category_id').val();
-    var url = id
-        ? '{{ url("Menu/product/category/update") }}/' + id
-        : '{{ url("Menu/product/category/store") }}';
-
-    var btn = $(this);
-    btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
-
-    $.ajax({
-        url: url,
-        type: 'POST',
-        data: { 
-            _token: '{{ csrf_token() }}', 
-            name: name,
-            icon: icon
-        },
-        success: function (res) {
-            console.log(res);
-            if (res.success) {
-                table.ajax.reload();
-                toastr.success(res.message);
-
-                // ── FIX: reset button SEBELUM hide modal ──────
-                btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan');
-
-                // Reset form
-                $('#category_id').val('');
-                $('#category_name').val('');
-                $('#icon').val('');
-
-                $('#modalCategory').modal('hide');
-            }
-        },
-        error: function () {
-            toastr.error('Terjadi kesalahan, coba lagi.');
-            // ── FIX: reset button di error juga ──────────────
-            btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan');
+    // Preview gambar saat pilih file baru
+    $(document).on('change', '#icon', function () {
+        var file = this.files[0];
+        if (file) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                $('#icon_preview').attr('src', e.target.result).show();
+            };
+            reader.readAsDataURL(file);
         }
-        // ── Hapus complete, sudah ditangani di success & error
     });
-});
+
+    // Simpan (tambah / update)
+    $('#btn-save-category').on('click', function () {
+        var name     = $('#category_name').val().trim();
+        var iconFile = $('#icon')[0].files[0];
+        var id       = $('#category_id').val();
+
+        if (!name) {
+            $('#err_category_name').removeClass('d-none');
+            return;
+        }
+        $('#err_category_name').addClass('d-none');
+
+        // Icon wajib hanya saat tambah baru
+        if (!id && !iconFile) {
+            $('#err_icon').removeClass('d-none').text('Icon wajib diisi');
+            return;
+        }
+        $('#err_icon').addClass('d-none');
+
+        var formData = new FormData();
+        formData.append('_token', '{{ csrf_token() }}');
+        formData.append('name', name);
+        if (iconFile) {
+            formData.append('icon', iconFile);
+        }
+
+        var url = id
+            ? '{{ url("Menu/product/category/update") }}/' + id
+            : '{{ url("Menu/product/category/store") }}';
+
+        var btn = $(this);
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                if (res.success) {
+                    table.ajax.reload();
+                    toastr.success(res.message);
+
+                    btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan');
+
+                    $('#category_id').val('');
+                    $('#category_name').val('');
+                    $('#icon').val('');
+                    $('#icon_preview').hide().attr('src', '');
+
+                    $('#modalCategory').modal('hide');
+                } else {
+                    btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan');
+                    toastr.error(res.message || 'Terjadi kesalahan, coba lagi.');
+                }
+            },
+            error: function (xhr) {
+                btn.prop('disabled', false).html('<i class="fas fa-save mr-1"></i> Simpan');
+                if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                    var errors = xhr.responseJSON.errors;
+                    var firstKey = Object.keys(errors)[0];
+                    toastr.error(errors[firstKey][0]);
+                } else {
+                    toastr.error('Terjadi kesalahan, coba lagi.');
+                }
+            }
+        });
+    });
 
     // Buka modal hapus
     $(document).on('click', '.btn-delete-category', function () {
