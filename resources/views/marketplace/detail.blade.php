@@ -1197,10 +1197,6 @@ descCollapse.addEventListener('hide.bs.collapse', () => {
 });
 </script>
 
-
-
-
-
 <script>
 var baseUrl = '{{ asset("") }}';
 
@@ -1264,6 +1260,7 @@ function updateCartBadge() {
 // VARIANT MODAL STATE
 // ══════════════════════════════════════════════
 let variantAction  = 'cart';
+let currentProductSizes = [];
 let currentProduct = null;
 let selectedSize   = null;
 let selectedWarna  = null;
@@ -1308,16 +1305,31 @@ function openVariantModal(action) {
         $('#variantConfirmBtn').removeClass('btn-success').addClass('btn-primary');
     }
 
-    // Render SIZE
-    if (currentProduct.size && currentProduct.size.trim() !== '') {
-        let sizes = currentProduct.size.split(',').map(s => s.trim()).filter(Boolean);
-        $('#sizeOptions').html(sizes.map(s =>
-            `<button class="variant-btn" data-type="size" data-value="${s}">${s}</button>`
-        ).join(''));
+        if (currentProductSizes.length > 0) {
+
+        let sizeHtml = '';
+
+        currentProductSizes.forEach(function(item){
+
+            sizeHtml += `
+                <button
+                    type="button"
+                    class="variant-btn"
+                    data-type="size"
+                    data-value="${item.size}"
+                    data-price="${item.price}">
+                    ${item.size}
+                </button>
+            `;
+        });
+
+        $('#sizeOptions').html(sizeHtml);
         $('#sizeSection').show();
-    } else {
+
+        } else {
+
         $('#sizeSection').hide();
-    }
+        }
 
     // Render WARNA
     if (currentProduct.warna && currentProduct.warna.trim() !== '') {
@@ -1360,8 +1372,9 @@ $(document).ready(function () {
         success: function (res) {
 
             let product = res.product;
-            currentProduct = product; // ← simpan ke global
+            currentProduct = product; 
             let images = res.images || [];
+            currentProductSizes = res.product_sizes || [];
 
             // Badge diskon ribbon
             if (product.price_discount && product.price_discount < product.price) {
@@ -1479,18 +1492,61 @@ $(document).ready(function () {
         openVariantModal('buy');
     });
 
-    // ── Pilih varian ──────────────────────────────
+
     $(document).on('click', '.variant-btn', function () {
+
         let type  = $(this).data('type');
         let value = $(this).data('value');
 
         $(`.variant-btn[data-type="${type}"]`).removeClass('active');
         $(this).addClass('active');
 
-        if (type === 'size')  { selectedSize  = value; $('#selectedSizeLabel').text(': ' + value); }
-        if (type === 'warna') { selectedWarna = value; $('#selectedWarnaLabel').text(': ' + value); }
-        if (type === 'style') { selectedStyle = value; $('#selectedStyleLabel').text(': ' + value); }
-    });
+        if (type === 'size') {
+
+            selectedSize = value;
+            $('#selectedSizeLabel').text(': ' + value);
+
+            let selectedSizeData = currentProductSizes.find(function(item){
+                return item.size == value;
+            });
+
+            if (selectedSizeData) {
+            let discountPrice = parseFloat(selectedSizeData.price_discount || 0);
+            let normalPrice   = parseFloat(selectedSizeData.price || 0);
+
+            let finalPrice = discountPrice > 0
+                ? discountPrice
+                : normalPrice;
+
+            $('#variantProductPrice').text(
+                'Rp ' + finalPrice.toLocaleString('id-ID')
+            );
+
+            $('.product-price-discount').text(
+                'Rp ' + finalPrice.toLocaleString('id-ID')
+            );
+
+            if (discountPrice > 0 && discountPrice < normalPrice) {
+                $('.product-price-original').text(
+                    'Rp ' + normalPrice.toLocaleString('id-ID')
+                );
+            } else {
+                $('.product-price-original').text('');
+            }
+            }
+
+        }
+
+        if (type === 'warna') {
+            selectedWarna = value;
+            $('#selectedWarnaLabel').text(': ' + value);
+        }
+
+        if (type === 'style') {
+            selectedStyle = value;
+            $('#selectedStyleLabel').text(': ' + value);
+        }
+        });
 
     // ── Quantity +/- ──────────────────────────────
     $('#qtyMinus').on('click', function () {
@@ -1514,10 +1570,10 @@ $(document).ready(function () {
     $('#variantConfirmBtn').on('click', function () {
 
         // Validasi wajib pilih varian
-        if (currentProduct.size && currentProduct.size.trim() !== '' && !selectedSize) {
-            Swal.fire({ icon: 'warning', title: 'Pilih Ukuran', text: 'Silakan pilih ukuran terlebih dahulu.', confirmButtonColor: '#007bff' });
-            return;
-        }
+        // if (currentProduct.size && currentProduct.size.trim() !== '' && !selectedSize) {
+        //     Swal.fire({ icon: 'warning', title: 'Pilih Ukuran', text: 'Silakan pilih ukuran terlebih dahulu.', confirmButtonColor: '#007bff' });
+        //     return;
+        // }
         if (currentProduct.warna && currentProduct.warna.trim() !== '' && !selectedWarna) {
             Swal.fire({ icon: 'warning', title: 'Pilih Warna', text: 'Silakan pilih warna terlebih dahulu.', confirmButtonColor: '#007bff' });
             return;

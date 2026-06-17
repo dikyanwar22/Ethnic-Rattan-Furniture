@@ -111,65 +111,61 @@ class MarketplaceController extends Controller {
         return view('marketplace/detail', $data);
     }
 
-    public function detail_product(Request $request) {
+    public function detail_product(Request $request)
+{
+    try {
 
         $id = $request->id;
 
-        // ambil produk
         $product = DB::table('products as p')
             ->leftJoin('categories as c', 'p.category_id', '=', 'c.id')
-            ->select('p.*', 'c.name as category_name')
+            ->select(
+                'p.*',
+                'c.name as category_name'
+            )
             ->where('p.id', $id)
             ->first();
 
-        // ambil semua gambar
-        $images = DB::table('product_images')
-            ->where('product_id', $id)
-            ->get();
-
-        // ── TAMBAHAN: Mungkin Kamu Suka (20 produk random, exclude produk ini) ──
-        $youMayLike = DB::table('products as p')
-        ->leftJoin('product_images as pi', function ($join) {
-            $join->on('p.id', '=', 'pi.product_id')
-                ->where('pi.is_primary', true);
-        })
-        ->select(
-            'p.id',
-            'p.slug',
-            'p.name',
-            'p.price',
-            'p.price_discount',
-            'p.rating',  // ← tambahkan rating
-            'pi.image_url as cover'
-        )
-        ->where('p.id', '!=', $id)
-        ->inRandomOrder()
-        ->limit(20)
-        ->get();
-
-        // Format produk rekomendasi
-        $youMayLike->transform(function ($item) {
-        $item->cover = ($item->cover && trim($item->cover) !== '')
-            ? asset('uploads/product/' . basename($item->cover))
-            : asset('uploads/product/no-image.png');
-
-        $item->discount_percent = 0;
-        if (!empty($item->price_discount) && $item->price_discount < $item->price) {
-            $item->discount_percent = round((1 - $item->price_discount / $item->price) * 100);
+        if (!$product) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Produk tidak ditemukan'
+            ], 404);
         }
 
-        // Format rating (default 0 jika null)
-        $item->rating = $item->rating ? (float) $item->rating : 0;
+        $images = DB::table('product_images')
+            ->where('product_id', $id)
+            ->orderBy('id')
+            ->get();
 
-        return $item;
-        });
+        // AMBIL DATA SIZE BESERTA HARGANYA
+        $productSizes = DB::table('product_sizes')
+            ->where('product_id', $id)
+            ->orderBy('id')
+            ->get();
+
+        $youMayLike = DB::table('products')
+            ->where('id', '!=', $id)
+            ->inRandomOrder()
+            ->limit(8)
+            ->get();
 
         return response()->json([
-            'product' => $product,
-            'images' => $images,
-            'you_may_like' => $youMayLike // ← tambahan
+            'success'       => true,
+            'product'       => $product,
+            'images'        => $images,
+            'product_sizes' => $productSizes,
+            'you_may_like'  => $youMayLike
         ]);
+
+    } catch (\Exception $e) {
+
+        return response()->json([
+            'success' => false,
+            'message' => $e->getMessage()
+        ], 500);
     }
+}
 
     public function searchPage(Request $request) {
         $data['title']   = 'Pencarian Produk';
@@ -257,24 +253,20 @@ class MarketplaceController extends Controller {
         ]);
     }
 
-    public function cart() {
-        $data['title'] = 'My Cart';
-        return view('marketplace.cart', $data);
-    }
+public function cart() {
+    $data['title'] = 'My Cart';
+    return view('marketplace.cart', $data);
+}
 
 public function checkout() {
     $data['title'] = 'Checkout';
     return view('marketplace.checkout', $data);
 }
 
-
 private function getGuestToken(Request $request) {
     return $request->header('X-Guest-Token') ?? $request->get('guest_token', '');
 }
 
-// ══════════════════════════════════════════════
-// CART — Tambah produk
-// ══════════════════════════════════════════════
 public function cartAdd(Request $request) {
     $token      = $this->getGuestToken($request);
     $product_id = $request->product_id;
@@ -292,10 +284,10 @@ public function cartAdd(Request $request) {
         return response()->json(['success' => false, 'message' => 'Produk tidak ditemukan'], 404);
     }
 
-    // Validasi pilihan wajib (hanya jika produk punya opsi)
-    if (!empty($product->size) && !$size) {
-        return response()->json(['success' => false, 'message' => 'Pilih ukuran terlebih dahulu'], 422);
-    }
+    // if (!empty($product->size) && !$size) {
+    //     return response()->json(['success' => false, 'message' => 'Pilih ukuran terlebih dahulu'], 422);
+    // }
+    
     if (!empty($product->warna) && !$warna) {
         return response()->json(['success' => false, 'message' => 'Pilih warna terlebih dahulu'], 422);
     }
@@ -303,7 +295,6 @@ public function cartAdd(Request $request) {
         return response()->json(['success' => false, 'message' => 'Pilih style terlebih dahulu'], 422);
     }
 
-    // Cek existing cart dengan kombinasi yang sama
     $existing = DB::table('carts')
         ->where('product_id', $product_id)
         ->where('size', $size)
@@ -339,54 +330,99 @@ public function cartAdd(Request $request) {
     ]);
 }
 
-public function cartAdd_old(Request $request) {
-    $token      = $this->getGuestToken($request);
-    $product_id = $request->product_id;
-    $quantity   = max(1, (int) $request->get('quantity', 1));
-    $user_id = auth()->check() ? auth()->id() : null;
-
-    if (!$token || !$product_id) {
-        return response()->json(['success' => false, 'message' => 'Data tidak valid'], 422);
-    }
-    $product = DB::table('products')->where('id', $product_id)->first();
-    if (!$product) {
-        return response()->json(['success' => false, 'message' => 'Produk tidak ditemukan'], 404);
-    }
-    $existing = DB::table('carts')
-        ->where('guest_token', $token)
-        ->where('product_id', $product_id)
-        ->first();
-
-    if ($existing) {
-        DB::table('carts')
-            ->where('id', $existing->id)
-            ->where('user_id', auth()->user()->id)
-            ->update([
-                'quantity'   => $existing->quantity + $quantity,
-                'updated_at' => now(),
-            ]);
-    } else {
-        DB::table('carts')->insert([
-            'user_id'     => auth()->user()->id,
-            'guest_token' => $token,
-            'product_id'  => $product_id,
-            'quantity'    => $quantity,
-            'created_at'  => now(),
-            'updated_at'  => now(),
+public function cartList(Request $request)
+{
+    if (!Auth::check()) {
+        return response()->json([
+            'data' => [],
+            'total' => 0
         ]);
     }
-    $count = DB::table('carts')->where('guest_token', $token)->sum('quantity');
+
+    $items = DB::table('carts as c')
+        ->join('products as p', 'c.product_id', '=', 'p.id')
+
+        ->leftJoin('product_sizes as ps', function ($join) {
+            $join->on('ps.product_id', '=', 'p.id')
+                 ->on('ps.size', '=', 'c.size');
+        })
+
+        ->leftJoin('product_images as pi', function ($join) {
+            $join->on('p.id', '=', 'pi.product_id')
+                 ->where('pi.is_primary', true);
+        })
+
+        ->select(
+            'c.id as cart_id',
+            'c.quantity',
+            'c.size',
+            'c.warna',
+            'c.style',
+
+            'p.id as product_id',
+            'p.name',
+            'p.stock',
+            'p.is_preorder',
+
+            'p.price',
+            'p.price_discount',
+
+            'ps.price as size_price',
+            'ps.price_discount as size_price_discount',
+
+            'pi.image_url as cover',
+
+            DB::raw("
+                CASE
+                    WHEN ps.id IS NOT NULL THEN
+                        COALESCE(
+                            NULLIF(ps.price_discount, 0),
+                            ps.price
+                        )
+                    ELSE
+                        COALESCE(
+                            NULLIF(p.price_discount, 0),
+                            p.price
+                        )
+                END as final_price
+            "),
+
+            DB::raw("
+                CASE
+                    WHEN ps.id IS NOT NULL THEN
+                        ps.price
+                    ELSE
+                        p.price
+                END as original_price
+            ")
+        )
+
+        ->where('c.user_id', auth()->user()->id)
+        ->orderByDesc('c.id')
+        ->get();
+
+    $items->transform(function ($item) {
+
+        $item->cover = ($item->cover && trim($item->cover) !== '')
+            ? asset('uploads/product/' . basename($item->cover))
+            : asset('uploads/product/no-image.png');
+
+        $item->subtotal = $item->final_price * $item->quantity;
+
+        return $item;
+    });
+
+    $total = $items->sum('subtotal');
+
     return response()->json([
         'success' => true,
-        'message' => 'Produk ditambahkan ke keranjang',
-        'count'   => $count,
+        'data'    => $items,
+        'total'   => $total,
+        'count'   => $items->sum('quantity'),
     ]);
 }
 
-// ══════════════════════════════════════════════
-// CART — List isi keranjang
-// ══════════════════════════════════════════════
-public function cartList(Request $request) {
+public function cartList_old(Request $request) {
 
     if (!Auth::check()) {
         return response()->json(['data' => [], 'total' => 0]);
@@ -440,9 +476,6 @@ public function cartList(Request $request) {
     ]);
 }
 
-// ══════════════════════════════════════════════
-// CART — Update quantity
-// ══════════════════════════════════════════════
 public function cartUpdate(Request $request) {
 
     $cart_id  = $request->cart_id;
@@ -455,9 +488,6 @@ public function cartUpdate(Request $request) {
     return response()->json(['success' => true]);
 }
 
-// ══════════════════════════════════════════════
-// CART — Hapus item
-// ══════════════════════════════════════════════
 public function cartRemove(Request $request, $id) {
 
     DB::table('carts')
@@ -469,17 +499,11 @@ public function cartRemove(Request $request, $id) {
     return response()->json(['success' => true, 'count' => $count]);
 }
 
-// ══════════════════════════════════════════════
-// CART — Jumlah item (untuk badge navbar)
-// ══════════════════════════════════════════════
 public function cartCount(Request $request) {
     $count = DB::table('carts')->where('user_id', auth()->user()->id)->sum('quantity');
     return response()->json(['count' => $count]);
 }
 
-// ══════════════════════════════════════════════
-// CHECKOUT — Proses order
-// ══════════════════════════════════════════════
 public function checkoutProcess(Request $request) {
     $user_id = auth()->check() ? auth()->id() : null;
 
@@ -497,7 +521,6 @@ public function checkoutProcess(Request $request) {
 
     ]);
 
-    // Ambil cart
     $cartItems = DB::table('carts as c')
         ->join('products as p', 'c.product_id', '=', 'p.id')
         ->leftJoin('product_images as pi', function ($join) {
@@ -521,17 +544,14 @@ public function checkoutProcess(Request $request) {
         return response()->json(['success' => false, 'message' => 'Keranjang kosong'], 422);
     }
 
-    // Hitung total
     $total = $cartItems->sum(function ($item) {
         $price = ($item->price_discount && $item->price_discount < $item->price)
             ? $item->price_discount : $item->price;
         return $price * $item->quantity;
     });
 
-    // Generate order code
     $orderCode = 'ORD-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
 
-    // Insert order
     $shippingCost = 15000;
     $orderId = DB::table('orders')->insertGetId([
         'user_id'          => $user_id,
@@ -554,7 +574,6 @@ public function checkoutProcess(Request $request) {
         'created_at'       => now(),
     ]);
 
-    // Insert order items — snapshot harga saat beli
     foreach ($cartItems as $item) {
         $price = ($item->price_discount && $item->price_discount < $item->price)
             ? $item->price_discount : $item->price;

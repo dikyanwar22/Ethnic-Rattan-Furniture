@@ -480,8 +480,13 @@ function renderCart(res) {
 
     let html = '';
     items.forEach(function (item) {
-        const originalPrice = (item.price_discount && item.price_discount < item.price)
-            ? `<p class="item-original">Rp ${formatRupiah(item.price)}</p>` : '';
+        
+        const originalPrice = (
+            item.original_price &&
+            item.final_price < item.original_price
+        )
+        ? `<p class="item-original">Rp ${formatRupiah(item.original_price)}</p>`
+        : '';
 
         let varianParts = [];
         if (item.size  && item.size.trim()  !== '') varianParts.push(`<span><i class="fas fa-ruler-horizontal" style="color:#aaa; font-size:10px;"></i> ${item.size}</span>`);
