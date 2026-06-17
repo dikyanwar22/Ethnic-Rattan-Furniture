@@ -530,18 +530,21 @@ public function checkoutProcess(Request $request) {
 
     $cartItems = DB::table('carts as c')
         ->join('products as p', 'c.product_id', '=', 'p.id')
+        ->leftJoin('product_sizes as ps', function ($join) {
+            $join->on('c.product_id', '=', 'ps.product_id')
+                ->on('c.size', '=', 'ps.size');
+        })
         ->leftJoin('product_images as pi', function ($join) {
             $join->on('p.id', '=', 'pi.product_id')
-                 ->where('pi.is_primary', true);
+                ->where('pi.is_primary', true);
         })
         ->select(
             'c.*',
-            'c.size', 
-            'c.warna', 
-            'c.style',  
+            'c.size',
+            'c.warna',
+            'c.style',
             'p.name',
-            'p.price',
-            'p.price_discount',
+             DB::raw('COALESCE(ps.price_discount, p.price_discount) as price_discount'),
             'pi.image_url as cover'
         )
         ->where('c.user_id', auth()->user()->id)
@@ -552,9 +555,7 @@ public function checkoutProcess(Request $request) {
     }
 
     $total = $cartItems->sum(function ($item) {
-        $price = ($item->price_discount && $item->price_discount < $item->price)
-            ? $item->price_discount : $item->price;
-        return $price * $item->quantity;
+        return $item->price_discount * $item->quantity;
     });
 
     $orderCode = 'ORD-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
@@ -582,27 +583,22 @@ public function checkoutProcess(Request $request) {
     ]);
 
     foreach ($cartItems as $item) {
-        $price = ($item->price_discount && $item->price_discount < $item->price)
-            ? $item->price_discount : $item->price;
 
         $cover = ($item->cover && trim($item->cover) !== '')
             ? asset('uploads/product/' . basename($item->cover))
             : null;
 
-        DB::table('order_items')->insert([
-            'order_id'      => $orderId,
-            'product_id'    => $item->product_id,
-            'product_name'  => $item->name,
-            'product_cover' => $cover,
-            'size'          => $item->size  ?? null,  
-            'warna'         => $item->warna ?? null,  
-            'style'         => $item->style ?? null, 
-            'size'          => $item->size,  
-            'warna'         => $item->warna,  
-            'style'         => $item->style, 
-            'price'         => $price,
-            'quantity'      => $item->quantity,
-        ]);
+            DB::table('order_items')->insert([
+                'order_id'      => $orderId,
+                'product_id'    => $item->product_id,
+                'product_name'  => $item->name,
+                'product_cover' => $cover,
+                'size'          => $item->size,
+                'warna'         => $item->warna,
+                'style'         => $item->style,
+                'price'         => $item->price_discount,
+                'quantity'      => $item->quantity,
+            ]);
     }
 
     DB::table('carts')->where('user_id', auth()->user()->id)->delete();
