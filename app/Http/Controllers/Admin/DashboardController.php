@@ -9,6 +9,10 @@ use Illuminate\Http\Request;
 class DashboardController extends Controller
 {
     public function index() {
+        if (auth()->check() && auth()->user()->level_id != 1) {
+            return redirect('/');
+        }
+
         $data['title'] = 'Dashboard';
         return view('admin.dashboard', $data);
     }

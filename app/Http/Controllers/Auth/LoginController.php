@@ -25,12 +25,28 @@ class LoginController extends Controller {
     ]);
 
     if (Auth::attempt($credentials)) {
+
+        if (Auth::user()->level_id != 1) {
+            Auth::logout();
+
+            return back()
+                ->withInput()
+                ->with('failed', 'Anda tidak memiliki akses login.');
+        }
+
         $request->session()->regenerate();
-        session(['user' => Auth::user()->toArray()]);
+
+        session([
+            'user' => Auth::user()->toArray()
+        ]);
+
         return redirect()->intended('/dashboard');
     }
-    return back()->withInput()->with('failed', 'Login Failed!');
- }
+
+    return back()
+        ->withInput()
+        ->with('failed', 'Login Failed!');
+}
 
   public function logout(Request $request) {
     Auth::logout();
