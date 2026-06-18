@@ -1,246 +1,246 @@
 <style type="text/css">
-            /* ── Chat Kami floating button (desktop only) ── */
-            .chat-float {
-                position: fixed;
-                bottom: 28px;
-                right: 24px;
-                z-index: 9999;
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                background: #dc3545;
-                color: #fff;
-                border-radius: 50px;
-                padding: 12px 20px;
-                font-size: 14px;
-                font-weight: 700;
-                text-decoration: none !important;
-                box-shadow: 0 4px 16px rgba(220,53,69,0.4);
-                transition: opacity .2s, transform .2s;
-            }
-            .chat-float:hover {
-                opacity: .9;
-                transform: translateY(-2px);
-                color: #fff;
-            }
-            .chat-float i { font-size: 20px; }
-            .chat-float .close-chat {
-                margin-left: 6px;
-                font-size: 13px;
-                opacity: .7;
-                cursor: pointer;
-                line-height: 1;
-            }
-            .chat-float .close-chat:hover { opacity: 1; }
+/* ── Chat Kami floating button (desktop only) ── */
+.chat-float {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #dc3545;
+    color: #fff;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 4px 16px rgba(220,53,69,0.4);
+    transition: opacity .2s, transform .2s;
+}
+.chat-float:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+    color: #fff;
+}
+.chat-float i { font-size: 20px; }
+.chat-float .close-chat {
+    margin-left: 6px;
+    font-size: 13px;
+    opacity: .7;
+    cursor: pointer;
+    line-height: 1;
+}
+.chat-float .close-chat:hover { opacity: 1; }
 
  /* ── Dropdown menu ── */
  .nd-dropdown {
-                position: relative;
-            }
-            .nd-dropdown-toggle {
-                cursor: pointer;
-                user-select: none;
-            }
-            .nd-dropdown-toggle .nd-caret {
-                font-size: 10px;
-                margin-left: 3px;
-                opacity: .7;
-                transition: transform .2s;
-            }
-            .nd-dropdown.open .nd-caret {
-                transform: rotate(180deg);
-            }
-            .nd-dropdown-menu {
-                display: none;
-                position: absolute;
-                top: calc(100% + 8px);
-                left: 0;
-                background: #fff;
-                border-radius: 10px;
-                box-shadow: 0 8px 28px rgba(0,0,0,0.14);
-                min-width: 220px;
-                z-index: 500;
-                padding: 6px 0;
-            }
-            .nd-dropdown.open .nd-dropdown-menu {
-                display: block;
-                animation: dropFade .15s ease;
-            }
-            @keyframes dropFade {
-                from { opacity:0; transform:translateY(-6px); }
-                to   { opacity:1; transform:translateY(0); }
-            }
-            .nd-dropdown-menu .dd-item {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                padding: 9px 16px;
-                font-size: 13px;
-                color: #333;
-                text-decoration: none !important;
-                transition: background .12s, color .12s;
-                position: relative;
-                cursor: pointer;
-            }
-            .nd-dropdown-menu .dd-item:hover {
-                background: #f0f5ff;
-                color: #007bff;
-            }
-            .nd-dropdown-menu .dd-item i.dd-icon {
-                width: 16px;
-                text-align: center;
-                color: #888;
-                font-size: 13px;
-            }
-            .nd-dropdown-menu .dd-item:hover i.dd-icon {
-                color: #007bff;
-            }
-            /* Label grup */
-            .nd-dropdown-menu .dd-label {
-                font-size: 10px;
-                font-weight: 700;
-                color: #aaa;
-                text-transform: uppercase;
-                letter-spacing: .8px;
-                padding: 10px 16px 4px;
-                display: block;
-            }
-            .nd-dropdown-menu .dd-divider {
-                border-top: 1px solid #f0f0f0;
-                margin: 4px 0;
-            }
-            /* Has sub-menu arrow */
-            .nd-dropdown-menu .dd-item.has-sub::after {
-                content: '\f054';
-                font-family: 'Font Awesome 6 Free';
-                font-weight: 900;
-                font-size: 10px;
-                color: #ccc;
-                margin-left: auto;
-            }
-            /* Sub-menu */
-            .nd-dropdown-menu .dd-submenu {
-                position: absolute;
-                left: 100%;
-                top: 0;
-                background: #fff;
-                border-radius: 10px;
-                box-shadow: 0 8px 28px rgba(0,0,0,0.14);
-                min-width: 180px;
-                display: none;
-                padding: 6px 0;
-                z-index: 600;
-            }
-            .nd-dropdown-menu .dd-item.has-sub:hover .dd-submenu {
-                display: block;
-                animation: dropFade .15s ease;
-            }
+        position: relative;
+    }
+    .nd-dropdown-toggle {
+        cursor: pointer;
+        user-select: none;
+    }
+    .nd-dropdown-toggle .nd-caret {
+        font-size: 10px;
+        margin-left: 3px;
+        opacity: .7;
+        transition: transform .2s;
+    }
+    .nd-dropdown.open .nd-caret {
+        transform: rotate(180deg);
+    }
+    .nd-dropdown-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+        min-width: 220px;
+        z-index: 500;
+        padding: 6px 0;
+    }
+    .nd-dropdown.open .nd-dropdown-menu {
+        display: block;
+        animation: dropFade .15s ease;
+    }
+    @keyframes dropFade {
+        from { opacity:0; transform:translateY(-6px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+    .nd-dropdown-menu .dd-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 16px;
+        font-size: 13px;
+        color: #333;
+        text-decoration: none !important;
+        transition: background .12s, color .12s;
+        position: relative;
+        cursor: pointer;
+    }
+    .nd-dropdown-menu .dd-item:hover {
+        background: #f0f5ff;
+        color: #007bff;
+    }
+    .nd-dropdown-menu .dd-item i.dd-icon {
+        width: 16px;
+        text-align: center;
+        color: #888;
+        font-size: 13px;
+    }
+    .nd-dropdown-menu .dd-item:hover i.dd-icon {
+        color: #007bff;
+    }
+    /* Label grup */
+    .nd-dropdown-menu .dd-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        padding: 10px 16px 4px;
+        display: block;
+    }
+    .nd-dropdown-menu .dd-divider {
+        border-top: 1px solid #f0f0f0;
+        margin: 4px 0;
+    }
+    /* Has sub-menu arrow */
+    .nd-dropdown-menu .dd-item.has-sub::after {
+        content: '\f054';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        font-size: 10px;
+        color: #ccc;
+        margin-left: auto;
+    }
+    /* Sub-menu */
+    .nd-dropdown-menu .dd-submenu {
+        position: absolute;
+        left: 100%;
+        top: 0;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+        min-width: 180px;
+        display: none;
+        padding: 6px 0;
+        z-index: 600;
+    }
+    .nd-dropdown-menu .dd-item.has-sub:hover .dd-submenu {
+        display: block;
+        animation: dropFade .15s ease;
+    }
 
-            /* ── Desktop: sembunyikan sidebar, pakai top navbar ── */
-            .desktop-sidebar { display: none !important; }
+    /* ── Desktop: sembunyikan sidebar, pakai top navbar ── */
+    .desktop-sidebar { display: none !important; }
 
-            .desktop-main {
-                margin-left: 0 !important;
-                padding: 24px !important;
-                max-width: 100% !important;
-                box-sizing: border-box;
-            }
+    .desktop-main {
+        margin-left: 0 !important;
+        padding: 24px !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
 
-            /* Top navbar desktop: brand + menu + search + cart */
-            .navbar-desktop {
-                display: flex;
-                align-items: center;
-                background: #007bff;
-                padding: 0 24px;
-                height: 56px;
-                position: sticky;
-                top: 0;
-                z-index: 200;
-                gap: 20px;
-            }
-            .navbar-desktop .nd-brand {
-                color: #fff;
-                font-weight: 700;
-                font-size: 17px;
-                white-space: nowrap;
-                text-decoration: none !important;
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                flex-shrink: 0;
-            }
-            /* Menu links */
-            .navbar-desktop .nd-menu {
-                display: flex;
-                align-items: center;
-                gap: 4px;
-                flex-shrink: 0;
-            }
-            .navbar-desktop .nd-link {
-                color: rgba(255,255,255,0.82);
-                font-size: 13px;
-                font-weight: 500;
-                padding: 6px 12px;
-                border-radius: 6px;
-                text-decoration: none !important;
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                transition: background .15s, color .15s;
-                white-space: nowrap;
-            }
-            .navbar-desktop .nd-link:hover {
-                background: rgba(255,255,255,0.15);
-                color: #fff;
-            }
-            .navbar-desktop .nd-link.active {
-                background: rgba(255,255,255,0.22);
-                color: #fff;
-                font-weight: 700;
-                border-radius: 6px;
-            }
-            /* Search */
-            .navbar-desktop .nd-search {
-                flex: 1;
-                position: relative;
-                max-width: 480px;
-            }
-            .navbar-desktop .nd-search input {
-                width: 100%;
-                padding: 7px 14px 7px 36px;
-                border-radius: 20px;
-                border: none;
-                font-size: 13px;
-                outline: none;
-                background: rgba(255,255,255,0.95);
-            }
-            .navbar-desktop .nd-search .fa-search {
-                position: absolute;
-                left: 12px;
-                top: 50%;
-                transform: translateY(-50%);
-                color: #aaa;
-                font-size: 13px;
-            }
-            /* Cart */
-            .navbar-desktop .nd-cart {
-                position: relative;
-                color: #fff;
-                flex-shrink: 0;
-                text-decoration: none !important;
-            }
-            .navbar-desktop .nd-cart .notification-badge {
-                position: absolute;
-                top: -6px;
-                right: -8px;
-            }
-            /* Divider */
-            .navbar-desktop .nd-divider {
-                width: 1px;
-                height: 24px;
-                background: rgba(255,255,255,0.3);
-                flex-shrink: 0;
-            }
+    /* Top navbar desktop: brand + menu + search + cart */
+    .navbar-desktop {
+        display: flex;
+        align-items: center;
+        background: #007bff;
+        padding: 0 24px;
+        height: 56px;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        gap: 20px;
+    }
+    .navbar-desktop .nd-brand {
+        color: #fff;
+        font-weight: 700;
+        font-size: 17px;
+        white-space: nowrap;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+    /* Menu links */
+    .navbar-desktop .nd-menu {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+    .navbar-desktop .nd-link {
+        color: rgba(255,255,255,0.82);
+        font-size: 13px;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background .15s, color .15s;
+        white-space: nowrap;
+    }
+    .navbar-desktop .nd-link:hover {
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+    }
+    .navbar-desktop .nd-link.active {
+        background: rgba(255,255,255,0.22);
+        color: #fff;
+        font-weight: 700;
+        border-radius: 6px;
+    }
+    /* Search */
+    .navbar-desktop .nd-search {
+        flex: 1;
+        position: relative;
+        max-width: 480px;
+    }
+    .navbar-desktop .nd-search input {
+        width: 100%;
+        padding: 7px 14px 7px 36px;
+        border-radius: 20px;
+        border: none;
+        font-size: 13px;
+        outline: none;
+        background: rgba(255,255,255,0.95);
+    }
+    .navbar-desktop .nd-search .fa-search {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa;
+        font-size: 13px;
+    }
+    /* Cart */
+    .navbar-desktop .nd-cart {
+        position: relative;
+        color: #fff;
+        flex-shrink: 0;
+        text-decoration: none !important;
+    }
+    .navbar-desktop .nd-cart .notification-badge {
+        position: absolute;
+        top: -6px;
+        right: -8px;
+    }
+    /* Divider */
+    .navbar-desktop .nd-divider {
+        width: 1px;
+        height: 24px;
+        background: rgba(255,255,255,0.3);
+        flex-shrink: 0;
+    }
 </style>
 
 <style>
@@ -267,6 +267,17 @@
     padding: 10px 28px !important;
     border-radius: 6px !important;
     font-size: 14px !important;
+}
+
+/* css untuk icon gambar */
+.nd-dropdown-menu .dd-item-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: block;
+    background: #f0f0f0;
 }
 </style>
 
@@ -326,8 +337,7 @@
                         href="{{ url('/marketplace/search?category=' . urlencode($category->slug)) }}"
                         title="{{ $category->name }}"
                     >
-                        <i class="{{ $category->icon ?: 'fas fa-folder' }} dd-icon"></i>
-
+                    <img src="{{ asset($category->icon) }}" alt="{{ $category->name }}" class="dd-item-icon" loading="lazy">
                         {{ $category->name }}
                     </a>
                 @empty
@@ -337,6 +347,7 @@
                     </div>
                 @endforelse
             </div>
+            
         </div>
             <a class="nd-link" href="{{ url('about_us') }}"><i class="fas fa-info-circle"></i> Tentang Kami</a>
         </div>

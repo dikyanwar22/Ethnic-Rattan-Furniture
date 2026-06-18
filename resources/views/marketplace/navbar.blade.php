@@ -577,6 +577,17 @@ html, body {
     background: rgba(255,255,255,0.22) !important;
     border-radius: 6px;
 }
+
+/* css untuk icon gambar */
+.nd-dropdown-menu .dd-item-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: block;
+    background: #f0f0f0;
+}
 </style>
 
     <!-- Navbar Desktop (horizontal, hidden on mobile) -->
@@ -606,9 +617,10 @@ html, body {
                         <a class="dd-item {{ request()->is('marketplace/search*') && request()->get('category') == $category->slug ? 'active' : '' }}" 
                         href="{{ url('/marketplace/search?category=' . urlencode($category->slug)) }}" 
                         title="{{ $category->name }}">
-                            <i class="{{ $category->icon ?: 'fas fa-folder' }} dd-icon"></i>
+                            
+                            <img src="{{ asset($category->icon) }}" alt="{{ $category->name }}" class="dd-item-icon" loading="lazy">
                             {{ $category->name }}
-                        </a>
+                         </a>
                     @empty
                         <div class="dd-item text-muted">
                             <i class="fas fa-info-circle dd-icon"></i>
