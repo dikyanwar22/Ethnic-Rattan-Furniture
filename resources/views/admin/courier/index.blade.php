@@ -277,6 +277,7 @@ html, body {
                 </div>
 
                 {{-- Tabel layanan --}}
+                <div class="table-responsive">
                 <table class="table table-bordered table-sm" id="table-layanan">
                     <thead class="thead-light">
                         <tr>
@@ -294,6 +295,7 @@ html, body {
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
