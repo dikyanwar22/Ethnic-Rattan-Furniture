@@ -732,7 +732,7 @@ html, body {
             @php
                 $cartCount = cart_count();
             @endphp
-            <span class="notification-badge" id="cart-count-badge" 
+            <span class="notification-badge cart-count-badge" 
                 style="{{ $cartCount > 0 ? '' : 'display:none;' }}">
                 {{ $cartCount }}
             </span>
@@ -742,15 +742,15 @@ html, body {
 
 <script>
 function updateCartBadge(count) {
-    const badge = document.getElementById('cart-count-badge');
-    if (!badge) return;
-
-    if (count > 0) {
-        badge.textContent = count;
-        badge.style.display = 'flex';
-    } else {
-        badge.style.display = 'none';
-    }
+    const badges = document.querySelectorAll('.cart-count-badge');
+    badges.forEach(badge => {
+        if (count > 0) {
+            badge.textContent = count;
+            badge.style.display = 'flex';
+        } else {
+            badge.style.display = 'none';
+        }
+    });
 }
 
 function refreshCartCount() {
@@ -761,4 +761,8 @@ function refreshCartCount() {
     .then(data => updateCartBadge(data.count))
     .catch(err => console.error('Gagal refresh cart count:', err));
 }
+
+window.addEventListener('cart:updated', function () {
+    refreshCartCount();
+});
 </script>

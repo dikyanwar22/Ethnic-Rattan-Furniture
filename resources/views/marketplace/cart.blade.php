@@ -543,13 +543,17 @@ function renderCart(res) {
     $('#action-buttons-desktop').show();
 }
 
+function notifyCartUpdated() {
+    window.dispatchEvent(new CustomEvent('cart:updated'));
+}
+
 function updateQty(cartId, qty) {
     $.ajax({
         url: "{{ url('endpoint/cart/update') }}",
         type: 'POST',
         headers: { 'X-Guest-Token': getGuestToken(), 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
         data: { cart_id: cartId, quantity: qty },
-        success: function () { loadCart(); }
+        success: function () { loadCart(); notifyCartUpdated(); }
     });
 }
 
@@ -561,7 +565,7 @@ function removeItem(cartId) {
         success: function () {
             Swal.fire({ icon:'success', title:'Dihapus!', text:'Produk dihapus dari keranjang',
                 showConfirmButton:false, timer:1000, timerProgressBar:true, toast:true, position:'top-end'
-            }).then(function () { loadCart(); });
+            }).then(function () { loadCart(); notifyCartUpdated(); });
         },
         error: function () { Swal.fire({ icon:'error', title:'Gagal!', text:'Gagal menghapus produk.' }); }
     });
@@ -581,7 +585,7 @@ function clearCart() {
         });
         $.when(...promises).then(function () {
             Swal.fire({ icon:'success', title:'Keranjang dikosongkan', showConfirmButton:false, timer:1200, timerProgressBar:true })
-            .then(function () { loadCart(); });
+            .then(function () { loadCart(); notifyCartUpdated(); });
         });
     });
 }

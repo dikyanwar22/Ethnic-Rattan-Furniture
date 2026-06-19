@@ -889,13 +889,12 @@
                 <div style="position: relative; color: white;">
                     <i class="fas fa-shopping-cart fa-lg"></i>
                     @php
-                        $cartCount = cart_count();
+                    $cartCount = cart_count();
                     @endphp
-                    @if($cartCount > 0)
-                        <span class="notification-badge">
-                            {{ $cartCount }}
-                        </span>
-                    @endif
+                    <span class="notification-badge" id="cart-count-badge" 
+                        style="{{ $cartCount > 0 ? '' : 'display:none;' }}">
+                        {{ $cartCount }}
+                    </span>
                 </div>
             </a>
         </div>
