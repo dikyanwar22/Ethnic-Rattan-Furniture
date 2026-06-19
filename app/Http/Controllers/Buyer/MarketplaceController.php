@@ -334,6 +334,7 @@ public function cartAdd(Request $request) {
         'success' => true,
         'message' => 'Produk ditambahkan ke keranjang',
         'count'   => $count,
+        'cart_count' => cart_count(),
     ]);
 }
 
@@ -429,60 +430,6 @@ public function cartList(Request $request)
     ]);
 }
 
-public function cartList_old(Request $request) {
-
-    if (!Auth::check()) {
-        return response()->json(['data' => [], 'total' => 0]);
-    }
-
-    $items = DB::table('carts as c')
-        ->join('products as p', 'c.product_id', '=', 'p.id')
-        ->leftJoin('product_images as pi', function ($join) {
-            $join->on('p.id', '=', 'pi.product_id')
-                 ->where('pi.is_primary', true);
-        })
-        ->select(
-            'c.id as cart_id',
-            'c.quantity',
-            'c.size',  
-            'c.warna',  
-            'c.style',  
-            'p.id as product_id',
-            'p.name',
-            'p.price',
-            'p.price_discount',
-            'p.stock',
-            'p.is_preorder',
-            'pi.image_url as cover'
-        )
-        ->where('c.user_id', auth()->user()->id)
-        ->orderByDesc('c.id')
-        ->get();
-
-    $items->transform(function ($item) {
-        $item->cover = ($item->cover && trim($item->cover) !== '')
-            ? asset('uploads/product/' . basename($item->cover))
-            : asset('uploads/product/no-image.png');
-
-        $item->final_price = $item->price_discount && $item->price_discount < $item->price
-            ? $item->price_discount
-            : $item->price;
-
-        $item->subtotal = $item->final_price * $item->quantity;
-
-        return $item;
-    });
-
-    $total = $items->sum('subtotal');
-
-    return response()->json([
-        'success' => true,
-        'data'    => $items,
-        'total'   => $total,
-        'count'   => $items->sum('quantity'),
-    ]);
-}
-
 public function cartUpdate(Request $request) {
 
     $cart_id  = $request->cart_id;
@@ -506,9 +453,11 @@ public function cartRemove(Request $request, $id) {
     return response()->json(['success' => true, 'count' => $count]);
 }
 
-public function cartCount(Request $request) {
-    $count = DB::table('carts')->where('user_id', auth()->user()->id)->sum('quantity');
-    return response()->json(['count' => $count]);
+public function cartCount()
+{
+    return response()->json([
+        'count' => cart_count()
+    ]);
 }
 
 public function checkoutProcess(Request $request) {

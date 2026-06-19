@@ -732,11 +732,33 @@ html, body {
             @php
                 $cartCount = cart_count();
             @endphp
-            @if($cartCount > 0)
-                <span class="notification-badge">
-                    {{ $cartCount }}
-                </span>
-            @endif
+            <span class="notification-badge" id="cart-count-badge" 
+                style="{{ $cartCount > 0 ? '' : 'display:none;' }}">
+                {{ $cartCount }}
+            </span>
         </a>
+
     </nav>
 
+<script>
+function updateCartBadge(count) {
+    const badge = document.getElementById('cart-count-badge');
+    if (!badge) return;
+
+    if (count > 0) {
+        badge.textContent = count;
+        badge.style.display = 'flex';
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+function refreshCartCount() {
+    fetch("{{ url('cart/count') }}", {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => updateCartBadge(data.count))
+    .catch(err => console.error('Gagal refresh cart count:', err));
+}
+</script>
