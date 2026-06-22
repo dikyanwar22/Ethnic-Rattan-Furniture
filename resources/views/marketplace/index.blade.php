@@ -476,6 +476,48 @@
         display: none;
     }
 
+    /* ── Campaign product row wrapper + arrow (geser kiri/kanan) ── */
+    .pscroll-wrapper {
+        position: relative;
+    }
+    .pscroll-arrow {
+        display: none;
+    }
+    @media (min-width: 992px) {
+        .pscroll-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pscroll-wrapper .product-scroll-row {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        .pscroll-arrow {
+            display: flex;
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            outline: none;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+            transition: box-shadow .2s, background .2s, border-color .2s, color .2s;
+            color: #555;
+            font-size: 13px;
+        }
+        .pscroll-arrow:hover {
+            background: #f0f5ff;
+            border-color: #007bff;
+            color: #007bff;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+        }
+    }
+
     /* ── Product Card scroll style ── */
     .pcard-scroll {
         min-width: 150px;
@@ -941,6 +983,18 @@ function scrollCategory(direction) {
     }
 }
 
+// ── Geser produk campaign kiri/kanan (event delegation, karena di-render dinamis) ──
+document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.pscroll-arrow');
+    if (!btn) return;
+    const wrapper = btn.closest('.pscroll-wrapper');
+    if (!wrapper) return;
+    const row = wrapper.querySelector('.product-scroll-row');
+    if (!row) return;
+    const dir = btn.classList.contains('pscroll-arrow-right') ? 1 : -1;
+    row.scrollBy({ left: dir * 300, behavior: 'smooth' });
+});
+
     // ── AJAX load semua data ─────────────────────────────────
     $.ajax({
         url: "{{ url('endpoint') }}",
@@ -1062,8 +1116,16 @@ res.campaigns.forEach(function (campaign) {
                 <h5 class="section-title">${icon} ${campaign.name} ${extraHeader}</h5>
                 <a href="${seeAllUrl}" class="lihat-semua-desktop">Lihat Semua →</a>
             </div>
-            <div class="product-scroll-row">
-                ${productCards}
+            <div class="pscroll-wrapper">
+                <button class="pscroll-arrow pscroll-arrow-left" aria-label="Geser kiri">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="product-scroll-row">
+                    ${productCards}
+                </div>
+                <button class="pscroll-arrow pscroll-arrow-right" aria-label="Geser kanan">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
             <div class="lihat-semua-mobile">
                 <a href="${seeAllUrl}">Lihat Semua →</a>
