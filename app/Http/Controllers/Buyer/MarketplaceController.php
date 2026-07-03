@@ -154,7 +154,7 @@ public function detail_product(Request $request) {
         ->select('a.*', 'b.image_url')
         ->where('a.id', '!=', $id)
         ->inRandomOrder()
-        ->limit(8)
+        ->limit(12)
         ->get();
 
         return response()->json([
