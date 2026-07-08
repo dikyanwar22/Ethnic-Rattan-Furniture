@@ -19,3 +19,12 @@ if(!function_exists('mystore')) {
             ->first();
     }
 }
+
+if (!function_exists('totalProduct')) {
+    function totalProduct()
+    {
+        return DB::table('products')->count();
+    }
+}
+
+

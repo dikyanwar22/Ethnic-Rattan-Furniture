@@ -875,6 +875,98 @@
     font-weight: 700;
     box-shadow: 0 2px 8px rgba(0,123,255,0.3);
 }
+
+/* untuk nama toko */
+/* ══════════════════════════════════════════════
+   SECTION: INFO TOKO (STORE INFO CARD)
+══════════════════════════════════════════════ */
+.store-info-section { padding: 0 15px; }
+.store-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.store-card-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.store-avatar-wrapper { position: relative; flex-shrink: 0; }
+.store-avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0f0f0;
+}
+.store-online-dot {
+    position: absolute;
+    bottom: 2px; right: 2px;
+    width: 14px; height: 14px;
+    background: #28a745;
+    border: 2.5px solid #fff;
+    border-radius: 50%;
+}
+.store-main-info { flex: 1; min-width: 150px; }
+.store-name-row { display: flex; align-items: center; gap: 6px; }
+.store-name { font-size: 16px; font-weight: 700; color: #222; }
+.store-verified { color: #007bff; font-size: 14px; }
+.store-status-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 4px; font-size: 12px; color: #666; flex-wrap: wrap;
+}
+.store-online-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: #28a745; font-weight: 600;
+}
+.dot-inline {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #28a745; display: inline-block;
+}
+.store-location { display: inline-flex; align-items: center; gap: 4px; color: #888; }
+.store-visit-btn {
+    font-size: 12.5px; font-weight: 600; color: #007bff;
+    text-decoration: none !important; white-space: nowrap;
+    padding: 6px 12px; border: 1.5px solid #007bff;
+    border-radius: 20px; transition: all .15s;
+}
+.store-visit-btn:hover { background: #007bff; color: #fff !important; }
+
+.store-stats-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 16px; padding-top: 14px;
+    border-top: 1px dashed #e9ecef;
+}
+.store-stat { text-align: center; flex: 1; }
+.store-stat-value { font-size: 14px; font-weight: 700; color: #222; }
+.store-stat-value i.fa-star { color: #ffc107; }
+.store-stat-label { font-size: 11px; color: #999; margin-top: 2px; }
+.store-stat-divider { width: 1px; height: 28px; background: #eee; }
+
+.store-actions-row { display: flex; gap: 10px; margin-top: 14px; }
+.store-chat-btn, .store-follow-btn {
+    flex: 1; padding: 9px; border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; transition: all .15s;
+    border: 1.5px solid #dee2e6; background: #fff; color: #333;
+    text-decoration: none !important;
+}
+.store-chat-btn { background: #007bff; border-color: #007bff; color: #fff; }
+.store-chat-btn:hover { opacity: .9; }
+.store-follow-btn:hover { border-color: #dc3545; color: #dc3545; text-decoration: none !important; }
+
+@media (min-width: 992px) {
+    .store-info-section { padding: 0; margin-top: 24px; }
+    .store-card { padding: 22px 26px; }
+    .store-avatar { width: 70px; height: 70px; }
+}
+@media (max-width: 575.98px) {
+    .store-card-main { gap: 10px; }
+    .store-visit-btn { order: 3; width: 100%; text-align: center; margin-top: 8px; }
+}
     </style>
 </head>
 
@@ -1015,6 +1107,55 @@
                     </div>
 
                 </div><!-- /detail-grid -->
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION: INFO TOKO -->
+<!-- ══════════════════════════════════════════════ -->
+<section class="store-info-section mt-4">
+    <div class="store-card">
+        <div class="store-card-main">
+            <div class="store-avatar-wrapper">
+                <img src="{{ asset('uploads/shop/'.mystore()->logo) }}" class="store-avatar" id="storeAvatar">
+                <span class="store-online-dot" title="Online"></span>
+            </div>
+            <div class="store-main-info">
+                <div class="store-name-row">
+                    <span class="store-name" id="storeName">{{ mystore()->nama_toko }}</span>
+                    <i class="fas fa-check-circle store-verified" title="Toko Terverifikasi"></i>
+                </div>
+                <div class="store-status-row">
+                    <span class="store-online-badge"><span class="dot-inline"></span> Online</span>
+                    <span class="store-location"><i class="fas fa-map-marker-alt"></i> Cirebon</span>
+                </div>
+            </div>
+            <a href="#" class="store-visit-btn">
+                Kunjungi Toko <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+
+        <div class="store-stats-row">
+            <div class="store-stat">
+                <div class="store-stat-value"><i class="fas fa-star"></i> 4.8</div>
+                <div class="store-stat-label">Penilaian</div>
+            </div>
+            <div class="store-stat-divider"></div>
+            <div class="store-stat">
+                <div class="store-stat-value">{{ totalProduct() }}</div>
+                <div class="store-stat-label">Produk</div>
+            </div>
+            <div class="store-stat-divider"></div>
+            <div class="store-stat">
+                <div class="store-stat-value">95%</div>
+                <div class="store-stat-label">Chat Dibalas</div>
+            </div>
+        </div>
+
+        <div class="store-actions-row">
+            <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu" class="store-chat-btn"><i class="far fa-comment-dots"></i> Chat Toko</a>
+            <button class="store-follow-btn"><i class="far fa-heart"></i> Ikuti</button>
+        </div>
+    </div>
+</section>
 
                 <!-- ══════════════════════════════════════════════ -->
                 <!-- SECTION: MUNGKIN KAMU SUKA -->
