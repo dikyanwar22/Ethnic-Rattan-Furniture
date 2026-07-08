@@ -74,6 +74,7 @@ Route::post('api/ongkir', [App\Http\Controllers\Buyer\MarketplaceController::cla
 //Marketplace
 Route::prefix('marketplace')->group(function () {
   Route::get('detail/{item1}/{item2}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'detail']);
+  Route::get('store', [App\Http\Controllers\Buyer\MarketplaceController::class, 'store']);
   Route::get('search', [App\Http\Controllers\Buyer\MarketplaceController::class, 'searchPage']);
   Route::get('checkout', [App\Http\Controllers\Buyer\MarketplaceController::class, 'checkout'])->middleware('authentication');
   Route::get('order-success/{order_code}', [App\Http\Controllers\Buyer\MarketplaceController::class, 'orderSuccess'])->middleware('authentication');

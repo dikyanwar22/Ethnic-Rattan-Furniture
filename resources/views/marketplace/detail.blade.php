@@ -1128,7 +1128,7 @@
                     <span class="store-location"><i class="fas fa-map-marker-alt"></i> Cirebon</span>
                 </div>
             </div>
-            <a href="#" class="store-visit-btn">
+            <a href="{{ url('marketplace/store') }}" class="store-visit-btn">
                 Kunjungi Toko <i class="fas fa-chevron-right"></i>
             </a>
         </div>

@@ -111,6 +111,11 @@ class MarketplaceController extends Controller {
         return view('marketplace/detail', $data);
     }
 
+    public function store() {
+        $data['title'] = 'Store';
+        return view('marketplace/store', $data);
+    }
+
 public function detail_product(Request $request) {
     try {
 
