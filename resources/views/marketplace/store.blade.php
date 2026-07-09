@@ -454,7 +454,7 @@
 
         <!-- Banner Toko -->
         <div class="store-banner-wrapper">
-            <img id="storeBanner" src="" alt="Banner Toko">
+            <img id="storeBanner" src="{{ asset('uploads/banner/'.mystore()->banner) }}" alt="Banner Toko">
         </div>
 
         <!-- Profile Card -->
@@ -462,19 +462,19 @@
             <div class="store-profile-card">
 
                 <div class="store-avatar-wrapper">
-                    <img id="storeAvatar" src="" class="store-avatar" alt="Logo Toko">
+                    <img id="storeAvatar" src="{{ asset('uploads/shop/'.mystore()->logo) }}" class="store-avatar" alt="Logo Toko">
                     <span class="store-online-dot" title="Online"></span>
                 </div>
 
                 <div class="store-profile-main">
                     <div class="store-name-row">
-                        <span class="store-name" id="storeName">Nama Toko</span>
+                        <span class="store-name" id="storeName">{{ mystore()->nama_toko }}</span>
                         <i class="fas fa-check-circle store-verified" title="Toko Terverifikasi"></i>
                     </div>
                     <div class="store-meta-row">
                         <span class="store-online-badge"><span class="dot-inline"></span> Online</span>
                         <span class="store-location"><i class="fas fa-map-marker-alt"></i> <span id="storeCity">Cirebon</span></span>
-                        <span class="store-joined"><i class="far fa-clock"></i> Bergabung <span id="storeJoined">2023</span></span>
+                        <span class="store-joined"><i class="far fa-clock"></i> Bergabung <span id="storeJoined">2020</span></span>
                     </div>
 
                     <div class="store-stats-row">
@@ -489,7 +489,7 @@
                         </div>
                         <div class="store-stat-divider"></div>
                         <div class="store-stat clickable" id="statProducts">
-                            <div class="store-stat-value"><span id="storeProductCount">0</span></div>
+                            <div class="store-stat-value"><span id="storeProductCount">{{ totalProduct() }}</span></div>
                             <div class="store-stat-label">Produk</div>
                         </div>
                         <!-- <div class="store-stat-divider"></div>
@@ -502,7 +502,7 @@
 
                 <div class="store-profile-side">
                     <div class="store-actions-row">
-                        <a href="#" id="btnChatStore" class="store-chat-btn" target="_blank">
+                        <a href="https://wa.me/{{ '62' . ltrim(mystore()->hp_toko, '0') }}?text=Hay%20kak%20saya%20mau%20order%20sesuatu" id="btnChatStore" class="store-chat-btn" target="_blank">
                             <i class="far fa-comment-dots"></i> Chat Toko
                         </a>
                         <button class="store-follow-btn" id="btnFollowStore">
@@ -522,7 +522,9 @@
                     <i class="fas fa-chevron-down" id="descIcon" style="transition: transform .3s; color:#888;"></i>
                 </div>
                 <div class="collapse show" id="storeDescCollapse">
-                    <p class="store-desc-text" id="storeDescription">Memuat deskripsi toko...</p>
+                    <p class="store-desc-text" id="storeDescription">
+                    <b>{{ mystore()->nama_toko }}</b> adalah platform e-commerce terdepan di Indonesia yang didirikan pada tahun 2020. Kami berkomitmen untuk menyediakan pengalaman berbelanja online yang aman, nyaman, dan terpercaya bagi seluruh masyarakat Indonesia.
+                    </p>
                 </div>
             </div>
         </div>
