@@ -93,6 +93,13 @@ margin-top: 2px;
 position: relative;
         top: 10px;
     }
+
+    .chat-float {
+    background-color: #25D366 !important; /* hijau WhatsApp */
+}
+.chat-float:hover {
+    background-color: #1ebe5d !important; /* sedikit lebih gelap saat hover */
+}
 </style>
 
 <footer class="desktop-footer d-none d-lg-block">
@@ -221,7 +228,6 @@ position: relative;
         <i class="fab fa-whatsapp"></i>
         <span>Chat Kami</span>
     </a>
-    <span class="close-chat" onclick="document.getElementById('chatFloat').style.display='none'">✕</span>
 </div>
 
 @auth
