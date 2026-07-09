@@ -38,13 +38,26 @@
                 <div class="col-md-4">
                     <div class="card card-primary card-outline">
                         <div class="card-body text-center">
+        
+                            <div class="mb-4">
+                                <p>Banner</p>
+                                <img
+                                    id="preview-banner"
+                                    src="{{ isset($shop->banner) && $shop->banner ? asset('uploads/banner/'.$shop->banner) : asset('adminlte/dist/img/noimage.png') }}"
+                                    class="img-fluid rounded shadow"
+                                    style="width:100%;height:220px;object-fit:cover;"
+                                >
+                            </div>
+
                             <div class="mb-3">
+                                <p>Logo</p>
                                 <img id="preview-logo"
                                     src="{{ isset($shop->logo) && $shop->logo ? asset('uploads/shop/' . $shop->logo) : asset('adminlte/dist/img/noimage.png') }}"
                                     alt="Logo Toko"
                                     class="img-fluid rounded shadow"
                                     style="max-height: 200px; object-fit: contain;">
                             </div>
+
                             <h5 class="font-weight-bold text-dark">
                                 {{ $shop->nama_toko ?? 'Nama Toko' }}
                             </h5>
@@ -83,24 +96,80 @@
 
                             <div class="card-body">
 
-                                {{-- Logo Toko --}}
-                                <div class="form-group">
-                                    <label for="logo">
-                                        <i class="fas fa-image mr-1 text-primary"></i> Logo Toko
-                                    </label>
-                                    <div class="input-group">
-                                        <div class="custom-file">
-                                            <input type="file"
-                                                class="custom-file-input @error('logo') is-invalid @enderror"
-                                                id="logo" name="logo" accept="image/*">
-                                            <label class="custom-file-label" for="logo">Pilih file gambar...</label>
-                                        </div>
-                                    </div>
-                                    @error('logo')
-                                        <small class="text-danger"><i class="fas fa-exclamation-circle"></i> {{ $message }}</small>
-                                    @enderror
-                                    <small class="text-muted">Format: JPG, JPEG, PNG. Maks 2MB.</small>
-                                </div>
+                               
+                            <div class="row">
+
+{{-- Banner --}}
+<div class="col-md-6">
+    <div class="form-group">
+        <label for="banner">
+            <i class="fas fa-images mr-1 text-primary"></i> Banner Toko
+        </label>
+
+        <div class="custom-file">
+            <input
+                type="file"
+                class="custom-file-input @error('banner') is-invalid @enderror"
+                id="banner"
+                name="banner"
+                accept="image/*">
+
+            <label class="custom-file-label" for="banner">
+                Pilih Banner...
+            </label>
+        </div>
+
+        @error('banner')
+            <small class="text-danger">
+                <i class="fas fa-exclamation-circle"></i>
+                {{ $message }}
+            </small>
+        @enderror
+
+        <small class="text-muted">
+            JPG, JPEG, PNG (Max. 4 MB)
+        </small>
+    </div>
+</div>
+
+{{-- Logo --}}
+<div class="col-md-6">
+    <div class="form-group">
+        <label for="logo">
+            <i class="fas fa-image mr-1 text-primary"></i> Logo Toko
+        </label>
+
+        <div class="custom-file">
+            <input
+                type="file"
+                class="custom-file-input @error('logo') is-invalid @enderror"
+                id="logo"
+                name="logo"
+                accept="image/*">
+
+            <label class="custom-file-label" for="logo">
+                Pilih Logo...
+            </label>
+        </div>
+
+        @error('logo')
+            <small class="text-danger">
+                <i class="fas fa-exclamation-circle"></i>
+                {{ $message }}
+            </small>
+        @enderror
+
+        <small class="text-muted">
+            JPG, JPEG, PNG (Max. 2 MB)
+        </small>
+    </div>
+</div>
+
+</div>
+
+
+
+
 
                                 <div class="row">
     {{-- Nama Toko --}}
@@ -354,19 +423,29 @@ $(document).ready(function() {
 });
 
 
-    // Preview logo sebelum upload
-    document.getElementById('logo').addEventListener('change', function () {
-        const file = this.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                document.getElementById('preview-logo').src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-            // Update label custom-file
-            document.querySelector('.custom-file-label').textContent = file.name;
-        }
-    });
+document.getElementById('banner').addEventListener('change', function () {
+const file = this.files[0];
+if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        document.getElementById('preview-banner').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    this.nextElementSibling.innerHTML = file.name;
+}
+});
+
+document.getElementById('logo').addEventListener('change', function () {
+const file = this.files[0];
+if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        document.getElementById('preview-logo').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    this.nextElementSibling.innerHTML = file.name;
+}
+});
 
     // Live preview nama toko di kartu kiri
     document.getElementById('nama_toko').addEventListener('input', function () {

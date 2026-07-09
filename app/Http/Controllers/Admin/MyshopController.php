@@ -27,6 +27,7 @@ class MyshopController extends Controller
             'village'     => 'nullable|string|max:100',
             'postal_code' => 'nullable|string|max:10',
             'logo'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'banner' => 'nullable|image|mimes:jpg,jpeg,png|max:4096',
         ]);
     
         $updateData = [
@@ -48,6 +49,13 @@ class MyshopController extends Controller
             $filename = 'logo_' . time() . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('uploads/shop'), $filename);
             $updateData['logo'] = $filename;
+        }
+
+        if ($request->hasFile('banner')) {
+            $file = $request->file('banner');
+            $filename = 'banner_' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/banner'), $filename);
+            $updateData['banner'] = $filename;
         }
     
         DB::table('shops')->where('id', $request->id)->update($updateData);
