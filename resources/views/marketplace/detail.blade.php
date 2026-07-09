@@ -1115,7 +1115,10 @@
                     <div class="product-info">
                         <div class="product-title-row">
                             <h1 class="product-title">Product Name</h1>
-                            <button type="button" class="wishlist-btn" id="wishlistBtn" title="Tambah ke Wishlist">
+                            <!-- <button type="button" class="wishlist-btn" id="wishlistBtn" title="Tambah ke Wishlist">
+                                <i class="far fa-heart" id="wishlistIcon"></i>
+                            </button> -->
+                            <button type="button" class="wishlist-btn" title="Tambah ke Wishlist">
                                 <i class="far fa-heart" id="wishlistIcon"></i>
                             </button>
                         </div>
@@ -1683,7 +1686,8 @@ $(document).ready(function () {
         setTimeout(() => $btn.removeClass('pop'), 350);
 
         $.ajax({
-            url: "{{ url('endpoint/wishlist/toggle') }}",
+            // url: "{{ url('endpoint/wishlist/toggle') }}",
+            url: "",
             type: 'POST',
             headers: {
                 'X-Guest-Token': getGuestToken(),
