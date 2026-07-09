@@ -95,7 +95,7 @@
         .mc-info { min-width: 0; width: 100%; }
         .mc-name { font-size: 19px; font-weight: 700; margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .mc-sub { font-size: 11.5px; color: rgba(255,255,255,0.6); margin: 0 0 9px; letter-spacing: .3px; }
-        .mc-pct { font-size: 11.5px; font-weight: 600; color: var(--gold); transition: color .2s; }
+        .mc-pct { font-size: 11.5px; font-weight: 600; color: #fff; transition: color .2s; }
         .mc-pct.is-complete { color: #F4F1EA; font-weight: 800; }
         .mc-id-row {
             margin-top: 16px; padding-top: 14px;

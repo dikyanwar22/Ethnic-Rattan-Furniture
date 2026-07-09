@@ -38,6 +38,7 @@ class AuthController extends Controller
                  'village'     => $user->village,
                  'postal_code' => $user->postal_code,
                  'address'     => $user->address,
+                 'created_at'  => date($user->created_at),
              ]
          ]);
      }
