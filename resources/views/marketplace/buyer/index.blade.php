@@ -10,8 +10,8 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         :root {
-            --ink: #1B2559;
-            --ink-soft: #3E4C79;
+            --ink: #007bff;
+            --ink-soft: #0056b3;
             --gold: #C99A3D;
             --gold-soft: #F3E6C9;
             --bg: #F6F7FB;
@@ -50,7 +50,7 @@
 
         /* ── Member Card (signature element) ── */
         .member-card {
-            background: linear-gradient(135deg, var(--ink) 0%, #232D63 60%, var(--ink-soft) 100%);
+            background: linear-gradient(135deg, var(--ink) 0%, #339dff 60%, var(--ink-soft) 100%);
             border-radius: 18px;
             padding: 22px 20px;
             color: #fff;
@@ -80,7 +80,7 @@
         .mc-avatar {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
             width: 104px; height: 104px; border-radius: 50%;
-            background: #2C3768; display: flex; align-items: center; justify-content: center;
+            background: #3395ff; display: flex; align-items: center; justify-content: center;
             overflow: hidden; border: 3px solid #fff;
         }
         .mc-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -95,7 +95,8 @@
         .mc-info { min-width: 0; width: 100%; }
         .mc-name { font-size: 19px; font-weight: 700; margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .mc-sub { font-size: 11.5px; color: rgba(255,255,255,0.6); margin: 0 0 9px; letter-spacing: .3px; }
-        .mc-pct { font-size: 11.5px; font-weight: 600; color: var(--gold); }
+        .mc-pct { font-size: 11.5px; font-weight: 600; color: var(--gold); transition: color .2s; }
+        .mc-pct.is-complete { color: #F4F1EA; font-weight: 800; }
         .mc-id-row {
             margin-top: 16px; padding-top: 14px;
             border-top: 1px dashed rgba(255,255,255,0.22);
@@ -165,8 +166,8 @@
         .report-button {
             position: relative; transform: translateY(-50%);
             width: 50px; height: 50px; border-radius: 50%;
-            background-color: var(--gold); display: flex; justify-content: center; align-items: center;
-            color: var(--ink); font-size: 18px;
+            background-color: #32CD32; display: flex; justify-content: center; align-items: center;
+            color: white; font-size: 18px;
         }
         .report-button::before {
             content: ''; position: absolute; top: 50%; left: 50%;
@@ -175,7 +176,7 @@
         }
         .report-button::after {
             content: ''; position: absolute; top: 50%; left: 50%;
-            width: 58px; height: 58px; background-color: var(--gold);
+            width: 58px; height: 58px; background-color: #32CD32;
             border-radius: 50%; transform: translate(-50%, -50%); z-index: -1;
         }
 
@@ -508,6 +509,7 @@ function updateCompleteness() {
     const pct = Math.round((filled / fields.length) * 100);
 
     $('#mcPct').text(pct);
+    $('.mc-pct').toggleClass('is-complete', pct === 100);
     const offset = RING_CIRCUMFERENCE - (pct / 100) * RING_CIRCUMFERENCE;
     $('#mcRingProgress').attr('stroke-dasharray', RING_CIRCUMFERENCE).css('stroke-dashoffset', offset);
 }
@@ -634,7 +636,7 @@ $('#avatar_input').on('change', function(e) {
             icon: 'error',
             title: 'File Terlalu Besar',
             text: 'Ukuran file maksimal 2MB',
-            confirmButtonColor: '#1B2559'
+            confirmButtonColor: '#007bff'
         });
         $(this).val('');
         return;
@@ -646,7 +648,7 @@ $('#avatar_input').on('change', function(e) {
             icon: 'error',
             title: 'Format Tidak Valid',
             text: 'File harus berupa gambar (JPG, PNG)',
-            confirmButtonColor: '#1B2559'
+            confirmButtonColor: '#007bff'
         });
         $(this).val('');
         return;
@@ -674,7 +676,7 @@ function loadProvinces() {
             icon: 'error',
             title: 'Gagal Memuat Data',
             text: 'Tidak dapat memuat data provinsi',
-            confirmButtonColor: '#1B2559'
+            confirmButtonColor: '#007bff'
         });
     });
 }
@@ -797,7 +799,7 @@ $('#btn-save').on('click', function() {
             icon: 'warning',
             title: 'Data Tidak Lengkap',
             text: 'Mohon lengkapi semua field yang wajib diisi',
-            confirmButtonColor: '#1B2559'
+            confirmButtonColor: '#007bff'
         });
         return;
     }
@@ -810,7 +812,7 @@ $('#btn-save').on('click', function() {
         showCancelButton: true,
         confirmButtonText: 'Ya, Simpan',
         cancelButtonText: 'Batal',
-        confirmButtonColor: '#1B2559',
+        confirmButtonColor: '#007bff',
         cancelButtonColor: '#6c757d'
     }).then((result) => {
         if (!result.isConfirmed) return;
@@ -852,7 +854,7 @@ $('#btn-save').on('click', function() {
                     icon: 'success',
                     title: 'Berhasil!',
                     text: 'Profil Anda berhasil diperbarui',
-                    confirmButtonColor: '#1B2559'
+                    confirmButtonColor: '#007bff'
                 }).then(() => {
                     // Redirect atau reload
                     window.location.href = '{{ url("buyer_account") }}';
@@ -868,7 +870,7 @@ $('#btn-save').on('click', function() {
                     icon: 'error',
                     title: 'Gagal!',
                     text: errorMsg,
-                    confirmButtonColor: '#1B2559'
+                    confirmButtonColor: '#007bff'
                 });
             },
             complete: function() {
@@ -934,7 +936,7 @@ $(document).on('click', '.btn-logout', function(e) {
                     icon: 'success',
                     title: 'Berhasil Logout',
                     text: response.message || 'Anda telah keluar dari akun',
-                    confirmButtonColor: '#1B2559',
+                    confirmButtonColor: '#007bff',
                     allowOutsideClick: false
                 }).then(() => {
                     window.location.href = '{{ url("login") }}';
