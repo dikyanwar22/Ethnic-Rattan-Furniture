@@ -61,6 +61,68 @@
             border-color: #b71c1c transparent transparent transparent;
         }
 
+        /* ── Wishlist / Love icon button (di samping judul produk) ── */
+        .product-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .product-title-row .product-title {
+            flex: 1;
+            min-width: 0;
+            word-break: break-word;
+        }
+        .wishlist-btn {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1.5px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            color: #888;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.15s, color 0.15s, background 0.15s, border-color 0.15s;
+        }
+        .wishlist-btn:hover {
+            transform: scale(1.08);
+            color: #e53935;
+            border-color: #f5c6c6;
+        }
+        .wishlist-btn:active { transform: scale(0.92); }
+        .wishlist-btn.active {
+            color: #fff;
+            background: #e53935;
+            border-color: #e53935;
+        }
+        .wishlist-btn.active i {
+            font-weight: 900; /* pastikan solid heart terlihat penuh */
+        }
+        .wishlist-btn i {
+            pointer-events: none;
+        }
+        @keyframes wishlistPop {
+            0%   { transform: scale(1); }
+            35%  { transform: scale(1.3); }
+            60%  { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        .wishlist-btn.pop { animation: wishlistPop 0.35s ease; }
+
+        /* Responsive: sedikit lebih kecil di layar mobile sempit */
+        @media (max-width: 575.98px) {
+            .wishlist-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+
         /* ── Icon & badge ── */
         .icon-container {
             display: flex;
@@ -1051,7 +1113,12 @@
 
                     <!-- Kolom kanan: info produk -->
                     <div class="product-info">
-                        <h1 class="product-title">Product Name</h1>
+                        <div class="product-title-row">
+                            <h1 class="product-title">Product Name</h1>
+                            <button type="button" class="wishlist-btn" id="wishlistBtn" title="Tambah ke Wishlist">
+                                <i class="far fa-heart" id="wishlistIcon"></i>
+                            </button>
+                        </div>
 
                         <!-- Harga -->
                         <div class="mb-1">
@@ -1368,6 +1435,18 @@ function renderStars(rating) {
     return starsHtml;
 }
 
+function setWishlistState(isActive) {
+    const $btn  = $('#wishlistBtn');
+    const $icon = $('#wishlistIcon');
+    if (isActive) {
+        $btn.addClass('active').attr('title', 'Hapus dari Wishlist');
+        $icon.removeClass('far').addClass('fas');
+    } else {
+        $btn.removeClass('active').attr('title', 'Tambah ke Wishlist');
+        $icon.removeClass('fas').addClass('far');
+    }
+}
+
 function updateCartBadge() {
     $.ajax({
         url: "{{ url('endpoint/cart/count') }}",
@@ -1516,6 +1595,9 @@ $(document).ready(function () {
             $('.product-rating-text').text((rating > 0 ? rating.toFixed(1) : '0.0') + ' / 5');
             if (rating === 0) $('#product-rating-container').addClass('no-rating');
 
+            // Set status awal wishlist (heart icon) berdasarkan data dari backend
+            setWishlistState(!!product.is_wishlisted);
+
             let primary = images.find(img => img.is_primary == 1);
             if (primary) {
                 let src = baseUrl + primary.image_url;
@@ -1586,6 +1668,58 @@ $(document).ready(function () {
                 window.location.href = "{{ url('marketplace/search') }}?q=" + encodeURIComponent(keyword);
             }
         }
+    });
+
+    $('#wishlistBtn').on('click', function () {
+        if (!checkLogin()) return;
+        if (!currentProduct) return;
+
+        const $btn = $(this);
+        const wasActive = $btn.hasClass('active');
+
+        // Optimistic UI: toggle tampilan dulu + animasi pop
+        setWishlistState(!wasActive);
+        $btn.addClass('pop');
+        setTimeout(() => $btn.removeClass('pop'), 350);
+
+        $.ajax({
+            url: "{{ url('endpoint/wishlist/toggle') }}",
+            type: 'POST',
+            headers: {
+                'X-Guest-Token': getGuestToken(),
+                'X-CSRF-TOKEN' : '{{ csrf_token() }}'
+            },
+            data: { product_id: currentProduct.id },
+            success: function (res) {
+                if (res.success) {
+                    // Pakai status dari server jika tersedia, kalau tidak tetap pakai hasil toggle lokal
+                    setWishlistState(typeof res.is_wishlisted !== 'undefined' ? !!res.is_wishlisted : !wasActive);
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: !wasActive ? 'Ditambahkan ke Wishlist' : 'Dihapus dari Wishlist',
+                        showConfirmButton: false,
+                        timer: 1200,
+                        timerProgressBar: true,
+                        toast: true,
+                        position: 'top-end',
+                    });
+                } else {
+                    // Rollback jika gagal
+                    setWishlistState(wasActive);
+                    Swal.fire({ icon: 'error', title: 'Gagal!', text: res.message || 'Terjadi kesalahan.', confirmButtonColor: '#007bff' });
+                }
+            },
+            error: function (xhr) {
+                // Rollback jika request gagal
+                setWishlistState(wasActive);
+                let msg = 'Terjadi kesalahan, coba lagi.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    msg = xhr.responseJSON.message;
+                }
+                Swal.fire({ icon: 'error', title: 'Gagal!', text: msg, confirmButtonColor: '#007bff' });
+            }
+        });
     });
 
     $('#btnOpenCart').on('click', function () {
