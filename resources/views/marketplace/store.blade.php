@@ -807,7 +807,7 @@ $(document).ready(function () {
             const rating      = parseFloat(item.rating) || 0;
             const starsHtml   = renderStars(rating);
             const ratingText  = rating > 0 ? rating.toFixed(1) : '0.0';
-            const cover       = baseUrl + (item.cover || 'assets/img/no-image.jpg');
+            const cover       = item.cover || (baseUrl + 'assets/img/no-image.jpg'); // ← diubah
             const badge       = item.discount_percent >= 5
                 ? `<span class="badge-sale">-${item.discount_percent}%</span>` : '';
             const detailUrl   = `{{ url('marketplace/detail') }}/${item.id}/${item.slug}`;

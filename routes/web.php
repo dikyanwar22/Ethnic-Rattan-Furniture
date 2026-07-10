@@ -102,6 +102,10 @@ Route::prefix('endpoint')->group(function () {
   Route::get('myOrders', [App\Http\Controllers\Buyer\ProductController::class, 'myOrders']);
   // API: Konfirmasi pesanan sudah diterima
   Route::post('order/confirm-received', [App\Http\Controllers\Buyer\ProductController::class, 'confirmReceived']);
+
+  //halaman produk di profile toko
+  Route::get('store_detail', [App\Http\Controllers\Buyer\MarketplaceController::class, 'storeDetail']);
+  Route::get('store_products', [App\Http\Controllers\Buyer\MarketplaceController::class, 'storeProducts']);
 });
 
 Route::prefix('sign')->group(function () {

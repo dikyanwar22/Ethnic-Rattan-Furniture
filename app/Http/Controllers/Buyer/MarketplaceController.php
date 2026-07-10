@@ -111,10 +111,92 @@ class MarketplaceController extends Controller {
         return view('marketplace/detail', $data);
     }
 
-    public function store() {
-        $data['title'] = 'Store';
-        return view('marketplace/store', $data);
+public function store() {
+    $data['title'] = 'Store';
+    return view('marketplace/store', $data);
+}
+
+public function storeDetail(Request $request) {
+    $shop = mystore(); // helper yang sudah ada, ambil row dari tabel shops
+
+    if (!$shop) {
+        return response()->json(['success' => false, 'message' => 'Toko tidak ditemukan'], 404);
     }
+
+    // Kategori diambil dari semua produk yang ada (karena hanya 1 toko)
+    $categories = DB::table('categories as c')
+        ->join('products as p', 'p.category_id', '=', 'c.id')
+        ->select('c.id', 'c.name', DB::raw('COUNT(p.id) as product_count'))
+        ->groupBy('c.id', 'c.name')
+        ->get();
+
+    return response()->json([
+        'store' => [
+            'nama_toko'        => $shop->nama_toko,
+            'hp_toko'          => $shop->hp_toko,
+            'logo'             => 'uploads/shop/' . $shop->logo,
+            'banner'           => 'uploads/banner/' . $shop->banner,
+            'kota'             => 'Cirebon', // sesuaikan kalau mau tampilkan nama kota, bukan kode
+            'tahun_gabung'     => '2020',
+            'rating'           => 4.8,   // ganti sesuai sumber data rating kamu kalau ada
+            'followers_count'  => 0,     // sistem follow toko belum ada tabelnya
+            'total_produk'     => totalProduct(), // helper yang sudah kamu pakai di blade
+            'is_following'     => false,
+            'deskripsi'        => null, // belum ada kolom deskripsi di tabel shops
+        ],
+        'categories' => $categories,
+    ]);
+}
+
+public function storeProducts(Request $request) {
+    $keyword  = trim($request->get('q', ''));
+    $category = trim($request->get('category', ''));
+    $perPage  = 36;
+    $page     = max(1, (int) $request->get('page', 1));
+    $offset   = ($page - 1) * $perPage;
+
+    $base = DB::table('products as p')
+        ->leftJoin('product_images as pi', function ($join) {
+            $join->on('p.id', '=', 'pi.product_id')
+                 ->where('pi.is_primary', true);
+        })
+        ->select(
+            'p.id', 'p.slug', 'p.name',
+            'p.price', 'p.price_discount', 'p.rating',
+            'pi.image_url as cover'
+        );
+
+    if ($keyword !== '') {
+        $base->where('p.name', 'like', "%{$keyword}%");
+    }
+
+    if ($category !== '') {
+        $base->where('p.category_id', $category);
+    }
+
+    $total    = (clone $base)->count();
+    $products = (clone $base)->limit($perPage)->offset($offset)->get();
+
+    $products->transform(function ($item) {
+        $item->cover = ($item->cover && trim($item->cover) !== '')
+            ? asset('uploads/product/' . basename($item->cover))
+            : asset('uploads/product/no-image.png');
+
+        $item->discount_percent = 0;
+        if (!empty($item->price_discount) && $item->price_discount < $item->price) {
+            $item->discount_percent = round((1 - $item->price_discount / $item->price) * 100);
+        }
+        return $item;
+    });
+
+    return response()->json([
+        'data'         => $products,
+        'total'        => $total,
+        'per_page'     => $perPage,
+        'current_page' => $page,
+        'last_page'    => (int) ceil($total / $perPage),
+    ]);
+}
 
 public function detail_product(Request $request) {
     try {
