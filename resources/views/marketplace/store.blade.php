@@ -190,6 +190,52 @@
             padding: 4px 0 12px;
             scrollbar-width: none;
         }
+
+        .filter-chips-wrapper {
+    position: relative;
+}
+
+.chips-nav-btn {
+    display: none; /* default: sembunyi (mobile pakai swipe) */
+}
+
+/* Tampilkan panah hanya di desktop */
+@media (min-width: 992px) {
+    .filter-chips-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .filter-chips {
+        flex: 1;
+    }
+    .chips-nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1.5px solid #e0e4ea;
+        background: #fff;
+        color: #555;
+        cursor: pointer;
+        transition: all .15s;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .chips-nav-btn:hover {
+        background: #007bff;
+        border-color: #007bff;
+        color: #fff;
+    }
+    .chips-nav-btn:disabled {
+        opacity: .35;
+        cursor: default;
+        pointer-events: none;
+    }
+}
+
         .filter-chips::-webkit-scrollbar { display: none; }
         .chip {
             flex-shrink: 0;
@@ -546,9 +592,17 @@
             </div>
 
             <!-- Filter kategori (chip) -->
-            <div class="filter-chips" id="categoryChips">
-                <div class="chip active" data-cat="">Semua Produk</div>
-                <!-- kategori lain dimuat via JS -->
+            <div class="filter-chips-wrapper">
+                <button type="button" class="chips-nav-btn chips-nav-left" id="chipsNavLeft" title="Geser ke kiri">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="filter-chips" id="categoryChips">
+                    <div class="chip active" data-cat="">Semua Produk</div>
+                    <!-- kategori lain dimuat via JS -->
+                </div>
+                <button type="button" class="chips-nav-btn chips-nav-right" id="chipsNavRight" title="Geser ke kanan">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
 
             <!-- Kategori grid (opsional shortcut visual) -->
@@ -672,6 +726,7 @@ $(document).ready(function () {
             });
             $('#categoryChips').html(catHtml);
             $('#categoryGridWrapper').html(catGridHtml);
+            updateChipsNavState();
         },
         error: function () {
             Swal.fire({ icon: 'error', title: 'Gagal', text: 'Gagal memuat data toko.', confirmButtonColor: '#007bff' });
@@ -721,6 +776,34 @@ $(document).ready(function () {
             $('#productListView').addClass('active');
         }
     });
+
+    // ══════════════════════════════════════
+// SCROLL FILTER CHIPS (desktop, tombol panah)
+// ══════════════════════════════════════
+const chipsContainer = document.getElementById('categoryChips');
+const btnChipsLeft    = document.getElementById('chipsNavLeft');
+const btnChipsRight   = document.getElementById('chipsNavRight');
+
+function updateChipsNavState() {
+    if (!chipsContainer) return;
+    const maxScroll = chipsContainer.scrollWidth - chipsContainer.clientWidth;
+    btnChipsLeft.disabled  = chipsContainer.scrollLeft <= 0;
+    btnChipsRight.disabled = chipsContainer.scrollLeft >= maxScroll - 1;
+}
+
+btnChipsLeft.addEventListener('click', function () {
+    chipsContainer.scrollBy({ left: -200, behavior: 'smooth' });
+});
+
+btnChipsRight.addEventListener('click', function () {
+    chipsContainer.scrollBy({ left: 200, behavior: 'smooth' });
+});
+
+chipsContainer.addEventListener('scroll', updateChipsNavState);
+window.addEventListener('resize', updateChipsNavState);
+
+// Panggil sekali saat load, dan lagi setelah chip kategori di-render dari AJAX
+updateChipsNavState();
 
     // ══════════════════════════════════════
     // FILTER KATEGORI (chip & category card sama-sama trigger)
