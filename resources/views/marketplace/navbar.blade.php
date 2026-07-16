@@ -1,5 +1,25 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style type="text/css">
+/* Scroll khusus dropdown Kategori (desktop) supaya tidak menutupi konten lain */
+#dd-kategori .nd-dropdown-menu {
+    max-height: 360px;      /* atur sesuai kebutuhan, misal tinggi ~7-8 item */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Opsional: styling scrollbar biar rapi */
+#dd-kategori .nd-dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+#dd-kategori .nd-dropdown-menu::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+#dd-kategori .nd-dropdown-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+/* Scroll khusus dropdown Kategori (desktop) supaya tidak menutupi konten lain */
+
 /* ══════════════════════════════════════════════════════════════
    RESET & BASE STYLES
    ══════════════════════════════════════════════════════════════ */
