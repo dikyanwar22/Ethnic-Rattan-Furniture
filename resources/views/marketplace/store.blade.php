@@ -530,7 +530,7 @@
                         </div>
                         <div class="store-stat-divider"></div>
                         <div class="store-stat clickable" id="statFollowers">
-                            <div class="store-stat-value"><span id="storeFollowers">150</span></div>
+                            <div class="store-stat-value"><span id="storeFollowers">0</span></div>
                             <div class="store-stat-label">Pengikut</div>
                         </div>
                         <div class="store-stat-divider"></div>

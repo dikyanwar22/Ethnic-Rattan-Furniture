@@ -139,10 +139,10 @@ public function storeDetail(Request $request) {
             'kota'             => 'Cirebon', // sesuaikan kalau mau tampilkan nama kota, bukan kode
             'tahun_gabung'     => '2020',
             'rating'           => 4.8,   // ganti sesuai sumber data rating kamu kalau ada
-            'followers_count'  => 0,     // sistem follow toko belum ada tabelnya
+            'followers_count'  => 497,     // sistem follow toko belum ada tabelnya
             'total_produk'     => totalProduct(), // helper yang sudah kamu pakai di blade
             'is_following'     => false,
-            'deskripsi'        => null, // belum ada kolom deskripsi di tabel shops
+            'deskripsi'        => 'Nayara Hijab adalah platform e-commerce terdepan di Indonesia yang didirikan pada tahun 2020. Kami berkomitmen untuk menyediakan pengalaman berbelanja online yang aman, nyaman, dan terpercaya bagi seluruh masyarakat Indonesia.', // belum ada kolom deskripsi di tabel shops
         ],
         'categories' => $categories,
     ]);
