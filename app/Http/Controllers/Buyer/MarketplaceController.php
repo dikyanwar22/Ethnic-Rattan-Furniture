@@ -164,7 +164,8 @@ public function storeProducts(Request $request) {
             'p.id', 'p.slug', 'p.name',
             'p.price', 'p.price_discount', 'p.rating',
             'pi.image_url as cover'
-        );
+        )
+        ->orderBy('p.id', 'desc');
 
     if ($keyword !== '') {
         $base->where('p.name', 'like', "%{$keyword}%");
