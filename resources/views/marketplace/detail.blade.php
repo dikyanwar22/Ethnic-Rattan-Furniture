@@ -1185,7 +1185,7 @@
     <div class="store-card">
         <div class="store-card-main">
             <div class="store-avatar-wrapper">
-                <img src="{{ asset('uploads/shop/'.mystore()->logo) }}" class="store-avatar" id="storeAvatar">
+                <img src="{{ mystore()->logo ? asset('uploads/shop/'.mystore()->logo) : asset('assets/icon/no_image.jpg') }}" class="store-avatar" id="storeAvatar" onerror="this.onerror=null;this.src='{{ asset('assets/icon/no_image.jpg') }}';">
                 <span class="store-online-dot" title="Online"></span>
             </div>
             <div class="store-main-info">
@@ -1409,6 +1409,17 @@ descCollapse.addEventListener('hide.bs.collapse', () => {
 <script>
 var baseUrl = '{{ asset("") }}';
 
+// ── URL gambar placeholder jika produk/toko tidak punya gambar ──
+const NO_IMAGE_URL = '{{ asset('assets/icon/no_image.jpg') }}';
+
+// ── Kembalikan URL gambar, atau placeholder jika kosong/null/undefined ──
+function getImgOrPlaceholder(url) {
+    if (!url || String(url).trim() === '') {
+        return NO_IMAGE_URL;
+    }
+    return url;
+}
+
 function getGuestToken() {
     let token = localStorage.getItem('guest_token');
     if (!token) {
@@ -1492,7 +1503,7 @@ function openVariantModal(action) {
     $('#qtyValue').text(1);
     $('#stockInfo').text('Stok: ' + (currentProduct.stock || 0));
 
-    $('#variantProductImg').attr('src', $('.product-image').attr('src'));
+    $('#variantProductImg').attr('src', $('.product-image').attr('src') || NO_IMAGE_URL);
     $('#variantProductName').text(currentProduct.name);
     let price = (currentProduct.price_discount && currentProduct.price_discount < currentProduct.price)
         ? currentProduct.price_discount : currentProduct.price;
@@ -1603,19 +1614,23 @@ $(document).ready(function () {
 
             let primary = images.find(img => img.is_primary == 1);
             if (primary) {
-                let src = baseUrl + primary.image_url;
+                let src = getImgOrPlaceholder(baseUrl + primary.image_url);
                 $('.product-image').attr('src', src).attr('data-bs-image', src);
+            } else {
+                $('.product-image').attr('src', NO_IMAGE_URL).attr('data-bs-image', NO_IMAGE_URL);
             }
+            $('.product-image').attr('onerror', "this.onerror=null;this.src='" + NO_IMAGE_URL + "';");
 
             let thumbHtml = '';
             images.forEach(function (img) {
-                let src = baseUrl + img.image_url;
+                let src = getImgOrPlaceholder(baseUrl + img.image_url);
                 thumbHtml += `
                     <img src="${src}"
                          class="thumbnail"
                          data-bs-toggle="modal"
                          data-bs-target="#imageModal"
-                         data-bs-image="${src}">
+                         data-bs-image="${src}"
+                         onerror="this.onerror=null;this.src='${NO_IMAGE_URL}';">
                 `;
             });
             $('.carousel-images').html(thumbHtml);
@@ -1628,13 +1643,13 @@ $(document).ready(function () {
                 let priceOriginal = (item.price_discount && item.price_discount < item.price)
                     ? `<span class="product-card-price-original">Rp ${formatRupiah(item.price)}</span>` : '';
                 let itemRating = parseFloat(item.rating) || 0;
-                let src_img = baseUrl + item.image_url;
+                let src_img = getImgOrPlaceholder(baseUrl + item.image_url);
                 ymlHtml += `
                     <div class="col-6 col-lg-2">
                         <div class="product-card" onclick="window.location.href='{{ url('marketplace/detail') }}/${item.id}/${item.slug}'">
                             <div class="product-card-img-wrapper">
                                 ${discountBadge}
-                                <img src="${src_img}" alt="${item.name}" class="product-card-img">
+                                <img src="${src_img}" alt="${item.name}" class="product-card-img" onerror="this.onerror=null;this.src='${NO_IMAGE_URL}';">
                             </div>
                             <div class="product-card-body">
                                 <div class="product-card-title">${item.name}</div>
