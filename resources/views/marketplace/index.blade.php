@@ -950,11 +950,12 @@ $(document).ready(function () {
     const rating = parseFloat(item.rating) || 0;
     const starsHtml = renderStars(rating);
     const ratingText = rating > 0 ? rating.toFixed(1) : '0.0';
+    const imgSrc = getImgOrPlaceholder(item.cover);
 
     return `
     <a href="{{ url('marketplace/detail') }}/${item.id}/${item.slug}" class="pcard-scroll">
         <div style="position:relative;">
-            <img src="${item.cover}" alt="${item.name}">
+            <img src="${imgSrc}" alt="${item.name}" onerror="this.onerror=null;this.src='${NO_IMAGE_URL}';">
             ${ribbon}
         </div>
         <div class="pcard-body">
@@ -1005,10 +1006,12 @@ document.addEventListener('click', function (e) {
             let carouselHtml = '';
             if (res.carousel.length > 0) {
                 res.carousel.forEach(function (item, index) {
+                    const bannerSrc = getImgOrPlaceholder(item.image_url);
                     carouselHtml += `
                     <div class="carousel-item ${index === 0 ? 'active' : ''}">
-                        <img src="${item.image_url}" class="d-block w-100" alt="Promo ${index + 1}"
-                             style="border-radius:10px; max-height:200px; object-fit:cover;">
+                        <img src="${bannerSrc}" class="d-block w-100" alt="Promo ${index + 1}"
+                             style="border-radius:10px; max-height:200px; object-fit:cover;"
+                             onerror="this.onerror=null;this.src='${NO_IMAGE_URL}';">
                     </div>`;
                 });
             } else {
@@ -1025,11 +1028,12 @@ document.addEventListener('click', function (e) {
             let catHtml = '';
             res.categories.forEach(function (cat) {
                 const url = "{{ url('marketplace/search') }}?category=" + encodeURIComponent(cat.name);
+                const catIconSrc = getImgOrPlaceholder(cat.icon);
 
                 // Desktop: chip/pill
                 catHtml += `
                 <a href="${url}" class="category-chip">
-                    <img src="${cat.icon}">
+                    <img src="${catIconSrc}" onerror="this.onerror=null;this.src='${NO_IMAGE_URL}';">
                     <span>${cat.name}</span>
                 </a>`;
 
@@ -1038,7 +1042,7 @@ document.addEventListener('click', function (e) {
                 <a href="${url}" class="category-circle" style="text-decoration:none; color:inherit;">
                     <div class="text-center">
                         <div class="category-icon">
-                            <img src="${cat.icon}">
+                            <img src="${catIconSrc}" onerror="this.onerror=null;this.src='${NO_IMAGE_URL}';">
                         </div>
                         <small>${cat.name}</small>
                     </div>
@@ -1182,6 +1186,17 @@ res.campaigns.forEach(function (campaign) {
     });
 
 });
+
+// ── URL gambar placeholder jika produk/kategori/banner tidak punya gambar ──
+const NO_IMAGE_URL = '{{ asset('assets/icon/no_image.jpg') }}';
+
+// ── Kembalikan URL gambar, atau placeholder jika kosong/null/undefined ──
+function getImgOrPlaceholder(url) {
+    if (!url || String(url).trim() === '') {
+        return NO_IMAGE_URL;
+    }
+    return url;
+}
 
 function getGuestToken() {
     let token = localStorage.getItem('guest_token');
