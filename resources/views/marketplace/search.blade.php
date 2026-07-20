@@ -516,6 +516,9 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
+// ── URL gambar placeholder jika produk tidak punya gambar ──
+const NO_IMAGE_URL = '{{ asset('assets/icon/no_image.jpg') }}';
+
 $(document).ready(function () {
 
     let currentPage    = 1;
@@ -670,7 +673,8 @@ $(document).ready(function () {
             const starsHtml     = renderStars(rating);
             const ratingText    = rating > 0 ? rating.toFixed(1) : '0.0';
             
-            const cover         = item.cover || 'https://www.footstepfootwear.com/wp-content/uploads/2023/10/2-1.jpg';
+            const isPlaceholder = item.cover && String(item.cover).includes('placehold.co');
+            const cover         = (item.cover && String(item.cover).trim() !== '' && !isPlaceholder) ? item.cover : NO_IMAGE_URL;
 
             let badge = '';
             if (item.discount_percent >= 5) {
@@ -681,7 +685,7 @@ $(document).ready(function () {
             <div class="product-card" onclick="window.location.href='{{ url('marketplace/detail') }}/${item.id}/${item.slug}'">
                 ${badge}
                 <div class="img-wrap">
-                    <img src="${cover}" alt="${item.name}" loading="lazy">
+                    <img src="${cover}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${NO_IMAGE_URL}';">
                 </div>
                 <div class="card-info">
                     <p class="product-name">${item.name}</p>
