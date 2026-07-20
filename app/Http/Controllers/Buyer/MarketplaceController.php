@@ -151,7 +151,7 @@ public function storeDetail(Request $request) {
 public function storeProducts(Request $request) {
     $keyword  = trim($request->get('q', ''));
     $category = trim($request->get('category', ''));
-    $perPage  = 36;
+    $perPage  = 40;
     $page     = max(1, (int) $request->get('page', 1));
     $offset   = ($page - 1) * $perPage;
 
@@ -273,7 +273,7 @@ public function detail_product(Request $request) {
         $filter   = $request->get('filter', 'semua');
         $category = trim($request->get('category', ''));
         $campaign = trim($request->get('campaign', ''));
-        $perPage  = 50;
+        $perPage  = 48;
         $page     = max(1, (int) $request->get('page', 1));
         $offset   = ($page - 1) * $perPage;
 
