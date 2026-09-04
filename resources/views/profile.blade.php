@@ -81,7 +81,7 @@
                                 <input type="text" class="form-control" value="{{ date('d F Y H:i', strtotime($user->updated_at)) }}" disabled>
                             </div>
 
-                            <button type="submit" class="btn btn-primary" id="btnUpdateProfile">
+                            <button type="submit" class="btn btn-primary mb-3 mb-md-0" id="btnUpdateProfile">
                                 <i class="fas fa-save"></i> Update Profile
                             </button>
                         </form>
@@ -138,7 +138,7 @@
                             <div class="form-group">
                                 <label for="new_password">Password Baru <span class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <input type="password" class="form-control" id="new_password" name="new_password" required minlength="8">
+                                    <input type="password" class="form-control" id="new_password" name="new_password" required minlength="3">
                                     <div class="input-group-append">
                                         <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('new_password')">
                                             <i class="fas fa-eye" id="icon-new_password"></i>
@@ -151,7 +151,7 @@
                             <div class="form-group">
                                 <label for="new_password_confirmation">Konfirmasi Password Baru <span class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <input type="password" class="form-control" id="new_password_confirmation" name="new_password_confirmation" required minlength="8">
+                                    <input type="password" class="form-control" id="new_password_confirmation" name="new_password_confirmation" required minlength="3">
                                     <div class="input-group-append">
                                         <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('new_password_confirmation')">
                                             <i class="fas fa-eye" id="icon-new_password_confirmation"></i>
@@ -160,7 +160,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-warning" id="btnUpdatePassword">
+                            <button type="submit" class="btn btn-warning mb-3 mb-md-0" id="btnUpdatePassword">
                                 <i class="fas fa-key"></i> Update Password
                             </button>
                         </form>
