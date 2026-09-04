@@ -375,6 +375,15 @@
         .category-card span { font-size: 12px; font-weight: 600; color: #333; }
         .category-card .cat-count { font-size: 10.5px; color: #999; display: block; margin-top: 2px; }
 
+        .category-card.active {
+            background: #32CD32;
+            box-shadow: 0 4px 14px rgba(50,205,50,0.35);
+        }
+        .category-card.active i,
+        .category-card.active span {
+            color: #fff !important;
+        }
+
         /* ── Bottom Navbar mobile ── */
         .navbar-custom {
             position: fixed; bottom: 0; width: 100%;
@@ -811,6 +820,11 @@ updateChipsNavState();
     $(document).on('click', '.chip, .category-card', function () {
         $('.chip').removeClass('active');
         $(`.chip[data-cat="${$(this).data('cat')}"]`).addClass('active');
+
+        // toggle warna hijau untuk category-card yang diklik
+        $('.category-card').removeClass('active');
+        $(`.category-card[data-cat="${$(this).data('cat')}"]`).addClass('active');
+
         currentCategory = $(this).data('cat') || '';
         currentPage = 1;
         fetchProducts(1);
