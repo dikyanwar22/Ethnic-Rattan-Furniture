@@ -1,4 +1,4 @@
-  <footer class="main-footer">
+<footer class="main-footer">
     <strong>Copyright &copy; 2014-{{ date('Y') }} <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
     All rights reserved.
     <div class="float-right d-none d-sm-inline-block">
@@ -62,7 +62,6 @@ $seg3 = $request->segment(3) ?? '';
 <script type="text/javascript">
 console.log('Menu script loaded');
 
-// Debug CSRF Token
 var csrfToken = document.querySelector('meta[name="csrf-token"]');
 if (csrfToken) {
   console.log('CSRF Token found:', csrfToken.getAttribute('content'));
@@ -70,17 +69,14 @@ if (csrfToken) {
   console.error('CSRF Token NOT FOUND! Add <meta name="csrf-token"> to your layout!');
 }
 
-// Setup AJAX CSRF Token
 $.ajaxSetup({
   headers: {
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
   }
 });
 
-// Verify AJAX setup
 console.log('AJAX CSRF setup:', $.ajaxSetup().headers);
 
-// Jalankan semua fungsi setelah DOM ready
 $(document).ready(function() {
   console.log('Document ready');
   loadMenu();
@@ -89,7 +85,6 @@ $(document).ready(function() {
   setupChatbox();
 });
 
-// Fungsi untuk memuat menu
 function loadMenu() {
   console.log('loadMenu() called');
 
@@ -116,13 +111,14 @@ function loadMenu() {
 
       var total_menu_tunggal = response['menu_tunggal'] ? Object.keys(response['menu_tunggal']).length : 0;
       var total_menu = response['sub_menu'] ? Object.keys(response['sub_menu']).length : 0;
+      var grouped_sub = response['grouped_sub'] || {};
 
       console.log('Total menu tunggal:', total_menu_tunggal);
       console.log('Total menu dropdown:', total_menu);
+      console.log('Grouped submenu:', grouped_sub);
 
       var v_html = '';
 
-      // Menu Tunggal (tanpa dropdown)
       for (var x = 0; x < total_menu_tunggal; x++) {
         var link = '{{ $seg1 }}';
         var active_link = link == response['menu_tunggal'][x].class ? 'active' : '';
@@ -136,9 +132,10 @@ function loadMenu() {
         v_html += '</li>';
       }
 
-      // Menu dengan Dropdown
       for (var i = 0; i < total_menu; i++) {
-        v_html += loadSubMenu(response['sub_menu'][i]);
+        var menuItem = response['sub_menu'][i];
+        var submenu_items = grouped_sub[menuItem.id] || [];
+        v_html += loadSubMenu(menuItem, submenu_items);
       }
 
       if (v_html === '') {
@@ -148,22 +145,18 @@ function loadMenu() {
       $('#all_menu').html(v_html);
       console.log('Menu loaded successfully');
 
-      // PERBAIKAN #1: Disable AdminLTE Treeview dan gunakan custom toggle
       setTimeout(function() {
         console.log('Initializing custom menu toggle');
 
-        // PENTING: Destroy AdminLTE Treeview untuk menghindari konflik
         if ($.fn.Treeview) {
           $('[data-widget="treeview"]').off('click.lte.treeview');
         }
 
-        // Hapus semua event handler lama di sidebar
         $('.nav-sidebar').off('click');
 
-        // Custom toggle untuk dropdown menu - gunakan mousedown untuk mencegah konflik
         $('.nav-sidebar').on('click', '.has-treeview > .nav-link', function(e) {
           e.preventDefault();
-          e.stopImmediatePropagation(); // Lebih kuat dari stopPropagation
+          e.stopImmediatePropagation();
 
           var $link = $(this);
           var $parent = $link.closest('.has-treeview');
@@ -172,24 +165,20 @@ function loadMenu() {
 
           console.log('Toggle clicked - Currently:', isOpen ? 'OPEN' : 'CLOSED');
 
-          // Toggle menu dengan flag untuk mencegah re-trigger
           if (!$parent.data('toggling')) {
             $parent.data('toggling', true);
 
             if (isOpen) {
-              // Tutup menu
               $parent.removeClass('menu-open');
               $treeview.slideUp(300, function() {
                 $parent.data('toggling', false);
               });
             } else {
-              // Tutup semua menu lain terlebih dahulu
               $('.has-treeview.menu-open').not($parent).each(function() {
                 $(this).removeClass('menu-open');
                 $(this).children('.nav-treeview').slideUp(300);
               });
 
-              // Buka menu ini
               $parent.addClass('menu-open');
               $treeview.slideDown(300, function() {
                 $parent.data('toggling', false);
@@ -200,10 +189,8 @@ function loadMenu() {
           return false;
         });
 
-        // Pastikan submenu link bisa diklik normal (tidak toggle parent)
         $('.nav-sidebar').on('click', '.nav-treeview .nav-link', function(e) {
           e.stopPropagation();
-          // Biarkan link submenu berfungsi normal (navigasi)
         });
 
         console.log('Custom menu toggle ready');
@@ -226,8 +213,7 @@ function loadMenu() {
   });
 }
 
-// Fungsi untuk memuat submenu
-function loadSubMenu(menuItem) {
+function loadSubMenu(menuItem, submenu_items) {
   var submenuHTML = '';
   var link_dropdown = '{{ $seg2 }}';
   var isActive = menuItem.class == link_dropdown;
@@ -244,26 +230,10 @@ function loadSubMenu(menuItem) {
   submenuHTML += '</a>';
   submenuHTML += '<ul class="nav nav-treeview" style="' + (isActive ? 'display: block;' : 'display: none;') + '">';
 
-  $.ajax({
-    url: '{{ route("modul_sub_menu") }}',
-    method: 'POST',
-    dataType: 'JSON',
-    data: {
-      _token: $('meta[name="csrf-token"]').attr('content'),
-      menu_id: menuItem.id
-    },
-    async: false,
-    success: function(response_data) {
-      console.log('Submenu response:', response_data);
-      var total = Object.keys(response_data).length;
-      for (var x = 0; x < total; x++) {
-        submenuHTML += generateSubMenuHTML(response_data[x], menuItem);
-      }
-    },
-    error: function(error) {
-      console.error('Submenu load error:', error);
-    }
-  });
+  var total = submenu_items.length;
+  for (var x = 0; x < total; x++) {
+    submenuHTML += generateSubMenuHTML(submenu_items[x], menuItem);
+  }
 
   submenuHTML += '</ul>';
   submenuHTML += '</li>';
@@ -290,7 +260,6 @@ function generateSubMenuHTML(subMenuItem, menuItem) {
   return submenuHTML;
 }
 
-// Fungsi Helpdesk
 function total_helpdesk() {
   console.log('total_helpdesk() called');
 
@@ -367,7 +336,6 @@ function myFunction1() {
   }
 }
 
-// Setup Chatbox
 function setupChatbox() {
   console.log('setupChatbox() called');
 

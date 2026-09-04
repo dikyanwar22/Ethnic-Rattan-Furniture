@@ -312,6 +312,47 @@ $dropdown = DB::table('menu')
 ->get();
 //sub menu
 
+$dropdown_ids = $dropdown->pluck('id')->toArray();
+$grouped_sub = [];
+
+if (count($dropdown_ids) > 0) {
+    $all_sub_items = DB::table('sub_menu AS a')
+        ->select('a.id', 'a.menu_id', 'a.nama AS sub_menu', 'a.icon AS icon_sub', 'a.uri AS function', 'b.uri AS class')
+        ->join('menu AS b', 'a.menu_id', '=', 'b.id')
+        ->whereIn('a.menu_id', $dropdown_ids)
+        ->where('a.deleted', '0')
+        ->where('b.deleted', '0')
+        ->whereRaw('FIND_IN_SET(?, b.level_id) > 0', [$level_akses])
+        ->orderBy('a.nama', 'ASC')
+        ->get();
+
+    foreach ($all_sub_items as $row) {
+        $count_notif = '';
+        switch ($row->id) {
+            case '19':
+                $count_notif = '17';
+                break;
+            case '16':
+                $count_notif = '21';
+                break;
+            case '18':
+                $count_notif = '15';
+                break;
+        }
+
+        $grouped_sub[$row->menu_id][] = array(
+            'id' => $row->id,
+            'menu_id' => $row->menu_id,
+            'sub_menu' => $row->sub_menu,
+            'class' => $row->class,
+            'function' => $row->function,
+            'total' => $count_notif,
+            'icon_sub' => $row->icon_sub,
+            'uri_sub' => $row->function,
+        );
+    }
+}
+
 $array = array();
 foreach($menu as $ket => $menu_tunggal) {
   $array['menu_tunggal'][] = $menu_tunggal;
@@ -319,6 +360,8 @@ foreach($menu as $ket => $menu_tunggal) {
 foreach($dropdown as $key => $sub) {
   $array['sub_menu'][] = $sub;
 }
+$array['grouped_sub'] = $grouped_sub;
+
 echo json_encode($array);
 }
 
