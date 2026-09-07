@@ -57,7 +57,7 @@ class MarketplaceController extends Controller {
             ->where('pc.type', 'flash_sale')
             ->where('pc.is_active', 1)
             ->whereRaw('NOW() BETWEEN pc.start_date AND pc.end_date')
-            ->orderByDesc('p.id')->limit(10)->get();
+            ->orderByDesc('p.id')->limit(15)->get();
 
         $flashSaleEndDate = DB::table('product_campaigns')
             ->where('type', 'flash_sale')
@@ -70,7 +70,7 @@ class MarketplaceController extends Controller {
             ->join('product_campaigns as pc', 'pc.id', '=', 'pci.campaign_id')
             ->where('pc.type', 'popular')
             ->where('pc.is_active', 1)
-            ->orderByDesc('p.id')->limit(10)->get();
+            ->orderByDesc('p.id')->limit(15)->get();
 
         // ── Terlaris ──────────────────────────────────────────────
         $terlaris = (clone $products)
@@ -78,7 +78,7 @@ class MarketplaceController extends Controller {
             ->join('product_campaigns as pc', 'pc.id', '=', 'pci.campaign_id')
             ->where('pc.type', 'terlaris')
             ->where('pc.is_active', 1)
-            ->orderByDesc('p.id')->limit(10)->get();
+            ->orderByDesc('p.id')->limit(15)->get();
 
         // ── Format cover & diskon ─────────────────────────────────
         $formatProducts = function ($collection) {
