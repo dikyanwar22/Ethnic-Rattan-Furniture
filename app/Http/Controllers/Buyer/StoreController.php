@@ -40,7 +40,7 @@ class StoreController extends Controller {
             'pesan.required'  => 'Pesan tidak boleh kosong.',
         ]);
     
-        DB::table('contact_messages')->insert([
+        $msgId = DB::table('contact_messages')->insertGetId([
             'nama'       => $request->nama,
             'kontak'     => $request->kontak,
             'topik'      => $request->topik,
@@ -48,6 +48,17 @@ class StoreController extends Controller {
             'ip_address' => $request->ip(),
             'created_at' => now(),
         ]);
+
+        // Notifikasi Admin — pesan kontak baru
+        createAdminNotification(
+            'Pesan Baru: ' . $request->topik,
+            'Dari ' . $request->nama . ' (' . $request->kontak . '): ' . \Illuminate\Support\Str::limit($request->pesan, 100),
+            'fas fa-envelope',
+            'info',
+            'message',
+            '/Menu/setting/message',
+            $msgId
+        );
     
         return response()->json(['success' => true, 'message' => 'Pesan Anda berhasil terkirim!']);
     }

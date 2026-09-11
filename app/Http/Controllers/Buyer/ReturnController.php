@@ -137,6 +137,17 @@ class ReturnController extends Controller
             'info'
         );
 
+        // Notifikasi Admin — return baru
+        createAdminNotification(
+            'Return Baru: ' . $code,
+            'Pengajuan return ' . $code . ' — ' . $request->product_name . ' x' . $request->qty . ' dari user #' . $userId,
+            'fas fa-undo',
+            'warning',
+            'return',
+            '/return_goods',
+            $returnId
+        );
+
         return response()->json([
             'success'     => true,
             'message'     => 'Pengajuan pengembalian berhasil dikirim.',

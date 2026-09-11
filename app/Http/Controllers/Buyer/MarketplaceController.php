@@ -649,6 +649,17 @@ public function checkoutProcess(Request $request) {
         'success'
     );
 
+    // Notifikasi Admin (non-blocking) — pesanan baru
+    createAdminNotification(
+        'Pesanan Baru: ' . $orderCode,
+        'Pesanan ' . $orderCode . ' dari ' . $request->customer_name . ' (' . $request->customer_phone . ') — Total Rp ' . number_format($total + $request->shipping_cost, 0, ',', '.'),
+        'fas fa-shopping-cart',
+        'warning',
+        'order',
+        '/orders',
+        $orderId
+    );
+
     return response()->json([
         'success'    => true,
         'message'    => 'Pesanan berhasil dibuat',

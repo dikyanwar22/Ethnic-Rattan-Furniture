@@ -320,20 +320,24 @@
 <script>
 
 let currentFilter = 'all';
+let currentPage = 1;
+const perPage = 30;
 
-// ── Load Notifications dari DB ──
-function loadNotifications() {
+// ── Load Notifications dari DB (JSON pagination 30/halaman) ──
+function loadNotifications(page = 1) {
+    currentPage = page;
     $('#notification-list').html(`
         <div class="text-center py-5">
             <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
             <p class="mt-2 text-muted" style="font-size:13px;">Memuat notifikasi...</p>
         </div>
     `);
+    $('#notif-pagination').remove();
 
     $.ajax({
         url: "{{ url('buyer_account/notifikasi/list') }}",
         type: 'GET',
-        data: { filter: currentFilter },
+        data: { filter: currentFilter, page: currentPage, per_page: perPage },
         success: function(res) {
             // Update counter tabs
             $('#count-all').text(res.counts.all);
@@ -374,6 +378,19 @@ function loadNotifications() {
             });
 
             $('#notification-list').html(html);
+
+            // Pagination JSON: 30/halaman
+            if (res.pagination && res.pagination.last_page > 1) {
+                let p = res.pagination;
+                let pagHtml = `<div id="notif-pagination" class="d-flex justify-content-between align-items-center mt-3" style="background:#fff; border-radius:10px; padding:10px 14px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+                    <small class="text-muted">Hal ${p.current_page} dari ${p.last_page} • ${p.total} notifikasi</small>
+                    <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" ${p.current_page<=1?'disabled':''} onclick="loadNotifications(${p.current_page-1})"><i class="fas fa-chevron-left"></i></button>
+                        <button class="btn btn-outline-primary" ${p.current_page>=p.last_page?'disabled':''} onclick="loadNotifications(${p.current_page+1})"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>`;
+                $('#notification-list').after(pagHtml);
+            }
         },
         error: function() {
             $('#notification-list').html(`
@@ -432,7 +449,7 @@ function viewNotification(id, iconType, title, description, timestamp, isRead) {
         confirmButtonText: 'Tutup',
         confirmButtonColor: '#007bff'
     }).then(() => {
-        loadNotifications();
+        loadNotifications(currentPage);
     });
 }
 
@@ -457,7 +474,7 @@ function markAllAsRead(event) {
             type: 'POST',
             headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
             success: function() {
-                loadNotifications();
+                loadNotifications(1);
                 Swal.fire({
                     icon: 'success', title: 'Berhasil!',
                     text: 'Semua notifikasi telah ditandai sebagai sudah dibaca.',
@@ -473,7 +490,7 @@ $('.filter-tab').on('click', function() {
     $('.filter-tab').removeClass('active');
     $(this).addClass('active');
     currentFilter = $(this).data('filter');
-    loadNotifications();
+    loadNotifications(1);
 });
 
 // ── Dropdown Toggle ──

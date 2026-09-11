@@ -17,10 +17,12 @@ class NotificationController extends Controller
     public function list(Request $request)
     {
         $userId = Auth::id();
+        $filter = $request->get('filter', 'all');
+        $page    = max(1, (int) $request->get('page', 1));
+        $perPage = min(50, max(1, (int) $request->get('per_page', 30))); // JSON pagination, max 50
+
         $query = Notification::where('user_id', $userId)
                              ->orderBy('created_at', 'desc');
-
-        $filter = $request->get('filter', 'all');
 
         if ($filter === 'unread') {
             $query->where('is_read', 0);
@@ -28,7 +30,10 @@ class NotificationController extends Controller
             $query->where('is_read', 1);
         }
 
-        $notifications = $query->get();
+        // total filtered untuk pagination
+        $total = (clone $query)->count();
+        $lastPage = (int) ceil($total / $perPage);
+        $notifications = $query->skip(($page - 1) * $perPage)->take($perPage)->get();
 
         $counts = [
             'all'    => Notification::where('user_id', $userId)->count(),
@@ -37,8 +42,14 @@ class NotificationController extends Controller
         ];
 
         return response()->json([
-            'data'   => $notifications,
-            'counts' => $counts,
+            'data'       => $notifications,
+            'counts'     => $counts,
+            'pagination' => [
+                'current_page' => $page,
+                'per_page'     => $perPage,
+                'total'        => $total,
+                'last_page'    => $lastPage,
+            ],
         ]);
     }
 

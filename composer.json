@@ -33,7 +33,8 @@
         "files": [
         "app/Helpers/CartHelper.php",
         "app/Helpers/MarketplaceHelper.php",
-        "app/Helpers/NotificationHelper.php"
+        "app/Helpers/NotificationHelper.php",
+        "app/Helpers/AdminNotificationHelper.php"
         ]
     },
     "autoload-dev": {

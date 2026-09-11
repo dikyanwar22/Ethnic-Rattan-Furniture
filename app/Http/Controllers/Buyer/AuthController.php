@@ -309,6 +309,17 @@ public function updateAccount(Request $request)
 
           DB::commit();
 
+          // Notifikasi Admin (non-blocking) — akun baru
+          createAdminNotification(
+              'Akun Baru: ' . $user->name,
+              'User baru mendaftar: ' . $user->name . ' (' . $user->email . ')',
+              'fas fa-user-plus',
+              'success',
+              'user',
+              '/users',
+              $user->id
+          );
+
          return response()->json([
              'success' => true,
              'message' => 'Registrasi berhasil! Silakan login',

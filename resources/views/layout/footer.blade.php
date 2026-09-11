@@ -350,6 +350,73 @@ function setupChatbox() {
 }
 </script>
 
+<script>
+// ── Admin Notifications (elegan, polling, non-blocking) ──
+function adminNotifBadge(count) {
+  var badge = document.getElementById('admin-notif-badge');
+  if (!badge) return;
+  if (count > 0) {
+    badge.textContent = count > 99 ? '99+' : count;
+    badge.style.display = 'inline';
+  } else {
+    badge.style.display = 'none';
+  }
+  var header = document.getElementById('admin-notif-header');
+  if (header) header.textContent = count > 0 ? count + ' Notifikasi baru' : 'Tidak ada notifikasi baru';
+}
+function adminNotifTime(ts) {
+  try {
+    var d = new Date(ts); var now = new Date(); var diff = Math.floor((now - d)/1000);
+    if (diff < 60) return 'Baru saja';
+    if (diff < 3600) return Math.floor(diff/60) + ' menit lalu';
+    if (diff < 86400) return Math.floor(diff/3600) + ' jam lalu';
+    return Math.floor(diff/86400) + ' hari lalu';
+  } catch(e){ return ''; }
+}
+function loadAdminNotif() {
+  $.ajax({
+    url: "{{ url('admin/notifications/list') }}",
+    method: 'GET',
+    data: { per_page: 20 }, // dropdown limit 20 scrollable JSON, full page 30 via pagination
+    dataType: 'JSON',
+    success: function(res){
+      adminNotifBadge(res.counts.unread);
+      var list = $('#admin-notif-list');
+      if (!res.data || res.data.length === 0) {
+        list.html('<div class="text-center py-4 text-muted" style="font-size:13px;"><i class="far fa-bell-slash" style="font-size:28px; display:block; margin-bottom:8px; opacity:.4;"></i>Belum ada notifikasi</div>');
+        return;
+      }
+      var html = '';
+      res.data.forEach(function(n){
+        var unreadCls = n.is_read ? '' : 'background:#f0f7ff;';
+        var dot = n.is_read ? '' : '<span style="width:8px;height:8px;background:#007bff;border-radius:50%;display:inline-block; margin-left:6px;"></span>';
+        var iconBg = {success:'#d4edda',info:'#d1ecf1',warning:'#fff3cd',danger:'#f8d7da',primary:'#cfe2ff'}[n.icon_type] || '#e9ecef';
+        var iconColor = {success:'#28a745',info:'#17a2b8',warning:'#856404',danger:'#dc3545',primary:'#007bff'}[n.icon_type] || '#555';
+        html += '<a href="javascript:void(0);" class="dropdown-item" style="white-space:normal; padding:10px 14px; border-left:3px solid '+(n.is_read?'transparent':'#007bff')+'; '+unreadCls+'" onclick="handleAdminNotifClick('+n.id+', \''+(n.link||'')+'\')">';
+        html += '<div style="display:flex; gap:10px; align-items:flex-start;">';
+        html += '<span style="width:36px; height:36px; border-radius:50%; background:'+iconBg+'; color:'+iconColor+'; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="'+n.icon+'"></i></span>';
+        html += '<div style="flex:1; min-width:0;"><div style="font-size:13px; font-weight:600; color:#222; line-height:1.2;">'+n.title+dot+'</div>';
+        html += '<div style="font-size:12px; color:#666; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">'+n.description+'</div>';
+        html += '<div style="font-size:11px; color:#999; margin-top:4px;"><i class="far fa-clock"></i> '+adminNotifTime(n.created_at)+'</div></div></div></a>';
+        html += '<div class="dropdown-divider" style="margin:0;"></div>';
+      });
+      list.html(html);
+    },
+    error: function(){ /* silent — jangan ganggu admin jika endpoint belum siap */ }
+  });
+}
+function handleAdminNotifClick(id, link){
+  $.ajax({ url: "{{ url('admin/notifications/mark-read') }}/" + id, method: 'POST', headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')} });
+  if (link) { window.location.href = link; } else { loadAdminNotif(); }
+}
+$(document).on('click', '#admin-notif-markall', function(e){
+  e.preventDefault();
+  $.ajax({ url: "{{ url('admin/notifications/mark-all-read') }}", method: 'POST', headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}, success: function(){ loadAdminNotif(); }});
+});
+$(document).ready(function(){ loadAdminNotif(); setInterval(loadAdminNotif, 30000); });
+// ── End Admin Notifications ──
+</script>
+
 <script type="text/javascript">
 function confirmLogout(event) {
     event.preventDefault();

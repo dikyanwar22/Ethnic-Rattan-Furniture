@@ -35,6 +35,12 @@
   <!-- Datatables -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <style>
+    /* Admin notif dropdown: hidden by default (Bootstrap), flex only when open */
+    #admin-notif-dropdown .dropdown-menu { max-height:420px; overflow:hidden; flex-direction:column; }
+    #admin-notif-dropdown.show .dropdown-menu,
+    #admin-notif-dropdown .dropdown-menu.show { display:flex !important; }
+  </style>
   @stack('styles')
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -131,31 +137,20 @@
           <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
         </div>
       </li>
-      <!-- Notifications Dropdown Menu -->
-      <li class="nav-item dropdown">
-        <a class="nav-link" data-toggle="dropdown" href="#">
+      <!-- Admin Notifications — elegan, non-breaking -->
+      <li class="nav-item dropdown" id="admin-notif-dropdown">
+        <a class="nav-link" data-toggle="dropdown" href="#" aria-haspopup="true" aria-expanded="false" style="position:relative;">
           <i class="far fa-bell"></i>
-          <span class="badge badge-warning navbar-badge">15</span>
+          <span class="badge badge-warning navbar-badge" id="admin-notif-badge" style="display:none;">0</span>
         </a>
-        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-          <span class="dropdown-item dropdown-header">15 Notifications</span>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="fas fa-envelope mr-2"></i> 4 new messages
-            <span class="float-right text-muted text-sm">3 mins</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="fas fa-users mr-2"></i> 8 friend requests
-            <span class="float-right text-muted text-sm">12 hours</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="fas fa-file mr-2"></i> 3 new reports
-            <span class="float-right text-muted text-sm">2 days</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
+        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style="max-height:420px; overflow:hidden; flex-direction:column;">
+          <span class="dropdown-item dropdown-header" id="admin-notif-header">Memuat...</span>
+          <div id="admin-notif-list" style="overflow-y:auto; max-height:320px;">
+            <div class="text-center py-4 text-muted" style="font-size:13px;"><i class="fas fa-spinner fa-spin"></i> Memuat notifikasi...</div>
+          </div>
+          <div class="dropdown-divider" style="margin:0;"></div>
+          <a href="javascript:void(0);" class="dropdown-item dropdown-footer" id="admin-notif-markall" style="text-align:center; font-weight:600;">Tandai semua dibaca</a>
+          <a href="{{ url('admin/notifications') }}" class="dropdown-item dropdown-footer" style="text-align:center;">Lihat semua</a>
         </div>
       </li>
       <li class="nav-item">

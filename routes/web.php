@@ -262,6 +262,15 @@ Route::middleware('authenticate')->group(function () {
       Route::post('/update-password', [App\Http\Controllers\ProfileController::class, 'updatePassword']);
     });
 
+    // ── Admin Notifications (global, bukan per-user buyer) ──
+    Route::prefix('admin/notifications')->name('admin.notifications.')->group(function () {
+        Route::get('/',        [App\Http\Controllers\Admin\AdminNotificationController::class, 'index'])->name('index');
+        Route::get('/list',    [App\Http\Controllers\Admin\AdminNotificationController::class, 'list'])->name('list');
+        Route::get('/unread-count', [App\Http\Controllers\Admin\AdminNotificationController::class, 'unreadCount'])->name('unreadCount');
+        Route::post('/mark-read/{id}', [App\Http\Controllers\Admin\AdminNotificationController::class, 'markRead'])->name('markRead');
+        Route::post('/mark-all-read',  [App\Http\Controllers\Admin\AdminNotificationController::class, 'markAllRead'])->name('markAllRead');
+    });
+
 });
 
 //ex daftar akun

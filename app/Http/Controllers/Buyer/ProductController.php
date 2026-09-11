@@ -166,6 +166,17 @@ class ProductController extends Controller
             );
         }
 
+        // Notifikasi Admin — pembeli konfirmasi diterima
+        createAdminNotification(
+            'Pesanan Diterima Buyer: ' . $order->order_code,
+            'Buyer mengkonfirmasi pesanan ' . $order->order_code . ' telah diterima.',
+            'fas fa-box-open',
+            'success',
+            'order',
+            '/orders',
+            $order->id
+        );
+
         return response()->json([
             'success' => true,
             'message' => 'Pesanan berhasil dikonfirmasi diterima',
