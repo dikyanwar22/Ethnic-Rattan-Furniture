@@ -290,15 +290,24 @@ public function updateAccount(Request $request)
      try {
          DB::beginTransaction();
 
-         $user = User::create([
-             'name'      => $request->name,
-             'email'     => $request->email,
-             'password'  => Hash::make($request->password),
-             'level_id'  => '2', //buyer
-             'is_active' => '1',
-         ]);
+          $user = User::create([
+              'name'      => $request->name,
+              'email'     => $request->email,
+              'password'  => Hash::make($request->password),
+              'level_id'  => '2', //buyer
+              'is_active' => '1',
+          ]);
 
-         DB::commit();
+          // Notifikasi per-user: akun berhasil didaftarkan
+          createNotification(
+              $user->id,
+              'Akun Berhasil Didaftarkan',
+              'Selamat datang, ' . $user->name . '! Akun Anda berhasil dibuat. Silakan login dan mulai berbelanja.',
+              'fas fa-user-check',
+              'success'
+          );
+
+          DB::commit();
 
          return response()->json([
              'success' => true,

@@ -145,6 +145,7 @@ class ProductController extends Controller
             DB::table('order_trackings')->insert([
                 'order_id'    => $order->id,
                 'status'      => 'delivered',
+                'title'       => 'Pesanan Diterima',
                 'description' => 'Pembeli mengkonfirmasi pesanan telah diterima',
                 'actor'       => 'Pembeli',
                 'created_at'  => now(),
@@ -152,6 +153,17 @@ class ProductController extends Controller
             ]);
         } catch (\Exception $e) {
             // Abaikan jika tabel tidak ada
+        }
+
+        // Notifikasi per-user: pesanan dikonfirmasi diterima pembeli
+        if (!empty($order->user_id)) {
+            createNotification(
+                $order->user_id,
+                'Pesanan Diterima',
+                'Anda mengkonfirmasi pesanan ' . $order->order_code . ' telah diterima. Terima kasih telah berbelanja!',
+                'fas fa-box-open',
+                'success'
+            );
         }
 
         return response()->json([

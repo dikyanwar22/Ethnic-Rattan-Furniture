@@ -640,6 +640,15 @@ public function checkoutProcess(Request $request) {
 
     DB::table('carts')->where('user_id', auth()->user()->id)->delete();
 
+    // Notifikasi per-user: checkout berhasil
+    createNotification(
+        $user_id,
+        'Pesanan Berhasil Dibuat',
+        'Pesanan ' . $orderCode . ' berhasil dibuat. Total Rp ' . number_format($total + $request->shipping_cost, 0, ',', '.') . '. Menunggu konfirmasi admin.',
+        'fas fa-shopping-bag',
+        'success'
+    );
+
     return response()->json([
         'success'    => true,
         'message'    => 'Pesanan berhasil dibuat',
@@ -647,7 +656,7 @@ public function checkoutProcess(Request $request) {
     ]);
 }
 
-// ══════════════════════════════════════════════
+ // ══════════════════════════════════════════════
 // PAGE — Order Success
 // ══════════════════════════════════════════════
 public function orderSuccess($order_code) {

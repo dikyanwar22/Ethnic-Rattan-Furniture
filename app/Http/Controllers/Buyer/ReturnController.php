@@ -128,6 +128,15 @@ class ReturnController extends Controller
             }
         }
 
+        // Notifikasi per-user: pengajuan return terkirim
+        createNotification(
+            $userId,
+            'Pengajuan Return Dikirim',
+            'Pengajuan return ' . $code . ' untuk ' . $request->product_name . ' berhasil dikirim. Menunggu persetujuan admin.',
+            'fas fa-undo',
+            'info'
+        );
+
         return response()->json([
             'success'     => true,
             'message'     => 'Pengajuan pengembalian berhasil dikirim.',
@@ -157,6 +166,14 @@ class ReturnController extends Controller
         DB::table('returns')
             ->where('id', $id)
             ->update(['status' => 'selesai', 'updated_at' => now()]);
+
+        createNotification(
+            $userId,
+            'Pengajuan Return Dibatalkan',
+            'Pengajuan return ' . $return->return_code . ' berhasil dibatalkan.',
+            'fas fa-times-circle',
+            'warning'
+        );
         // Opsional: hapus record & gambar jika ingin benar-benar dihapus:
         // DB::table('return_images')->where('return_id', $id)->delete();
         // DB::table('returns')->where('id', $id)->delete();
@@ -193,6 +210,14 @@ class ReturnController extends Controller
             'status'     => 'diproses',
             'updated_at' => now(),
         ]);
+
+        createNotification(
+            $userId,
+            'Resi Return Dikirim',
+            'Nomor resi ' . $request->resi . ' untuk return ' . $return->return_code . ' berhasil disimpan. Status menjadi diproses.',
+            'fas fa-shipping-fast',
+            'primary'
+        );
 
         return response()->json(['success' => true, 'message' => 'Nomor resi berhasil disimpan.']);
     }

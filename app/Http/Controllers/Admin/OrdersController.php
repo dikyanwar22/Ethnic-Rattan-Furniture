@@ -211,6 +211,20 @@ class OrdersController extends Controller
                 }
             }
 
+            // 4. Notifikasi per-user untuk pembeli
+            if (!empty($order->user_id)) {
+                $notifMap = [
+                    'confirmed' => ['icon' => 'fas fa-check-circle', 'type' => 'info', 'title' => 'Pesanan Dikonfirmasi', 'desc' => 'Pesanan ' . $order->order_code . ' telah dikonfirmasi admin dan sedang diproses.'],
+                    'shipping'  => ['icon' => 'fas fa-shipping-fast', 'type' => 'primary', 'title' => 'Pesanan Dikirim', 'desc' => 'Pesanan ' . $order->order_code . ' sedang dikirim. ' . $trackingDesc],
+                    'delivered' => ['icon' => 'fas fa-box-open', 'type' => 'success', 'title' => 'Pesanan Diterima', 'desc' => 'Pesanan ' . $order->order_code . ' telah diterima. Terima kasih telah berbelanja!'],
+                    'cancelled' => ['icon' => 'fas fa-times-circle', 'type' => 'danger', 'title' => 'Pesanan Dibatalkan', 'desc' => 'Pesanan ' . $order->order_code . ' dibatalkan. ' . $trackingDesc],
+                ];
+                if (isset($notifMap[$newStatus])) {
+                    $n = $notifMap[$newStatus];
+                    createNotification($order->user_id, $n['title'], $n['desc'], $n['icon'], $n['type']);
+                }
+            }
+
             DB::commit();
 
             return response()->json([

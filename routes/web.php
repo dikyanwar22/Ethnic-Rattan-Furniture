@@ -141,6 +141,7 @@ Route::middleware('authentication')->group(function () {
 
       Route::get('notifikasi',              [App\Http\Controllers\Buyer\NotificationController::class, 'index']);
       Route::get('notifikasi/list',         [App\Http\Controllers\Buyer\NotificationController::class, 'list']);
+      Route::get('notifikasi/unread-count', [App\Http\Controllers\Buyer\NotificationController::class, 'unreadCount']);
       Route::post('notifikasi/mark-read/{id}',  [App\Http\Controllers\Buyer\NotificationController::class, 'markRead']);
       Route::post('notifikasi/mark-all-read',   [App\Http\Controllers\Buyer\NotificationController::class, 'markAllRead']);
       

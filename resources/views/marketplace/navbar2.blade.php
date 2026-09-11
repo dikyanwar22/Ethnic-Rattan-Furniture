@@ -261,6 +261,32 @@
         background: rgba(255,255,255,0.3);
         flex-shrink: 0;
     }
+    /* ── Notifikasi Bell Elegan ── */
+    .nd-notif {
+        position: relative; color: #fff; width: 38px; height: 38px;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; background: rgba(255,255,255,0.14);
+        text-decoration: none !important; transition: background .18s, transform .18s;
+        flex-shrink: 0;
+    }
+    .nd-notif:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); color: #fff; }
+    .nd-notif i { font-size: 16px; }
+    .nd-notif .notif-badge {
+        position: absolute; top: -4px; right: -4px;
+        background: #ef4444; color: #fff; border: 2px solid #007bff;
+        min-width: 20px; height: 20px; border-radius: 999px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 10px; font-weight: 800; line-height: 1; padding: 0 5px;
+        box-shadow: 0 2px 6px rgba(239,68,68,0.35);
+    }
+    .nd-notif.has-unread { animation: bellRing 1.6s ease infinite; }
+    @keyframes bellRing { 0%,100% { transform: rotate(0); } 10% { transform: rotate(8deg); } 20% { transform: rotate(-8deg); } 30% { transform: rotate(5deg); } 40% { transform: rotate(0); } }
+    /* Mobile top notif variant */
+    .mobile-notif {
+        position: relative; color: #fff; text-decoration: none !important;
+        width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; background: rgba(255,255,255,0.15);
+    }
 </style>
 
 <style>
@@ -310,8 +336,8 @@
                     <input id="homeSearch" class="form-control" type="search" placeholder="Cari produk..." aria-label="Search" autocomplete="off">
                 </div>
 
-                <!-- ini cart ketika muncul di mobile -->
-                <div class="icon-container">
+                <!-- ini cart + notif ketika muncul di mobile (notif hanya di halaman awal & jika login) -->
+                <div class="icon-container" style="display:flex; align-items:center; gap:10px;">
                     <div style="position: relative;">
                         <a href="{{ url('buyer_account/cart') }}">
                             <i class="fas fa-shopping-cart fa-lg text-white"></i>
@@ -324,6 +350,14 @@
                             </span>
                         </a>                        
                     </div>
+                    @auth
+                    @if(request()->is('/') || request()->is(''))
+                    <a href="{{ url('buyer_account/notifikasi') }}" class="mobile-notif" title="Notifikasi" aria-label="Notifikasi">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-badge" id="notif-badge-mobile-top" style="display:none;">0</span>
+                    </a>
+                    @endif
+                    @endauth
                 </div>
                 
             </div>
@@ -451,6 +485,14 @@
         </div>
         @endauth
 
+        <!-- Notifikasi Desktop — selalu tampil jika login (elegan) -->
+        @auth
+        <a href="{{ url('buyer_account/notifikasi') }}" class="nd-notif" title="Notifikasi" aria-label="Notifikasi">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge" id="notif-badge-desktop" style="display:none;">0</span>
+        </a>
+        @endauth
+
         <!-- ini Cart ketika muncul di laptop -->
         <a class="nd-cart" href="{{ url('buyer_account/cart') }}">
             <i class="fas fa-shopping-cart fa-lg"></i>
@@ -465,6 +507,34 @@
     </nav>
 
 <script>
+function updateNotifBadge(count) {
+    const ids = ['notif-badge-desktop','notif-badge-mobile-top'];
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const parent = el.closest('.nd-notif, .mobile-notif');
+        if (count > 0) {
+            el.textContent = count > 99 ? '99+' : count;
+            el.style.display = 'flex';
+            if (parent) parent.classList.add('has-unread');
+        } else {
+            el.style.display = 'none';
+            if (parent) parent.classList.remove('has-unread');
+        }
+    });
+}
+function refreshNotifCount() {
+    const hasBadge = document.getElementById('notif-badge-desktop') || document.getElementById('notif-badge-mobile-top');
+    if (!hasBadge) return;
+    fetch("{{ url('buyer_account/notifikasi/unread-count') }}", { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(r => r.ok ? r.json() : {count:0})
+        .then(d => updateNotifBadge(d.count || 0))
+        .catch(() => {});
+}
+document.addEventListener('DOMContentLoaded', refreshNotifCount);
+setInterval(refreshNotifCount, 30000);
+window.addEventListener('pageshow', e => { if (e.persisted) refreshNotifCount(); });
+
 function updateCartBadge(count) {
     const badges = document.querySelectorAll('.cart-count-badge');
     badges.forEach(badge => {

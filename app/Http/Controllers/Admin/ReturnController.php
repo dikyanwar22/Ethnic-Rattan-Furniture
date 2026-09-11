@@ -248,6 +248,14 @@ $statusText = [
                     'updated_at' => now()
                 ]);
 
+            createNotification(
+                $return->user_id,
+                'Pengajuan Return Disetujui',
+                'Pengajuan return ' . $return->return_code . ' disetujui admin. Silakan kirim barang sesuai instruksi.',
+                'fas fa-check-circle',
+                'success'
+            );
+
             DB::commit();
 
             return response()->json([
@@ -295,6 +303,14 @@ $statusText = [
                     'alasan_tolak' => $request->alasan_tolak,
                     'updated_at'   => now()
                 ]);
+
+            createNotification(
+                $return->user_id,
+                'Pengajuan Return Ditolak',
+                'Pengajuan return ' . $return->return_code . ' ditolak. Alasan: ' . $request->alasan_tolak,
+                'fas fa-times-circle',
+                'danger'
+            );
 
             DB::commit();
 
@@ -359,6 +375,14 @@ $statusText = [
             DB::table('returns')
                 ->where('id', $id)
                 ->update($updateData);
+
+            createNotification(
+                $return->user_id,
+                'Return Selesai Diproses',
+                'Return ' . $return->return_code . ' telah selesai diproses.' . (!empty($request->nomor_resi) ? ' Resi: ' . $request->nomor_resi : '') . (!empty($request->dana_kembali) ? ' Dana kembali: Rp ' . number_format($request->dana_kembali, 0, ',', '.') : ''),
+                'fas fa-check-double',
+                'success'
+            );
 
             DB::commit();
 
