@@ -40,7 +40,7 @@
                         <div class="card-body text-center">
         
                             <div class="mb-4">
-                                <p>Banner</p>
+                                <p class="font-weight-bold mb-1"><i class="fas fa-images text-primary mr-1"></i>Banner</p>
                                 <img
                                     id="preview-banner"
                                     src="{{ isset($shop->banner) && $shop->banner ? asset('uploads/banner/'.$shop->banner) : asset('adminlte/dist/img/noimage.png') }}"
@@ -50,7 +50,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <p>Logo</p>
+                                <p class="font-weight-bold mb-1"><i class="fas fa-image text-primary mr-1"></i>Logo</p>
                                 <img id="preview-logo"
                                     src="{{ isset($shop->logo) && $shop->logo ? asset('uploads/shop/' . $shop->logo) : asset('adminlte/dist/img/noimage.png') }}"
                                     alt="Logo Toko"
