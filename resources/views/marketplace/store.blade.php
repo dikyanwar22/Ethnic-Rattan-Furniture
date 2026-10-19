@@ -348,6 +348,10 @@
             background: #ff3b3b; color: #fff; font-size: 9px; font-weight: 700;
             padding: 2px 6px; border-radius: 5px;
         }
+        .product-list-item .product-price { font-size: 14px; font-weight: 700; color: #007bff; }
+        .product-list-item .product-original-price {
+            font-size: 11px; color: #aaa; text-decoration: line-through; margin: 0;
+        }
 
         /* ── Category grid (etalase kategori) ── */
         .category-grid {
