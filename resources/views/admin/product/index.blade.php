@@ -40,6 +40,24 @@
                     <h3 class="card-title"><i class="fas fa-list mr-1"></i> Daftar Produk</h3>
                 </div>
                 <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="mb-1">Dari Tanggal</label>
+                        <input type="date" id="filter_date_from" class="form-control" value="{{ date('Y-m-d') }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="mb-1">Sampai Tanggal</label>
+                        <input type="date" id="filter_date_to" class="form-control" value="{{ date('Y-m-d') }}">
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button type="button" id="btn-filter-product" class="btn btn-primary mr-2">
+                            <i class="fas fa-filter mr-1"></i> Filter
+                        </button>
+                        <button type="button" id="btn-reset-filter-product" class="btn btn-secondary">
+                            <i class="fas fa-sync-alt mr-1"></i> Reset
+                        </button>
+                    </div>
+                </div>
                 <div class="table-responsive">
                     <table id="table-product" class="table table-bordered table-striped table-hover" width="100%">
                         <thead>
@@ -97,6 +115,10 @@ $(document).ready(function () {
         ajax: {
             url: '{{ url("Menu/product/items/data") }}',
             type: 'GET',
+            data: function (d) {
+                d.date_from = $('#filter_date_from').val();
+                d.date_to   = $('#filter_date_to').val();
+            }
         },
         columns: [
             { data: 'no',        width: '5%' },
@@ -114,6 +136,19 @@ $(document).ready(function () {
             url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/id.json'
         },
         responsive: true,
+    });
+
+    // Filter tanggal
+    $('#btn-filter-product').on('click', function () {
+        table.ajax.reload();
+    });
+
+    // Reset filter ke hari ini
+    $('#btn-reset-filter-product').on('click', function () {
+        var today = '{{ date('Y-m-d') }}';
+        $('#filter_date_from').val(today);
+        $('#filter_date_to').val(today);
+        table.ajax.reload();
     });
 
     // Buka modal hapus

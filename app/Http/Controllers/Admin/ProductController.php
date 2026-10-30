@@ -134,8 +134,25 @@ public function categoryDestroy($id)
         return view('admin.product.index', $data);
     }
 
-    public function productData()
+    public function productData(Request $request)
     {
+        // Default filter: hari ini
+        $dateFrom = $request->input('date_from') ?: now()->toDateString();
+        $dateTo   = $request->input('date_to') ?: now()->toDateString();
+
+        try {
+            $dateFrom = \Carbon\Carbon::parse($dateFrom)->toDateString();
+            $dateTo   = \Carbon\Carbon::parse($dateTo)->toDateString();
+        } catch (\Exception $e) {
+            $dateFrom = now()->toDateString();
+            $dateTo   = now()->toDateString();
+        }
+
+        // Jika tanggal terbalik, tukar supaya hasil tetap tampil
+        if ($dateFrom > $dateTo) {
+            [$dateFrom, $dateTo] = [$dateTo, $dateFrom];
+        }
+
         $products = DB::table('products as p')
             ->leftJoin('categories as c', 'p.category_id', '=', 'c.id')
             ->leftJoin('product_images as pi', function ($join) {
@@ -151,6 +168,8 @@ public function categoryDestroy($id)
                 'pi.image_url',
                 'pcs.name as campaign'
             )
+            ->whereDate('p.created_at', '>=', $dateFrom)
+            ->whereDate('p.created_at', '<=', $dateTo)
             ->orderBy('p.id', 'desc')
             ->get();
 
