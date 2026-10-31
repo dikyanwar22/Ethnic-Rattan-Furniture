@@ -14,8 +14,27 @@ class BuyersController extends Controller
         return view('admin.buyers.index', $data);
     }
 
-    public function data() {
-        $users = DB::table('users as u')
+    public function data(Request $request) {
+        $name = trim((string) $request->input('name', ''));
+
+        // Default filter: hari ini (tanggal user daftar)
+        $dateFrom = $request->input('date_from') ?: now()->toDateString();
+        $dateTo   = $request->input('date_to') ?: now()->toDateString();
+
+        try {
+            $dateFrom = \Carbon\Carbon::parse($dateFrom)->toDateString();
+            $dateTo   = \Carbon\Carbon::parse($dateTo)->toDateString();
+        } catch (\Exception $e) {
+            $dateFrom = now()->toDateString();
+            $dateTo   = now()->toDateString();
+        }
+
+        // Jika tanggal terbalik, tukar supaya hasil tetap tampil
+        if ($dateFrom > $dateTo) {
+            [$dateFrom, $dateTo] = [$dateTo, $dateFrom];
+        }
+
+        $query = DB::table('users as u')
             ->leftJoin('level as l', 'u.level_id', '=', 'l.id')
             ->select(
                 'u.id',
@@ -25,9 +44,17 @@ class BuyersController extends Controller
                 'u.is_active',
                 'u.created_at',
                 'l.nama as level_name'
-            )
-            ->orderByDesc('u.id')
-            ->get();
+            );
+
+        if ($name !== '') {
+            // Jika mencari nama, filter tanggal diabaikan
+            $query->where('u.name', 'like', '%' . $name . '%');
+        } else {
+            $query->whereDate('u.created_at', '>=', $dateFrom)
+                  ->whereDate('u.created_at', '<=', $dateTo);
+        }
+
+        $users = $query->orderByDesc('u.id')->get();
 
         $result = $users->map(function ($item, $index) {
 
