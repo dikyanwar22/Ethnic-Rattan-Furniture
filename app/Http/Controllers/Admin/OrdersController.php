@@ -62,13 +62,45 @@ class OrdersController extends Controller
     // ----------------------------------------------------------------
     public function data(Request $request)
     {
-        $orders = DB::table('orders')
+        $status = $request->input('status');
+
+        // Default filter: hari ini
+        $dateFrom = $request->input('date_from') ?: now()->toDateString();
+        $dateTo   = $request->input('date_to') ?: now()->toDateString();
+
+        try {
+            $dateFrom = \Carbon\Carbon::parse($dateFrom)->toDateString();
+            $dateTo   = \Carbon\Carbon::parse($dateTo)->toDateString();
+        } catch (\Exception $e) {
+            $dateFrom = now()->toDateString();
+            $dateTo   = now()->toDateString();
+        }
+
+        // Jika tanggal terbalik, tukar supaya hasil tetap tampil
+        if ($dateFrom > $dateTo) {
+            [$dateFrom, $dateTo] = [$dateTo, $dateFrom];
+        }
+
+        $query = DB::table('orders')
             ->select(
                 'id', 'order_code', 'customer_name', 'customer_phone',
                 'customer_address', 'total_price', 'shipping_cost', 'status', 'created_at'
-            )
-            ->orderByDesc('created_at')
-            ->get();
+            );
+
+        if ($status === 'pending') {
+            // Menunggu konfirmasi: tampilkan semua tanpa terikat filter tanggal
+            $query->where('status', 'pending');
+        } else {
+            // Selain pending, filter tanggal tetap berlaku
+            $query->whereDate('created_at', '>=', $dateFrom)
+                  ->whereDate('created_at', '<=', $dateTo);
+
+            if ($status === 'delivered') {
+                $query->where('status', 'delivered');
+            }
+        }
+
+        $orders = $query->orderByDesc('created_at')->get();
 
         $no = 1;
         $rows = $orders->map(function ($o) use (&$no) {

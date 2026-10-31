@@ -89,6 +89,36 @@
                     </div>
                 </div>
                 <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="mb-1">Dari Tanggal</label>
+                            <input type="date" id="filter_date_from" class="form-control" value="{{ date('Y-m-d') }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="mb-1">Sampai Tanggal</label>
+                            <input type="date" id="filter_date_to" class="form-control" value="{{ date('Y-m-d') }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="mb-1">Status</label>
+                            <select id="filter_status" class="form-control">
+                                <option value="">Semua Status</option>
+                                <option value="pending">Menunggu Konfirmasi</option>
+                                <option value="delivered">Diterima Pembeli</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="button" id="btn-filter-order" class="btn btn-primary mr-2">
+                                <i class="fas fa-filter mr-1"></i> Filter
+                            </button>
+                            <button type="button" id="btn-reset-filter-order" class="btn btn-secondary">
+                                <i class="fas fa-sync-alt mr-1"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <small id="filter-status-hint" class="text-muted d-block mb-2" style="display:none;">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Filter tanggal tidak digunakan untuk status Menunggu Konfirmasi.
+                    </small>
                     <div class="table-responsive">
                         <table id="table-orders" class="table table-bordered table-striped table-hover" width="100%">
                             <thead class="thead-light">
@@ -302,6 +332,11 @@ $(document).ready(function () {
             url: '{{ route("orders.data") }}',
             type: 'GET',
             dataSrc: 'data',
+            data: function (d) {
+                d.date_from = $('#filter_date_from').val();
+                d.date_to   = $('#filter_date_to').val();
+                d.status    = $('#filter_status').val();
+            }
         },
         columns: [
             { data: 'no',          width: '4%',  orderable: false },
@@ -338,6 +373,32 @@ $(document).ready(function () {
 
     // Refresh manual
     $('#btn-refresh').on('click', function () {
+        table.ajax.reload();
+    });
+
+    // Filter tanggal & status
+    $('#btn-filter-order').on('click', function () {
+        table.ajax.reload();
+    });
+
+    // Status "Menunggu Konfirmasi" tidak terikat filter tanggal
+    function toggleDateFilterByStatus() {
+        var isPending = $('#filter_status').val() === 'pending';
+        $('#filter_date_from, #filter_date_to').prop('disabled', isPending);
+        $('#filter-status-hint').toggle(isPending);
+    }
+
+    $('#filter_status').on('change', function () {
+        toggleDateFilterByStatus();
+        table.ajax.reload();
+    });
+
+    // Reset filter ke hari ini
+    $('#btn-reset-filter-order').on('click', function () {
+        var today = '{{ date('Y-m-d') }}';
+        $('#filter_date_from, #filter_date_to').val(today).prop('disabled', false);
+        $('#filter_status').val('');
+        $('#filter-status-hint').hide();
         table.ajax.reload();
     });
 
