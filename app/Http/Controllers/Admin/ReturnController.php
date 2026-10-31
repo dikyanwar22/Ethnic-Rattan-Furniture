@@ -23,9 +23,28 @@ class ReturnController extends Controller
         return view('admin.return.index', $data);
     }
 
-    public function data()
+    public function data(Request $request)
     {
-        $returns = DB::table('returns as r')
+        $status = $request->input('status');
+
+        // Default filter: hari ini
+        $dateFrom = $request->input('date_from') ?: now()->toDateString();
+        $dateTo   = $request->input('date_to') ?: now()->toDateString();
+
+        try {
+            $dateFrom = \Carbon\Carbon::parse($dateFrom)->toDateString();
+            $dateTo   = \Carbon\Carbon::parse($dateTo)->toDateString();
+        } catch (\Exception $e) {
+            $dateFrom = now()->toDateString();
+            $dateTo   = now()->toDateString();
+        }
+
+        // Jika tanggal terbalik, tukar supaya hasil tetap tampil
+        if ($dateFrom > $dateTo) {
+            [$dateFrom, $dateTo] = [$dateTo, $dateFrom];
+        }
+
+        $query = DB::table('returns as r')
             ->join('users as u', 'r.user_id', '=', 'u.id')
             ->select(
                 'r.id',
@@ -40,9 +59,22 @@ class ReturnController extends Controller
                 'r.created_at',
                 'u.name as customer_name',
                 'u.email as customer_email'
-            )
-            ->orderBy('r.created_at', 'desc')
-            ->get();
+            );
+
+        if ($status && $status !== 'selesai') {
+            // Status selain selesai: tampilkan semua tanpa terikat filter tanggal
+            $query->where('r.status', $status);
+        } else {
+            // Status selesai / semua status: filter tanggal berlaku
+            $query->whereDate('r.created_at', '>=', $dateFrom)
+                  ->whereDate('r.created_at', '<=', $dateTo);
+
+            if ($status === 'selesai') {
+                $query->where('r.status', 'selesai');
+            }
+        }
+
+        $returns = $query->orderBy('r.created_at', 'desc')->get();
 
         $no = 1;
 
