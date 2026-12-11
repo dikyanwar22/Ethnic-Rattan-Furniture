@@ -19,7 +19,7 @@
         <a href="{{ url('Profile') }}">
           <div class="image">
             <img id="avatarPreview"
-                     src="{{ auth()->user()->avatar ? asset('uploads/avatars/' . auth()->user()->avatar) : asset('adminlte/dist/img/user1-128x128.jpg') }}"
+                     src="{{ auth()->user()->avatar ? asset('uploads/avatars/' . auth()->user()->avatar) : asset('assets/admin/dist/img/user1-128x128.jpg') }}"
                      class="img-circle elevation-2"
                      alt="User Avatar"
                      style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%;">

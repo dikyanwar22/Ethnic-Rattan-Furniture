@@ -31,10 +31,7 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
-        "app/Helpers/CartHelper.php",
-        "app/Helpers/MarketplaceHelper.php",
-        "app/Helpers/NotificationHelper.php",
-        "app/Helpers/AdminNotificationHelper.php"
+            "app/Helpers/SiteHelper.php"
         ]
     },
     "autoload-dev": {

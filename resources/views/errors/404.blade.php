@@ -1,36 +1,24 @@
-@extends('layout.default')
+@extends('site.layout')
+
+@section('title', 'Halaman Tidak Ditemukan — ' . setting('site_name'))
+
 @section('content')
-<div class="content-wrapper">
-@include('layout.breadcrumb')
-  <!-- Main content -->
-  <section class="content">
-    <div class="container-fluid">
-      <div class="error-page">
-        <h2 class="headline text-warning">404</h2>
-
-        <div class="error-content">
-          <h3>
-            <i class="fas fa-exclamation-triangle text-warning"></i>
-            Halaman Tidak Ditemukan
-          </h3>
-
-          <p>
-            Maaf, halaman yang Anda cari tidak tersedia atau sudah dipindahkan.
-            Silakan kembali ke dashboard.
-          </p>
-
-          <a href="{{ url()->previous() }}" class="btn btn-secondary mr-2">
-            <i class="fas fa-arrow-left"></i> Kembali
-          </a>
-
-          <a href="{{ url('/dashboard') }}" class="btn btn-primary">
-            <i class="fas fa-home"></i> Dashboard
-          </a>
-
-        </div>
-      </div>
+<section class="section" style="padding-top:9rem;padding-bottom:6rem;">
+  <div class="container text-center">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="section-title display-4 fw-bold" style="font-size:clamp(4rem,12vw,8rem);">404</h1>
+    <h2 class="mb-3">Halaman Tidak Ditemukan</h2>
+    <p class="mb-4" style="max-width:520px;margin-inline:auto;">
+      Maaf, halaman yang Anda cari tidak tersedia atau sudah dipindahkan.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a href="{{ route('home') }}" class="btn btn-brand">
+        <i class="bi bi-house me-2"></i>Kembali ke Beranda
+      </a>
+      <a href="{{ route('katalog') }}" class="btn btn-outline-brand">
+        <i class="bi bi-grid me-2"></i>Lihat Katalog
+      </a>
     </div>
-  </section>
-  <!-- End Main content -->
-</div>
+  </div>
+</section>
 @endsection

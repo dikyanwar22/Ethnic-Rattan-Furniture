@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= $title; ?></title>
+  <title><?= $title; ?> — {{ setting('site_name') }}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="{{ asset('assets/admin/plugins/fontawesome-free/css/all.min.css') }}">
   <style>
@@ -313,10 +313,10 @@
     {{-- LOGO --}}
     <div class="login-logo">
       <div class="logo-icon">
-        <i class="fas fa-layer-group"></i>
+        <i class="fas fa-couch"></i>
       </div>
-      <div class="login-title">Single Online Store</div>
-      <div class="login-subtitle">Sign in to your workspace</div>
+      <div class="login-title">{{ setting('site_name') }}</div>
+      <div class="login-subtitle">Masuk ke panel admin</div>
     </div>
 
     <div class="divider"></div>
