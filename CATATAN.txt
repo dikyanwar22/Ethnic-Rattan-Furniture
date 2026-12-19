@@ -18,3 +18,7 @@ untuk migration db
 BERIKUT UNTUK REFRESH PERUBAHAN PADA ROUTE:
 - php artisan route:cache
 - php artisan route:clear
+
+
+Jalankan ini :
+php -S 127.0.0.1:8000 -t public
